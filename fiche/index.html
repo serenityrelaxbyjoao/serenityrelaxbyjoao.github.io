@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Ma fiche | Serenity &amp; Relax by João</title>
+<style>
+:root{--ink:#26372c;--green:#2e4938;--gold:#af8750;--cream:#fbf8f1;--line:#dfd7c8;--muted:#657169}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);padding:16px 18px;color:#fff;font:italic 500 20px/1 Georgia,serif}
+main{max-width:680px;margin:26px auto 70px;padding:0 16px}
+h1{font:500 clamp(26px,5vw,36px)/1.2 Georgia,serif;margin:0 0 8px}
+h2{font:500 20px/1.2 Georgia,serif;margin:0 0 14px}
+.panel{border:1px solid var(--line);border-radius:16px;background:#fff;padding:22px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+input,select,textarea{display:block;width:100%;font:inherit;border:1px solid #c7c9c4;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.field{margin:0 0 15px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 0}.err{color:#9f302c;font-size:13px;margin:4px 0 0;min-height:0}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}.check input{width:auto;margin-top:4px}
+button{border:0;background:var(--green);color:#fff;padding:14px 20px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer;width:100%}
+button:disabled{background:#a4aaa5;cursor:not-allowed}
+.lang{display:flex;gap:8px;margin-bottom:14px}.lang button{width:auto;padding:6px 12px;background:#fff;color:var(--ink);border:1px solid var(--line);font-size:13px}
+.lang button[aria-pressed=true]{background:var(--green);color:#fff}
+.msg{padding:14px;border-radius:10px;background:#f6ead6}.ok{background:#e4f1e7}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>Serenity &amp; Relax <span style="font-style:normal;font-size:14px;opacity:.8">by João</span></header>
+<main>
+  <div class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr">FR</button><button type="button" data-l="pt">PT</button><button type="button" data-l="en">EN</button></div>
+  <div id="state" class="msg" role="status"></div>
+  <form id="form" hidden novalidate autocomplete="on">
+    <h1 id="title"></h1>
+    <p id="intro" class="hint"></p>
+    <div class="trap" aria-hidden="true"><label>Website <input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <section class="panel"><h2 data-t="s_contact"></h2>
+      <div class="field"><label for="phone" data-t="phone"></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><p class="hint" data-t="phone_hint"></p><p class="err" data-err="phone"></p></div>
+      <div class="field"><label for="email" data-t="email"></label><input id="email" name="email" type="email" autocomplete="email"><p class="err" data-err="email"></p></div>
+      <div class="row">
+        <div class="field"><label for="dateOfBirth" data-t="dob"></label><input id="dateOfBirth" name="dateOfBirth" type="date" autocomplete="bday" required><p class="err" data-err="dateOfBirth"></p></div>
+        <div class="field"><label for="gender" data-t="gender"></label><select id="gender" name="gender"><option value="" data-t="choose"></option><option value="femme" data-t="g_f"></option><option value="homme" data-t="g_m"></option><option value="autre" data-t="g_o"></option></select></div>
+      </div>
+      <div class="field"><label for="profession" data-t="profession"></label><input id="profession" name="profession" autocomplete="organization-title"></div>
+    </section>
+
+    <section class="panel"><h2 data-t="s_address"></h2>
+      <div class="field"><label for="address" data-t="address"></label><input id="address" name="address" autocomplete="street-address" required><p class="err" data-err="address"></p></div>
+      <div class="row">
+        <div class="field"><label for="postalCode" data-t="postal"></label><input id="postalCode" name="postalCode" autocomplete="postal-code" required><p class="err" data-err="postalCode"></p></div>
+        <div class="field"><label for="city" data-t="city"></label><input id="city" name="city" autocomplete="address-level2" required><p class="err" data-err="city"></p></div>
+      </div>
+      <div class="field"><label for="country" data-t="country"></label><input id="country" name="country" autocomplete="country-name" value="Suisse" required><p class="err" data-err="country"></p></div>
+    </section>
+
+    <section class="panel"><h2 data-t="s_emergency"></h2>
+      <div class="field"><label for="emergencyContactName" data-t="e_name"></label><input id="emergencyContactName" name="emergencyContactName"></div>
+      <div class="row">
+        <div class="field"><label for="emergencyContactRelation" data-t="e_rel"></label><input id="emergencyContactRelation" name="emergencyContactRelation"></div>
+        <div class="field"><label for="emergencyContactPhone" data-t="e_phone"></label><input id="emergencyContactPhone" name="emergencyContactPhone" type="tel" inputmode="tel"><p class="err" data-err="emergencyContactPhone"></p></div>
+      </div>
+    </section>
+
+    <section class="panel"><h2 data-t="s_health"></h2>
+      <p class="hint" data-t="health_hint"></p>
+      <div class="field"><label for="medicalHistory" data-t="history"></label><textarea id="medicalHistory" rows="3"></textarea><p class="hint" data-t="lines_hint"></p></div>
+      <div class="field"><label for="currentTreatments" data-t="treatments"></label><textarea id="currentTreatments" rows="2"></textarea></div>
+      <div class="field"><label for="allergies" data-t="allergies"></label><textarea id="allergies" rows="2"></textarea></div>
+      <div class="field"><label for="contraindications" data-t="contra"></label><textarea id="contraindications" rows="2"></textarea></div>
+      <div class="row">
+        <div class="field"><label for="workPosture" data-t="posture"></label><input id="workPosture"></div>
+        <div class="field"><label for="physicalActivity" data-t="activity"></label><input id="physicalActivity"></div>
+      </div>
+      <div class="field"><label for="sleepQuality" data-t="sleep"></label><input id="sleepQuality"></div>
+      <div class="field"><label for="therapeuticGoals" data-t="goals"></label><textarea id="therapeuticGoals" rows="2"></textarea></div>
+      <div class="field"><label for="notes" data-t="notes"></label><textarea id="notes" rows="3"></textarea></div>
+      <div class="field"><label for="preferredLanguage" data-t="language"></label><select id="preferredLanguage"><option value="" data-t="choose"></option><option>Français</option><option>Português</option><option>English</option><option>Español</option></select></div>
+    </section>
+
+    <section class="panel"><h2 data-t="s_consent"></h2>
+      <div class="field"><label class="check"><input type="checkbox" id="personalData"><span data-t="c_data"></span></label><p class="err" data-err="personalData"></p></div>
+      <div class="field"><label class="check"><input type="checkbox" id="massageCare"><span data-t="c_care"></span></label><p class="err" data-err="massageCare"></p></div>
+      <p class="hint" data-t="reviewed"></p>
+    </section>
+
+    <p class="err" id="formErr" role="alert"></p>
+    <button type="submit" id="send"></button>
+  </form>
+</main>
+<script src="fiche.js?v=1"></script>
+</body>
+</html>
