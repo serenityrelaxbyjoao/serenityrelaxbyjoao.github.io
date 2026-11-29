@@ -58,9 +58,38 @@
   $('phoneDial').innerHTML = DIALS.map(function(d){return '<option value="'+d[0]+'">'+(d[0]==='other'?'':d[0]+' ')+d[1]+'</option>';}).join('');
   $('phoneDial').onchange=function(){ $('phoneOther').hidden=this.value!=='other'; };
 
-  var state={cfg:null,service:null,minutes:null,time:null,quote:null,availabilitySeq:0};
+  var state={cfg:null,service:null,minutes:null,time:null,quote:null,availabilitySeq:0,voucher:null};
   var pending={};
   var bookingRequestId = makeId('booking');
+
+  // ---- Bon cadeau : il fixe la durée (le type de massage reste libre) et la séance est « déjà payée ».
+  var VOUCHER_API='https://europe-west6-serenity-relax-gestion.cloudfunctions.net/checkGiftVoucherForBooking';
+  var GV={
+    fr:{ok:'Bon cadeau reconnu : {m} minutes, déjà payé. Rien à payer le jour de la séance.',unknown:'Numéro de bon cadeau introuvable. Vérifiez-le ou écrivez-nous.',closed:'Ce bon cadeau n’est plus valable. Écrivez-nous si besoin.',used:'Ce bon cadeau est déjà associé à une réservation. Écrivez-nous si besoin.',none:'Ce bon couvre {m} minutes : choisissez un massage disponible en {m} minutes.',busy:'Vérification du bon impossible pour le moment. Réessayez dans un instant.',paid:'déjà payé'},
+    pt:{ok:'Vale-oferta reconhecido: {m} minutos, já pago. Nada a pagar no dia da sessão.',unknown:'Número do vale-oferta não encontrado. Verifique-o ou escreva-nos.',closed:'Este vale-oferta já não é válido. Escreva-nos se precisar.',used:'Este vale-oferta já está associado a uma marcação. Escreva-nos se precisar.',none:'Este vale cobre {m} minutos: escolha uma massagem disponível em {m} minutos.',busy:'Não foi possível verificar o vale. Tente novamente daqui a pouco.',paid:'já pago'},
+    en:{ok:'Gift voucher recognised: {m} minutes, already paid. Nothing to pay on the day.',unknown:'Gift voucher number not found. Please check it or write to us.',closed:'This gift voucher is no longer valid. Write to us if needed.',used:'This gift voucher is already linked to a booking. Write to us if needed.',none:'This voucher covers {m} minutes: please choose a massage available in {m} minutes.',busy:'The voucher cannot be checked right now. Please try again shortly.',paid:'already paid'},
+    es:{ok:'Bono regalo reconocido: {m} minutos, ya pagado. Nada que pagar el día de la sesión.',unknown:'Número de bono regalo no encontrado. Compruébalo o escríbenos.',closed:'Este bono regalo ya no es válido. Escríbenos si lo necesitas.',used:'Este bono regalo ya está asociado a una reserva. Escríbenos si lo necesitas.',none:'Este bono cubre {m} minutos: elige un masaje disponible en {m} minutos.',busy:'No se puede comprobar el bono ahora. Inténtalo de nuevo en un momento.',paid:'ya pagado'},
+    it:{ok:'Buono regalo riconosciuto: {m} minuti, già pagato. Nulla da pagare il giorno della seduta.',unknown:'Numero del buono regalo non trovato. Controllalo o scrivici.',closed:'Questo buono regalo non è più valido. Scrivici se necessario.',used:'Questo buono regalo è già associato a una prenotazione. Scrivici se necessario.',none:'Questo buono copre {m} minuti: scegli un massaggio disponibile in {m} minuti.',busy:'Impossibile verificare il buono ora. Riprova tra poco.',paid:'già pagato'},
+    de:{ok:'Geschenkgutschein erkannt: {m} Minuten, bereits bezahlt. Am Termin ist nichts zu bezahlen.',unknown:'Gutscheinnummer nicht gefunden. Bitte prüfen Sie sie oder schreiben Sie uns.',closed:'Dieser Geschenkgutschein ist nicht mehr gültig. Schreiben Sie uns bei Bedarf.',used:'Dieser Geschenkgutschein ist bereits mit einer Buchung verknüpft. Schreiben Sie uns bei Bedarf.',none:'Dieser Gutschein deckt {m} Minuten ab: bitte wählen Sie eine Massage mit {m} Minuten.',busy:'Der Gutschein kann gerade nicht geprüft werden. Bitte versuchen Sie es gleich noch einmal.',paid:'bereits bezahlt'}
+  };
+  var gv=GV[lang]||GV.fr;
+  function giftMsg(text,type){ var m=$('giftMsg'); if(!m) return; m.className='msg '+(type||'info'); m.textContent=text||''; if(!text) m.className='msg'; }
+  function mins(text,m){ return text.split('{m}').join(String(m)); }
+  var voucherSeq=0;
+  async function checkVoucher(number){
+    var seq=++voucherSeq;
+    state.voucher=null; giftMsg('');
+    if(!/^\d{8}$/.test(number)){ renderDurations(); loadSlots({preserveTime:true}); return; }
+    try{
+      var r=await fetch(VOUCHER_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({number:number}),referrerPolicy:'no-referrer',cache:'no-store'});
+      var j=await r.json().catch(function(){return {};});
+      if(seq!==voucherSeq) return;
+      if(r.status===200 && j.valid){ state.voucher={number:number,minutes:Number(j.durationMinutes)}; giftMsg(mins(gv.ok,state.voucher.minutes),'ok'); }
+      else if(r.status===200){ giftMsg(gv[j.reason]||gv.unknown,'error'); }
+      else { giftMsg(gv.busy,'error'); }
+    }catch(e){ if(seq===voucherSeq) giftMsg(gv.busy,'error'); return; }
+    renderDurations(); loadSlots({preserveTime:false});
+  }
 
   function makeId(prefix){
     var rnd = (self.crypto && crypto.randomUUID) ? crypto.randomUUID().replace(/-/g,'') : Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
@@ -95,9 +124,16 @@
     var box=$('durations'); box.innerHTML='';
     if(!state.service){ $('durationBlock').hidden=true; return; }
     $('durationBlock').hidden=false;
-    if(state.service.options.length===1) state.minutes=Number(state.service.options[0].minutes);
-    state.service.options.forEach(function(o){
-      var b=document.createElement('button'); b.type='button'; b.className='chip'; b.setAttribute('aria-pressed',state.minutes===Number(o.minutes)); b.textContent=o.minutes+' min · '+o.price+' CHF';
+    var options=state.service.options;
+    if(options.length===1) state.minutes=Number(options[0].minutes);
+    if(state.voucher){
+      // Le bon fixe la durée : seule la durée du bon est proposée, quel que soit le type de massage.
+      options=options.filter(function(o){return Number(o.minutes)===state.voucher.minutes;});
+      if(options.length){ state.minutes=state.voucher.minutes; giftMsg(mins(gv.ok,state.voucher.minutes),'ok'); }
+      else { state.minutes=null; giftMsg(mins(gv.none,state.voucher.minutes),'error'); }
+    }
+    options.forEach(function(o){
+      var b=document.createElement('button'); b.type='button'; b.className='chip'; b.setAttribute('aria-pressed',state.minutes===Number(o.minutes)); b.textContent=o.minutes+' min · '+(state.voucher?gv.paid:o.price+' CHF');
       b.onclick=function(){ state.minutes=Number(o.minutes); renderDurations(); loadSlots({preserveTime:false}); };
       box.appendChild(b);
     });
@@ -145,15 +181,15 @@
     var box=$('summary');
     if(!state.quote || !state.time || !$('date').value){ box.hidden=true; return; }
     box.hidden=false;
-    box.innerHTML='<strong>'+esc(state.quote.service)+'</strong><br>'+esc(state.quote.totalMinutes)+' min'+(state.quote.extraMinutes?' (+'+esc(state.quote.extraMinutes)+' min)':'')+' · '+esc(state.quote.price)+' CHF<br>'+esc(fmtDate($('date').value))+' · '+esc(state.time)+'<br>Cointrin, Genève'+emailLine();
+    box.innerHTML='<strong>'+esc(state.quote.service)+'</strong><br>'+esc(state.quote.totalMinutes)+' min'+(state.quote.extraMinutes?' (+'+esc(state.quote.extraMinutes)+' min)':'')+' · '+(state.voucher?esc(gv.paid):esc(state.quote.price)+' CHF')+'<br>'+esc(fmtDate($('date').value))+' · '+esc(state.time)+'<br>Cointrin, Genève'+emailLine();
   }
 
   $('service').onchange=function(){ state.service=(state.cfg.services||[]).find(function(s){return s.id===$('service').value;})||null; state.minutes=null; renderDurations(); loadSlots({preserveTime:false}); };
   $('email').addEventListener('input',renderSummary);
   $('date').onchange=function(){ loadSlots({preserveTime:false}); };
   function syncCodeGift(){var v=$('codeGift').value.trim();var digits=v.replace(/\s+/g,'');var isGift=/^\d{8}$/.test(digits);$('giftVoucher').value=isGift?digits:'';$('code').value=isGift?'':v;}
-  $('codeGift').addEventListener('input',syncCodeGift);
-  $('codeGift').addEventListener('change',function(){syncCodeGift();loadSlots({preserveTime:true});});
+  $('codeGift').addEventListener('input',function(){syncCodeGift();var d=$('codeGift').value.replace(/\s+/g,''); if(/^\d{8}$/.test(d)) checkVoucher(d); else if(state.voucher){ checkVoucher(''); }});
+  $('codeGift').addEventListener('change',function(){syncCodeGift();var d=$('codeGift').value.replace(/\s+/g,''); if(!/^\d{8}$/.test(d)) loadSlots({preserveTime:true});});
   $('code').onchange=function(){ loadSlots({preserveTime:true}); };
 
   function validate(){
@@ -183,7 +219,7 @@
       var res=await callApi('book',data,20000);
       if(!res || !res.ok){ btn.disabled=false; btn.textContent=t.confirm; showMsg((res&&res.error)||t.connection); if(res&&res.error&&/créneau|horaire|slot|time/i.test(res.error)) loadSlots({preserveTime:false}); return; }
       var r=res.receipt||{};
-      $('doneBox').innerHTML='<strong>'+esc(r.service||state.quote.service)+'</strong><br>'+esc(r.totalMinutes||state.quote.totalMinutes)+' min · '+esc(r.price||state.quote.price)+' CHF<br>'+esc(fmtDate(r.date||$('date').value))+' · '+esc(r.time||state.time)+'<br>'+esc(r.location||'Cointrin, Genève');
+      $('doneBox').innerHTML='<strong>'+esc(r.service||state.quote.service)+'</strong><br>'+esc(r.totalMinutes||state.quote.totalMinutes)+' min · '+(state.voucher?esc(gv.paid):esc(r.price||state.quote.price)+' CHF')+'<br>'+esc(fmtDate(r.date||$('date').value))+' · '+esc(r.time||state.time)+'<br>'+esc(r.location||'Cointrin, Genève');
       if(r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
       $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0);
       try{
@@ -206,6 +242,9 @@
       if(cfg.anamnesisUrl) $('anamLink').href=cfg.anamnesisUrl;
       $('submit').disabled=false;
       if(preselect && cfg.services.some(function(s){return s.id===preselect;})){ $('service').value=preselect; $('service').dispatchEvent(new Event('change')); }
+      // Lien du e-mail du bon : ?bon=20261105 remplit le champ et applique la durée du bon.
+      var bon=(params.get('bon')||'').replace(/\s+/g,'');
+      if(/^\d{8}$/.test(bon)){ $('codeGift').value=bon; syncCodeGift(); checkVoucher(bon); }
     }catch(e){ $('service').innerHTML='<option>'+esc(t.connection)+'</option>'; showRetry(t.connection, init); $('submit').disabled=true; }
   }
 
