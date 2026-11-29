@@ -40,24 +40,28 @@
 /* Le message tient entre les deux traits du visuel (y 536 à 596), sans les couper. */
 .gift-black-friday-message{top:540px;height:52px;padding-inline:12px;line-height:1.05;overflow:hidden;overflow-wrap:anywhere}
 
-/* ---- Bloc commun à tous les modèles, aligné sur l'aperçu de la gestion et le PDF ----------------------------------
-   Sous-pied : Bon numéro / Émis le / À utiliser de préférence (3 colonnes). Pied : 4 blocs égaux, icône au-dessus. */
-.gift-meta{position:absolute;z-index:1;left:596px;top:777px;width:802px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;text-align:center}
-.gift-meta>div{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
-.gift-meta-label{font-size:14px;letter-spacing:.03em;line-height:1.1;color:#6a5426}
-.gift-meta-value{font-size:20px;font-weight:700;line-height:1.15;color:#233328;white-space:nowrap}
-.gift-contact{left:500px;top:836px;width:985px;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start;justify-items:center;font-size:18px;line-height:1.25;color:#233328}
+/* ---- Bloc commun à tous les modèles ---------------------------------------------------------------------------
+   Modèles à panneau vert : numéro, date d'émission et validité en colonne dans le panneau vert (à la place de l'ancienne
+   plaque) ; pied de page plus petit, plus bas et réparti sur toute la largeur du bas de la carte. */
+.gift-meta{position:absolute;z-index:1;left:58px;top:676px;width:190px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.gift-meta>div{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.gift-meta-label{font-size:14px;letter-spacing:.02em;line-height:1.1;color:#ffedbd;text-shadow:0 1px 3px #100c0a}
+.gift-meta-value{font-size:20px;font-weight:700;line-height:1.15;color:#fff6d8;white-space:nowrap;text-shadow:0 1px 3px #100c0a}
+.gift-contact{left:430px;top:872px;width:1060px;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start;justify-items:center;font-size:17px;line-height:1.22;color:#233328}
 .gift-contact .gift-socials{display:contents}
-.gift-contact .gift-address,.gift-contact .gift-phone,.gift-contact .gift-website,.gift-contact .gift-instagram{display:flex;flex-direction:column;align-items:center;justify-content:start;text-align:center;gap:7px;min-width:0;width:100%;font-size:18px;line-height:1.25}
-.gift-contact .gift-phone{white-space:nowrap;justify-content:start}
-.gift-contact svg{width:30px;height:30px;flex:0 0 30px;color:#a97820}
-.gift-contact .gift-phone svg{width:30px;height:30px;flex-basis:30px}
-.gift-design-fete-peres .gift-meta{left:520px;width:780px}
+.gift-contact .gift-address,.gift-contact .gift-phone,.gift-contact .gift-website,.gift-contact .gift-instagram{display:flex;flex-direction:column;align-items:center;justify-content:start;text-align:center;gap:5px;min-width:0;width:100%;font-size:17px;line-height:1.22}
+.gift-contact .gift-phone{white-space:nowrap}
+.gift-contact svg{width:26px;height:26px;flex:0 0 26px;color:#a97820}
+.gift-contact .gift-phone svg{width:26px;height:26px;flex-basis:26px}
+/* La dédicace (jusqu'à 3 lignes) reste sous le filet du destinataire et au-dessus du nœud du visuel (y 515). */
+.gift-dedication{top:382px;height:98px}
 
 /* ---- Black Friday : art d'origine, traits et fleur masqués par la texture voisine ---------------------------------- */
-.gift-design-black-friday .gift-meta{left:625px;top:772px;width:830px}
-.gift-design-black-friday .gift-meta-label{color:#cfae6a}
-.gift-design-black-friday .gift-meta-value{color:#f7e7c1}
+.gift-design-black-friday .gift-meta{left:625px;top:772px;width:830px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:start}
+.gift-design-black-friday .gift-meta>div{gap:2px}
+.gift-design-black-friday .gift-meta-label{color:#cfae6a;font-size:14px;text-shadow:none}
+.gift-design-black-friday .gift-meta-value{color:#f7e7c1;font-size:20px;text-shadow:none}
+.gift-design-black-friday .gift-contact svg{width:30px;height:30px;flex:0 0 30px}
 .gift-design-black-friday .gift-contact{left:80px;top:850px;width:1376px;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;gap:20px;color:#f7e7c1}
 .gift-design-black-friday .gift-contact .gift-address,.gift-design-black-friday .gift-contact .gift-phone,.gift-design-black-friday .gift-contact .gift-website,.gift-design-black-friday .gift-contact .gift-instagram{font-size:20px}
 .gift-design-black-friday .gift-contact svg{color:#e5b85f}
