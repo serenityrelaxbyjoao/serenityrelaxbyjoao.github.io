@@ -184,11 +184,12 @@
     const isBlackFriday = design === 'black-friday';
     const recipient = $('recipientMode').value === 'gift' ? $('recipient').value.trim() : '';
     const message = dedicationText();
-    const artwork = 'artwork/' + (ART[design] || 'anniversaire') + '.webp';
+    const artwork = 'artwork/' + (ART[design] || 'anniversaire') + '.webp?v=2';
 
     certificate.className = 'gift-certificate gift-design-' + design;
     if ($('certificateArtwork').getAttribute('src') !== artwork) $('certificateArtwork').src = artwork;
-    $('certificateTitle').textContent = ['anniversaire', 'remerciement', 'novembre-bleu'].includes(design)
+    $('certificateTitle').textContent = isBlackFriday ? 'Bon cadeau Black Friday'
+      : ['anniversaire', 'remerciement', 'novembre-bleu'].includes(design)
       ? 'BON CADEAU · MASSAGE & BIEN-ÊTRE' : 'BON CADEAU · ' + occasion.toLocaleUpperCase('fr');
     $('certificateBlackFriday').hidden = !isBlackFriday;
     $('certificateStandard').hidden = isBlackFriday;
@@ -197,9 +198,9 @@
     $('certificateDedication').textContent = message;
     $('certificateService').textContent = 'Soin offert · ' + service.name + ' · ' + duration + ' minutes';
     $('certificatePromoService').textContent = service.name;
-    $('certificatePromoDuration').textContent = duration + ' MINUTES';
+    $('certificatePromoDuration').textContent = duration + ' minutes';
     $('certificatePromoMessage').textContent = message;
-    $('certificatePromoRecipient').textContent = recipient ? 'Nom : ' + recipient : '';
+    $('certificatePromoRecipient').textContent = recipient ? 'Pour ' + recipient : '';
     fitCertificateText();
   }
   function syncOffer(resetTitle) {
