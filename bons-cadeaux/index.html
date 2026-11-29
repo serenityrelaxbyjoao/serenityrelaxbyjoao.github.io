@@ -36,7 +36,7 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 @media(max-width:760px){.layout,.columns{grid-template-columns:1fr}.summary{position:static}.panel{padding:19px}}
 </style>
 <link rel="stylesheet" href="../site-navigation.css?v=1">
-<link rel="stylesheet" href="gift-certificate.css?v=3">
+<link rel="stylesheet" href="gift-certificate.css?v=4">
 <link rel="stylesheet" href="../site-menu.css?v=4"><script src="../site-menu.js?v=1" defer></script>
 <link rel="stylesheet" href="../site-header.css?v=7">
 <link rel="stylesheet" href="../site-typo.css?v=1">
@@ -132,23 +132,25 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
       <h3 class="gift-recipient" id="certificateRecipient" data-fit="72" data-min="30"></h3>
       <div class="gift-dedication" id="certificateDedication" data-fit="34" data-min="20"></div>
       <div class="gift-service" id="certificateService" data-fit="30" data-min="19"></div>
-      <div class="gift-number-label">Nº du bon</div>
-      <div class="gift-number">APERÇU</div>
-      <div class="gift-validity">12 mois<br>conseillés</div>
     </div>
     <div id="certificateBlackFriday" hidden>
-      <h2 class="gift-black-friday-service" id="certificatePromoService" data-fit="72" data-min="34"></h2>
-      <div class="gift-black-friday-duration" id="certificatePromoDuration" data-fit="86" data-min="44"></div>
+      <div class="gift-black-friday-art-cleanup" aria-hidden="true"><span class="gift-art-cleanup-title-left"></span><span class="gift-art-cleanup-title-right"></span><span class="gift-art-cleanup-duration-left"></span><span class="gift-art-cleanup-duration-right"></span><span class="gift-art-cleanup-rule-one"></span><span class="gift-art-cleanup-rule-two"></span><span class="gift-art-cleanup-rule-three"></span><span class="gift-art-cleanup-rule-four"></span><span class="gift-art-cleanup-flower"></span></div>
+      <h2 class="gift-black-friday-service" id="certificatePromoService" data-fit="52" data-min="30"></h2>
+      <div class="gift-black-friday-duration" id="certificatePromoDuration" data-fit="42" data-min="28"></div>
       <div class="gift-black-friday-message" id="certificatePromoMessage" data-fit="29" data-min="18"></div>
       <div class="gift-black-friday-name" id="certificatePromoRecipient" data-fit="38" data-min="22"></div>
-      <div class="gift-black-friday-meta" data-fit="30" data-min="20">Bon n° APERÇU · 12 mois conseillés</div>
+    </div>
+    <div class="gift-meta" aria-label="Informations du bon">
+      <div><span class="gift-meta-label">Bon numéro</span><span class="gift-meta-value">APERÇU</span></div>
+      <div><span class="gift-meta-label">Émis le</span><span class="gift-meta-value">JJ.MM.AAAA</span></div>
+      <div><span class="gift-meta-label">À utiliser de préférence</span><span class="gift-meta-value">Dans les 12 mois</span></div>
     </div>
     <footer class="gift-contact">
-      <span class="gift-address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Alpha Business Center – 4e étage<br>Chemin de Joinville 26<br>1216 Cointrin, Genève</span></span>
-      <span class="gift-phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9c-1.5 0-3-.4-4.2-1L3 21l1.3-4.5A9 9 0 1 1 21 12Z"/><path d="M9 8c0 3 3 6 6 7l1-2-2-1-1 1-2-2 1-1-1-2z"/></svg><span>+41 78 333 68 23</span></span>
+      <span class="gift-address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Alpha Business Center<br>Chemin de Joinville 26<br>1216 Cointrin, Genève</span></span>
+      <span class="gift-phone"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 1.8 17.7L.2 23.5l6-1.6A11.9 11.9 0 0 0 20.5 3.5ZM12 21.4a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.6.9 1-3.5-.3-.4A9.9 9.9 0 1 1 12 21.4Zm5.5-7.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.3.2-.6.1a8.1 8.1 0 0 1-3.9-3.4c-.3-.5.3-.5.9-1.7.1-.2 0-.4 0-.6L9.5 6.7c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.7.4-.7.7-1 1.4-1 2.3 0 1.4 1 2.8 1.2 3 .1.2 2.1 3.3 5.1 4.6 1.9.8 2.7.9 3.6.8.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.3Z"/></svg><span>+41 78 333 68 23</span></span>
       <div class="gift-socials">
-        <span class="gift-website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>serenityrelaxbyjoao.ch<br>Réservation en ligne</span></span>
-        <span class="gift-instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg><span>@serenity.relax.by.joao</span></span>
+        <span class="gift-website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Réservation en ligne<br>www.serenityrelaxbyjoao.ch</span></span>
+        <span class="gift-instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg><span>Instagram<br>@serenity.relax.by.joao</span></span>
       </div>
     </footer>
   </article>
@@ -166,5 +168,5 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 </main>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.0/bundle/libphonenumber-js.min.js" defer></script>
 <script src="./test-config.js" defer></script>
-<script src="./bons-cadeaux.js?v=gift-flow-3" defer></script>
+<script src="./bons-cadeaux.js?v=gift-flow-4" defer></script>
 </body></html>
