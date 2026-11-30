@@ -245,6 +245,9 @@
       // Lien du e-mail du bon : ?bon=20261105 remplit le champ et applique la durée du bon.
       var bon=(params.get('bon')||'').replace(/\s+/g,'');
       if(/^\d{8}$/.test(bon)){ $('codeGift').value=bon; syncCodeGift(); checkVoucher(bon); }
+      // Lien des offres : ?code=GOOGLE30 remplit le code promotionnel.
+      var codeParam=(params.get('code')||'').trim().toUpperCase();
+      if(!bon && /^[A-Z][A-Z0-9]{2,19}$/.test(codeParam)){ $('codeGift').value=codeParam; syncCodeGift(); }
     }catch(e){ $('service').innerHTML='<option>'+esc(t.connection)+'</option>'; showRetry(t.connection, init); $('submit').disabled=true; }
   }
 
