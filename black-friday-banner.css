@@ -1,4 +1,4 @@
-/* Bandeau Black Friday 2026 : visible du 25 au 30 novembre (heure de Genève), voir black-friday-banner.js */
+/* Bandeau Black Friday 2026 : visible du 25 novembre au 2 décembre (heure de Genève), voir black-friday-banner.js */
 .bf-topbar{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;padding:9px 16px;background:#ad2546;color:#fff;font:600 14px/1.35 var(--sans,system-ui,sans-serif);text-align:center;text-decoration:none;letter-spacing:.01em}
 .bf-topbar[hidden]{display:none}
 .bf-topbar strong{font-weight:800;letter-spacing:.06em;text-transform:uppercase}
