@@ -36,7 +36,7 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 @media(max-width:760px){.layout,.columns{grid-template-columns:1fr}.summary{position:static}.panel{padding:19px}}
 </style>
 <link rel="stylesheet" href="../site-navigation.css?v=1">
-<link rel="stylesheet" href="gift-certificate.css?v=5">
+<link rel="stylesheet" href="gift-certificate.css?v=6">
 <link rel="stylesheet" href="../site-menu.css?v=4"><script src="../site-menu.js?v=1" defer></script>
 <link rel="stylesheet" href="../site-header.css?v=8">
 <link rel="stylesheet" href="../site-typo.css?v=1">
@@ -157,7 +157,8 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
       <div class="gift-special-message" id="certificatePromoMessage" data-fit><span></span></div>
       <h2 class="gift-special-service" id="certificatePromoService" data-fit><span></span></h2>
       <div class="gift-special-duration" id="certificatePromoDuration" data-fit><span></span></div>
-      <div class="gift-special-recipient" id="certificatePromoRecipient" data-fit><span><span class="gift-recipient-label">Pour :</span> <span id="certificatePromoName"></span></span></div>
+      <div class="gift-special-name gift-special-recipient" id="certificatePromoRecipient" data-fit><span><span class="gift-recipient-label">Pour :</span> <span id="certificatePromoName"></span></span></div>
+      <div class="gift-special-name gift-special-sender" id="certificatePromoSender" data-fit hidden><span><span class="gift-sender-label">De la part de :</span> <span id="certificatePromoSenderName"></span></span></div>
     </div>
     <div class="gift-meta gift-meta--inline" id="certificateSpecialMeta" aria-label="Informations du bon" hidden>
       <p>Bon numéro : <b>APERÇU</b><span class="gift-meta-gap"></span>Émis le : <b>JJ.MM.AAAA</b></p>
@@ -191,5 +192,5 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 </main>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.0/bundle/libphonenumber-js.min.js" defer></script>
 <script src="./test-config.js" defer></script>
-<script src="./bons-cadeaux.js?v=gift-flow-5" defer></script>
+<script src="./bons-cadeaux.js?v=gift-flow-6" defer></script>
 </body></html>

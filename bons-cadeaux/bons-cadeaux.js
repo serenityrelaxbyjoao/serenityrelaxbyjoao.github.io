@@ -155,8 +155,8 @@
   // Choisir une occasion règle aussi le modèle du bon (modifiable à l'étape 3).
   const ART = {anniversaire:'anniversaire',remerciement:'anniversaire',noel:'noel','saint-valentin':'saint-valentin','fete-meres':'fete-des-meres','fete-peres':'fete-des-peres',mariage:'mariage','black-friday':'black-friday'};
   const SPECIAL_FIT = {
-    noel: { Message: [38, 22], Service: [60, 32], Duration: [46, 28], Recipient: [48, 26] },
-    'black-friday': { Message: [40, 22], Service: [64, 32], Duration: [52, 30], Recipient: [58, 30] },
+    noel: { Message: [38, 22], Service: [60, 32], Duration: [46, 28], Recipient: [48, 26], Sender: [34, 20] },
+    'black-friday': { Message: [40, 22], Service: [64, 32], Duration: [52, 30], Recipient: [58, 30], Sender: [56, 30] },
   };
   const certificate = $('giftCertificate');
   const certificateFrame = certificate.parentElement;
@@ -175,8 +175,8 @@
       node.style.fontSize = size + 'px';
       const content = node.firstElementChild || node;
       const isSpecialMessage = node.id === 'certificatePromoMessage';
-      const isSpecialRecipient = node.id === 'certificatePromoRecipient';
-      if (isSpecialRecipient) node.classList.remove('gift-special-recipient--wide');
+      const isSpecialName = node.classList.contains('gift-special-name');
+      if (isSpecialName) node.classList.remove('gift-special-name--wide');
       if (isSpecialMessage) content.style.webkitLineClamp = '';
       const overflows = () => content.scrollHeight > node.clientHeight + 1 || content.scrollWidth > node.clientWidth + 1;
       while (size > minimum && overflows()) {
@@ -188,9 +188,9 @@
         // Le PDF utilise aussi une ellipse si le message déborde à la taille minimale.
         content.style.webkitLineClamp = Math.floor(node.clientHeight / lineHeight);
       }
-      if (isSpecialRecipient && overflows()) {
+      if (isSpecialName && overflows()) {
         // Le PDF aligne les noms très longs à gauche une fois la taille minimale atteinte.
-        node.classList.add('gift-special-recipient--wide');
+        node.classList.add('gift-special-name--wide');
       }
     });
   }
@@ -211,13 +211,16 @@
     const isBlackFriday = design === 'black-friday';
     const isNoel = design === 'noel';
     const special = SPECIAL_FIT[design];
-    const recipientId = $('recipientMode').value === 'gift' ? 'recipient' : 'fullName';
-    const recipient = $(recipientId).value.trim();
+    const isGift = $('recipientMode').value === 'gift';
+    const buyerName = $('fullName').value.trim();
+    const recipient = isGift ? $('recipient').value.trim() : buyerName;
+    const sender = isGift ? buyerName : '';
     const message = certificateDedication(choice);
     const version = isNoel ? '3' : '2';
     const artwork = 'artwork/' + (ART[design] || 'anniversaire') + '.webp?v=' + version;
 
     certificate.className = 'gift-certificate gift-design-' + design;
+    certificate.classList.toggle('gift-certificate--has-sender', Boolean(special && sender));
     if ($('certificateArtwork').getAttribute('src') !== artwork) $('certificateArtwork').src = artwork;
     $('certificateTitle').hidden = isNoel;
     $('certificateNoelTitle').hidden = !isNoel;
@@ -234,7 +237,6 @@
         node.dataset.fit = max;
         node.dataset.min = min;
       });
-      // Les bons achetés en ligne sont émis sans expéditeur par le serveur.
       $('certificatePromoService').firstElementChild.textContent = service.name;
       $('certificatePromoDuration').firstElementChild.textContent = duration + ' minutes';
       $('certificatePromoMessage').firstElementChild.textContent = message;
@@ -242,6 +244,8 @@
       $('certificatePromoRule').hidden = !message;
       $('certificatePromoName').textContent = recipient;
       $('certificatePromoRecipient').hidden = !recipient;
+      $('certificatePromoSenderName').textContent = sender;
+      $('certificatePromoSender').hidden = !sender;
     } else {
       $('certificateOccasion').textContent = PDF_OCCASIONS[design] || titles[design];
       $('certificateRecipient').textContent = recipient;

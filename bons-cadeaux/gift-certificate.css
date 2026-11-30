@@ -159,7 +159,7 @@
   font-family: 'Times New Roman', Georgia, serif;
 }
 :is(.gift-design-black-friday, .gift-design-noel) .gift-brand { left: 60px; width: 480px; }
-.gift-special-message, .gift-special-service, .gift-special-duration, .gift-special-recipient {
+.gift-special-message, .gift-special-service, .gift-special-duration, .gift-special-name {
   position: absolute;
   z-index: 1;
   left: 630px;
@@ -186,9 +186,10 @@
 }
 .gift-certificate .gift-special-service { font-family: inherit; font-weight: 400; overflow-wrap: anywhere; }
 .gift-special-duration { color: var(--gift-duration-color); line-height: 1; }
-.gift-special-recipient > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gift-special-recipient--wide { width: calc(100% - 630px); text-align: left; }
+.gift-special-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gift-special-name--wide { width: calc(100% - 630px); text-align: left; }
 .gift-recipient-label { font-size: .6em; margin-right: .35em; }
+.gift-sender-label { font-size: .75em; }
 .gift-meta--inline {
   display: block;
   left: 590px;
@@ -213,7 +214,8 @@
 }
 :is(.gift-design-black-friday, .gift-design-noel) .gift-contact svg { width: 30px; height: 30px; color: #e5b85f; }
 
-.gift-design-black-friday { background: #18100b; }
+.gift-design-black-friday { background: #18100b; --gift-sender-offset: -20px; }
+.gift-design-black-friday.gift-certificate--has-sender { --gift-sender-offset: 0px; }
 .gift-design-black-friday .gift-brand { top: 65px; height: 360px; }
 .gift-design-black-friday .gift-small-title {
   top: 172px;
@@ -226,14 +228,15 @@
   letter-spacing: 3px;
   line-height: 1;
 }
-/* Le PDF des achats en ligne utilise les positions sans expéditeur (−20 px). */
-.gift-design-black-friday .gift-special-message { top: 314px; height: 98px; }
-.gift-design-black-friday .gift-special-service { top: 432px; height: 76px; }
-.gift-design-black-friday .gift-special-duration { top: 504px; height: 62px; }
-.gift-design-black-friday .gift-special-recipient { top: 576px; height: 74px; }
+/* Comme dans le PDF, le bloc central remonte de 20 px sans expéditeur. */
+.gift-design-black-friday .gift-special-sender { top: 252px; height: 74px; }
+.gift-design-black-friday .gift-special-message { top: calc(334px + var(--gift-sender-offset)); height: 98px; }
+.gift-design-black-friday .gift-special-service { top: calc(452px + var(--gift-sender-offset)); height: 76px; }
+.gift-design-black-friday .gift-special-duration { top: calc(524px + var(--gift-sender-offset)); height: 62px; }
+.gift-design-black-friday .gift-special-recipient { top: calc(596px + var(--gift-sender-offset)); height: 74px; }
 .gift-design-black-friday .gift-contact { top: 838px; border-top: 1px solid #8a6d3b; padding-top: 10px; }
 .gift-bf-rule { position: absolute; z-index: 1; left: 760px; width: 420px; height: 1px; background: #8a6d3b; }
-.gift-bf-rule--message { top: 422px; }
+.gift-bf-rule--message { top: calc(442px + var(--gift-sender-offset)); }
 .gift-bf-rule--meta { top: 712px; }
 
 /* Même fond et mêmes retouches de texture que l'aperçu de la Gestion. */
@@ -278,5 +281,7 @@
 .gift-design-noel .gift-special-service { top: 404px; height: 72px; }
 .gift-design-noel .gift-special-duration { top: 470px; height: 60px; }
 .gift-design-noel .gift-special-recipient { top: 538px; height: 60px; }
+.gift-design-noel.gift-certificate--has-sender .gift-special-recipient { top: 526px; }
+.gift-design-noel .gift-special-sender { top: 578px; height: 40px; }
 .gift-design-noel .gift-meta--inline { top: 648px; }
 .gift-design-noel .gift-contact { top: 850px; color: #fff6e6; }
