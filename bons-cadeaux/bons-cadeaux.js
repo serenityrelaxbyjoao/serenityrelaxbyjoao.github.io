@@ -12,22 +12,24 @@
     { id: 'drainage', name: 'Drainage lymphatique', prices: { 60: 110 } },
     { id: 'signature', name: 'Massage Signature', prices: { 90: 170, 120: 220 } },
   ];
-  const designs = [
-    ['anniversaire', 'Anniversaire', 'Joyeux anniversaire ! Que cette parenthèse de détente vous apporte douceur et bien-être.'],
-    ['noel', 'Noël', 'Un doux moment de détente à savourer. Joyeux Noël !'],
-    ['saint-valentin', 'Saint-Valentin', 'Pour toi, mon amour. Un moment de douceur rien que pour toi.'],
-    ['fete-meres', 'Fête des Mères', 'Bonne fête ! Un moment de douceur rien que pour toi.'],
-    ['fete-peres', 'Fête des Pères', 'Bonne fête ! Un moment de détente bien mérité.'],
-    ['mariage', 'Mariage', 'Félicitations ! Un moment de sérénité à savourer.'],
-    ['black-friday', 'Black Friday', 'Un moment de détente rien que pour vous'],
-    ['remerciement', 'Juste un remerciement', 'Juste un remerciement. Que cette parenthèse de détente vous apporte douceur et bien-être.'],
-  ];
+  const STANDARD_LABELS = {
+    anniversaire: 'BON CADEAU · MASSAGE & BIEN-ÊTRE',
+    remerciement: 'BON CADEAU · MASSAGE & BIEN-ÊTRE',
+    'saint-valentin': 'BON CADEAU · SAINT-VALENTIN',
+    'fete-meres': 'BON CADEAU · FÊTE DES MÈRES',
+    'fete-peres': 'BON CADEAU · FÊTE DES PÈRES',
+    mariage: 'BON CADEAU · MARIAGE',
+  };
+  const DEFAULT_DEDICATIONS = {
+    gift: 'Parce que tu mérites aussi de prendre soin de toi.\nUn moment de détente, rien que pour toi.',
+    self: 'Parce que je mérite aussi de prendre soin de moi.\nUn moment de détente, rien que pour moi.',
+  };
   const $ = id => document.getElementById(id);
   // Étape 1 : offres promotionnelles (prix fixe pour 90 min) ou occasions au tarif habituel.
   const PROMOS = { 'black-friday': { price: 90, label: 'Black Friday' }, 'novembre-bleu': { price: 110, label: 'Novembre Bleu' } };
   const directBlackFriday = new URLSearchParams(location.search).get('offre') === 'black-friday';
   const titles = {
-    anniversaire: 'Joyeux anniversaire', noel: 'Joyeux Noël',
+    anniversaire: 'Joyeux anniversaire', noel: '',
     'saint-valentin': 'Joyeuse Saint-Valentin', 'fete-meres': 'Joyeuse fête des Mères',
     'fete-peres': 'Joyeuse fête des Pères', mariage: 'Félicitations pour votre mariage',
     remerciement: 'Juste un remerciement', 'novembre-bleu': 'Novembre Bleu', 'black-friday': 'Black Friday',
@@ -147,10 +149,14 @@
   }
   // Choisir une occasion règle aussi le modèle du bon (modifiable à l'étape 3).
   const ART = {anniversaire:'anniversaire',remerciement:'anniversaire',noel:'noel','saint-valentin':'saint-valentin','fete-meres':'fete-des-meres','fete-peres':'fete-des-peres',mariage:'mariage','black-friday':'black-friday'};
+  const SPECIAL_FIT = {
+    noel: { Message: [38, 22], Service: [60, 32], Duration: [46, 28], Recipient: [48, 26] },
+    'black-friday': { Message: [40, 22], Service: [64, 32], Duration: [52, 30], Recipient: [58, 30] },
+  };
   const certificate = $('giftCertificate');
   const certificateFrame = certificate.parentElement;
   function resizeCertificate() {
-    certificate.style.transform = 'scale(' + certificateFrame.clientWidth / 1536 + ')';
+    certificate.style.transform = 'scale(' + Math.min(1, certificateFrame.clientWidth / 1536) + ')';
   }
 
   new ResizeObserver(resizeCertificate).observe(certificateFrame);
@@ -162,7 +168,11 @@
       const minimum = Number(node.dataset.min);
       let size = Number(node.dataset.fit);
       node.style.fontSize = size + 'px';
-      while (size > minimum && (node.scrollHeight > node.clientHeight + 1 || node.scrollWidth > node.clientWidth + 1)) {
+      const overflows = () => {
+        const content = node.firstElementChild || node;
+        return content.scrollHeight > node.clientHeight + 1 || content.scrollWidth > node.clientWidth + 1;
+      };
+      while (size > minimum && overflows()) {
         size -= 1;
         node.style.fontSize = size + 'px';
       }
@@ -170,37 +180,58 @@
   }
   void document.fonts.ready.then(fitCertificateText);
 
-  function certificateDesign() {
-    const choice = chosenChoice();
-    return designs.find(([id]) => id === choice) || [choice, titles[choice], ''];
-  }
-
-  function dedicationText() {
-    return $('dedicationMode').value === 'custom' ? $('dedication').value.trim() : certificateDesign()[2];
+  function certificateDedication(design) {
+    const message = $('dedicationMode').value === 'custom'
+      ? $('dedication').value.trim()
+      : DEFAULT_DEDICATIONS[$('recipientMode').value];
+    // Les modèles à titre fixe n'impriment que la dédicace sous le titre.
+    const title = SPECIAL_FIT[design] ? '' : $('giftTitle').value.trim();
+    return [title, message].filter(Boolean).join('\n');
   }
 
   function renderCertificate({service, duration}) {
-    const [design, occasion] = certificateDesign();
+    const choice = chosenChoice();
+    const design = choice === 'novembre-bleu' ? 'anniversaire' : choice;
     const isBlackFriday = design === 'black-friday';
-    const recipient = $('recipientMode').value === 'gift' ? $('recipient').value.trim() : '';
-    const message = dedicationText();
-    const artwork = 'artwork/' + (ART[design] || 'anniversaire') + '.webp?v=2';
+    const isNoel = design === 'noel';
+    const special = SPECIAL_FIT[design];
+    const recipientId = $('recipientMode').value === 'gift' ? 'recipient' : 'fullName';
+    const recipient = $(recipientId).value.trim();
+    const message = certificateDedication(choice);
+    const version = isNoel ? '3' : '2';
+    const artwork = 'artwork/' + (ART[design] || 'anniversaire') + '.webp?v=' + version;
 
     certificate.className = 'gift-certificate gift-design-' + design;
     if ($('certificateArtwork').getAttribute('src') !== artwork) $('certificateArtwork').src = artwork;
-    $('certificateTitle').textContent = isBlackFriday ? 'Bon cadeau Black Friday'
-      : ['anniversaire', 'remerciement', 'novembre-bleu'].includes(design)
-      ? 'BON CADEAU · MASSAGE & BIEN-ÊTRE' : 'BON CADEAU · ' + occasion.toLocaleUpperCase('fr');
+    $('certificateTitle').hidden = isNoel;
+    $('certificateNoelTitle').hidden = !isNoel;
+    $('certificateTitle').textContent = isBlackFriday ? 'BON CADEAU' : (STANDARD_LABELS[design] || STANDARD_LABELS.anniversaire);
     $('certificateBlackFriday').hidden = !isBlackFriday;
-    $('certificateStandard').hidden = isBlackFriday;
-    $('certificateOccasion').textContent = $('giftTitle').value.trim() || titles[design];
-    $('certificateRecipient').textContent = recipient;
-    $('certificateDedication').textContent = message;
-    $('certificateService').textContent = 'Soin offert · ' + service.name + ' · ' + duration + ' minutes';
-    $('certificatePromoService').textContent = service.name;
-    $('certificatePromoDuration').textContent = duration + ' minutes';
-    $('certificatePromoMessage').textContent = message;
-    $('certificatePromoRecipient').textContent = recipient ? 'Pour ' + recipient : '';
+    $('certificateStandard').hidden = Boolean(special);
+    $('certificateStandardMeta').hidden = Boolean(special);
+    $('certificateSpecial').hidden = !special;
+    $('certificateSpecialMeta').hidden = !special;
+
+    if (special) {
+      Object.entries(special).forEach(([field, [max, min]]) => {
+        const node = $('certificatePromo' + field);
+        node.dataset.fit = max;
+        node.dataset.min = min;
+      });
+      // Les bons achetés en ligne sont émis sans expéditeur par le serveur.
+      $('certificatePromoService').firstElementChild.textContent = service.name;
+      $('certificatePromoDuration').firstElementChild.textContent = duration + ' minutes';
+      $('certificatePromoMessage').firstElementChild.textContent = message;
+      $('certificatePromoMessage').hidden = !message;
+      $('certificatePromoRule').hidden = !message;
+      $('certificatePromoName').textContent = recipient;
+      $('certificatePromoRecipient').hidden = !recipient;
+    } else {
+      $('certificateOccasion').textContent = titles[design];
+      $('certificateRecipient').textContent = recipient;
+      $('certificateDedication').textContent = message;
+      $('certificateService').textContent = 'Soin offert · ' + service.name + ' · ' + duration + ' minutes';
+    }
     fitCertificateText();
   }
   function syncOffer(resetTitle) {
@@ -210,8 +241,8 @@
     $('offerPanel').hidden = direct;
     $('directOffer').hidden = !direct;
     $('offerUnavailable').hidden = !directBlackFriday || blackFriday;
-    $('titleField').hidden = blackFriday;
-    $('giftTitle').disabled = blackFriday;
+    $('titleField').hidden = Boolean(SPECIAL_FIT[choice]);
+    $('giftTitle').disabled = Boolean(SPECIAL_FIT[choice]);
     if (resetTitle) $('giftTitle').value = titles[choice];
     ['serviceStep', 'personalizationStep', 'contactStep', 'termsStep'].forEach((id, index) => {
       $(id).textContent = index + (direct ? 1 : 2);
@@ -236,7 +267,7 @@
   $('service').addEventListener('change', synchronizeDurations);
   $('duration').addEventListener('change', updateSummary);
   ['recipientMode', 'dedicationMode'].forEach(id => $(id).addEventListener('change', updatePersonalization));
-  ['giftTitle', 'recipient', 'dedication'].forEach(id => $(id).addEventListener('input', updatePersonalization));
+  ['giftTitle', 'recipient', 'dedication', 'fullName'].forEach(id => $(id).addEventListener('input', updatePersonalization));
   $('email').addEventListener('input', checkEmails);
   $('phone').addEventListener('input', checkPhonePreview);
   $('countryCode').addEventListener('change', checkPhonePreview);
@@ -347,10 +378,8 @@
       $('recipient').focus();
       return;
     }
-    const [model] = certificateDesign();
-    const title = model === 'black-friday' ? '' : $('giftTitle').value.trim();
-    // The current PDF service prints the personalized heading before the message.
-    const dedication = [title, dedicationText()].filter(Boolean).join('\n');
+    const model = chosenChoice();
+    const dedication = certificateDedication(model);
     if (dedication.length > 300) {
       $('dedication').setCustomValidity('Le titre et le message doivent totaliser 300 caractères maximum.');
       $('dedication').reportValidity();
