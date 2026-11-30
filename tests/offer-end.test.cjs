@@ -1,4 +1,4 @@
-// Fin de l'offre Novembre Bleu (offer-end.js) avec dates fictives, avant et après le 30/11/2026 (Genève).
+// Fin de l'offre Novembre Bleu (offer-end.js) avec dates fictives, avant et après le 24/11/2026 (Genève).
 // Lancer : node --test tests/offer-end.test.cjs
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -15,8 +15,8 @@ function run(isoNow, pathname) {
   const document = {
     readyState: 'complete',
     body: {},
-    querySelector: sel => (sel === '.hero-promo' ? hero : sel === '[data-campaign-booking]' ? null : sel === '.offer-ended-note' ? null : sel === 'main' ? null : null),
-    querySelectorAll: sel => (sel.includes('offre-du-mois') ? [link] : sel === '[data-offer-share]' ? [share] : []),
+    querySelector: sel => (sel === '.hero-promo:not(.hero-bf)' ? hero : sel === '[data-campaign-booking]' ? null : sel === '.offer-ended-note' ? null : sel === 'main' ? null : null),
+    querySelectorAll: sel => (sel.includes('offre-du-mois') ? [link] : sel.startsWith('[data-offer-share]') ? [share] : []),
     createElement: () => ({ textContent: '', className: '' }),
     addEventListener() {}
   };
@@ -27,21 +27,21 @@ function run(isoNow, pathname) {
   return { hero, link, share };
 }
 
-test('before 1 December, the offer stays visible and bookable', () => {
-  const r = run('2026-11-30T10:00:00Z', '/');
+test('until 24 November (Geneva time), the offer stays visible and bookable', () => {
+  const r = run('2026-11-24T10:00:00Z', '/');
   assert.equal(r.hero.hidden, false);
   assert.equal(r.link.hidden, false);
 });
 
-test('from 1 December (Geneva time), the hero and booking link are hidden', () => {
-  const r = run('2026-12-01T10:00:00Z', '/');
+test('from 25 November (Geneva time), the hero and booking link are hidden', () => {
+  const r = run('2026-11-25T10:00:00Z', '/');
   assert.equal(r.hero.hidden, true);
   assert.equal(r.link.hidden, true);
   assert.equal(r.share.hidden, true);
 });
 
 test('the boundary is Geneva midnight, not UTC', () => {
-  // 2026-11-30 23:30 UTC is already 1 December in Geneva.
-  const r = run('2026-11-30T23:30:00Z', '/');
+  // 2026-11-24 23:30 UTC is already 25 November in Geneva.
+  const r = run('2026-11-24T23:30:00Z', '/');
   assert.equal(r.hero.hidden, true);
 });

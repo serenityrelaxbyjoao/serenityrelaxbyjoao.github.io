@@ -31,13 +31,13 @@
   };
   const $ = id => document.getElementById(id);
   // Étape 1 : offres promotionnelles (prix fixe pour 90 min) ou occasions au tarif habituel.
-  const PROMOS = { 'black-friday': { price: 90, label: 'Black Friday' }, 'novembre-bleu': { price: 110, label: 'Novembre Bleu' } };
+  const PROMOS = { 'black-friday': { price: 90, label: 'Cyber Week' }, 'novembre-bleu': { price: 110, label: 'Novembre Bleu' } };
   const directBlackFriday = new URLSearchParams(location.search).get('offre') === 'black-friday';
   const titles = {
     anniversaire: 'Joyeux anniversaire', noel: '',
     'saint-valentin': 'Joyeuse Saint-Valentin', 'fete-meres': 'Joyeuse fête des Mères',
     'fete-peres': 'Joyeuse fête des Pères', mariage: 'Félicitations pour votre mariage',
-    remerciement: 'Juste un remerciement', 'novembre-bleu': 'Novembre Bleu', 'black-friday': 'Black Friday',
+    remerciement: 'Juste un remerciement', 'novembre-bleu': 'Novembre Bleu', 'black-friday': 'Cyber Week',
   };
   const chosenChoice = () => document.querySelector('input[name="offer"]:checked')?.value || 'anniversaire';
   const chosenOffer = () => PROMOS[chosenChoice()] ? chosenChoice() : 'standard';
