@@ -36,7 +36,7 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 @media(max-width:760px){.layout,.columns{grid-template-columns:1fr}.summary{position:static}.panel{padding:19px}}
 </style>
 <link rel="stylesheet" href="../site-navigation.css?v=1">
-<link rel="stylesheet" href="gift-certificate.css?v=4">
+<link rel="stylesheet" href="gift-certificate.css?v=5">
 <link rel="stylesheet" href="../site-menu.css?v=4"><script src="../site-menu.js?v=1" defer></script>
 <link rel="stylesheet" href="../site-header.css?v=8">
 <link rel="stylesheet" href="../site-typo.css?v=1">
@@ -85,7 +85,7 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 <section class="panel">
 <h2><span id="personalizationStep">3</span>. Personnalisez votre bon cadeau</h2>
 <div class="field" id="titleField"><label for="giftTitle">Titre du bon cadeau</label><input id="giftTitle" maxlength="70" autocomplete="off" required></div>
-<div class="field"><label for="recipientMode">Pour qui ?</label><select id="recipientMode"><option value="self">Pour un moment à moi</option><option value="gift">Pour faire plaisir à quelqu'un</option></select></div>
+<div class="field"><label for="recipientMode">Pour qui ?</label><select id="recipientMode"><option value="self">Pour moi</option><option value="gift">À offrir</option></select></div>
 <div class="field" id="recipientField" hidden><label for="recipient">Nom du destinataire</label><input id="recipient" maxlength="100" autocomplete="off"></div>
 <div class="field"><label for="dedicationMode">Dédicace</label><select id="dedicationMode"><option value="default">Utiliser le message proposé</option><option value="custom">Écrire mon propre message</option></select></div>
 <div class="field" id="dedicationField" hidden><label for="dedication">Votre message</label><textarea id="dedication" rows="3" maxlength="300" placeholder="Votre petit mot..."></textarea></div>
@@ -127,6 +127,9 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
     <img class="gift-artwork" id="certificateArtwork" src="artwork/anniversaire.webp" alt="">
     <img class="gift-brand" src="artwork/serenity-logo-gold.png" alt="Serenity &amp; Relax by João">
     <div class="gift-small-title" id="certificateTitle">BON CADEAU · MASSAGE &amp; BIEN-ÊTRE</div>
+    <div class="gift-noel-title" id="certificateNoelTitle" aria-label="Bon cadeau de Noël" hidden>
+      <span class="gift-noel-title-main">BON CADEAU</span><span class="gift-noel-title-preposition">de</span><span class="gift-noel-title-script">Noël</span>
+    </div>
     <div id="certificateStandard">
       <h2 class="gift-occasion" id="certificateOccasion" data-fit="104" data-min="40"></h2>
       <h3 class="gift-recipient" id="certificateRecipient" data-fit="72" data-min="30"></h3>
@@ -134,13 +137,33 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
       <div class="gift-service" id="certificateService" data-fit="30" data-min="19"></div>
     </div>
     <div id="certificateBlackFriday" hidden>
-      <div class="gift-black-friday-art-cleanup" aria-hidden="true"><span class="gift-art-cleanup-title-left"></span><span class="gift-art-cleanup-title-right"></span><span class="gift-art-cleanup-duration-left"></span><span class="gift-art-cleanup-duration-right"></span><span class="gift-art-cleanup-rule-one"></span><span class="gift-art-cleanup-rule-two"></span><span class="gift-art-cleanup-rule-three"></span><span class="gift-art-cleanup-rule-four"></span><span class="gift-art-cleanup-flower"></span></div>
-      <h2 class="gift-black-friday-service" id="certificatePromoService" data-fit="52" data-min="30"></h2>
-      <div class="gift-black-friday-duration" id="certificatePromoDuration" data-fit="42" data-min="28"></div>
-      <div class="gift-black-friday-message" id="certificatePromoMessage" data-fit="29" data-min="18"></div>
-      <div class="gift-black-friday-name" id="certificatePromoRecipient" data-fit="38" data-min="22"></div>
+      <div class="gift-black-friday-art-cleanup" aria-hidden="true">
+        <span class="gift-art-cleanup-title-left"></span>
+        <span class="gift-art-cleanup-title-right"></span>
+        <span class="gift-art-cleanup-duration-left"></span>
+        <span class="gift-art-cleanup-duration-right"></span>
+        <span class="gift-art-cleanup-rule-one"></span>
+        <span class="gift-art-cleanup-rule-two"></span>
+        <span class="gift-art-cleanup-rule-three"></span>
+        <span class="gift-art-cleanup-rule-four"></span>
+        <span class="gift-art-cleanup-flower"></span>
+        <span class="gift-art-cleanup-pill-old"></span>
+        <span class="gift-art-cleanup-pill-new"></span>
+      </div>
+      <div class="gift-bf-rule gift-bf-rule--message" id="certificatePromoRule" aria-hidden="true"></div>
+      <div class="gift-bf-rule gift-bf-rule--meta" aria-hidden="true"></div>
     </div>
-    <div class="gift-meta" aria-label="Informations du bon">
+    <div id="certificateSpecial" hidden>
+      <div class="gift-special-message" id="certificatePromoMessage" data-fit><span></span></div>
+      <h2 class="gift-special-service" id="certificatePromoService" data-fit><span></span></h2>
+      <div class="gift-special-duration" id="certificatePromoDuration" data-fit><span></span></div>
+      <div class="gift-special-recipient" id="certificatePromoRecipient" data-fit><span><span class="gift-recipient-label">Pour :</span> <span id="certificatePromoName"></span></span></div>
+    </div>
+    <div class="gift-meta gift-meta--inline" id="certificateSpecialMeta" aria-label="Informations du bon" hidden>
+      <p>Bon numéro : <b>APERÇU</b><span class="gift-meta-gap"></span>Émis le : <b>JJ.MM.AAAA</b></p>
+      <p>À utiliser de préférence avant le <b>JJ.MM.AAAA</b></p>
+    </div>
+    <div class="gift-meta" id="certificateStandardMeta" aria-label="Informations du bon">
       <div><span class="gift-meta-label">Bon numéro</span><span class="gift-meta-value">APERÇU</span></div>
       <div><span class="gift-meta-label">Émis le</span><span class="gift-meta-value">JJ.MM.AAAA</span></div>
       <div><span class="gift-meta-label">À utiliser de préférence</span><span class="gift-meta-value">Dans les 12 mois</span></div>
@@ -168,5 +191,5 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 </main>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.0/bundle/libphonenumber-js.min.js" defer></script>
 <script src="./test-config.js" defer></script>
-<script src="./bons-cadeaux.js?v=gift-flow-4" defer></script>
+<script src="./bons-cadeaux.js?v=gift-flow-5" defer></script>
 </body></html>
