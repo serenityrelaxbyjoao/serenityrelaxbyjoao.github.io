@@ -176,31 +176,58 @@
   }
 
   function dedicationText() {
-    return $('dedicationMode').value === 'custom' ? $('dedication').value.trim() : certificateDesign()[2];
+    return $('dedicationMode').value === 'custom' ? $('dedication').value.trim() : ($('recipientMode').value === 'gift' ? 'Parce que tu mérites aussi de prendre soin de toi.\nUn moment de détente, rien que pour toi.' : 'Parce que je mérite aussi de prendre soin de moi.\nUn moment de détente, rien que pour moi.');
   }
 
   function renderCertificate({service, duration}) {
     const [design, occasion] = certificateDesign();
-    const isBlackFriday = design === 'black-friday';
-    const recipient = $('recipientMode').value === 'gift' ? $('recipient').value.trim() : '';
+    const black = design === 'black-friday', noel = design === 'noel', special = black || noel;
+    const gift = $('recipientMode').value === 'gift';
+    const buyer = $('fullName').value.trim();
+    const recipient = gift ? $('recipient').value.trim() : buyer;
+    const sender = gift ? buyer : '';
     const message = dedicationText();
-    const artwork = 'artwork/' + (ART[design] || 'anniversaire') + '.webp?v=2';
-
-    certificate.className = 'gift-certificate gift-design-' + design;
+    const artwork = 'artwork/' + (ART[design] || 'anniversaire') + '.webp?v=5';
+    certificate.className = 'gift-certificate gift-design-' + design + (message ? '' : ' gift-certificate--no-dedication');
     if ($('certificateArtwork').getAttribute('src') !== artwork) $('certificateArtwork').src = artwork;
-    $('certificateTitle').textContent = isBlackFriday ? 'Bon cadeau Black Friday'
-      : ['anniversaire', 'remerciement', 'novembre-bleu'].includes(design)
-      ? 'BON CADEAU · MASSAGE & BIEN-ÊTRE' : 'BON CADEAU · ' + occasion.toLocaleUpperCase('fr');
-    $('certificateBlackFriday').hidden = !isBlackFriday;
-    $('certificateStandard').hidden = isBlackFriday;
+    $('certificateTitle').hidden = noel;
+    $('certificateTitle').textContent = black ? 'BON CADEAU' : ['anniversaire','remerciement','novembre-bleu'].includes(design) ? 'BON CADEAU · MASSAGE & BIEN-ÊTRE' : 'BON CADEAU · ' + occasion.toLocaleUpperCase('fr');
+    $('certificateNoelTitle').hidden = !noel;
+    $('certificateBlackFriday').hidden = !special;
+    $('certificateCleanup').hidden = !black;
+    $('certificateStandard').hidden = special;
+    $('certificateStandardMeta').hidden = special;
+    $('certificateSpecialMeta').hidden = !special;
     $('certificateOccasion').textContent = $('giftTitle').value.trim() || titles[design];
     $('certificateRecipient').textContent = recipient;
     $('certificateDedication').textContent = message;
+    $('certificateDedication').hidden = !message;
+    $('certificateSenderLabel').hidden = !sender;
+    $('certificateSender').hidden = !sender;
+    $('certificateSender').textContent = sender;
     $('certificateService').textContent = 'Soin offert · ' + service.name + ' · ' + duration + ' minutes';
+    const dy = sender ? 0 : -20;
+    function place(id, top, height, max, min) {
+      const el = $(id); el.style.top = top + 'px'; el.style.height = height + 'px';
+      el.dataset.fit = max; el.dataset.min = min;
+    }
+    place('certificatePromoService', noel ? 404 : 452 + dy, 72 + (black ? 4 : 0), noel ? 60 : 64, 32);
+    place('certificatePromoDuration', noel ? 470 : 524 + dy, noel ? 60 : 62, noel ? 46 : 52, noel ? 28 : 30);
+    place('certificatePromoMessage', noel ? 282 : 334 + dy, noel ? 90 : 98, noel ? 38 : 40, 22);
+    place('certificatePromoRecipient', noel ? (sender ? 526 : 538) : 596 + dy, noel ? 60 : 74, noel ? 48 : 58, noel ? 26 : 30);
+    place('certificatePromoSender', noel ? 578 : 252, noel ? 40 : 74, noel ? 34 : 56, noel ? 20 : 30);
     $('certificatePromoService').textContent = service.name;
     $('certificatePromoDuration').textContent = duration + ' minutes';
     $('certificatePromoMessage').textContent = message;
-    $('certificatePromoRecipient').textContent = recipient ? 'Pour ' + recipient : '';
+    $('certificatePromoMessage').hidden = !message;
+    $('certificatePromoRecipientName').textContent = recipient;
+    $('certificatePromoRecipient').hidden = !recipient;
+    $('certificatePromoSenderName').textContent = sender;
+    $('certificatePromoSender').hidden = !sender;
+    $('certificateRuleOne').hidden = !black || !message;
+    $('certificateRuleOne').style.top = (442 + dy) + 'px';
+    $('certificateRuleTwo').hidden = !black;
+    $('certificateRuleTwo').style.top = '712px';
     fitCertificateText();
   }
   function syncOffer(resetTitle) {
@@ -236,7 +263,7 @@
   $('service').addEventListener('change', synchronizeDurations);
   $('duration').addEventListener('change', updateSummary);
   ['recipientMode', 'dedicationMode'].forEach(id => $(id).addEventListener('change', updatePersonalization));
-  ['giftTitle', 'recipient', 'dedication'].forEach(id => $(id).addEventListener('input', updatePersonalization));
+  ['giftTitle', 'recipient', 'dedication', 'fullName'].forEach(id => $(id).addEventListener('input', updatePersonalization));
   $('email').addEventListener('input', checkEmails);
   $('phone').addEventListener('input', checkPhonePreview);
   $('countryCode').addEventListener('change', checkPhonePreview);
