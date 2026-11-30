@@ -156,6 +156,7 @@
 :is(.gift-design-black-friday, .gift-design-noel) {
   color: #f7e7c1;
   --gift-duration-color: #e5b85f;
+  font-family: 'Times New Roman', Georgia, serif;
 }
 :is(.gift-design-black-friday, .gift-design-noel) .gift-brand { left: 60px; width: 480px; }
 .gift-special-message, .gift-special-service, .gift-special-duration, .gift-special-recipient {
@@ -173,13 +174,20 @@
   left: 590px;
   width: 760px;
   font-style: italic;
-  line-height: 1.2;
+  line-height: 1.1;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.gift-special-message > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  padding-inline: 4px;
 }
 .gift-certificate .gift-special-service { font-family: inherit; font-weight: 400; overflow-wrap: anywhere; }
 .gift-special-duration { color: var(--gift-duration-color); line-height: 1; }
 .gift-special-recipient > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gift-special-recipient--wide { width: calc(100% - 630px); text-align: left; }
 .gift-recipient-label { font-size: .6em; margin-right: .35em; }
 .gift-meta--inline {
   display: block;
@@ -266,7 +274,7 @@
   color: #e8b84a;
   text-shadow: 1px 1px #fff4c9, 2px 3px 1px #5a350c;
 }
-.gift-design-noel .gift-special-message { top: 282px; height: 90px; line-height: 1.15; }
+.gift-design-noel .gift-special-message { top: 282px; height: 90px; }
 .gift-design-noel .gift-special-service { top: 404px; height: 72px; }
 .gift-design-noel .gift-special-duration { top: 470px; height: 60px; }
 .gift-design-noel .gift-special-recipient { top: 538px; height: 60px; }

@@ -20,6 +20,11 @@
     'fete-peres': 'BON CADEAU · FÊTE DES PÈRES',
     mariage: 'BON CADEAU · MARIAGE',
   };
+  const PDF_OCCASIONS = {
+    'fete-meres': 'Bonne fête Maman',
+    'fete-peres': 'Bonne fête Papa',
+    mariage: 'Félicitations',
+  };
   const DEFAULT_DEDICATIONS = {
     gift: 'Parce que tu mérites aussi de prendre soin de toi.\nUn moment de détente, rien que pour toi.',
     self: 'Parce que je mérite aussi de prendre soin de moi.\nUn moment de détente, rien que pour moi.',
@@ -168,13 +173,24 @@
       const minimum = Number(node.dataset.min);
       let size = Number(node.dataset.fit);
       node.style.fontSize = size + 'px';
-      const overflows = () => {
-        const content = node.firstElementChild || node;
-        return content.scrollHeight > node.clientHeight + 1 || content.scrollWidth > node.clientWidth + 1;
-      };
+      const content = node.firstElementChild || node;
+      const isSpecialMessage = node.id === 'certificatePromoMessage';
+      const isSpecialRecipient = node.id === 'certificatePromoRecipient';
+      if (isSpecialRecipient) node.classList.remove('gift-special-recipient--wide');
+      if (isSpecialMessage) content.style.webkitLineClamp = '';
+      const overflows = () => content.scrollHeight > node.clientHeight + 1 || content.scrollWidth > node.clientWidth + 1;
       while (size > minimum && overflows()) {
         size -= 1;
         node.style.fontSize = size + 'px';
+      }
+      if (isSpecialMessage && overflows()) {
+        const lineHeight = parseFloat(getComputedStyle(content).lineHeight);
+        // Le PDF utilise aussi une ellipse si le message déborde à la taille minimale.
+        content.style.webkitLineClamp = Math.floor(node.clientHeight / lineHeight);
+      }
+      if (isSpecialRecipient && overflows()) {
+        // Le PDF aligne les noms très longs à gauche une fois la taille minimale atteinte.
+        node.classList.add('gift-special-recipient--wide');
       }
     });
   }
@@ -227,7 +243,7 @@
       $('certificatePromoName').textContent = recipient;
       $('certificatePromoRecipient').hidden = !recipient;
     } else {
-      $('certificateOccasion').textContent = titles[design];
+      $('certificateOccasion').textContent = PDF_OCCASIONS[design] || titles[design];
       $('certificateRecipient').textContent = recipient;
       $('certificateDedication').textContent = message;
       $('certificateService').textContent = 'Soin offert · ' + service.name + ' · ' + duration + ' minutes';
