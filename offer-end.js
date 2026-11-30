@@ -1,4 +1,4 @@
-/* Novembre Bleu : la promotion n'est plus présentée ni réservable après le 30 novembre 2026 (heure de Genève).
+/* Novembre Bleu : la promotion n'est plus présentée ni réservable après le 24 novembre 2026 (heure de Genève), pour laisser la place au Black Friday puis à la Cyber Week.
  * Changer OFFER_LAST_DAY pour prolonger l'offre. Le formulaire de réservation fait la même vérification. */
 (function () {
   'use strict';
