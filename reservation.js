@@ -22,6 +22,8 @@
     de:{giftLabel:'Gutscheinnummer (optional)',giftErr:'Die Gutscheinnummer hat 8 Ziffern (z. B. 20261101).',back:'← Zurück zur Website',title:'Termin buchen',subtitle:'Praxis in Cointrin, nahe dem Flughafen Genf · 7 Tage die Woche · nach Vereinbarung',step1:'1. Ihre Massage',serviceLabel:'Welche Massage wünschen Sie?',loading:'Wird geladen…',duration:'Dauer',step2:'2. Datum und Uhrzeit',date:'Datum',time:'Uhrzeit',step3:'3. Ihre Angaben',areaWork:'Bereiche mit Priorität (optional)',areaAvoid:'Zu vermeidende Bereiche (optional)',areaOther:'Besondere Verspannungen oder anderer Wunsch (optional)',codeLabel:'Aktionscode oder Name der empfehlenden Person (optional)',step4:'4. Ihre Kontaktdaten',firstName:'Vorname',lastName:'Nachname',email:'E-Mail-Adresse',phone:'Telefonnummer',birthDate:'Geburtsdatum',birthdayOk:'Ich möchte eine kleine Nachricht zu meinem Geburtstag erhalten (optional).',marketingOk:'Ich möchte gelegentlich Angebote und Neuigkeiten von Serenity & Relax by João sowie nach meiner Sitzung eine Nachricht mit der Bitte um meine Bewertung erhalten (freiwillig, jederzeit abbestellbar).',address:'Vollständige Rechnungsadresse',street:'Straße und Hausnummer',zip:'PLZ',city:'Ort',country:'Land',cancel:'Wichtig: Stornierungen weniger als 24 Stunden vor dem Termin oder Nichterscheinen werden vollständig berechnet.',termsStart:'Ich habe die',terms:'Allgemeinen Geschäftsbedingungen',termsEnd:'und die Datenschutzerklärung gelesen und akzeptiert. Ich willige in die Bearbeitung meiner Gesundheitsdaten (Gesundheitsfragebogen) ein, damit meine Sitzungen angepasst werden können.',confirm:'Buchung bestätigen',problem:'Problem bei der Buchung?',direct:'Direktes Formular öffnen',whatsapp:'WhatsApp',doneTitle:'Ihr Termin ist gebucht',doneMail:'Eine Bestätigungs-E-Mail wurde gesendet. Nicht innerhalb weniger Minuten erhalten? Bitte prüfen Sie Ihren Spam- bzw. Junk-Ordner.',anam:'Anamnesebogen ausfüllen',backSite:'Zurück zur Website',choose:'Massage auswählen',searching:'Verfügbare Zeiten werden gesucht…',none:'An diesem Tag sind keine Zeiten verfügbar. Bitte wählen Sie ein anderes Datum.',connection:'Verbindung derzeit nicht möglich. Nutzen Sie das direkte Formular oder WhatsApp.',retry:'Erneut versuchen',pickMassage:'Wählen Sie Massage und Dauer.',pickDate:'Wählen Sie Datum und Uhrzeit.',nameErr:'Geben Sie Vor- und Nachnamen ein.',emailErr:'Geben Sie eine gültige E-Mail-Adresse ein.',phoneErr:'Geben Sie eine gültige Telefonnummer ein.',birthErr:'Geben Sie Ihr Geburtsdatum ein.',addressErr:'Geben Sie Ihre vollständige Adresse ein.',termsErr:'Bitte akzeptieren Sie die AGB.',booking:'Buchung läuft…',sentTo:'Bestätigung wird gesendet an:',checkEmail:'Bitte prüfen Sie Ihre E-Mail-Adresse: Die Bestätigung wird dorthin gesendet (manchmal landet sie im Spam).'}
   };
   var t = TXT[lang];
+  var firebaseTransport = window.serenityBookingV2;
+  if (firebaseTransport) t = Object.assign({}, t, firebaseTransport.translations[lang]);
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -51,8 +53,10 @@
   }
 
   var direct = API + '?lang=' + encodeURIComponent(lang) + (preselect ? '&service=' + encodeURIComponent(preselect) : '');
-  $('directFallback').href = direct;
-  $('transportForm').action = API;
+  if (!firebaseTransport) {
+    $('directFallback').href = direct;
+    $('transportForm').action = API;
+  }
 
   var DIALS = [['+41','CH'],['+33','FR'],['+351','PT'],['+55','BR'],['+39','IT'],['+49','DE'],['+34','ES'],['+32','BE'],['+352','LU'],['+44','UK'],['+1','US/CA'],['other','+…']];
   $('phoneDial').innerHTML = DIALS.map(function(d){return '<option value="'+d[0]+'">'+(d[0]==='other'?'':d[0]+' ')+d[1]+'</option>';}).join('');
@@ -100,6 +104,7 @@
   function showRetry(text, retry){ var m=$('msg'); m.className='msg error'; m.textContent=text+' '; var b=document.createElement('button'); b.type='button'; b.textContent=t.retry; b.style.marginLeft='8px'; b.onclick=retry; m.appendChild(b); }
 
   function callApi(action,payload,timeoutMs){
+    if (firebaseTransport) return firebaseTransport.call(action, payload, timeoutMs);
     return new Promise(function(resolve,reject){
       var id=makeId('tx');
       var timer=setTimeout(function(){ delete pending[id]; reject(new Error('timeout')); },timeoutMs||12000);
@@ -173,6 +178,7 @@
 
   function fmtDate(s){ if(!s)return''; var p=s.split('-'); return p[2]+'.'+p[1]+'.'+p[0]; }
   function emailLine(){
+    if (firebaseTransport) return '';
     var v=$('email').value.trim();
     if(!v) return '<div class="sum-email"><small>'+esc(t.checkEmail)+'</small></div>';
     return '<div class="sum-email">'+esc(t.sentTo)+' <strong>'+esc(v)+'</strong><br><small>'+esc(t.checkEmail)+'</small></div>';
@@ -187,8 +193,8 @@
   $('service').onchange=function(){ state.service=(state.cfg.services||[]).find(function(s){return s.id===$('service').value;})||null; state.minutes=null; renderDurations(); loadSlots({preserveTime:false}); };
   $('email').addEventListener('input',renderSummary);
   $('date').onchange=function(){ loadSlots({preserveTime:false}); };
-  function syncCodeGift(){var v=$('codeGift').value.trim();var digits=v.replace(/\s+/g,'');var isGift=/^\d{8}$/.test(digits);$('giftVoucher').value=isGift?digits:'';$('code').value=isGift?'':v;}
-  $('codeGift').addEventListener('input',function(){syncCodeGift();var d=$('codeGift').value.replace(/\s+/g,''); if(/^\d{8}$/.test(d)) checkVoucher(d); else if(state.voucher){ checkVoucher(''); }});
+  function syncCodeGift(){if(firebaseTransport){ $('code').value=$('codeGift').value.trim(); return; } var v=$('codeGift').value.trim();var digits=v.replace(/\s+/g,'');var isGift=/^\d{8}$/.test(digits);$('giftVoucher').value=isGift?digits:'';$('code').value=isGift?'':v;}
+  $('codeGift').addEventListener('input',function(){syncCodeGift();var d=$('codeGift').value.replace(/\s+/g,''); if(!firebaseTransport && /^\d{8}$/.test(d)) checkVoucher(d); else if(state.voucher){ checkVoucher(''); }});
   $('codeGift').addEventListener('change',function(){syncCodeGift();var d=$('codeGift').value.replace(/\s+/g,''); if(!/^\d{8}$/.test(d)) loadSlots({preserveTime:true});});
   $('code').onchange=function(){ loadSlots({preserveTime:true}); };
 
@@ -202,6 +208,7 @@
     if(!$('birthDate').value){showMsg(t.birthErr);return null;}
     if(!$('street').value.trim()||!$('zip').value.trim()||!$('city').value.trim()||!$('country').value.trim()){showMsg(t.addressErr);return null;}
     var gift=$('giftVoucher')?$('giftVoucher').value.replace(/\s+/g,''):'';
+    if(firebaseTransport && /^\d{8}$/.test($('codeGift').value.replace(/\s+/g,''))){showMsg(t.voucherUnavailable);return null;}
     if(gift&&!/^\d{8}$/.test(gift)){showMsg(t.giftErr);return null;}
     if(!$('accepted').checked){showMsg(t.termsErr);return null;}
     return Object.assign(quoteInput(),{time:state.time,firstName:$('firstName').value.trim(),lastName:$('lastName').value.trim(),email:$('email').value.trim(),phoneDial:dial,phoneNumber:$('phoneNumber').value.trim(),birthDate:$('birthDate').value,street:$('street').value.trim(),zip:$('zip').value.trim(),city:$('city').value.trim(),country:$('country').value.trim(),area:[['À travailler',$('areaWork').value],['À éviter',$('areaAvoid').value],['Autre',$('area').value],['Bon cadeau',$('giftVoucher')?$('giftVoucher').value.replace(/\s+/g,''):'']].map(function(x){return [x[0],x[1].trim()];}).filter(function(x){return x[1];}).map(function(x){return x[0]+' : '+x[1];}).join(' | '),website:$('website').value.trim(),accepted:true,birthdayOk:$('birthdayOk').checked,marketingOk:$('marketingOk').checked,lang:lang,requestId:bookingRequestId});
@@ -220,10 +227,10 @@
       if(!res || !res.ok){ btn.disabled=false; btn.textContent=t.confirm; showMsg((res&&res.error)||t.connection); if(res&&res.error&&/créneau|horaire|slot|time/i.test(res.error)) loadSlots({preserveTime:false}); return; }
       var r=res.receipt||{};
       $('doneBox').innerHTML='<strong>'+esc(r.service||state.quote.service)+'</strong><br>'+esc(r.totalMinutes||state.quote.totalMinutes)+' min · '+(state.voucher?esc(gv.paid):esc(r.price||state.quote.price)+' CHF')+'<br>'+esc(fmtDate(r.date||$('date').value))+' · '+esc(r.time||state.time)+'<br>'+esc(r.location||'Cointrin, Genève');
-      if(r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
+      if(!firebaseTransport && r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(!firebaseTransport && state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
       $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0);
       try{
-        if(window.SR && typeof window.SR.trackBooking==='function') window.SR.trackBooking(bookingRequestId);
+        if(!firebaseTransport && window.SR && typeof window.SR.trackBooking==='function') window.SR.trackBooking(bookingRequestId);
       }catch(trackErr){}
     }catch(e){ btn.disabled=false; btn.textContent=t.confirm; showMsg(t.connection); }
   };
@@ -240,14 +247,15 @@
       $('service').innerHTML='<option value="">'+esc(t.choose)+'</option>'+cfg.services.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(serviceName(s))+'</option>';}).join('');
       $('date').min=cfg.today||''; $('date').max=cfg.lastDate||''; $('birthDate').max=cfg.today||'';
       if(cfg.anamnesisUrl) $('anamLink').href=cfg.anamnesisUrl;
+      if(firebaseTransport && !cfg.onlineBookingEnabled) throw new Error('closed');
       $('submit').disabled=false;
       if(preselect && cfg.services.some(function(s){return s.id===preselect;})){ $('service').value=preselect; $('service').dispatchEvent(new Event('change')); }
       // Lien du e-mail du bon : ?bon=20261105 remplit le champ et applique la durée du bon.
       var bon=(params.get('bon')||'').replace(/\s+/g,'');
-      if(/^\d{8}$/.test(bon)){ $('codeGift').value=bon; syncCodeGift(); checkVoucher(bon); }
+      if(!firebaseTransport && /^\d{8}$/.test(bon)){ $('codeGift').value=bon; syncCodeGift(); checkVoucher(bon); }
       // Lien des offres : ?code=GOOGLE30 remplit le code promotionnel.
       var codeParam=(params.get('code')||'').trim().toUpperCase();
-      if(!bon && /^[A-Z][A-Z0-9]{2,19}$/.test(codeParam)){ $('codeGift').value=codeParam; syncCodeGift(); }
+      if((firebaseTransport || !bon) && /^[A-Z][A-Z0-9]{2,19}$/.test(codeParam)){ $('codeGift').value=codeParam; syncCodeGift(); }
     }catch(e){ $('service').innerHTML='<option>'+esc(t.connection)+'</option>'; showRetry(t.connection, init); $('submit').disabled=true; }
   }
 
