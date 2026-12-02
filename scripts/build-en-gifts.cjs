@@ -7,12 +7,12 @@ const RX = (re, b) => { if (!re.test(h)) throw new Error('manque rx: ' + re); h 
 
 // --- head
 R('<html lang="fr">', '<html lang="en">');
-RX(/<title>[^<]*<\/title>/, '<title>Gift vouchers | Serenity &amp; Relax by João</title>');
-const DESC = 'Give a massage gift voucher in Cointrin (Geneva): you choose the massage and the message, the voucher arrives as a PDF by email and is valid for one year.';
+RX(/<title>[^<]*<\/title>/, '<title>Offers &amp; gift vouchers | Serenity &amp; Relax by João</title>');
+const DESC = 'Current offers and massage gift vouchers in Cointrin (Geneva): Cyber Week, Christmas vouchers, 30 free minutes with code NOEL30. Voucher received as a PDF by email, valid for one year.';
 RX(/<meta name="description"[^>]*>/, `<meta name="description" content="${DESC}">`);
 RX(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${SITE}/en/gift-vouchers/">\n<link rel="alternate" hreflang="en" href="${SITE}/en/gift-vouchers/">\n<link rel="alternate" hreflang="fr" href="${SITE}/bons-cadeaux/">\n<link rel="alternate" hreflang="x-default" href="${SITE}/bons-cadeaux/">`);
 R('content="fr_CH"', 'content="en_GB"');
-RX(/<meta property="og:title"[^>]*>/, '<meta property="og:title" content="Gift vouchers | Serenity &amp; Relax by João">');
+RX(/<meta property="og:title"[^>]*>/, '<meta property="og:title" content="Offers &amp; gift vouchers | Serenity &amp; Relax by João">');
 RX(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${DESC}">`);
 RX(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${SITE}/en/gift-vouchers/">`);
 // chemins relatifs → absolus
@@ -30,8 +30,7 @@ RX(/<header class="site-subnav">[\s\S]*?<\/header>/, `<header class="site-subnav
   <nav aria-label="Main menu">
     <a href="/en/massages.html">Massages &amp; prices</a>
     <a href="/en/contact.html">The practice</a>
-    <a href="/en/offers/">Current offers</a>
-    <a class="nav-gift" href="/en/gift-vouchers/" aria-current="page">Gift vouchers</a>
+    <a class="nav-gift" href="/en/gift-vouchers/" aria-current="page">Offers &amp; gift vouchers</a>
     <a class="nav-book" href="/reservation/?lang=en">Book</a>
     <a class="nav-lang" href="/bons-cadeaux/" hreflang="fr" lang="fr">FR</a>
   </nav>
@@ -39,8 +38,9 @@ RX(/<header class="site-subnav">[\s\S]*?<\/header>/, `<header class="site-subnav
 
 // --- corps
 const D = [
-  ['<h1>Offrez un moment de bien-être</h1>', '<h1>Give a moment of well-being</h1>'],
-  ['Choisissez un massage, personnalisez votre bon cadeau et retrouvez le montant avant de payer.', 'Choose a massage, personalise your gift voucher and see the amount before you pay.'],
+  ['<h1>Offres &amp; bons cadeaux</h1>', '<h1>Offers &amp; gift vouchers</h1>'],
+  ['<h2 class="buy-title" id="acheter">Acheter un bon cadeau</h2>', '<h2 class="buy-title" id="acheter">Buy a gift voucher</h2>'],
+  ['Les offres du moment au cabinet, et le bon cadeau à offrir ou à s’offrir : choisissez, personnalisez et payez en ligne.', 'The current offers at the practice, and the gift voucher to give or to treat yourself: choose, personalise and pay online.'],
   ['<h2>1. Choisissez votre offre</h2>', '<h2>1. Choose your offer</h2>'],
   ['L’offre Cyber Week est indisponible. Vous pouvez choisir un autre bon cadeau.', 'The Cyber Week offer is unavailable. You can choose another gift voucher.'],
   ['Cyber Week · 90 min · 90 CHF</label>', 'Cyber Week · 90 min · 90 CHF</label>'],
@@ -85,6 +85,8 @@ const D = [
   ['<a href="../">Retour au site</a>', '<a href="/en/">Back to the site</a>'],
 ];
 for (const [a, b] of D) R(a, b);
+const STRIP_EN = "<!--strip-->\n<section class=\"offer-strip\" id=\"offres\" aria-label=\"Current offers\">\n<h2>Current offers</h2>\n<div class=\"offer-cards\">\n<article class=\"offer-card\" id=\"offerCyber\" hidden>\n<a class=\"offer-img\" href=\"#acheter\" data-pick=\"black-friday\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"/images/cyber-week-2026-bandeau.webp?v=2\" width=\"1600\" height=\"500\" loading=\"lazy\" alt=\"\"></a>\n<div class=\"offer-text\"><span class=\"offer-tag\">Cyber Week · until 6 December</span><h3>Gift voucher 90 min · 90 CHF</h3><p>A 90-minute massage of your choice, to give or to treat yourself.</p><a class=\"offer-btn\" href=\"#acheter\" data-pick=\"black-friday\">Get this offer</a></div>\n</article>\n<article class=\"offer-card\" id=\"offerNoel\">\n<a class=\"offer-img\" href=\"#acheter\" data-pick=\"noel\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"/images/noel-2026-bons-cadeaux.webp\" width=\"900\" height=\"1125\" loading=\"lazy\" alt=\"\"></a>\n<div class=\"offer-text\"><span class=\"offer-tag\">Christmas gift vouchers</span><h3>Give well-being</h3><p>The massage of your choice, at regular prices, received as a PDF by email.</p><a class=\"offer-btn\" href=\"#acheter\" data-pick=\"noel\">Give a Christmas voucher</a></div>\n</article>\n<article class=\"offer-card\" id=\"offerNoel30\">\n<a class=\"offer-img\" href=\"/reservation/?lang=en&amp;code=NOEL30\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"/images/noel30-bandeau.webp?v=4\" width=\"1600\" height=\"534\" loading=\"lazy\" alt=\"\"></a>\n<div class=\"offer-text\"><span class=\"offer-tag\">Offer of the month · December 2026</span><h3>30 minutes of massage free</h3><p>From 60 minutes, with code <b class=\"offer-code\">NOEL30</b>. Sessions until 31 December 2026. Cannot be combined with other offers; closed on 24, 25 and 31 December.</p><a class=\"offer-btn\" href=\"/reservation/?lang=en&amp;code=NOEL30\">Book with the offer</a></div>\n</article>\n</div>\n</section>\n<!--/strip-->";
+h = h.replace(/<!--strip-->[\s\S]*?<!--\/strip-->/, () => STRIP_EN);
 // phrase avec liens (conditions / confidentialité)
 RX(/Les <a href="\.\.\/conditions-bons-cadeaux\.html"[^>]*>conditions de vente<\/a> et la <a href="\.\.\/confidentialite-bons-cadeaux\.html"[^>]*>politique de confidentialité<\/a> s’appliquent à votre a[^<]*/,
   'The <a href="/conditions-bons-cadeaux.html" target="_blank" rel="noopener">terms of sale</a> and the <a href="/confidentialite-bons-cadeaux.html" target="_blank" rel="noopener">privacy policy</a> (both in French) apply to your purchase.');

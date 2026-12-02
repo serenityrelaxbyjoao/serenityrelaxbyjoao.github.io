@@ -57,7 +57,7 @@ test('le serveur et les pages partagent la même fin : 7 décembre 00:00 (Genèv
 });
 
 test('NOEL30 reste inchangé', () => {
-  const page = fs.readFileSync(path.join(root, 'offres', 'index.html'), 'utf8');
+  const page = fs.readFileSync(path.join(root, 'bons-cadeaux', 'index.html'), 'utf8');
   assert.match(page, /NOEL30/);
   assert.match(page, /jusqu’au 31 décembre/);
 });
