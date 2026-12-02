@@ -282,7 +282,7 @@
   }
   const swissToday = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' });
   const promoPreview = /[?&]bf=apercu(&|$)/.test(location.search);
-  showPromo('black-friday', promoPreview || (swissToday >= '2026-11-25' && swissToday <= '2026-12-02'));
+  showPromo('black-friday', promoPreview || (swissToday >= '2026-11-25' && swissToday <= '2026-12-06'));
   showPromo('novembre-bleu', false);
   $('service').addEventListener('change', synchronizeDurations);
   $('duration').addEventListener('change', updateSummary);
