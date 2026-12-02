@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bons cadeaux | Serenity &amp; Relax by João</title>
-<meta name="description" content="Offrez un bon cadeau massage à Cointrin (Genève) : vous choisissez le massage et la dédicace, le bon est reçu en PDF par e-mail, valable un an.">
+<title>Offres &amp; bons cadeaux | Serenity &amp; Relax by João</title>
+<meta name="description" content="Offres du moment et bons cadeaux massage à Cointrin (Genève) : Cyber Week, bons de Noël, 30 minutes offertes avec NOEL30. Bon reçu en PDF par e-mail, valable un an.">
 <link rel="canonical" href="https://serenityrelaxbyjoao.ch/bons-cadeaux/">
 <link rel="alternate" hreflang="fr" href="https://serenityrelaxbyjoao.ch/bons-cadeaux/">
 <link rel="alternate" hreflang="en" href="https://serenityrelaxbyjoao.ch/en/gift-vouchers/">
@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CH">
 <meta property="og:site_name" content="Serenity &amp; Relax by João">
-<meta property="og:title" content="Bons cadeaux | Serenity &amp; Relax by João">
-<meta property="og:description" content="Offrez un bon cadeau massage à Cointrin (Genève) : vous choisissez le massage et la dédicace, le bon est reçu en PDF par e-mail, valable un an.">
+<meta property="og:title" content="Offres &amp; bons cadeaux | Serenity &amp; Relax by João">
+<meta property="og:description" content="Offres du moment et bons cadeaux massage à Cointrin (Genève) : Cyber Week, bons de Noël, 30 minutes offertes avec NOEL30. Bon reçu en PDF par e-mail, valable un an.">
 <meta property="og:url" content="https://serenityrelaxbyjoao.ch/bons-cadeaux/">
 <meta property="og:image" content="https://serenityrelaxbyjoao.ch/images/partage.jpg">
 <style>
@@ -45,6 +45,22 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 .status{padding:10px;border-radius:8px;background:#f6ead6;font-size:13px}
 .footer{font-size:13px;color:var(--muted);margin-top:25px}
 @media(max-width:760px){.layout,.columns{grid-template-columns:1fr}.summary{position:static}.panel{padding:19px}}
+
+.offer-strip{margin:0 0 34px}.offer-strip h2{font-size:24px;margin:0 0 14px}
+.offer-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px}
+.offer-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.offer-card[hidden]{display:none}
+.offer-img{display:block;aspect-ratio:2/1;overflow:hidden;background:#efe7d6}.offer-img img{display:block;width:100%;height:100%;object-fit:cover}
+#offerCyber .offer-img{background:#0f2f2b}#offerNoel30 .offer-img{background:#1a120c}#offerCyber .offer-img img,#offerNoel30 .offer-img img{object-fit:contain}
+.offer-text{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.offer-tag{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.offer-text h3{font-family:Georgia,serif;font-weight:500;font-size:21px;line-height:1.25;margin:0}
+.offer-text p{margin:0;font-size:14px;color:var(--muted)}
+.offer-code{display:inline-block;padding:1px 8px;border:1px dashed var(--gold);border-radius:6px;background:#fbf6ea;color:var(--ink);letter-spacing:.06em}
+.offer-btn{margin-top:auto;align-self:flex-start;display:inline-block;padding:10px 16px;border-radius:9px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;font-size:14px}
+.offer-text .offer-btn{margin-top:10px}
+.buy-title{font-size:24px;margin:6px 0 14px}
+html{scroll-behavior:smooth}.layout{scroll-margin-top:96px}
 </style>
 <link rel="stylesheet" href="../site-navigation.css?v=1">
 <link rel="stylesheet" href="gift-certificate.css?v=6">
@@ -60,13 +76,33 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
     <a href="../quel-massage.html">Quel massage ?</a>
     <a href="../qui-suis-je.html">Qui suis-je ?</a>
     <a href="../contact.html">Le cabinet</a>
-    <a href="../offres/">Offres du moment</a><a class="nav-gift" href="../bons-cadeaux/" aria-current="page">Bons cadeaux</a>
+<a class="nav-gift" href="../bons-cadeaux/" aria-current="page">Offres &amp; bons cadeaux</a>
     <a class="nav-book" href="../reservation/?lang=fr">Réserver</a><a class="nav-lang" href="/en/gift-vouchers/" hreflang="en" lang="en">EN</a>
   </nav>
 </div></header>
 <main>
-<h1>Offrez un moment de bien-être</h1>
-<p class="intro">Choisissez un massage, personnalisez votre bon cadeau et retrouvez le montant avant de payer. <span id="previewTerms"></span></p>
+<h1>Offres &amp; bons cadeaux</h1>
+<p class="intro">Les offres du moment au cabinet, et le bon cadeau à offrir ou à s’offrir : choisissez, personnalisez et payez en ligne. <span id="previewTerms"></span></p>
+<!--strip-->
+<section class="offer-strip" id="offres" aria-label="Offres du moment">
+<h2>Offres du moment</h2>
+<div class="offer-cards">
+<article class="offer-card" id="offerCyber" hidden>
+<a class="offer-img" href="#acheter" data-pick="black-friday" tabindex="-1" aria-hidden="true"><img src="/images/cyber-week-2026-bandeau.webp?v=2" width="1600" height="500" loading="lazy" alt=""></a>
+<div class="offer-text"><span class="offer-tag">Cyber Week · jusqu’au 6 décembre</span><h3>Bon cadeau 90 min · 90 CHF</h3><p>Un massage de 90 minutes au choix, à offrir ou à s’offrir.</p><a class="offer-btn" href="#acheter" data-pick="black-friday">J’en profite</a></div>
+</article>
+<article class="offer-card" id="offerNoel">
+<a class="offer-img" href="#acheter" data-pick="noel" tabindex="-1" aria-hidden="true"><img src="/images/noel-2026-bons-cadeaux.webp" width="900" height="1125" loading="lazy" alt=""></a>
+<div class="offer-text"><span class="offer-tag">Bons cadeaux de Noël</span><h3>Offrez du bien-être</h3><p>Le massage de votre choix, aux tarifs habituels, reçu en PDF par e-mail.</p><a class="offer-btn" href="#acheter" data-pick="noel">Offrir un bon de Noël</a></div>
+</article>
+<article class="offer-card" id="offerNoel30">
+<a class="offer-img" href="/reservation/?lang=fr&amp;code=NOEL30" tabindex="-1" aria-hidden="true"><img src="/images/noel30-bandeau.webp?v=4" width="1600" height="534" loading="lazy" alt=""></a>
+<div class="offer-text"><span class="offer-tag">Offre du mois · décembre 2026</span><h3>30 minutes de massage offertes</h3><p>Dès 60 minutes, avec le code <b class="offer-code">NOEL30</b>. Séances jusqu’au 31 décembre 2026. Non cumulable ; cabinet fermé les 24, 25 et 31 décembre.</p><a class="offer-btn" href="/reservation/?lang=fr&amp;code=NOEL30">Réserver avec l’offre</a></div>
+</article>
+</div>
+</section>
+<!--/strip-->
+<h2 class="buy-title" id="acheter">Acheter un bon cadeau</h2>
 <div class="layout">
 <form id="giftForm" novalidate>
 <section class="panel" id="offerPanel">
@@ -201,4 +237,16 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.0/bundle/libphonenumber-js.min.js" defer></script>
 <script src="./test-config.js" defer></script>
 <script src="./bons-cadeaux.js?v=gift-flow-6" defer></script>
+<script>
+(function(){
+  var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
+  // Cyber Week : visible comme le choix correspondant du formulaire (mêmes dates), puis disparaît toute seule.
+  if(d>='2026-11-25'&&d<='2026-12-06'){var c=document.getElementById('offerCyber');if(c)c.hidden=false;}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-pick]');if(!a)return;
+    var r=document.querySelector('input[name="offer"][value="'+a.getAttribute('data-pick')+'"]');
+    if(r&&!r.closest('label').hidden){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));}
+  });
+})();
+</script>
 </body></html>
