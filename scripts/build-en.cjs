@@ -71,11 +71,10 @@ const finalCta = `<section class="section final" id="reserver"><div class="wrap 
 
 const nav = (cur) => {
   const l = (href, label, key) => `<a href="${href}"${cur === key ? ' aria-current="page"' : ''}>${label}</a>`;
-  return `<a href="/en/">Home</a>
-    ${l('/en/massages.html', 'Massages &amp; prices', 'm')}
+  return `${l('/en/massages.html', 'Massages &amp; prices', 'm')}
     ${l('/en/contact.html', 'The practice', 'c')}
-    ${l('/en/faq.html', 'FAQ', 'f')}
-    <a class="nav-gift" href="/bons-cadeaux/">Gift vouchers (FR)</a>
+    ${l('/en/offers/', 'Current offers', 'o')}
+    <a class="nav-gift" href="/en/gift-vouchers/"${cur === 'g' ? ' aria-current="page"' : ''}>Gift vouchers</a>
     <a class="nav-book" href="/reservation/?lang=en">Book</a>`;
 };
 const subHeader = (cur, frHref) => `<header class="site-subnav">
@@ -88,7 +87,7 @@ const subHeader = (cur, frHref) => `<header class="site-subnav">
 </div></header>`;
 
 const footer = `<footer><div class="wrap">
-    <div class="legal"><span>© Serenity &amp; Relax by João</span><span><a href="/conditions.html">Terms and privacy (French)</a> · <a href="#" data-cookies>Cookie settings</a></span>
+    <div class="legal"><span>© Serenity &amp; Relax by João</span><span><a href="/en/faq.html">FAQ</a> · <a href="/avis.html">Reviews</a> · <a href="/conditions.html">Terms and privacy (French)</a> · <a href="#" data-cookies>Cookie settings</a></span>
       <details><summary>Legal notice</summary><p>Practitioner and site owner: João Alberto de Jesus da Costa, Serenity &amp; Relax by João, Alpha Business Center, 4th floor, chemin de Joinville 26, 1216 Cointrin, Geneva, Switzerland. Personal data is used only to organise your sessions and, if needed, invoicing; it is never sold. Details in the <a href="/conditions.html#confidentialite">terms and privacy policy</a> (French; the French version is legally binding).</p></details></div>
   </div></footer>
   <div class="cookie-bar" id="cookieBar" hidden role="dialog" aria-label="Cookies">
@@ -146,7 +145,7 @@ const guideBtns = Object.entries(NEEDS).map(([k, v]) => `<button class="need" ty
 const reviews = fs.readFileSync('index.html', 'utf8').match(/<div class="reviews reveal">[\s\S]*?<\/div>\s*<div class="more">/)[0].replace(/<div class="more">$/, '').replace(/Avis Google/g, 'Google review');
 const home = `<header><div class="wrap nav">
     <a class="brand" href="#top" aria-label="Serenity &amp; Relax by João"><b>Serenity &amp; Relax</b><small>by João</small></a>
-    <nav class="menu" aria-label="Menu"><a href="/en/massages.html">Massages &amp; prices</a><a href="/en/contact.html">The practice</a><a href="/en/faq.html">FAQ</a><a class="nav-gift" href="/bons-cadeaux/">Gift vouchers (FR)</a><a class="nav-lang" href="/" hreflang="fr" lang="fr">FR</a></nav>
+    <nav class="menu" aria-label="Menu"><a href="/en/massages.html">Massages &amp; prices</a><a href="/en/contact.html">The practice</a><a href="/en/offers/">Current offers</a><a class="nav-gift" href="/en/gift-vouchers/">Gift vouchers</a><a class="nav-lang" href="/" hreflang="fr" lang="fr">FR</a></nav>
     <a class="btn small" href="/reservation/?lang=en" data-book="">Book</a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div></header>
@@ -185,7 +184,7 @@ ${cabinet('h2')}
           <span class="eyebrow">Gift vouchers</span>
           <h2>Give a moment of relaxation</h2>
           <ul class="gift-points"><li>Delivered by email as a PDF, straight away</li><li>You choose the massage and the dedication</li></ul>
-          <a class="btn gold" href="/bons-cadeaux/">Buy a gift voucher (page in French)</a>
+          <a class="btn gold" href="/en/gift-vouchers/">Buy a gift voucher</a>
         </div>
         <img class="gift-art" src="/bons-cadeaux/artwork/anniversaire.webp" width="1536" height="1024" loading="lazy" alt="Example of a Serenity &amp; Relax by João gift voucher">
       </div>
@@ -229,4 +228,66 @@ write('faq.html', page(head({ title: 'Frequently asked questions | Serenity & Re
       <div class="section-head reveal"><div><span class="eyebrow">Frequently asked questions</span><h1>Good to know</h1></div></div>
       <div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
     </div></section>\n</main>\n${footer}`));
+const frOffers = fs.readFileSync('offres/index.html', 'utf8');
+const offersCss = (frOffers.match(/<style>[\s\S]*?<\/style>/) || [''])[0];
+const offersBody = `<main>
+<section class="section" id="offres" style="padding-top:0"><div class="wrap">
+  <div class="section-head reveal"><div><span class="eyebrow">Current offers</span><h1>Treat someone, or yourself</h1></div></div>
+  <p class="of-intro reveal">The offers currently available at the practice, with their conditions. This page is updated with every new offer.</p>
+
+  <article class="of-block reveal" id="cyber-week" hidden>
+    <img class="of-banner" src="/images/cyber-week-2026-bandeau.webp?v=2" width="1600" height="500" loading="lazy" alt="Cyber Week Serenity &amp; Relax by João: massage gift voucher, until 6 December">
+    <div class="of-text">
+      <span class="eyebrow">Cyber Week · until 6 December</span>
+      <h2>90-minute massage gift voucher · 90 CHF</h2>
+      <p class="of-lead">A 90-minute massage of your choice, as a gift voucher to give or to treat yourself, for 90 CHF.</p>
+      <div class="of-actions">
+        <a class="btn gold" href="/en/gift-vouchers/?offre=black-friday">Buy my gift voucher · 90 CHF</a>
+      </div>
+      <p class="of-fine">Gift voucher offer, until 6 December 2026 inclusive. Best used within 12 months. Payment by card. <a href="/conditions-bons-cadeaux.html">Gift voucher terms (French)</a></p>
+    </div>
+  </article>
+
+  <article class="of-block reveal" id="bons-cadeaux-noel">
+    <div class="of-text">
+      <span class="eyebrow">Christmas gift vouchers</span>
+      <h2>The magic of Christmas at Serenity &amp; Relax by João</h2>
+      <p class="of-lead">This year, give far more than a present. Give well-being.</p>
+      <ul class="of-list">
+        <li>A gift voucher for the massage of your choice, at the practice’s regular prices.</li>
+        <li>To give or to keep for yourself, bought online in a few minutes.</li>
+        <li>Received by email as a PDF, ready to give or print.</li>
+      </ul>
+      <div class="of-actions">
+        <a class="btn" href="/en/gift-vouchers/">Discover the gift vouchers</a>
+        <a class="btn ghost" style="color:var(--deep)" href="/en/massages.html">See massages and prices</a>
+      </div>
+      <p class="of-fine">Best used within 12 months of issue, once only, by appointment subject to availability. <a href="/conditions-bons-cadeaux.html">Gift voucher terms (French)</a></p>
+    </div>
+    <div class="of-art"><img src="/images/noel-2026-bons-cadeaux.webp" width="900" height="1125" loading="lazy" alt="Serenity &amp; Relax by João Christmas gift vouchers: green gift box, red velvet ribbon and chocolates in the snow"></div>
+  </article>
+
+  <article class="of-block of-flip reveal" id="offre-du-mois">
+    <img class="of-banner" src="/images/noel30-bandeau.webp?v=4" width="1600" height="534" loading="lazy" alt="Christmas offer: 30 free minutes from a 60-minute session with code NOEL30, until 31 December">
+    <div class="of-text">
+      <span class="eyebrow">Offer of the month · December 2026</span>
+      <h2>30 minutes of massage free</h2>
+      <p class="of-lead">From a 60-minute session, 30 minutes are on us: 60 minutes become 90, 90 minutes become 120.</p>
+      <ul class="of-list">
+        <li>Code to enter when booking: <span class="of-code">NOEL30</span></li>
+        <li>Valid for every massage of 60 minutes or more, at the regular price of the chosen session.</li>
+        <li>Sessions until 31 December 2026, subject to availability.</li>
+      </ul>
+      <div class="of-actions">
+        <a class="btn gold" href="/reservation/?lang=en&amp;code=NOEL30">Book with the offer</a>
+      </div>
+      <p class="of-fine">Cannot be combined with other offers, discounts, codes or gift vouchers. The practice is closed on 24, 25 and 31 December. <a href="/conditions.html">Terms and conditions (French)</a></p>
+    </div>
+  </article>
+</div></section>
+</main>
+<script>(function(){var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});if(d<='2026-12-06'){var c=document.getElementById('cyber-week');if(c)c.hidden=false;}})();</script>`;
+fs.mkdirSync('en/offers', { recursive: true });
+fs.writeFileSync('en/offers/index.html', page(head({ title: 'Current offers | Serenity & Relax by João', desc: 'Current offers at Serenity & Relax by João, Cointrin (Geneva): Cyber Week gift voucher, Christmas gift vouchers and 30 free minutes with code NOEL30.', path: '/en/offers/', frPath: '/offres/', extra: offersCss + '\n' }), subHeader('o', '/offres/') + '\n' + offersBody + '\n' + footer));
+
 console.log('en pages written');
