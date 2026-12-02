@@ -84,3 +84,6 @@ html.bf-topbar-on{scroll-padding-top:90px!important}
   .site-subnav nav a{padding:6px 4px}
   .site-subnav nav a.nav-gift,.site-subnav nav a.nav-book,.menu a.nav-gift{margin-left:0;padding-left:9px;padding-right:9px}
 }
+
+:lang(en) .brand::after,:lang(en) .site-subnav-brand::after{content:"Massage therapy · Cointrin, Geneva"}
+.nav-lang{font-weight:600;letter-spacing:.06em}

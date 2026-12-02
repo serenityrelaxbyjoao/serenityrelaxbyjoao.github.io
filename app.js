@@ -79,7 +79,7 @@
   };
 
   function bookingUrl(service) {
-    var base = 'reservation/?lang=' + encodeURIComponent(SR.lang || 'fr');
+    var base = '/reservation/?lang=' + encodeURIComponent(SR.lang || 'fr');
     return base + (service ? '&service=' + encodeURIComponent(service) : '');
   }
 
