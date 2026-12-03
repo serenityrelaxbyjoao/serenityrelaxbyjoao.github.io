@@ -24,7 +24,7 @@
   };
   Object.assign(T.fr,{"painZones":"Zones douloureuses","painLevel":"Douleur (0 à 10)","stressLevel":"Stress (0 à 10)","tobaccoConsumption":"Tabac","alcoholConsumption":"Alcool","never":"Jamais","occasional":"Occasionnel","regular":"Régulier","former":"Ancien fumeur","daily":"Quotidien","undisclosed":"Préfère ne pas répondre","zone0":"Cervicales","zone1":"Trapèzes","zone2":"Épaules","zone3":"Haut du dos (Dorsales)","zone4":"Bas du dos (Lombaires L4-L5/L5-S1)","zone5":"Hanches / Glutéaux / Piriforme","zone6":"Ischio-jambiers","zone7":"Mollets / Tendon d'Achille","zone8":"Bras / Avant-bras","zone9":"Autre zone"}); Object.assign(T.en,{"painZones":"Pain areas","painLevel":"Pain (0 to 10)","stressLevel":"Stress (0 to 10)","tobaccoConsumption":"Tobacco","alcoholConsumption":"Alcohol","never":"Never","occasional":"Occasional","regular":"Regular","former":"Former smoker","daily":"Daily","undisclosed":"Prefer not to say","zone0":"Neck","zone1":"Trapezius","zone2":"Shoulders","zone3":"Upper back","zone4":"Lower back","zone5":"Hips / glutes","zone6":"Hamstrings","zone7":"Calves / Achilles tendon","zone8":"Arms / forearms","zone9":"Other area"});
   document.querySelectorAll('textarea').forEach(function(el){el.addEventListener('input',function(){el.style.height='auto';el.style.height=el.scrollHeight+'px';});});
-  var lang = 'fr', firstName = '', token = '', ready = false;
+  var lang = 'fr', firstName = '', token = '', ready = false, userChoseLanguage=false, stateKey='', stateOk=false;
   var t = function (k) { return T[lang][k] || k; };
 
   function render() {
@@ -35,10 +35,10 @@
     $('send').textContent = t('send');
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === lang)); });
   }
-  function showState(text, ok) { var s = $('state'); s.hidden = !text; s.textContent = text || ''; s.className = 'msg' + (ok ? ' ok' : ''); }
+  function showState(key, ok) { stateKey=key; stateOk=!!ok; var s = $('state'); s.hidden = !key; s.textContent = key ? t(key) : ''; s.className = 'msg' + (ok ? ' ok' : ''); }
 
   document.querySelectorAll('.lang button').forEach(function (b) {
-    b.addEventListener('click', function () { lang = b.getAttribute('data-l'); render(); if (!ready) showState($('state').hidden ? '' : $('state').textContent); });
+    b.addEventListener('click', function () { userChoseLanguage=true; lang = b.getAttribute('data-l'); render(); showState(stateKey,stateOk); });
   });
 
   // Le jeton est dans le fragment (#…) : il n'est jamais envoyé aux serveurs du site ni aux journaux d'accès.
@@ -53,15 +53,15 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, json: j }; }); });
   }
 
-  if (!/^[A-Za-z0-9_-]{40,64}$/.test(token)) { showState(t('bad')); return; }
-  showState(t('checking'));
+  if (!/^[A-Za-z0-9_-]{40,64}$/.test(token)) { showState('bad'); return; }
+  showState('checking');
   post('getPatientUpdateForm', { token: token }).then(function (res) {
-    if (res.status !== 200) { showState(res.json.error || t('bad')); return; }
+    if (res.status !== 200) { showState('bad'); return; }
     firstName = res.json.firstName || '';
-    lang = res.json.formLanguage === 'en' || res.json.language === 'English' ? 'en' : 'fr';
+    if(!userChoseLanguage) lang = res.json.formLanguage === 'en' || res.json.language === 'English' ? 'en' : 'fr';
     var prefill=res.json.prefill||{}; ['phone','email','dateOfBirth','gender','profession','address','postalCode','city','country','emergencyContactName','emergencyContactRelation','emergencyContactPhone','preferredLanguage'].forEach(function(k){if(typeof prefill[k]==='string'&&prefill[k])$(k).value=prefill[k];});
     ready = true; showState(''); $('form').hidden = false; render();
-  }).catch(function () { showState(t('net')); });
+  }).catch(function () { showState('net'); });
 
   var val = function (id) { return $(id).value; };
   $('form').addEventListener('submit', function (e) {
@@ -82,11 +82,11 @@
     };
     var btn = $('send'); btn.disabled = true; btn.textContent = t('sending');
     post('submitPatientUpdate', { token: token, website: val('website'), data: data }).then(function (res) {
-      if (res.status === 200) { ready=false; $('form').reset(); $('form').hidden = true; showState(t('thanks'), true); window.scrollTo(0, 0); return; }
+      if (res.status === 200) { ready=false; $('form').reset(); $('form').hidden = true; showState('thanks', true); window.scrollTo(0, 0); return; }
       if (res.status === 400 && res.json.fields) {
-        Object.keys(res.json.fields).forEach(function (k) { var p = document.querySelector('[data-err="' + k + '"]'); if (p) p.textContent = res.json.fields[k]; });
+        Object.keys(res.json.fields).forEach(function (k) { var p = document.querySelector('[data-err="' + k + '"]'); if (p) p.textContent = lang==='fr' ? res.json.fields[k] : 'Please check this field.'; });
         $('formErr').textContent = t('fix');
-      } else if (res.status === 410) { $('form').hidden = true; showState(res.json.error || t('bad')); }
+      } else if (res.status === 410) { ready=false; $('form').reset(); $('form').hidden = true; showState('bad'); }
       else { $('formErr').textContent = t('net'); }
       btn.disabled = false; btn.textContent = t('send');
     }).catch(function () { $('formErr').textContent = t('net'); btn.disabled = false; btn.textContent = t('send'); });
