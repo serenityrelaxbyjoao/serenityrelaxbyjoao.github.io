@@ -22,6 +22,8 @@
       send: 'Send', sending: 'Sending…', checking: 'Checking the link…', thanks: 'Thank you! Your information has been sent to João.', bad: 'This link is not valid.', fix: 'Please check the highlighted fields.', net: 'Sending is not possible right now. Please try again shortly.', hello: 'Hello '
     }
   };
+  Object.assign(T.fr,{"painZones":"Zones douloureuses","painLevel":"Douleur (0 à 10)","stressLevel":"Stress (0 à 10)","tobaccoConsumption":"Tabac","alcoholConsumption":"Alcool","never":"Jamais","occasional":"Occasionnel","regular":"Régulier","former":"Ancien fumeur","daily":"Quotidien","undisclosed":"Préfère ne pas répondre","zone0":"Cervicales","zone1":"Trapèzes","zone2":"Épaules","zone3":"Haut du dos (Dorsales)","zone4":"Bas du dos (Lombaires L4-L5/L5-S1)","zone5":"Hanches / Glutéaux / Piriforme","zone6":"Ischio-jambiers","zone7":"Mollets / Tendon d'Achille","zone8":"Bras / Avant-bras","zone9":"Autre zone"}); Object.assign(T.en,{"painZones":"Pain areas","painLevel":"Pain (0 to 10)","stressLevel":"Stress (0 to 10)","tobaccoConsumption":"Tobacco","alcoholConsumption":"Alcohol","never":"Never","occasional":"Occasional","regular":"Regular","former":"Former smoker","daily":"Daily","undisclosed":"Prefer not to say","zone0":"Neck","zone1":"Trapezius","zone2":"Shoulders","zone3":"Upper back","zone4":"Lower back","zone5":"Hips / glutes","zone6":"Hamstrings","zone7":"Calves / Achilles tendon","zone8":"Arms / forearms","zone9":"Other area"});
+  document.querySelectorAll('textarea').forEach(function(el){el.addEventListener('input',function(){el.style.height='auto';el.style.height=el.scrollHeight+'px';});});
   var lang = 'fr', firstName = '', token = '', ready = false;
   var t = function (k) { return T[lang][k] || k; };
 
@@ -57,13 +59,14 @@
     if (res.status !== 200) { showState(res.json.error || t('bad')); return; }
     firstName = res.json.firstName || '';
     lang = res.json.formLanguage === 'en' || res.json.language === 'English' ? 'en' : 'fr';
+    var prefill=res.json.prefill||{}; ['phone','email','dateOfBirth','gender','profession','address','postalCode','city','country','emergencyContactName','emergencyContactRelation','emergencyContactPhone','preferredLanguage'].forEach(function(k){if(typeof prefill[k]==='string'&&prefill[k])$(k).value=prefill[k];});
     ready = true; showState(''); $('form').hidden = false; render();
   }).catch(function () { showState(t('net')); });
 
   var val = function (id) { return $(id).value; };
   $('form').addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!ready) return;
+    if (!ready || $('send').disabled) return;
     document.querySelectorAll('[data-err]').forEach(function (p) { p.textContent = ''; });
     $('formErr').textContent = '';
     var data = {
@@ -74,12 +77,12 @@
       consents: { personalData: $('personalData').checked, massageCare: $('massageCare').checked },
       anamnesis: {
         medicalHistory: val('medicalHistory'), currentTreatments: val('currentTreatments'), allergies: val('allergies'), contraindications: val('contraindications'),
-        workPosture: val('workPosture'), physicalActivity: val('physicalActivity'), sleepQuality: val('sleepQuality'), therapeuticGoals: val('therapeuticGoals'), notes: val('notes')
+        workPosture: val('workPosture'), physicalActivity: val('physicalActivity'), sleepQuality: val('sleepQuality'), therapeuticGoals: val('therapeuticGoals'), notes: val('notes'), painZones:Array.from(document.querySelectorAll('[name=painZone]:checked')).map(function(el){return el.value;}), ...(val('painLevel')!==''?{painLevel:Number(val('painLevel'))}:{}), ...(val('stressLevel')!==''?{stressLevel:Number(val('stressLevel'))}:{}), tobaccoConsumption:val('tobaccoConsumption'), alcoholConsumption:val('alcoholConsumption')
       }
     };
     var btn = $('send'); btn.disabled = true; btn.textContent = t('sending');
     post('submitPatientUpdate', { token: token, website: val('website'), data: data }).then(function (res) {
-      if (res.status === 200) { $('form').hidden = true; showState(t('thanks'), true); window.scrollTo(0, 0); return; }
+      if (res.status === 200) { ready=false; $('form').reset(); $('form').hidden = true; showState(t('thanks'), true); window.scrollTo(0, 0); return; }
       if (res.status === 400 && res.json.fields) {
         Object.keys(res.json.fields).forEach(function (k) { var p = document.querySelector('[data-err="' + k + '"]'); if (p) p.textContent = res.json.fields[k]; });
         $('formErr').textContent = t('fix');
