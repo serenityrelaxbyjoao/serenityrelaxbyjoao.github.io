@@ -58,9 +58,14 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 .offer-text p{margin:0;font-size:14px;color:var(--muted)}
 .offer-code{display:inline-block;padding:1px 8px;border:1px dashed var(--gold);border-radius:6px;background:#fbf6ea;color:var(--ink);letter-spacing:.06em}
 .offer-btn{margin-top:auto;align-self:flex-start;display:inline-block;padding:10px 16px;border-radius:9px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;font-size:14px}
-.offer-text .offer-btn{margin-top:10px}
+.offer-text p{padding-bottom:10px}
+.offer-text .offer-btn{margin-top:auto}
 .buy-title{font-size:24px;margin:6px 0 14px}
-html{scroll-behavior:smooth}.layout{scroll-margin-top:96px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
+#offerNoel .offer-img{background:#102b24}
+#offerNoel .offer-img img{object-fit:contain;object-position:center}
+.offer-cards{grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr))}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="../site-navigation.css?v=1">
 <link rel="stylesheet" href="gift-certificate.css?v=6">
@@ -239,6 +244,12 @@ html{scroll-behavior:smooth}.layout{scroll-margin-top:96px}
 <script src="./bons-cadeaux.js?v=gift-flow-6" defer></script>
 <script>
 (function(){
+  var header=document.querySelector('header.site-subnav');
+  function updateOffset(){if(header)document.documentElement.style.setProperty('--gift-header-offset',(Math.ceil(header.getBoundingClientRect().height)+20)+'px');}
+  updateOffset();
+  if(header&&window.ResizeObserver)new ResizeObserver(updateOffset).observe(header);
+  window.addEventListener('resize',updateOffset);
+  window.addEventListener('load',function(){updateOffset();if(location.hash==='#acheter')document.getElementById('acheter').scrollIntoView({block:'start',behavior:'instant'});},{once:true});
   var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
   // Cyber Week : visible comme le choix correspondant du formulaire (mêmes dates), puis disparaît toute seule.
   if(d>='2026-11-25'&&d<='2026-12-06'){var c=document.getElementById('offerCyber');if(c)c.hidden=false;}
@@ -246,6 +257,9 @@ html{scroll-behavior:smooth}.layout{scroll-margin-top:96px}
     var a=e.target.closest&&e.target.closest('[data-pick]');if(!a)return;
     var r=document.querySelector('input[name="offer"][value="'+a.getAttribute('data-pick')+'"]');
     if(r&&!r.closest('label').hidden){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));}
+    e.preventDefault();updateOffset();
+    if(location.hash!=='#acheter')history.pushState(null,'','#acheter');
+    document.getElementById('acheter').scrollIntoView({block:'start'});
   });
 })();
 </script>
