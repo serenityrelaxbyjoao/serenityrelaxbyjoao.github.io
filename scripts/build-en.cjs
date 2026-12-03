@@ -117,7 +117,7 @@ const head = ({ title, desc, path, frPath, extra = '', og = true }) => `<!doctyp
   <link rel="stylesheet" href="/style.css?v=13">
   <link rel="stylesheet" href="/site-navigation.css?v=2">
   <link rel="stylesheet" href="/site-menu.css?v=4"><script src="/site-menu.js?v=1" defer></script>
-  <link rel="stylesheet" href="/site-header.css?v=9">
+  <link rel="stylesheet" href="/site-header.css?v=10">
   <script>window.SR=${JSON.stringify(SR)};</script>
   <script src="/app.js?v=11" defer></script>
 ${extra}</head>`;

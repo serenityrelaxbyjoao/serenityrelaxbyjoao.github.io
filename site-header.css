@@ -87,3 +87,8 @@ html.bf-topbar-on{scroll-padding-top:90px!important}
 
 :lang(en) .brand::after,:lang(en) .site-subnav-brand::after{content:"Massage therapy · Cointrin, Geneva"}
 .nav-lang{font-weight:600;letter-spacing:.06em}
+
+/* Logo : pas de ligne « Massothérapie » sous le nom et aucun soulignement au survol */
+.brand::after,.site-subnav-brand::after{content:none!important;display:none!important}
+.brand,.site-subnav-brand,.brand:hover,.site-subnav-brand:hover,.brand:focus-visible,.site-subnav-brand:focus-visible{text-decoration:none!important}
+.brand:hover *,.site-subnav-brand:hover *{text-decoration:none!important}
