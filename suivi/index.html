@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Après votre massage | Serenity &amp; Relax by João</title>
+  <link rel="stylesheet" href="../reservation.css">
+  <script src="suivi.js" defer></script>
+</head>
+<body>
+  <main class="wrap">
+    <div class="card">
+      <nav class="langline" aria-label="Langue">
+        <button type="button" class="chip" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" class="chip" data-lang="en" aria-pressed="false">EN</button>
+      </nav>
+      <h1 id="title">Après votre massage</h1>
+      <p class="sub" id="intro"></p>
+      <form id="followup" hidden>
+        <label for="feeling" id="feeling-label"></label>
+        <select id="feeling" required>
+          <option value="" id="choose"></option>
+          <option value="better" id="better"></option>
+          <option value="same" id="same"></option>
+          <option value="worse" id="worse"></option>
+        </select>
+        <label for="notes" id="notes-label"></label>
+        <textarea id="notes" maxlength="1500" rows="3"></textarea>
+        <p><button type="submit" class="main" id="submit"></button></p>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+</body>
+</html>
