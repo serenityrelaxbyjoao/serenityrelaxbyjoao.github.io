@@ -5,6 +5,7 @@
   var T = {
     fr: {
       title: 'Compléter ma fiche', intro: 'Ces informations préparent votre séance. Elles sont lues uniquement par João et enregistrées après sa relecture. Environ 5 minutes.',
+      pain:'Intensité de la douleur (0 à 10)',stress:'Niveau de stress (0 à 10)',tobacco:'Consommation de tabac (facultatif)',alcohol:'Consommation d’alcool (facultatif)',never:'Jamais',occasional:'Occasionnellement',regular:'Régulièrement',former:'Ancien fumeur',daily:'Quotidiennement',undisclosed:'Je préfère ne pas répondre',
       s_contact: 'Vos coordonnées', phone: 'Téléphone mobile *', phone_hint: 'Avec l’indicatif du pays, par exemple +41 78 333 68 23.', email: 'E-mail', dob: 'Date de naissance *', gender: 'Genre', choose: '—', g_f: 'Femme', g_m: 'Homme', g_o: 'Autre', profession: 'Profession',
       s_address: 'Adresse', address: 'Rue et numéro *', postal: 'Code postal *', city: 'Localité *', country: 'Pays *',
       s_emergency: 'Contact en cas d’urgence (facultatif)', e_name: 'Nom', e_rel: 'Lien (conjoint, parent…)', e_phone: 'Téléphone',
@@ -14,6 +15,7 @@
     },
     en: {
       title: 'Complete my file', intro: 'This information prepares your session. Only João reads it, and it is saved after his review. About 5 minutes.',
+      pain:'Pain intensity (0 to 10)',stress:'Stress level (0 to 10)',tobacco:'Tobacco use (optional)',alcohol:'Alcohol use (optional)',never:'Never',occasional:'Occasionally',regular:'Regularly',former:'Former smoker',daily:'Daily',undisclosed:'Prefer not to answer',
       s_contact: 'Your details', phone: 'Mobile phone *', phone_hint: 'With the country code, for example +41 78 333 68 23.', email: 'E-mail', dob: 'Date of birth *', gender: 'Gender', choose: '—', g_f: 'Woman', g_m: 'Man', g_o: 'Other', profession: 'Occupation',
       s_address: 'Address', address: 'Street and number *', postal: 'Postal code *', city: 'City *', country: 'Country *',
       s_emergency: 'Emergency contact (optional)', e_name: 'Name', e_rel: 'Relationship (partner, parent…)', e_phone: 'Phone',
@@ -57,9 +59,16 @@
     if (res.status !== 200) { showState(res.json.error || t('bad')); return; }
     firstName = res.json.firstName || '';
     lang = res.json.formLanguage === 'en' || res.json.language === 'English' ? 'en' : 'fr';
+    var pre=res.json.prefill||{};
+    ['phone','email','dateOfBirth','gender','profession','address','postalCode','city','country','emergencyContactName','emergencyContactRelation','emergencyContactPhone','preferredLanguage'].forEach(function(k){if($(k)&&typeof pre[k]==='string'&&pre[k])$(k).value=pre[k];});
+    var health=pre.anamnesis||{};
+    ['medicalHistory','currentTreatments','allergies','contraindications','workPosture','physicalActivity','sleepQuality','therapeuticGoals','tobaccoConsumption','alcoholConsumption'].forEach(function(k){if($(k)&&health[k]!=null)$(k).value=Array.isArray(health[k])?health[k].join('\n'):health[k];});
     ready = true; showState(''); $('form').hidden = false; render();
+    document.querySelectorAll('textarea').forEach(grow);
   }).catch(function () { showState(t('net')); });
 
+  function grow(el){el.style.height='auto';el.style.height=el.scrollHeight+'px';}
+  document.querySelectorAll('textarea').forEach(function(el){el.addEventListener('input',function(){grow(el);});});
   var val = function (id) { return $(id).value; };
   $('form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -74,7 +83,8 @@
       consents: { personalData: $('personalData').checked, massageCare: $('massageCare').checked },
       anamnesis: {
         medicalHistory: val('medicalHistory'), currentTreatments: val('currentTreatments'), allergies: val('allergies'), contraindications: val('contraindications'),
-        workPosture: val('workPosture'), physicalActivity: val('physicalActivity'), sleepQuality: val('sleepQuality'), therapeuticGoals: val('therapeuticGoals'), notes: val('notes')
+        workPosture: val('workPosture'), physicalActivity: val('physicalActivity'), sleepQuality: val('sleepQuality'), therapeuticGoals: val('therapeuticGoals'), notes: val('notes'), tobaccoConsumption: val('tobaccoConsumption'), alcoholConsumption: val('alcoholConsumption'),
+        painLevel: val('painLevel') === '' ? '' : Number(val('painLevel')), stressLevel: val('stressLevel') === '' ? '' : Number(val('stressLevel'))
       }
     };
     var btn = $('send'); btn.disabled = true; btn.textContent = t('sending');
