@@ -5,6 +5,7 @@
   var T = {
     fr: {
       title: 'Compléter ma fiche', intro: 'Ces informations préparent votre séance. Elles sont lues uniquement par João et enregistrées après sa relecture. Environ 5 minutes.',
+      pain:'Intensité de la douleur (0 à 10)',stress:'Niveau de stress (0 à 10)',tobacco:'Consommation de tabac (facultatif)',alcohol:'Consommation d’alcool (facultatif)',never:'Jamais',occasional:'Occasionnellement',regular:'Régulièrement',former:'Ancien fumeur',daily:'Quotidiennement',undisclosed:'Je préfère ne pas répondre',
       s_contact: 'Vos coordonnées', phone: 'Téléphone mobile *', phone_hint: 'Avec l’indicatif du pays, par exemple +41 78 333 68 23.', email: 'E-mail', dob: 'Date de naissance *', gender: 'Genre', choose: '—', g_f: 'Femme', g_m: 'Homme', g_o: 'Autre', profession: 'Profession',
       s_address: 'Adresse', address: 'Rue et numéro *', postal: 'Code postal *', city: 'Localité *', country: 'Pays *',
       s_emergency: 'Contact en cas d’urgence (facultatif)', e_name: 'Nom', e_rel: 'Lien (conjoint, parent…)', e_phone: 'Téléphone',
@@ -12,17 +13,9 @@
       s_consent: 'Votre accord', c_data: 'J’accepte le traitement de mes données personnelles dans le cadre de mon suivi au cabinet.', c_care: 'Je consens à la réalisation de soins de massothérapie.', reviewed: 'Vos réponses sont relues par João avant d’être ajoutées à votre fiche.',
       send: 'Envoyer', sending: 'Envoi…', checking: 'Vérification du lien…', thanks: 'Merci ! Vos informations ont été transmises à João.', bad: 'Ce lien n’est pas valable.', fix: 'Veuillez vérifier les champs indiqués.', net: 'Envoi impossible pour le moment. Réessayez dans un instant.', hello: 'Bonjour '
     },
-    pt: {
-      title: 'Completar a minha ficha', intro: 'Estas informações preparam a sua sessão. Só o João as lê e são guardadas depois da sua revisão. Cerca de 5 minutos.',
-      s_contact: 'Os seus contactos', phone: 'Telemóvel *', phone_hint: 'Com o indicativo do país, por exemplo +41 78 333 68 23.', email: 'E-mail', dob: 'Data de nascimento *', gender: 'Género', choose: '—', g_f: 'Mulher', g_m: 'Homem', g_o: 'Outro', profession: 'Profissão',
-      s_address: 'Morada', address: 'Rua e número *', postal: 'Código postal *', city: 'Localidade *', country: 'País *',
-      s_emergency: 'Contacto de emergência (facultativo)', e_name: 'Nome', e_rel: 'Relação (cônjuge, pai…)', e_phone: 'Telefone',
-      s_health: 'A sua saúde (facultativo)', health_hint: 'Apenas o que desejar partilhar. Uma linha por item.', lines_hint: 'Uma linha por item.', history: 'Antecedentes (cirurgias, hérnia, enxaquecas…)', treatments: 'Tratamentos ou medicamentos atuais', allergies: 'Alergias', contra: 'Contraindicações conhecidas', posture: 'Postura no trabalho', activity: 'Atividade física', sleep: 'Sono', goals: 'O que espera da massagem', notes: 'Outras observações', language: 'Língua preferida',
-      s_consent: 'O seu acordo', c_data: 'Aceito o tratamento dos meus dados pessoais no âmbito do meu acompanhamento no gabinete.', c_care: 'Consinto a realização de cuidados de massoterapia.', reviewed: 'As suas respostas são revistas pelo João antes de serem adicionadas à sua ficha.',
-      send: 'Enviar', sending: 'A enviar…', checking: 'A verificar a ligação…', thanks: 'Obrigado! As suas informações foram enviadas ao João.', bad: 'Esta ligação não é válida.', fix: 'Verifique os campos indicados.', net: 'Envio impossível de momento. Tente novamente daqui a pouco.', hello: 'Olá '
-    },
     en: {
       title: 'Complete my file', intro: 'This information prepares your session. Only João reads it, and it is saved after his review. About 5 minutes.',
+      pain:'Pain intensity (0 to 10)',stress:'Stress level (0 to 10)',tobacco:'Tobacco use (optional)',alcohol:'Alcohol use (optional)',never:'Never',occasional:'Occasionally',regular:'Regularly',former:'Former smoker',daily:'Daily',undisclosed:'Prefer not to answer',
       s_contact: 'Your details', phone: 'Mobile phone *', phone_hint: 'With the country code, for example +41 78 333 68 23.', email: 'E-mail', dob: 'Date of birth *', gender: 'Gender', choose: '—', g_f: 'Woman', g_m: 'Man', g_o: 'Other', profession: 'Occupation',
       s_address: 'Address', address: 'Street and number *', postal: 'Postal code *', city: 'City *', country: 'Country *',
       s_emergency: 'Emergency contact (optional)', e_name: 'Name', e_rel: 'Relationship (partner, parent…)', e_phone: 'Phone',
@@ -65,10 +58,17 @@
   post('getPatientUpdateForm', { token: token }).then(function (res) {
     if (res.status !== 200) { showState(res.json.error || t('bad')); return; }
     firstName = res.json.firstName || '';
-    if (T[{ 'Français': 'fr', 'Português': 'pt', 'English': 'en' }[res.json.language]]) lang = { 'Français': 'fr', 'Português': 'pt', 'English': 'en' }[res.json.language];
+    lang = res.json.formLanguage === 'en' || res.json.language === 'English' ? 'en' : 'fr';
+    var pre=res.json.prefill||{};
+    ['phone','email','dateOfBirth','gender','profession','address','postalCode','city','country','emergencyContactName','emergencyContactRelation','emergencyContactPhone','preferredLanguage'].forEach(function(k){if($(k)&&typeof pre[k]==='string'&&pre[k])$(k).value=pre[k];});
+    var health=pre.anamnesis||{};
+    ['medicalHistory','currentTreatments','allergies','contraindications','workPosture','physicalActivity','sleepQuality','therapeuticGoals','tobaccoConsumption','alcoholConsumption'].forEach(function(k){if($(k)&&health[k]!=null)$(k).value=Array.isArray(health[k])?health[k].join('\n'):health[k];});
     ready = true; showState(''); $('form').hidden = false; render();
+    document.querySelectorAll('textarea').forEach(grow);
   }).catch(function () { showState(t('net')); });
 
+  function grow(el){el.style.height='auto';el.style.height=el.scrollHeight+'px';}
+  document.querySelectorAll('textarea').forEach(function(el){el.addEventListener('input',function(){grow(el);});});
   var val = function (id) { return $(id).value; };
   $('form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -83,7 +83,8 @@
       consents: { personalData: $('personalData').checked, massageCare: $('massageCare').checked },
       anamnesis: {
         medicalHistory: val('medicalHistory'), currentTreatments: val('currentTreatments'), allergies: val('allergies'), contraindications: val('contraindications'),
-        workPosture: val('workPosture'), physicalActivity: val('physicalActivity'), sleepQuality: val('sleepQuality'), therapeuticGoals: val('therapeuticGoals'), notes: val('notes')
+        workPosture: val('workPosture'), physicalActivity: val('physicalActivity'), sleepQuality: val('sleepQuality'), therapeuticGoals: val('therapeuticGoals'), notes: val('notes'), tobaccoConsumption: val('tobaccoConsumption'), alcoholConsumption: val('alcoholConsumption'),
+        painLevel: val('painLevel') === '' ? '' : Number(val('painLevel')), stressLevel: val('stressLevel') === '' ? '' : Number(val('stressLevel'))
       }
     };
     var btn = $('send'); btn.disabled = true; btn.textContent = t('sending');
