@@ -88,11 +88,48 @@
       var r=await fetch(VOUCHER_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({number:number}),referrerPolicy:'no-referrer',cache:'no-store'});
       var j=await r.json().catch(function(){return {};});
       if(seq!==voucherSeq) return;
-      if(r.status===200 && j.valid){ state.voucher={number:number,minutes:Number(j.durationMinutes)}; giftMsg(mins(gv.ok,state.voucher.minutes),'ok'); }
+      if(r.status===200 && j.valid){ state.voucher={number:number,minutes:Number(j.durationMinutes)}; giftMsg(firebaseTransport ? voucherPaymentLabel() : mins(gv.ok,state.voucher.minutes),'ok'); }
       else if(r.status===200){ giftMsg(gv[j.reason]||gv.unknown,'error'); }
       else { giftMsg(gv.busy,'error'); }
     }catch(e){ if(seq===voucherSeq) giftMsg(gv.busy,'error'); return; }
     renderDurations(); loadSlots({preserveTime:false});
+  }
+
+  function voucherError(code) {
+    if (!firebaseTransport) return undefined;
+    var messages = firebaseTransport.voucherMessages[lang];
+    return ({
+      'voucher-review': t.voucherUnavailable, 'voucher-expired': messages[1], 'voucher-cancelled': messages[2],
+      'voucher-used': gv.used, 'invalid-voucher': gv.unknown, 'voucher-busy': gv.busy, 'promo-voucher': firebaseTransport.voucherExclusive[lang]
+    })[code];
+  }
+  function voucherPaymentLabel() {
+    return firebaseTransport && state.voucher && state.voucher.paid === false
+      ? firebaseTransport.voucherMessages[lang][0] : gv.paid;
+  }
+  function validateFirebaseVoucher() {
+    var number = $('giftVoucher').value.replace(/\s+/g, '');
+    var seq = ++voucherSeq;
+    state.voucher = null;
+    state.time = null;
+    state.quote = null;
+    renderDurations();
+    renderSummary();
+    $('slots').textContent = '';
+    ++state.availabilitySeq;
+    giftMsg('');
+    if (!number) return loadSlots();
+    if (!/^\d{8}$/.test(number)) return;
+    giftMsg(t.searching);
+    return callApi('voucher', { number: number, date: $('date').value }).then(function(reply) {
+      if (seq !== voucherSeq) return;
+      if (!reply.ok) { giftMsg(voucherError(reply.code) || gv.busy, 'error'); return; }
+      state.voucher = { number: number, minutes: Number(reply.durationMinutes), paid: reply.paid };
+      renderDurations();
+      return loadSlots();
+    }).catch(function() {
+      if (seq === voucherSeq) giftMsg(gv.busy, 'error');
+    });
   }
 
   function makeId(prefix){
@@ -134,17 +171,17 @@
     if(state.voucher){
       // Le bon fixe la durée : seule la durée du bon est proposée, quel que soit le type de massage.
       options=options.filter(function(o){return Number(o.minutes)===state.voucher.minutes;});
-      if(options.length){ state.minutes=state.voucher.minutes; giftMsg(mins(gv.ok,state.voucher.minutes),'ok'); }
+      if(options.length){ state.minutes=state.voucher.minutes; giftMsg(firebaseTransport ? voucherPaymentLabel() : mins(gv.ok,state.voucher.minutes),'ok'); }
       else { state.minutes=null; giftMsg(mins(gv.none,state.voucher.minutes),'error'); }
     }
     options.forEach(function(o){
-      var b=document.createElement('button'); b.type='button'; b.className='chip'; b.setAttribute('aria-pressed',state.minutes===Number(o.minutes)); b.textContent=o.minutes+' min · '+(state.voucher?gv.paid:o.price+' CHF');
+      var b=document.createElement('button'); b.type='button'; b.className='chip'; b.setAttribute('aria-pressed',state.minutes===Number(o.minutes)); b.textContent=o.minutes+' min · '+(state.voucher?voucherPaymentLabel():o.price+' CHF');
       b.onclick=function(){ state.minutes=Number(o.minutes); renderDurations(); loadSlots({preserveTime:false}); };
       box.appendChild(b);
     });
   }
 
-  function quoteInput(){ return {serviceId:state.service?state.service.id:'',minutes:state.minutes,code:$('code').value.trim(),date:$('date').value,lang:lang}; }
+  function quoteInput(){ return Object.assign(firebaseTransport && state.voucher ? {giftVoucherNumber:state.voucher.number} : {}, {serviceId:state.service?state.service.id:'',minutes:state.minutes,code:$('code').value.trim(),date:$('date').value,lang:lang}); }
 
   async function loadSlots(opts){
     opts=opts||{};
@@ -152,12 +189,13 @@
     var previousTime=opts.preserveTime ? state.time : null;
     if(!opts.preserveTime) state.time=null;
     state.quote=null; renderSummary(); clearMsg();
+    if(firebaseTransport && $('giftVoucher').value.trim() && !state.voucher) { $('slotsBlock').hidden=true; return; }
     if(!state.service || !state.minutes || !$('date').value){ $('slotsBlock').hidden=true; return; }
     $('slotsBlock').hidden=false; $('slots').innerHTML='<span class="loading">'+esc(t.searching)+'</span>';
     try{
       var res=await callApi('availability',quoteInput(),12000);
       if(seq!==state.availabilitySeq) return;
-      if(!res || !res.ok){ $('slots').innerHTML=''; showMsg((res&&res.error)||t.connection); return; }
+      if(!res || !res.ok){ $('slots').innerHTML=''; showMsg((res&&voucherError(res.code))||(res&&res.error)||t.connection); return; }
       state.quote=res.quote;
       if(!res.slots || !res.slots.length){ $('slots').innerHTML='<span class="loading">'+esc(t.none)+'</span>'; return; }
       $('slots').innerHTML='';
@@ -187,12 +225,23 @@
     var box=$('summary');
     if(!state.quote || !state.time || !$('date').value){ box.hidden=true; return; }
     box.hidden=false;
-    box.innerHTML='<strong>'+esc(state.quote.service)+'</strong><br>'+esc(state.quote.totalMinutes)+' min'+(state.quote.extraMinutes?' (+'+esc(state.quote.extraMinutes)+' min)':'')+' · '+(state.voucher?esc(gv.paid):esc(state.quote.price)+' CHF')+'<br>'+esc(fmtDate($('date').value))+' · '+esc(state.time)+'<br>Cointrin, Genève'+emailLine();
+    box.innerHTML='<strong>'+esc(state.quote.service)+'</strong><br>'+esc(state.quote.totalMinutes)+' min'+(state.quote.extraMinutes?' (+'+esc(state.quote.extraMinutes)+' min)':'')+' · '+(state.voucher?esc(voucherPaymentLabel()):esc(state.quote.price)+' CHF')+'<br>'+esc(fmtDate($('date').value))+' · '+esc(state.time)+'<br>Cointrin, Genève'+emailLine();
   }
 
   $('service').onchange=function(){ state.service=(state.cfg.services||[]).find(function(s){return s.id===$('service').value;})||null; state.minutes=null; renderDurations(); loadSlots({preserveTime:false}); };
   $('email').addEventListener('input',renderSummary);
-  $('date').onchange=function(){ loadSlots({preserveTime:false}); };
+  $('date').onchange=function(){ if(firebaseTransport && $('giftVoucher').value.trim()) validateFirebaseVoucher(); else loadSlots({preserveTime:false}); };
+  if(firebaseTransport) {
+    var voucherTimer;
+    $('giftVoucher').addEventListener('input',function(){
+      clearTimeout(voucherTimer);
+      ++voucherSeq; ++state.availabilitySeq;
+      state.voucher=null; state.time=null; state.quote=null; renderSummary();
+      $('slots').textContent='';
+      giftMsg('');
+      voucherTimer=setTimeout(validateFirebaseVoucher,260);
+    });
+  }
   function syncCodeGift(){if(firebaseTransport){ $('code').value=$('codeGift').value.trim(); return; } var v=$('codeGift').value.trim();var digits=v.replace(/\s+/g,'');var isGift=/^\d{8}$/.test(digits);$('giftVoucher').value=isGift?digits:'';$('code').value=isGift?'':v;}
   $('codeGift').addEventListener('input',function(){syncCodeGift();var d=$('codeGift').value.replace(/\s+/g,''); if(!firebaseTransport && /^\d{8}$/.test(d)) checkVoucher(d); else if(state.voucher){ checkVoucher(''); }});
   $('codeGift').addEventListener('change',function(){syncCodeGift();var d=$('codeGift').value.replace(/\s+/g,''); if(!/^\d{8}$/.test(d)) loadSlots({preserveTime:true});});
@@ -208,10 +257,10 @@
     if(!$('birthDate').value){showMsg(t.birthErr);return null;}
     if(!$('street').value.trim()||!$('zip').value.trim()||!$('city').value.trim()||!$('country').value.trim()){showMsg(t.addressErr);return null;}
     var gift=$('giftVoucher')?$('giftVoucher').value.replace(/\s+/g,''):'';
-    if(firebaseTransport && /^\d{8}$/.test($('codeGift').value.replace(/\s+/g,''))){showMsg(t.voucherUnavailable);return null;}
+    if(firebaseTransport && gift && (!state.voucher || state.voucher.number!==gift)){showMsg(voucherError('invalid-voucher'));return null;}
     if(gift&&!/^\d{8}$/.test(gift)){showMsg(t.giftErr);return null;}
     if(!$('accepted').checked){showMsg(t.termsErr);return null;}
-    return Object.assign(quoteInput(),{time:state.time,firstName:$('firstName').value.trim(),lastName:$('lastName').value.trim(),email:$('email').value.trim(),phoneDial:dial,phoneNumber:$('phoneNumber').value.trim(),birthDate:$('birthDate').value,street:$('street').value.trim(),zip:$('zip').value.trim(),city:$('city').value.trim(),country:$('country').value.trim(),area:[['À travailler',$('areaWork').value],['À éviter',$('areaAvoid').value],['Autre',$('area').value],['Bon cadeau',$('giftVoucher')?$('giftVoucher').value.replace(/\s+/g,''):'']].map(function(x){return [x[0],x[1].trim()];}).filter(function(x){return x[1];}).map(function(x){return x[0]+' : '+x[1];}).join(' | '),website:$('website').value.trim(),accepted:true,birthdayOk:$('birthdayOk').checked,marketingOk:$('marketingOk').checked,lang:lang,requestId:bookingRequestId});
+    return Object.assign(quoteInput(),{time:state.time,firstName:$('firstName').value.trim(),lastName:$('lastName').value.trim(),email:$('email').value.trim(),phoneDial:dial,phoneNumber:$('phoneNumber').value.trim(),birthDate:$('birthDate').value,street:$('street').value.trim(),zip:$('zip').value.trim(),city:$('city').value.trim(),country:$('country').value.trim(),area:[['À travailler',$('areaWork').value],['À éviter',$('areaAvoid').value],['Autre',$('area').value],['Bon cadeau',!firebaseTransport&&$('giftVoucher')?$('giftVoucher').value.replace(/\s+/g,''):'']].map(function(x){return [x[0],x[1].trim()];}).filter(function(x){return x[1];}).map(function(x){return x[0]+' : '+x[1];}).join(' | '),website:$('website').value.trim(),accepted:true,birthdayOk:$('birthdayOk').checked,marketingOk:$('marketingOk').checked,lang:lang,requestId:bookingRequestId});
   }
 
   $('submit').onclick=async function(){
@@ -224,9 +273,9 @@
     var btn=$('submit'); btn.disabled=true; btn.textContent=t.booking;
     try{
       var res=await callApi('book',data,20000);
-      if(!res || !res.ok){ btn.disabled=false; btn.textContent=t.confirm; showMsg((res&&res.error)||t.connection); if(res&&res.error&&/créneau|horaire|slot|time/i.test(res.error)) loadSlots({preserveTime:false}); return; }
+      if(!res || !res.ok){ btn.disabled=false; btn.textContent=t.confirm; showMsg((res&&voucherError(res.code))||(res&&res.error)||t.connection); if(res&&res.error&&/créneau|horaire|slot|time/i.test(res.error)) loadSlots({preserveTime:false}); return; }
       var r=res.receipt||{};
-      $('doneBox').innerHTML='<strong>'+esc(r.service||state.quote.service)+'</strong><br>'+esc(r.totalMinutes||state.quote.totalMinutes)+' min · '+(state.voucher?esc(gv.paid):esc(r.price||state.quote.price)+' CHF')+'<br>'+esc(fmtDate(r.date||$('date').value))+' · '+esc(r.time||state.time)+'<br>'+esc(r.location||'Cointrin, Genève');
+      $('doneBox').innerHTML='<strong>'+esc(r.service||state.quote.service)+'</strong><br>'+esc(r.totalMinutes||state.quote.totalMinutes)+' min · '+(state.voucher?esc(voucherPaymentLabel()):esc(r.price||state.quote.price)+' CHF')+'<br>'+esc(fmtDate(r.date||$('date').value))+' · '+esc(r.time||state.time)+'<br>'+esc(r.location||'Cointrin, Genève');
       if(!firebaseTransport && r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(!firebaseTransport && state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
       $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0);
       try{
@@ -252,6 +301,7 @@
       if(preselect && cfg.services.some(function(s){return s.id===preselect;})){ $('service').value=preselect; $('service').dispatchEvent(new Event('change')); }
       // Lien du e-mail du bon : ?bon=20261105 remplit le champ et applique la durée du bon.
       var bon=(params.get('bon')||'').replace(/\s+/g,'');
+      if(firebaseTransport && /^\d{8}$/.test(bon)){ $('giftVoucher').value=bon; validateFirebaseVoucher(); }
       if(!firebaseTransport && /^\d{8}$/.test(bon)){ $('codeGift').value=bon; syncCodeGift(); checkVoucher(bon); }
       // Lien des offres : ?code=GOOGLE30 remplit le code promotionnel.
       var codeParam=(params.get('code')||'').trim().toUpperCase();

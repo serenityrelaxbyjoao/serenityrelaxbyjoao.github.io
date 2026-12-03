@@ -66,9 +66,11 @@
         <label for="area" data-i18n="areaOther">Tensions particulières ou autre demande (facultatif)</label>
         <textarea id="area" maxlength="300" rows="1"></textarea>
         <label for="codeGift" data-i18n="codeLabel">Code promo ou recommandation (facultatif)</label>
-        <input id="codeGift" maxlength="150" autocomplete="off" placeholder="Ex. 20261101">
+        <input id="codeGift" maxlength="150" autocomplete="off">
         <div class="msg" id="giftMsg" role="status" aria-live="polite"></div>
-        <input type="hidden" id="code"><input type="hidden" id="giftVoucher">
+        <input type="hidden" id="code">
+        <label for="giftVoucher" data-i18n="giftLabel">N° de bon cadeau (facultatif)</label>
+        <input id="giftVoucher" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Ex. 20261101" aria-describedby="giftMsg">
         <div class="offer" id="offerBox" hidden></div>
       </section>
 
@@ -113,7 +115,7 @@
   </div>
 
   <script src="./firebase-transport.js" defer></script>
-  <script src="../reservation.js?v=17" defer></script>
+  <script src="../reservation.js?v=18" defer></script>
 <script>document.addEventListener("input",function(e){var t=e.target;if(t.tagName==="TEXTAREA"&&t.id!=="transportPayload"){t.style.height="auto";t.style.height=t.scrollHeight+"px";}});</script>
 </body>
 </html>
