@@ -12,15 +12,6 @@
       s_consent: 'Votre accord', c_data: 'J’accepte le traitement de mes données personnelles dans le cadre de mon suivi au cabinet.', c_care: 'Je consens à la réalisation de soins de massothérapie.', reviewed: 'Vos réponses sont relues par João avant d’être ajoutées à votre fiche.',
       send: 'Envoyer', sending: 'Envoi…', checking: 'Vérification du lien…', thanks: 'Merci ! Vos informations ont été transmises à João.', bad: 'Ce lien n’est pas valable.', fix: 'Veuillez vérifier les champs indiqués.', net: 'Envoi impossible pour le moment. Réessayez dans un instant.', hello: 'Bonjour '
     },
-    pt: {
-      title: 'Completar a minha ficha', intro: 'Estas informações preparam a sua sessão. Só o João as lê e são guardadas depois da sua revisão. Cerca de 5 minutos.',
-      s_contact: 'Os seus contactos', phone: 'Telemóvel *', phone_hint: 'Com o indicativo do país, por exemplo +41 78 333 68 23.', email: 'E-mail', dob: 'Data de nascimento *', gender: 'Género', choose: '—', g_f: 'Mulher', g_m: 'Homem', g_o: 'Outro', profession: 'Profissão',
-      s_address: 'Morada', address: 'Rua e número *', postal: 'Código postal *', city: 'Localidade *', country: 'País *',
-      s_emergency: 'Contacto de emergência (facultativo)', e_name: 'Nome', e_rel: 'Relação (cônjuge, pai…)', e_phone: 'Telefone',
-      s_health: 'A sua saúde (facultativo)', health_hint: 'Apenas o que desejar partilhar. Uma linha por item.', lines_hint: 'Uma linha por item.', history: 'Antecedentes (cirurgias, hérnia, enxaquecas…)', treatments: 'Tratamentos ou medicamentos atuais', allergies: 'Alergias', contra: 'Contraindicações conhecidas', posture: 'Postura no trabalho', activity: 'Atividade física', sleep: 'Sono', goals: 'O que espera da massagem', notes: 'Outras observações', language: 'Língua preferida',
-      s_consent: 'O seu acordo', c_data: 'Aceito o tratamento dos meus dados pessoais no âmbito do meu acompanhamento no gabinete.', c_care: 'Consinto a realização de cuidados de massoterapia.', reviewed: 'As suas respostas são revistas pelo João antes de serem adicionadas à sua ficha.',
-      send: 'Enviar', sending: 'A enviar…', checking: 'A verificar a ligação…', thanks: 'Obrigado! As suas informações foram enviadas ao João.', bad: 'Esta ligação não é válida.', fix: 'Verifique os campos indicados.', net: 'Envio impossível de momento. Tente novamente daqui a pouco.', hello: 'Olá '
-    },
     en: {
       title: 'Complete my file', intro: 'This information prepares your session. Only João reads it, and it is saved after his review. About 5 minutes.',
       s_contact: 'Your details', phone: 'Mobile phone *', phone_hint: 'With the country code, for example +41 78 333 68 23.', email: 'E-mail', dob: 'Date of birth *', gender: 'Gender', choose: '—', g_f: 'Woman', g_m: 'Man', g_o: 'Other', profession: 'Occupation',
@@ -65,7 +56,7 @@
   post('getPatientUpdateForm', { token: token }).then(function (res) {
     if (res.status !== 200) { showState(res.json.error || t('bad')); return; }
     firstName = res.json.firstName || '';
-    if (T[{ 'Français': 'fr', 'Português': 'pt', 'English': 'en' }[res.json.language]]) lang = { 'Français': 'fr', 'Português': 'pt', 'English': 'en' }[res.json.language];
+    lang = res.json.formLanguage === 'en' || res.json.language === 'English' ? 'en' : 'fr';
     ready = true; showState(''); $('form').hidden = false; render();
   }).catch(function () { showState(t('net')); });
 
