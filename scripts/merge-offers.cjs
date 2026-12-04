@@ -13,7 +13,7 @@ const STRIP_FR = `<!--strip-->
 <div class="offer-text"><span class="offer-tag">Cyber Week · jusqu’au 6 décembre</span><h3>Bon cadeau 90 min · 90 CHF</h3><p>Un massage de 90 minutes au choix, à offrir ou à s’offrir.</p><a class="offer-btn" href="#acheter" data-pick="black-friday">J’en profite</a></div>
 </article>
 <article class="offer-card" id="offerNoel">
-<a class="offer-img" href="#acheter" data-pick="noel" tabindex="-1" aria-hidden="true"><img src="/images/noel-2026-bons-cadeaux.webp" width="900" height="1125" loading="lazy" alt=""></a>
+<a class="offer-img" href="#acheter" data-pick="noel" tabindex="-1" aria-hidden="true"><img src="/images/noel-2026-banner-horizontal.webp" width="900" height="1125" loading="lazy" alt=""></a>
 <div class="offer-text"><span class="offer-tag">Bons cadeaux de Noël</span><h3>Offrez du bien-être</h3><p>Le massage de votre choix, aux tarifs habituels, reçu en PDF par e-mail.</p><a class="offer-btn" href="#acheter" data-pick="noel">Offrir un bon de Noël</a></div>
 </article>
 <article class="offer-card" id="offerNoel30">
