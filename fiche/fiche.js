@@ -12,15 +12,6 @@
       s_consent: 'Votre accord', c_data: 'J’accepte le traitement de mes données personnelles dans le cadre de mon suivi au cabinet.', c_care: 'Je consens à la réalisation de soins de massothérapie.', reviewed: 'Vos réponses sont relues par João avant d’être ajoutées à votre fiche.',
       send: 'Envoyer', sending: 'Envoi…', checking: 'Vérification du lien…', thanks: 'Merci ! Vos informations ont été transmises à João.', bad: 'Ce lien n’est pas valable.', fix: 'Veuillez vérifier les champs indiqués.', net: 'Envoi impossible pour le moment. Réessayez dans un instant.', hello: 'Bonjour '
     },
-    pt: {
-      title: 'Completar a minha ficha', intro: 'Estas informações preparam a sua sessão. Só o João as lê e são guardadas depois da sua revisão. Cerca de 5 minutos.',
-      s_contact: 'Os seus contactos', phone: 'Telemóvel *', phone_hint: 'Com o indicativo do país, por exemplo +41 78 333 68 23.', email: 'E-mail', dob: 'Data de nascimento *', gender: 'Género', choose: '—', g_f: 'Mulher', g_m: 'Homem', g_o: 'Outro', profession: 'Profissão',
-      s_address: 'Morada', address: 'Rua e número *', postal: 'Código postal *', city: 'Localidade *', country: 'País *',
-      s_emergency: 'Contacto de emergência (facultativo)', e_name: 'Nome', e_rel: 'Relação (cônjuge, pai…)', e_phone: 'Telefone',
-      s_health: 'A sua saúde (facultativo)', health_hint: 'Apenas o que desejar partilhar. Uma linha por item.', lines_hint: 'Uma linha por item.', history: 'Antecedentes (cirurgias, hérnia, enxaquecas…)', treatments: 'Tratamentos ou medicamentos atuais', allergies: 'Alergias', contra: 'Contraindicações conhecidas', posture: 'Postura no trabalho', activity: 'Atividade física', sleep: 'Sono', goals: 'O que espera da massagem', notes: 'Outras observações', language: 'Língua preferida',
-      s_consent: 'O seu acordo', c_data: 'Aceito o tratamento dos meus dados pessoais no âmbito do meu acompanhamento no gabinete.', c_care: 'Consinto a realização de cuidados de massoterapia.', reviewed: 'As suas respostas são revistas pelo João antes de serem adicionadas à sua ficha.',
-      send: 'Enviar', sending: 'A enviar…', checking: 'A verificar a ligação…', thanks: 'Obrigado! As suas informações foram enviadas ao João.', bad: 'Esta ligação não é válida.', fix: 'Verifique os campos indicados.', net: 'Envio impossível de momento. Tente novamente daqui a pouco.', hello: 'Olá '
-    },
     en: {
       title: 'Complete my file', intro: 'This information prepares your session. Only João reads it, and it is saved after his review. About 5 minutes.',
       s_contact: 'Your details', phone: 'Mobile phone *', phone_hint: 'With the country code, for example +41 78 333 68 23.', email: 'E-mail', dob: 'Date of birth *', gender: 'Gender', choose: '—', g_f: 'Woman', g_m: 'Man', g_o: 'Other', profession: 'Occupation',
@@ -31,7 +22,9 @@
       send: 'Send', sending: 'Sending…', checking: 'Checking the link…', thanks: 'Thank you! Your information has been sent to João.', bad: 'This link is not valid.', fix: 'Please check the highlighted fields.', net: 'Sending is not possible right now. Please try again shortly.', hello: 'Hello '
     }
   };
-  var lang = 'fr', firstName = '', token = '', ready = false;
+  Object.assign(T.fr,{"painZones":"Zones douloureuses","painLevel":"Douleur (0 à 10)","stressLevel":"Stress (0 à 10)","tobaccoConsumption":"Tabac","alcoholConsumption":"Alcool","never":"Jamais","occasional":"Occasionnel","regular":"Régulier","former":"Ancien fumeur","daily":"Quotidien","undisclosed":"Préfère ne pas répondre","zone0":"Cervicales","zone1":"Trapèzes","zone2":"Épaules","zone3":"Haut du dos (Dorsales)","zone4":"Bas du dos (Lombaires L4-L5/L5-S1)","zone5":"Hanches / Glutéaux / Piriforme","zone6":"Ischio-jambiers","zone7":"Mollets / Tendon d'Achille","zone8":"Bras / Avant-bras","zone9":"Autre zone"}); Object.assign(T.en,{"painZones":"Pain areas","painLevel":"Pain (0 to 10)","stressLevel":"Stress (0 to 10)","tobaccoConsumption":"Tobacco","alcoholConsumption":"Alcohol","never":"Never","occasional":"Occasional","regular":"Regular","former":"Former smoker","daily":"Daily","undisclosed":"Prefer not to say","zone0":"Neck","zone1":"Trapezius","zone2":"Shoulders","zone3":"Upper back","zone4":"Lower back","zone5":"Hips / glutes","zone6":"Hamstrings","zone7":"Calves / Achilles tendon","zone8":"Arms / forearms","zone9":"Other area"});
+  document.querySelectorAll('textarea').forEach(function(el){el.addEventListener('input',function(){el.style.height='auto';el.style.height=el.scrollHeight+'px';});});
+  var lang = 'fr', firstName = '', token = '', ready = false, userChoseLanguage=false, stateKey='', stateOk=false;
   var t = function (k) { return T[lang][k] || k; };
 
   function render() {
@@ -42,10 +35,10 @@
     $('send').textContent = t('send');
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === lang)); });
   }
-  function showState(text, ok) { var s = $('state'); s.hidden = !text; s.textContent = text || ''; s.className = 'msg' + (ok ? ' ok' : ''); }
+  function showState(key, ok) { stateKey=key; stateOk=!!ok; var s = $('state'); s.hidden = !key; s.textContent = key ? t(key) : ''; s.className = 'msg' + (ok ? ' ok' : ''); }
 
   document.querySelectorAll('.lang button').forEach(function (b) {
-    b.addEventListener('click', function () { lang = b.getAttribute('data-l'); render(); if (!ready) showState($('state').hidden ? '' : $('state').textContent); });
+    b.addEventListener('click', function () { userChoseLanguage=true; lang = b.getAttribute('data-l'); render(); showState(stateKey,stateOk); });
   });
 
   // Le jeton est dans le fragment (#…) : il n'est jamais envoyé aux serveurs du site ni aux journaux d'accès.
@@ -60,19 +53,20 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, json: j }; }); });
   }
 
-  if (!/^[A-Za-z0-9_-]{40,64}$/.test(token)) { showState(t('bad')); return; }
-  showState(t('checking'));
+  if (!/^[A-Za-z0-9_-]{40,64}$/.test(token)) { showState('bad'); return; }
+  showState('checking');
   post('getPatientUpdateForm', { token: token }).then(function (res) {
-    if (res.status !== 200) { showState(res.json.error || t('bad')); return; }
+    if (res.status !== 200) { showState('bad'); return; }
     firstName = res.json.firstName || '';
-    if (T[{ 'Français': 'fr', 'Português': 'pt', 'English': 'en' }[res.json.language]]) lang = { 'Français': 'fr', 'Português': 'pt', 'English': 'en' }[res.json.language];
+    if(!userChoseLanguage) lang = res.json.formLanguage === 'en' || res.json.language === 'English' ? 'en' : 'fr';
+    var prefill=res.json.prefill||{}; ['phone','email','dateOfBirth','gender','profession','address','postalCode','city','country','emergencyContactName','emergencyContactRelation','emergencyContactPhone','preferredLanguage'].forEach(function(k){if(typeof prefill[k]==='string'&&prefill[k])$(k).value=prefill[k];});
     ready = true; showState(''); $('form').hidden = false; render();
-  }).catch(function () { showState(t('net')); });
+  }).catch(function () { showState('net'); });
 
   var val = function (id) { return $(id).value; };
   $('form').addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!ready) return;
+    if (!ready || $('send').disabled) return;
     document.querySelectorAll('[data-err]').forEach(function (p) { p.textContent = ''; });
     $('formErr').textContent = '';
     var data = {
@@ -83,16 +77,16 @@
       consents: { personalData: $('personalData').checked, massageCare: $('massageCare').checked },
       anamnesis: {
         medicalHistory: val('medicalHistory'), currentTreatments: val('currentTreatments'), allergies: val('allergies'), contraindications: val('contraindications'),
-        workPosture: val('workPosture'), physicalActivity: val('physicalActivity'), sleepQuality: val('sleepQuality'), therapeuticGoals: val('therapeuticGoals'), notes: val('notes')
+        workPosture: val('workPosture'), physicalActivity: val('physicalActivity'), sleepQuality: val('sleepQuality'), therapeuticGoals: val('therapeuticGoals'), notes: val('notes'), painZones:Array.from(document.querySelectorAll('[name=painZone]:checked')).map(function(el){return el.value;}), ...(val('painLevel')!==''?{painLevel:Number(val('painLevel'))}:{}), ...(val('stressLevel')!==''?{stressLevel:Number(val('stressLevel'))}:{}), tobaccoConsumption:val('tobaccoConsumption'), alcoholConsumption:val('alcoholConsumption')
       }
     };
     var btn = $('send'); btn.disabled = true; btn.textContent = t('sending');
     post('submitPatientUpdate', { token: token, website: val('website'), data: data }).then(function (res) {
-      if (res.status === 200) { $('form').hidden = true; showState(t('thanks'), true); window.scrollTo(0, 0); return; }
+      if (res.status === 200) { ready=false; $('form').reset(); $('form').hidden = true; showState('thanks', true); window.scrollTo(0, 0); return; }
       if (res.status === 400 && res.json.fields) {
-        Object.keys(res.json.fields).forEach(function (k) { var p = document.querySelector('[data-err="' + k + '"]'); if (p) p.textContent = res.json.fields[k]; });
+        Object.keys(res.json.fields).forEach(function (k) { var p = document.querySelector('[data-err="' + k + '"]'); if (p) p.textContent = lang==='fr' ? res.json.fields[k] : 'Please check this field.'; });
         $('formErr').textContent = t('fix');
-      } else if (res.status === 410) { $('form').hidden = true; showState(res.json.error || t('bad')); }
+      } else if (res.status === 410) { ready=false; $('form').reset(); $('form').hidden = true; showState('bad'); }
       else { $('formErr').textContent = t('net'); }
       btn.disabled = false; btn.textContent = t('send');
     }).catch(function () { $('formErr').textContent = t('net'); btn.disabled = false; btn.textContent = t('send'); });

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://europe-west6-serenity-relax-gestion.cloudfunctions.net; base-uri 'none'; form-action 'none'">
 <title>Ma fiche | Serenity &amp; Relax by João</title>
 <style>
 :root{--ink:#26372c;--green:#2e4938;--gold:#af8750;--cream:#fbf8f1;--line:#dfd7c8;--muted:#657169}
@@ -26,16 +27,16 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 .lang{display:flex;gap:8px;margin-bottom:14px}.lang button{width:auto;padding:6px 12px;background:#fff;color:var(--ink);border:1px solid var(--line);font-size:13px}
 .lang button[aria-pressed=true]{background:var(--green);color:#fff}
 .msg{padding:14px;border-radius:10px;background:#f6ead6}.ok{background:#e4f1e7}
-.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+textarea{resize:none;overflow:hidden;min-height:48px}.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.zones input{width:auto}.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:560px){.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>Serenity &amp; Relax <span style="font-style:normal;font-size:14px;opacity:.8">by João</span></header>
 <main>
-  <div class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr">FR</button><button type="button" data-l="pt">PT</button><button type="button" data-l="en">EN</button></div>
+  <div class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
   <div id="state" class="msg" role="status"></div>
-  <form id="form" hidden novalidate autocomplete="on">
+  <form id="form" hidden novalidate autocomplete="off">
     <h1 id="title"></h1>
     <p id="intro" class="hint"></p>
     <div class="trap" aria-hidden="true"><label>Website <input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -69,18 +70,18 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 
     <section class="panel"><h2 data-t="s_health"></h2>
       <p class="hint" data-t="health_hint"></p>
-      <div class="field"><label for="medicalHistory" data-t="history"></label><textarea id="medicalHistory" rows="3"></textarea><p class="hint" data-t="lines_hint"></p></div>
-      <div class="field"><label for="currentTreatments" data-t="treatments"></label><textarea id="currentTreatments" rows="2"></textarea></div>
-      <div class="field"><label for="allergies" data-t="allergies"></label><textarea id="allergies" rows="2"></textarea></div>
-      <div class="field"><label for="contraindications" data-t="contra"></label><textarea id="contraindications" rows="2"></textarea></div>
+      <div class="field"><label for="medicalHistory" data-t="history"></label><textarea id="medicalHistory" rows="1"></textarea><p class="hint" data-t="lines_hint"></p></div>
+      <div class="field"><label for="currentTreatments" data-t="treatments"></label><textarea id="currentTreatments" rows="1"></textarea></div>
+      <div class="field"><label for="allergies" data-t="allergies"></label><textarea id="allergies" rows="1"></textarea></div>
+      <div class="field"><label for="contraindications" data-t="contra"></label><textarea id="contraindications" rows="1"></textarea></div>
       <div class="row">
         <div class="field"><label for="workPosture" data-t="posture"></label><input id="workPosture"></div>
         <div class="field"><label for="physicalActivity" data-t="activity"></label><input id="physicalActivity"></div>
       </div>
       <div class="field"><label for="sleepQuality" data-t="sleep"></label><input id="sleepQuality"></div>
-      <div class="field"><label for="therapeuticGoals" data-t="goals"></label><textarea id="therapeuticGoals" rows="2"></textarea></div>
-      <div class="field"><label for="notes" data-t="notes"></label><textarea id="notes" rows="3"></textarea></div>
-      <div class="field"><label for="preferredLanguage" data-t="language"></label><select id="preferredLanguage"><option value="" data-t="choose"></option><option>Français</option><option>Português</option><option>English</option><option>Español</option></select></div>
+      <div class="field"><label for="therapeuticGoals" data-t="goals"></label><textarea id="therapeuticGoals" rows="1"></textarea></div>
+      <fieldset><legend data-t="painZones"></legend><div class="zones"><label class="check"><input type="checkbox" name="painZone" value="Cervicales"><span data-t="zone0"></span></label><label class="check"><input type="checkbox" name="painZone" value="Trapèzes"><span data-t="zone1"></span></label><label class="check"><input type="checkbox" name="painZone" value="Épaules"><span data-t="zone2"></span></label><label class="check"><input type="checkbox" name="painZone" value="Haut du dos (Dorsales)"><span data-t="zone3"></span></label><label class="check"><input type="checkbox" name="painZone" value="Bas du dos (Lombaires L4-L5/L5-S1)"><span data-t="zone4"></span></label><label class="check"><input type="checkbox" name="painZone" value="Hanches / Glutéaux / Piriforme"><span data-t="zone5"></span></label><label class="check"><input type="checkbox" name="painZone" value="Ischio-jambiers"><span data-t="zone6"></span></label><label class="check"><input type="checkbox" name="painZone" value="Mollets / Tendon d'Achille"><span data-t="zone7"></span></label><label class="check"><input type="checkbox" name="painZone" value="Bras / Avant-bras"><span data-t="zone8"></span></label><label class="check"><input type="checkbox" name="painZone" value="Autre zone"><span data-t="zone9"></span></label></div><p class="err" data-err="painZones"></p></fieldset><div class="row"><div class="field"><label for="painLevel" data-t="painLevel"></label><input type="number" min="0" max="10" step="1" id="painLevel"><p class="err" data-err="painLevel"></p></div><div class="field"><label for="stressLevel" data-t="stressLevel"></label><input type="number" min="0" max="10" step="1" id="stressLevel"><p class="err" data-err="stressLevel"></p></div></div><div class="row"><div class="field"><label for="tobaccoConsumption" data-t="tobaccoConsumption"></label><select id="tobaccoConsumption"><option value="" data-t="choose"></option><option value="never" data-t="never"></option><option value="occasional" data-t="occasional"></option><option value="regular" data-t="regular"></option><option value="former" data-t="former"></option><option value="undisclosed" data-t="undisclosed"></option></select></div><div class="field"><label for="alcoholConsumption" data-t="alcoholConsumption"></label><select id="alcoholConsumption"><option value="" data-t="choose"></option><option value="never" data-t="never"></option><option value="occasional" data-t="occasional"></option><option value="regular" data-t="regular"></option><option value="daily" data-t="daily"></option><option value="undisclosed" data-t="undisclosed"></option></select></div></div><div class="field"><label for="notes" data-t="notes"></label><textarea id="notes" rows="1"></textarea></div>
+      <div class="field"><label for="preferredLanguage" data-t="language"></label><select id="preferredLanguage"><option value="" data-t="choose"></option><option>Français</option><option>English</option></select></div>
     </section>
 
     <section class="panel"><h2 data-t="s_consent"></h2>
@@ -93,6 +94,6 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
     <button type="submit" id="send"></button>
   </form>
 </main>
-<script src="fiche.js?v=1"></script>
+<script src="fiche.js?v=4"></script>
 </body>
 </html>
