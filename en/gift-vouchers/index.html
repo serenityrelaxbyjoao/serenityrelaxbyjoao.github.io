@@ -68,6 +68,8 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 #offerNoel .offer-img{background:#102b24}
 #offerNoel .offer-img img{object-fit:contain;object-position:center}
 .offer-cards{grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr))}
+/* Bannière horizontale de Noël : pleine largeur, en tête des offres. */
+#offerNoel{grid-column:1/-1;order:-1}#offerNoel .offer-img{aspect-ratio:3/1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="/site-navigation.css?v=1">
@@ -100,7 +102,7 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 <div class="offer-text"><span class="offer-tag">Cyber Week · until 6 December</span><h3>Gift voucher 90 min · 90 CHF</h3><p>A 90-minute massage of your choice, to give or to treat yourself.</p><a class="offer-btn" href="#acheter" data-pick="black-friday">Get this offer</a></div>
 </article>
 <article class="offer-card" id="offerNoel">
-<a class="offer-img" href="#acheter" data-pick="noel" tabindex="-1" aria-hidden="true"><img src="/images/noel-2026-bons-cadeaux.webp" width="900" height="1125" loading="lazy" alt=""></a>
+<a class="offer-img" href="#acheter" data-pick="noel" tabindex="-1" aria-hidden="true"><img src="/images/noel-2026-banner-horizontal.webp" width="1600" height="533" loading="lazy" alt=""></a>
 <div class="offer-text"><span class="offer-tag">Christmas gift vouchers</span><h3>Give well-being</h3><p>The massage of your choice, at regular prices, received as a PDF by email.</p><a class="offer-btn" href="#acheter" data-pick="noel">Give a Christmas voucher</a></div>
 </article>
 <article class="offer-card" id="offerNoel30">
