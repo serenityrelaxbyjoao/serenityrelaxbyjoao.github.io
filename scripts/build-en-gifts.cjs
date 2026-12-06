@@ -21,7 +21,7 @@ R('href="../site-navigation.css', 'href="/site-navigation.css'); R('href="gift-c
 R('href="../site-menu.css', 'href="/site-menu.css'); R('src="../site-menu.js', 'src="/site-menu.js');
 R('href="../site-header.css', 'href="/site-header.css'); R('href="../site-typo.css', 'href="/site-typo.css');
 R('src="artwork/', 'src="/bons-cadeaux/artwork/');
-R('src="./test-config.js"', 'src="/bons-cadeaux/test-config.js"'); R('src="./bons-cadeaux.js?v=gift-flow-6"', 'src="/bons-cadeaux/bons-cadeaux.js?v=gift-flow-7"');
+R('src="./test-config.js"', 'src="/bons-cadeaux/test-config.js"'); R('src="./bons-cadeaux.js?v=gift-flow-8"', 'src="/bons-cadeaux/bons-cadeaux.js?v=gift-flow-8"');
 
 // --- en-tête / menu
 RX(/<header class="site-subnav">[\s\S]*?<\/header>/, `<header class="site-subnav">
@@ -80,7 +80,7 @@ const D = [
   ['>À utiliser de préférence<', '>Best used within<'], ['>Dans les 12 mois<', '>12 months<'],
   ['1216 Cointrin, Genève', '1216 Cointrin, Geneva'], ['Réservation en ligne<br>', 'Online booking<br>'],
   ['<span>Prestation</span>', '<span>Treatment</span>'], ['<span>Durée</span>', '<span>Duration</span>'], ['<span>Offre</span>', '<span>Offer</span>'],
-  ['Paiement sécurisé par carte bancaire.', 'Secure payment by bank card.'],
+  ['Paiement sécurisé.', 'Secure payment.'],
   ['>Vérifiez votre adresse e-mail pour continuer<', '>Verify your email address to continue<'],
   ['<a href="../">Retour au site</a>', '<a href="/en/">Back to the site</a>'],
 ];
