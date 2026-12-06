@@ -194,36 +194,54 @@
 
   function quoteInput(){ return Object.assign(firebaseTransport && state.voucher ? {giftVoucherNumber:state.voucher.number} : {}, {serviceId:state.service?state.service.id:'',minutes:state.minutes,code:$('code').value.trim(),date:$('date').value,lang:lang}); }
 
+  // Message affiché quand l'horaire choisi n'est plus proposé (délai minimum, réservation par quelqu'un d'autre…).
+  var slotGoneMsg = lang === 'en'
+    ? 'That time is no longer available. Please choose another one.'
+    : "Cet horaire n'est plus disponible. Choisissez un autre créneau.";
+  // Les horaires dépendent de l'heure : ils sont relus régulièrement pendant que la page est ouverte.
+  var SLOTS_REFRESH_MS = 30000;
+
+  // silent : rafraîchissement en arrière-plan (liste conservée pendant la relecture, pas de message d'erreur).
   async function loadSlots(opts){
     opts=opts||{};
+    var silent=!!opts.silent;
+    if(silent && (!state.service || !state.minutes || !$('date').value || (firebaseTransport && $('giftVoucher').value.trim() && !state.voucher))) return;
     var seq=++state.availabilitySeq;
     var previousTime=opts.preserveTime ? state.time : null;
     if(!opts.preserveTime) state.time=null;
-    state.quote=null; renderSummary(); clearMsg();
-    if(firebaseTransport && $('giftVoucher').value.trim() && !state.voucher) { $('slotsBlock').hidden=true; return; }
-    if(!state.service || !state.minutes || !$('date').value){ $('slotsBlock').hidden=true; return; }
-    $('slotsBlock').hidden=false; $('slots').innerHTML='<span class="loading">'+esc(t.searching)+'</span>';
+    if(!silent){ state.quote=null; renderSummary(); clearMsg(); }
+    if(!silent && firebaseTransport && $('giftVoucher').value.trim() && !state.voucher) { $('slotsBlock').hidden=true; return; }
+    if(!silent && (!state.service || !state.minutes || !$('date').value)){ $('slotsBlock').hidden=true; return; }
+    if(!silent){ $('slotsBlock').hidden=false; $('slots').innerHTML='<span class="loading">'+esc(t.searching)+'</span>'; }
     try{
       var res=await callApi('availability',quoteInput(),12000);
       if(seq!==state.availabilitySeq) return;
-      if(!res || !res.ok){ $('slots').innerHTML=''; showMsg((res&&voucherError(res.code))||(res&&res.error)||t.connection); return; }
+      if(!res || !res.ok){ if(silent) return; $('slots').innerHTML=''; showMsg((res&&voucherError(res.code))||(res&&res.error)||t.connection); return; }
       state.quote=res.quote;
-      if(!res.slots || !res.slots.length){ $('slots').innerHTML='<span class="loading">'+esc(t.none)+'</span>'; return; }
+      var offered=res.slots||[];
+      // L'horaire choisi n'est plus proposé : on le désélectionne et on le dit à la cliente.
+      var lost=!!previousTime && offered.indexOf(previousTime)<0;
+      if(lost) state.time=null;
+      if(!offered.length){ $('slots').innerHTML='<span class="loading">'+esc(t.none)+'</span>'; renderSummary(); if(lost) showMsg(slotGoneMsg); return; }
       $('slots').innerHTML='';
-      res.slots.forEach(function(h){
+      offered.forEach(function(h){
         var b=document.createElement('button'); b.type='button'; b.className='chip slot'; b.textContent=h;
-        var selected=previousTime===h;
+        var selected=!lost && previousTime===h;
         if(selected) state.time=h;
         b.setAttribute('aria-pressed',selected?'true':'false');
-        b.onclick=function(){ state.time=h; Array.from($('slots').children).forEach(function(x){ if(x.setAttribute)x.setAttribute('aria-pressed',x===b?'true':'false'); }); renderSummary(); };
+        b.onclick=function(){ state.time=h; clearMsg(); Array.from($('slots').children).forEach(function(x){ if(x.setAttribute)x.setAttribute('aria-pressed',x===b?'true':'false'); }); renderSummary(); };
         $('slots').appendChild(b);
       });
       renderSummary();
+      if(lost) showMsg(slotGoneMsg);
     }catch(e){
       if(seq!==state.availabilitySeq) return;
+      if(silent) return;
       $('slots').innerHTML=''; showRetry(t.connection, function(){ loadSlots({preserveTime:true}); });
     }
   }
+
+  function refreshSlotsSilently(){ loadSlots({preserveTime:true, silent:true}); }
 
   function fmtDate(s){ if(!s)return''; var p=s.split('-'); return p[2]+'.'+p[1]+'.'+p[0]; }
   function emailLine(){
@@ -284,7 +302,7 @@
     var btn=$('submit'); btn.disabled=true; btn.textContent=t.booking;
     try{
       var res=await callApi('book',data,20000);
-      if(!res || !res.ok){ btn.disabled=false; btn.textContent=t.confirm; showMsg((res&&voucherError(res.code))||(res&&res.error)||t.connection); if(res&&res.error&&/créneau|horaire|slot|time/i.test(res.error)) loadSlots({preserveTime:false}); return; }
+      if(!res || !res.ok){ btn.disabled=false; btn.textContent=t.confirm; showMsg((res&&voucherError(res.code))||(res&&res.error)||t.connection); if(res&&/^(too-soon|slot-unavailable|invalid-datetime)$/.test(res.code||'')) loadSlots({preserveTime:false}); return; }
       var r=res.receipt||{};
       $('doneBox').innerHTML='<strong>'+esc(r.service||state.quote.service)+'</strong><br>'+esc(r.totalMinutes||state.quote.totalMinutes)+' min · '+(state.voucher?esc(voucherPaymentLabel()):esc(r.price||state.quote.price)+' CHF')+'<br>'+esc(fmtDate(r.date||$('date').value))+' · '+esc(r.time||state.time)+'<br>'+esc(r.location||'Cointrin, Genève');
       if(!firebaseTransport && r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(!firebaseTransport && state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
@@ -309,6 +327,9 @@
       if(cfg.anamnesisUrl) $('anamLink').href=cfg.anamnesisUrl;
       if(firebaseTransport && !cfg.onlineBookingEnabled) throw new Error('closed');
       $('submit').disabled=false;
+      setInterval(refreshSlotsSilently, SLOTS_REFRESH_MS);
+      document.addEventListener('visibilitychange',function(){ if(!document.hidden) refreshSlotsSilently(); });
+      window.addEventListener('pageshow',refreshSlotsSilently);
       if(preselect && cfg.services.some(function(s){return s.id===preselect;})){ $('service').value=preselect; $('service').dispatchEvent(new Event('change')); }
       // Lien du e-mail du bon : ?bon=20261105 remplit le champ et applique la durée du bon.
       var bon=(params.get('bon')||'').replace(/\s+/g,'');
