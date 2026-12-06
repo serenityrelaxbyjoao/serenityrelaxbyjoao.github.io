@@ -371,7 +371,7 @@
       emailProof = confirmation.emailProof;
       $('emailVerifyStatus').textContent = L('Adresse email vérifiée.', 'Email address verified.');
       $('checkout').disabled = !catalogReady;
-      $('checkout').textContent = liveMode ? L('Payer par carte', 'Pay by card') : L('Payer avec Stripe (test)', 'Pay with Stripe (test)');
+      $('checkout').textContent = liveMode ? L('Payer', 'Pay') : L('Payer avec Stripe (test)', 'Pay with Stripe (test)');
     } catch (error) {
       verifiedEmail = '';
       emailProof = '';
