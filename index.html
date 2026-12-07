@@ -38,8 +38,8 @@
   <script src="offer-share.js?v=3" defer></script>
 <style>.hero-promo[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="site-header.css?v=10">
-  <link rel="stylesheet" href="/home-christmas.css?v=1">
-  <script src="/home-christmas.js?v=1" defer></script>
+  <link rel="stylesheet" href="/home-christmas.css?v=3">
+  <script src="/home-christmas.js?v=2" defer></script>
 </head>
 <body>
   <header><a class="bf-topbar" href="offres/black-friday-2026.html" data-bf-topbar hidden><strong>Cyber Week</strong><span>Bon cadeau massage 90 min · 90 CHF</span><span class="bf-topbar-dates">jusqu’au 6 décembre</span><span class="bf-topbar-cta">J’en profite <span aria-hidden="true">→</span></span></a><div class="wrap nav">
@@ -50,30 +50,6 @@
   </div></header>
 
   <main id="top">
-    <section class="home-christmas" aria-label="Offres de Noël" hidden>
-      <div class="home-christmas-nav">
-        <button type="button" data-christmas-slide="christmas-promo" aria-controls="christmas-track">NOEL30</button>
-        <button type="button" data-christmas-slide="christmas-gift" aria-controls="christmas-track">Bons de Noël</button>
-      </div>
-      <div class="home-christmas-track" id="christmas-track">
-        <article class="home-christmas-card" id="christmas-promo">
-          <img src="/images/noel30-bandeau.webp?v=4" width="1600" height="534" alt="">
-          <div class="home-christmas-copy">
-            <h2>30 minutes de massage offertes</h2>
-            <p>Dès 60 minutes avec le code <strong>NOEL30</strong>. Première séance, offre non cumulable, jusqu’au 31 décembre 2026.</p>
-            <a href="/reservation/?lang=fr&amp;code=NOEL30">Réserver avec l’offre</a>
-          </div>
-        </article>
-        <article class="home-christmas-card" id="christmas-gift">
-          <img src="/images/noel-2026-banner-horizontal.webp" width="1600" height="533" loading="lazy" alt="">
-          <div class="home-christmas-copy">
-            <h2>Bons cadeaux de Noël</h2>
-            <p>Le massage de votre choix, aux tarifs habituels. Bon PDF envoyé par e-mail.</p>
-            <a href="/bons-cadeaux/#offerNoel">Offrir un bon de Noël</a>
-          </div>
-        </article>
-      </div>
-    </section>
 
 <section class="hero">
       <img src="images/cabinet.webp" width="1200" height="900" alt="Le cabinet à Cointrin : table de massage, lumière douce et décor apaisant" fetchpriority="high">
@@ -82,6 +58,13 @@
         <p class="lead">Thérapeutique, sportif ou relaxant : je prends le temps de comprendre vos tensions pour vous proposer le soin juste.</p>
         <div class="ctas"><a class="btn gold" href="reservation/?lang=fr" data-book="">Réserver</a><a class="btn ghost" href="#guide">Trouver mon massage</a></div>
         <p class="hero-langs">Je vous reçois en français, português, English et español.</p>
+        <aside class="hero-promo hero-bf home-christmas" aria-label="Offre NOEL30 et bons cadeaux de Noël" hidden>
+          <div class="hero-bf-art">
+            <img src="/images/noel30-bandeau.webp?v=4" width="1600" height="534" alt="30 minutes de massage offertes dès 60 minutes, code NOEL30">
+          </div>
+          <a class="hero-promo-button hero-bf-button" href="/reservation/?lang=fr&amp;code=NOEL30">Réserver avec NOEL30</a>
+          <a class="hero-bf-more" href="/bons-cadeaux/#offerNoel">Offrir un bon de Noël</a>
+        </aside>
         <aside class="hero-promo hero-bf" id="heroBf" aria-label="Offre Cyber Week" hidden>
           <a class="hero-bf-art" href="offres/black-friday-2026.html"><img src="images/cyber-week-2026-bandeau.webp?v=2" width="1600" height="500" alt="Cyber Week : bon cadeau massage 90 minutes à 90 CHF, jusqu’au 6 décembre 2026"></a>
           <p class="hero-bf-text"><strong>Bon cadeau massage 90 min · 90 CHF</strong></p>
