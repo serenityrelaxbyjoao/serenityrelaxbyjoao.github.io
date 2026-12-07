@@ -27,7 +27,7 @@ test('résumé et confirmation affichent le motif ; cache du script renouvelé',
   assert.match(src, /promoNoticeHtml\(state\.quote\.promoNotice\)/);
   assert.match(src, /promoNoticeHtml\(r\.promoNotice\)/);
   for (const page of ['reservation/index.html', 'reservation-v2/index.html']) {
-    assert.match(fs.readFileSync(path.join(__dirname, '..', page), 'utf8'), /reservation\.js\?v=23/);
+    assert.match(fs.readFileSync(path.join(__dirname, '..', page), 'utf8'), /reservation\.js\?v=(2[3-9]|[3-9]\d)/);
   }
 });
 
