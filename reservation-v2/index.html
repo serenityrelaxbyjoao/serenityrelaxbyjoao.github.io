@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
+  <script>/* Lien personnel du bon (#bon=NUMÉRO-CODE) : retiré de la barre d'adresse avant tout autre script, gardé en mémoire seulement. */(function(){var h=location.hash;if(!/^#bon=/i.test(h))return;var m=/^#bon=(\d{8})-([0-9a-z]{26})$/i.exec(h);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}if(m)Object.defineProperty(window,'__srVoucherLink',{value:{number:m[1],key:m[2]},configurable:true});})();</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Réservation | Serenity &amp; Relax by João</title>
@@ -71,6 +72,7 @@
         <input type="hidden" id="code">
         <label for="giftVoucher" data-i18n="giftLabel">N° de bon cadeau (facultatif)</label>
         <input id="giftVoucher" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Ex. 20261101" aria-describedby="giftMsg">
+        <div id="giftKeyBlock" hidden><label for="giftKey" data-i18n="giftKeyLabel">Code de réservation du bon (facultatif)</label><input id="giftKey" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXXX"></div>
         <div class="offer" id="offerBox" hidden></div>
       </section>
 
@@ -115,7 +117,7 @@
   </div>
 
   <script src="./firebase-transport.js" defer></script>
-  <script src="../reservation.js?v=21" defer></script>
+  <script src="../reservation.js?v=22" defer></script>
 <script>document.addEventListener("input",function(e){var t=e.target;if(t.tagName==="TEXTAREA"&&t.id!=="transportPayload"){t.style.height="auto";t.style.height=t.scrollHeight+"px";}});</script>
 </body>
 </html>
