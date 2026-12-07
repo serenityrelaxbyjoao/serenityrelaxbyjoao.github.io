@@ -6,7 +6,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const headScript = html => /<meta charset="utf-8">\s*<script>([\s\S]*?)<\/script>/.exec(html)[1];
+// Script d'en-tête du lien « Partager ce créneau » (à côté de celui du lien personnel du bon, avant tout script externe).
+const headScript = html => { const m = /<script>(\/\* « Partager ce créneau »[\s\S]*?)<\/script>/.exec(html); if (!m || html.indexOf(m[0]) > html.indexOf('<script src')) throw new Error('script d’en-tête absent ou trop tard'); return m[1]; };
 
 function runHead(hash) {
   const calls = [];
