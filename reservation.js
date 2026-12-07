@@ -75,9 +75,9 @@
   // ---- Bon cadeau : il fixe la durée (le type de massage reste libre) et la séance est « déjà payée ».
   var VOUCHER_API='https://europe-west6-serenity-relax-gestion.cloudfunctions.net/checkGiftVoucherForBooking';
   var GV={
-    fr:{ok:'Bon cadeau reconnu : {m} minutes, déjà payé. Rien à payer le jour de la séance.',unknown:'Numéro de bon cadeau introuvable. Vérifiez-le ou écrivez-nous.',closed:'Ce bon cadeau n’est plus valable. Écrivez-nous si besoin.',used:'Ce bon cadeau est déjà associé à une réservation. Écrivez-nous si besoin.',none:'Ce bon couvre {m} minutes : choisissez un massage disponible en {m} minutes.',busy:'Vérification du bon impossible pour le moment. Réessayez dans un instant.',paid:'déjà payé'},
+    fr:{ok:'Bon cadeau reconnu : séance de {m} minutes associée à votre bon cadeau.',unknown:'Numéro de bon cadeau introuvable. Vérifiez-le ou écrivez-nous.',closed:'Ce bon cadeau n’est plus valable. Écrivez-nous si besoin.',used:'Ce bon cadeau est déjà associé à une réservation. Écrivez-nous si besoin.',none:'Ce bon couvre {m} minutes : choisissez un massage disponible en {m} minutes.',busy:'Vérification du bon impossible pour le moment. Réessayez dans un instant.',linked:'séance associée à un bon cadeau'},
 
-    en:{ok:'Gift voucher recognised: {m} minutes, already paid. Nothing to pay on the day.',unknown:'Gift voucher number not found. Please check it or write to us.',closed:'This gift voucher is no longer valid. Write to us if needed.',used:'This gift voucher is already linked to a booking. Write to us if needed.',none:'This voucher covers {m} minutes: please choose a massage available in {m} minutes.',busy:'The voucher cannot be checked right now. Please try again shortly.',paid:'already paid'},
+    en:{ok:'Gift voucher recognised: {m}-minute session linked to your gift voucher.',unknown:'Gift voucher number not found. Please check it or write to us.',closed:'This gift voucher is no longer valid. Write to us if needed.',used:'This gift voucher is already linked to a booking. Write to us if needed.',none:'This voucher covers {m} minutes: please choose a massage available in {m} minutes.',busy:'The voucher cannot be checked right now. Please try again shortly.',linked:'session linked to a gift voucher'},
 
   };
   var gv=GV[lang]||GV.fr;
@@ -107,9 +107,10 @@
       'voucher-used': gv.used, 'invalid-voucher': gv.unknown, 'voucher-busy': gv.busy, 'promo-voucher': firebaseTransport.voucherExclusive[lang]
     })[code];
   }
+  // Confidentialité financière (règle de João du 7.12.2026) : le bénéficiaire ne voit jamais le prix, le paiement
+  // ni son état (« déjà payé », « à payer au cabinet ») ; seulement la mention d'une séance associée à un bon cadeau.
   function voucherPaymentLabel() {
-    return firebaseTransport && state.voucher && state.voucher.paid === false
-      ? firebaseTransport.voucherMessages[lang][0] : gv.paid;
+    return gv.linked;
   }
   function validateFirebaseVoucher() {
     var number = $('giftVoucher').value.replace(/\s+/g, '');
@@ -128,7 +129,7 @@
     return callApi('voucher', { number: number, date: $('date').value }).then(function(reply) {
       if (seq !== voucherSeq) return;
       if (!reply.ok) { giftMsg(voucherError(reply.code) || gv.busy, 'error'); return; }
-      state.voucher = { number: number, minutes: Number(reply.durationMinutes), paid: reply.paid };
+      state.voucher = { number: number, minutes: Number(reply.durationMinutes) };
       // Bon lié à une prestation précise : elle est présélectionnée (le client peut encore choisir une autre prestation de la même durée).
       var hinted = reply.serviceId && (state.cfg.services || []).some(function(s){ return s.id === reply.serviceId; });
       if (hinted && !$('service').value) { $('service').value = reply.serviceId; state.service = (state.cfg.services || []).find(function(s){ return s.id === reply.serviceId; }); }
