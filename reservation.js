@@ -3,19 +3,31 @@
   'use strict';
 
   var params = new URLSearchParams(location.search);
+  // Les anciens liens ?bon= restent utilisables. Les nouveaux envois utilisent un fragment.
+  var hashParams = new URLSearchParams((location.hash || '').slice(1));
+  var voucherFromLink = (hashParams.get('bon') || params.get('bon') || '').replace(/\s+/g, '');
+  if (params.has('bon') || hashParams.has('bon')) {
+    params.delete('bon');
+    hashParams.delete('bon');
+    var cleanQuery = params.toString();
+    var cleanHash = hashParams.toString();
+    history.replaceState(history.state, '', location.pathname
+      + (cleanQuery ? '?' + cleanQuery : '') + (cleanHash ? '#' + cleanHash : ''));
+  }
   var lang = params.get('lang') || 'fr';
   if (!/^(fr|en)$/.test(lang)) lang = 'fr';
   var preselect = params.get('service') || '';
   // Dernier jour de l'offre Novembre Bleu : à partir du lendemain, elle n'est plus proposée.
   var OFFER_LAST_DAY = '2026-11-24';
   document.documentElement.lang = lang;
+  if (lang === 'en') document.title = 'Booking | Serenity & Relax by João';
   var OFFER_NAMES = {fr:'Offre du mois · Novembre Bleu 2026', en:'Offer of the month · Blue November 2026'};
   function serviceName(s){ return (s.id === 'offre-du-mois' && OFFER_NAMES[lang]) ? OFFER_NAMES[lang] : s.name; }
 
   var TXT = {
-    fr:{giftLabel:'N° de bon cadeau (facultatif)',giftErr:'Le numéro de bon cadeau comporte 8 chiffres (ex. 20261101).',back:'← Retour au site',title:'Réserver votre séance',subtitle:'Cabinet à Cointrin, près de l’aéroport de Genève · 7 jours sur 7 · sur rendez-vous',step1:'1. Votre massage',serviceLabel:'Quel massage souhaitez-vous ?',loading:'Chargement…',duration:'Durée',step2:'2. Date et heure',date:'Date',time:'Heure',step3:'3. Vos précisions',areaWork:'Zones à travailler en priorité (facultatif)',areaAvoid:'Zones à éviter (facultatif)',areaOther:'Tensions particulières ou autre demande (ex. zones à éviter, zones à travailler) (facultatif)',codeLabel:'Code promo, n° de bon cadeau ou recommandation (facultatif)',step4:'4. Vos coordonnées',firstName:'Prénom',lastName:'Nom',email:'Adresse e-mail',phone:'Numéro de téléphone',birthDate:'Date de naissance',birthdayOk:'J’accepte de recevoir un petit message le jour de mon anniversaire (facultatif).',marketingOk:'Je souhaite recevoir occasionnellement des offres et nouvelles de Serenity & Relax by João, ainsi qu’un message après ma séance pour donner mon avis (facultatif, désinscription à tout moment).',address:'Adresse complète pour la facturation',street:'Rue et numéro',zip:'NPA',city:'Localité',country:'Pays',cancel:'Important : toute annulation à moins de 24 heures du rendez-vous ou absence sans prévenir entraîne la facturation intégrale de la séance réservée.',termsStart:'J’ai lu et j’accepte les',terms:'conditions générales',termsEnd:'et la politique de confidentialité. Je consens au traitement de mes données de santé (fiche d’anamnèse) afin d’adapter mes séances.',confirm:'Confirmer la réservation',problem:'Un problème avec la réservation ?',direct:'Ouvrir le formulaire direct',whatsapp:'WhatsApp',doneTitle:'Votre séance est réservée',doneMail:'Un e-mail de confirmation vous a été envoyé. Vous ne le voyez pas dans quelques minutes ? Regardez dans votre dossier « Spam » ou « Courrier indésirable ».',anam:'Remplir la fiche d’anamnèse',backSite:'Retour au site',choose:'Choisir un massage',searching:'Recherche des horaires disponibles…',none:'Aucun horaire disponible ce jour-là. Essayez une autre date.',connection:'Connexion impossible pour le moment. Contactez-moi sur WhatsApp.',retry:'Réessayer',pickMassage:'Choisissez un massage et une durée.',pickDate:'Choisissez une date et une heure.',nameErr:'Indiquez votre prénom et votre nom.',emailErr:'Indiquez une adresse e-mail valide.',phoneErr:'Indiquez un numéro de téléphone valide.',birthErr:'Indiquez votre date de naissance.',addressErr:'Indiquez votre adresse complète.',termsErr:'Veuillez accepter les conditions générales.',booking:'Réservation en cours…',sentTo:'Confirmation envoyée à :',checkEmail:'Vérifiez bien votre adresse e-mail : la confirmation y sera envoyée (elle arrive parfois dans les spams).'},
+    fr:{giftLabel:'N° de bon cadeau (facultatif)',giftErr:'Le numéro de bon cadeau comporte 8 chiffres (ex. 20261101).',back:'← Retour au site',title:'Réserver votre séance',subtitle:'Cabinet à Cointrin, près de l’aéroport de Genève · 7 jours sur 7 · sur rendez-vous',step1:'1. Votre massage',serviceLabel:'Quel massage souhaitez-vous ?',loading:'Chargement…',duration:'Durée',step2:'2. Date et heure',date:'Date',time:'Heure',step3:'3. Vos précisions',areaWork:'Zones à travailler en priorité (facultatif)',areaAvoid:'Zones à éviter (facultatif)',areaOther:'Tensions particulières ou autre demande (ex. zones à éviter, zones à travailler) (facultatif)',codeLabel:'Code promo, n° de bon cadeau ou recommandation (facultatif)',step4:'4. Vos coordonnées',firstName:'Prénom',lastName:'Nom',email:'Adresse e-mail',phone:'Numéro de téléphone',birthDate:'Date de naissance',birthdayOk:'J’accepte de recevoir un petit message le jour de mon anniversaire (facultatif).',marketingOk:'Je souhaite recevoir occasionnellement des offres et nouvelles de Serenity & Relax by João, ainsi qu’un message après ma séance pour donner mon avis (facultatif, désinscription à tout moment).',address:'Adresse complète pour la facturation',street:'Rue et numéro',zip:'NPA',city:'Localité',country:'Pays',cancel:'Important : toute annulation à moins de 24 heures du rendez-vous ou absence sans prévenir entraîne la facturation intégrale de la séance réservée.',termsStart:'J’ai lu et j’accepte les',terms:'conditions générales',termsEnd:'et la politique de confidentialité. Je consens au traitement de mes données de santé (fiche d’anamnèse) afin d’adapter mes séances.',confirm:'Confirmer la réservation',problem:'Un problème avec la réservation ?',direct:'Ouvrir le formulaire direct',whatsapp:'WhatsApp',doneTitle:'Votre séance est réservée',doneMail:'La confirmation par e-mail peut prendre quelques minutes. Si elle n’arrive pas, vérifiez vos courriers indésirables ou contactez-nous sur WhatsApp.',anam:'Remplir la fiche d’anamnèse',backSite:'Retour au site',choose:'Choisir un massage',searching:'Recherche des horaires disponibles…',none:'Aucun horaire disponible ce jour-là. Essayez une autre date.',connection:'Connexion impossible pour le moment. Contactez-moi sur WhatsApp.',retry:'Réessayer',pickMassage:'Choisissez un massage et une durée.',pickDate:'Choisissez une date et une heure.',nameErr:'Indiquez votre prénom et votre nom.',emailErr:'Indiquez une adresse e-mail valide.',phoneErr:'Indiquez un numéro de téléphone valide.',birthErr:'Indiquez votre date de naissance.',addressErr:'Indiquez votre adresse complète.',termsErr:'Veuillez accepter les conditions générales.',booking:'Réservation en cours…',sentTo:'Adresse de confirmation :',checkEmail:'Vérifiez bien votre adresse e-mail : la confirmation y sera envoyée (elle arrive parfois dans les spams).'},
 
-    en:{giftLabel:'Gift voucher number (optional)',giftErr:'The gift voucher number has 8 digits (e.g. 20261101).',back:'← Back to site',title:'Book your session',subtitle:'Studio in Cointrin, near Geneva Airport · 7 days a week · by appointment',step1:'1. Your massage',serviceLabel:'Which massage would you like?',loading:'Loading…',duration:'Duration',step2:'2. Date and time',date:'Date',time:'Time',step3:'3. Your preferences',areaWork:'Areas to focus on (optional)',areaAvoid:'Areas to avoid (optional)',areaOther:'Particular tension or other request (optional)',codeLabel:'Promo code or name of the person who referred you (optional)',step4:'4. Your details',firstName:'First name',lastName:'Last name',email:'Email address',phone:'Phone number',birthDate:'Date of birth',birthdayOk:'I agree to receive a small birthday message (optional).',marketingOk:'I would like to receive occasional offers and news from Serenity & Relax by João, and a message after my session asking for my feedback (optional, unsubscribe at any time).',address:'Full billing address',street:'Street and number',zip:'Postcode',city:'City',country:'Country',cancel:'Important: cancellations less than 24 hours before the appointment or no-shows are charged in full.',termsStart:'I have read and accept the',terms:'terms and conditions',termsEnd:'and privacy policy. I consent to the processing of my health data (health questionnaire) so that my sessions can be adapted.',confirm:'Confirm booking',problem:'Problem with booking?',direct:'Open the direct form',whatsapp:'WhatsApp',doneTitle:'Your session is booked',doneMail:'A confirmation email has been sent. Not there within a few minutes? Please check your Spam or Junk folder.',anam:'Complete the health questionnaire',backSite:'Back to site',choose:'Choose a massage',searching:'Looking for available times…',none:'No times available that day. Try another date.',connection:'Unable to connect right now. Please message me on WhatsApp.',retry:'Try again',pickMassage:'Choose a massage and duration.',pickDate:'Choose a date and time.',nameErr:'Enter your first and last name.',emailErr:'Enter a valid email address.',phoneErr:'Enter a valid phone number.',birthErr:'Enter your date of birth.',addressErr:'Enter your full address.',termsErr:'Please accept the terms and conditions.',booking:'Booking…',sentTo:'Confirmation sent to:',checkEmail:'Please double-check your email address: the confirmation will be sent there (it sometimes lands in spam).'},
+    en:{giftLabel:'Gift voucher number (optional)',giftErr:'The gift voucher number has 8 digits (e.g. 20261101).',back:'← Back to site',title:'Book your session',subtitle:'Studio in Cointrin, near Geneva Airport · 7 days a week · by appointment',step1:'1. Your massage',serviceLabel:'Which massage would you like?',loading:'Loading…',duration:'Duration',step2:'2. Date and time',date:'Date',time:'Time',step3:'3. Your preferences',areaWork:'Areas to focus on (optional)',areaAvoid:'Areas to avoid (optional)',areaOther:'Particular tension or other request (optional)',codeLabel:'Promo code or name of the person who referred you (optional)',step4:'4. Your details',firstName:'First name',lastName:'Last name',email:'Email address',phone:'Phone number',birthDate:'Date of birth',birthdayOk:'I agree to receive a small birthday message (optional).',marketingOk:'I would like to receive occasional offers and news from Serenity & Relax by João, and a message after my session asking for my feedback (optional, unsubscribe at any time).',address:'Full billing address',street:'Street and number',zip:'Postcode',city:'City',country:'Country',cancel:'Important: cancellations less than 24 hours before the appointment or no-shows are charged in full.',termsStart:'I have read and accept the',terms:'terms and conditions',termsEnd:'and privacy policy. I consent to the processing of my health data (health questionnaire) so that my sessions can be adapted.',confirm:'Confirm booking',problem:'Problem with booking?',direct:'Open the direct form',whatsapp:'WhatsApp',doneTitle:'Your session is booked',doneMail:'Your confirmation email may take a few minutes. If it doesn’t arrive, check your spam folder or contact us on WhatsApp.',anam:'Complete the health questionnaire',backSite:'Back to site',choose:'Choose a massage',searching:'Looking for available times…',none:'No times available that day. Try another date.',connection:'Unable to connect right now. Please message me on WhatsApp.',retry:'Try again',pickMassage:'Choose a massage and duration.',pickDate:'Choose a date and time.',nameErr:'Enter your first and last name.',emailErr:'Enter a valid email address.',phoneErr:'Enter a valid phone number.',birthErr:'Enter your date of birth.',addressErr:'Enter your full address.',termsErr:'Please accept the terms and conditions.',booking:'Booking…',sentTo:'Confirmation email address:',checkEmail:'Please double-check your email address: the confirmation will be sent there (it sometimes lands in spam).'},
 
   };
   var t = TXT[lang];
@@ -31,10 +43,10 @@
     document.querySelectorAll('[data-lang]').forEach(function(a){
       var languageParams = new URLSearchParams();
       languageParams.set('lang', a.getAttribute('data-lang'));
-      ['service', 'bon', 'code'].forEach(function(key) {
+      ['service', 'code'].forEach(function(key) {
         if (params.has(key)) languageParams.set(key, params.get(key));
       });
-      a.href = './?' + languageParams.toString();
+      a.href = './?' + languageParams.toString() + (/^\d{8}$/.test(voucherFromLink) ? '#bon=' + voucherFromLink : '');
     });
   }
   tr();
@@ -73,7 +85,6 @@
   var bookingRequestId = makeId('booking');
 
   // ---- Bon cadeau : il fixe la durée (le type de massage reste libre) et la séance est « déjà payée ».
-  var VOUCHER_API='https://europe-west6-serenity-relax-gestion.cloudfunctions.net/checkGiftVoucherForBooking';
   var GV={
     fr:{ok:'Bon cadeau reconnu : {m} minutes, déjà payé. Rien à payer le jour de la séance.',unknown:'Numéro de bon cadeau introuvable. Vérifiez-le ou écrivez-nous.',closed:'Ce bon cadeau n’est plus valable. Écrivez-nous si besoin.',used:'Ce bon cadeau est déjà associé à une réservation. Écrivez-nous si besoin.',none:'Ce bon couvre {m} minutes : choisissez un massage disponible en {m} minutes.',busy:'Vérification du bon impossible pour le moment. Réessayez dans un instant.',paid:'déjà payé'},
 
@@ -84,21 +95,6 @@
   function giftMsg(text,type){ var m=$('giftMsg'); if(!m) return; m.className='msg '+(type||'info'); m.textContent=text||''; if(!text) m.className='msg'; }
   function mins(text,m){ return text.split('{m}').join(String(m)); }
   var voucherSeq=0;
-  async function checkVoucher(number){
-    var seq=++voucherSeq;
-    state.voucher=null; giftMsg('');
-    if(!/^\d{8}$/.test(number)){ renderDurations(); loadSlots({preserveTime:true}); return; }
-    try{
-      var r=await fetch(VOUCHER_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({number:number}),referrerPolicy:'no-referrer',cache:'no-store'});
-      var j=await r.json().catch(function(){return {};});
-      if(seq!==voucherSeq) return;
-      if(r.status===200 && j.valid){ state.voucher={number:number,minutes:Number(j.durationMinutes)}; giftMsg(firebaseTransport ? voucherPaymentLabel() : mins(gv.ok,state.voucher.minutes),'ok'); }
-      else if(r.status===200){ giftMsg(gv[j.reason]||gv.unknown,'error'); }
-      else { giftMsg(gv.busy,'error'); }
-    }catch(e){ if(seq===voucherSeq) giftMsg(gv.busy,'error'); return; }
-    renderDurations(); loadSlots({preserveTime:false});
-  }
-
   function voucherError(code) {
     if (!firebaseTransport) return undefined;
     var messages = firebaseTransport.voucherMessages[lang];
@@ -250,9 +246,9 @@
       voucherTimer=setTimeout(validateFirebaseVoucher,260);
     });
   }
-  function syncCodeGift(){if(firebaseTransport){ $('code').value=$('codeGift').value.trim(); return; } var v=$('codeGift').value.trim();var digits=v.replace(/\s+/g,'');var isGift=/^\d{8}$/.test(digits);$('giftVoucher').value=isGift?digits:'';$('code').value=isGift?'':v;}
-  $('codeGift').addEventListener('input',function(){syncCodeGift();var d=$('codeGift').value.replace(/\s+/g,''); if(!firebaseTransport && /^\d{8}$/.test(d)) checkVoucher(d); else if(state.voucher){ checkVoucher(''); }});
-  $('codeGift').addEventListener('change',function(){syncCodeGift();var d=$('codeGift').value.replace(/\s+/g,''); if(!/^\d{8}$/.test(d)) loadSlots({preserveTime:true});});
+  function syncCodeGift(){ $('code').value=$('codeGift').value.trim(); }
+  $('codeGift').addEventListener('input',syncCodeGift);
+  $('codeGift').addEventListener('change',function(){ syncCodeGift(); loadSlots({preserveTime:true}); });
   $('code').onchange=function(){ loadSlots({preserveTime:true}); };
 
   function validate(){
@@ -310,13 +306,13 @@
       document.addEventListener('visibilitychange',function(){ if(!document.hidden) refreshSlotsSilently(); });
       window.addEventListener('pageshow',refreshSlotsSilently);
       if(preselect && cfg.services.some(function(s){return s.id===preselect;})){ $('service').value=preselect; $('service').dispatchEvent(new Event('change')); }
-      // Lien du e-mail du bon : ?bon=20261105 remplit le champ et applique la durée du bon.
-      var bon=(params.get('bon')||'').replace(/\s+/g,'');
-      if(firebaseTransport && /^\d{8}$/.test(bon)){ $('giftVoucher').value=bon; validateFirebaseVoucher(); }
-      if(!firebaseTransport && /^\d{8}$/.test(bon)){ $('codeGift').value=bon; syncCodeGift(); checkVoucher(bon); }
+      if (/^\d{8}$/.test(voucherFromLink)) {
+        $('giftVoucher').value = voucherFromLink;
+        validateFirebaseVoucher();
+      }
       // Lien des offres : ?code=GOOGLE30 remplit le code promotionnel.
       var codeParam=(params.get('code')||'').trim().toUpperCase();
-      if((firebaseTransport || !bon) && /^[A-Z][A-Z0-9]{2,19}$/.test(codeParam)){ $('codeGift').value=codeParam; syncCodeGift(); }
+      if(/^[A-Z][A-Z0-9]{2,19}$/.test(codeParam)){ $('codeGift').value=codeParam; syncCodeGift(); }
     }catch(e){ $('service').innerHTML='<option>'+esc(t.connection)+'</option>'; showRetry(t.connection, init); $('submit').disabled=true; }
   }
 
