@@ -129,6 +129,9 @@
       if (seq !== voucherSeq) return;
       if (!reply.ok) { giftMsg(voucherError(reply.code) || gv.busy, 'error'); return; }
       state.voucher = { number: number, minutes: Number(reply.durationMinutes), paid: reply.paid };
+      // Bon lié à une prestation précise : elle est présélectionnée (le client peut encore choisir une autre prestation de la même durée).
+      var hinted = reply.serviceId && (state.cfg.services || []).some(function(s){ return s.id === reply.serviceId; });
+      if (hinted && !$('service').value) { $('service').value = reply.serviceId; state.service = (state.cfg.services || []).find(function(s){ return s.id === reply.serviceId; }); }
       renderDurations();
       return loadSlots();
     }).catch(function() {
