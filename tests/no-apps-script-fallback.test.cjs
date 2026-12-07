@@ -53,3 +53,33 @@ test("aucun lien vers l'ancien questionnaire Google Forms ni code Apps Script pu
   for (const file of pages) assert.equal(/forms\.gle\/|docs\.google\.com\/forms/.test(read(file)), false, file);
   assert.equal(fs.existsSync(path.join(root, 'apps-script-native-api.gs')), false);
 });
+
+test('anciens et nouveaux liens bon : saisie conservée en mémoire et adresse nettoyée', async () => {
+  const source = read('reservation.js');
+  const start = source.indexOf('  var params =');
+  const end = source.indexOf('  var lang =', start);
+  assert.ok(start >= 0 && end > start);
+  for (const [search, hash] of [
+    ['?lang=en&bon=20260123&service=test', ''],
+    ['?lang=en&service=test', '#bon=20260123'],
+  ]) {
+    let next;
+    const context = {
+      URLSearchParams,
+      location: { pathname: '/reservation/', search, hash },
+      history: { state: null, replaceState: (_state, _title, url) => { next = url; } },
+    };
+    vm.runInNewContext(source.slice(start, end), context);
+    assert.equal(context.voucherFromLink, '20260123');
+    assert.equal(next, '/reservation/?lang=en&service=test');
+  }
+  assert.doesNotMatch(source, /checkGiftVoucherForBooking/);
+});
+
+test('le succès de réservation ne confirme pas un envoi SMTP non vérifié', () => {
+  const source = read('reservation.js');
+  assert.match(source, /confirmation par e-mail peut prendre quelques minutes/);
+  assert.match(source, /confirmation email may take a few minutes/);
+  assert.doesNotMatch(source, /confirmation vous a été envoyé|confirmation email has been sent/i);
+  assert.doesNotMatch(read('reservation/index.html'), /confirmation vous a été envoyé/i);
+});
