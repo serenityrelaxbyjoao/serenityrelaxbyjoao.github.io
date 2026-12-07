@@ -68,6 +68,15 @@ textarea{resize:none;overflow:hidden;min-height:48px}.zones{display:grid;grid-te
       </div>
     </section>
 
+    <section class="panel"><h2 data-t="s_session"></h2>
+      <div class="field"><label for="sessionReason" data-t="reason"></label><textarea id="sessionReason" rows="1"></textarea></div>
+      <div class="field"><label for="symptomDuration" data-t="duration"></label><select id="symptomDuration"><option value="" data-t="choose"></option><option value="none" data-t="d_none"></option><option value="lt1w" data-t="d_lt1w"></option><option value="1to4w" data-t="d_1to4w"></option><option value="1to3m" data-t="d_1to3m"></option><option value="3to12m" data-t="d_3to12m"></option><option value="gt1y" data-t="d_gt1y"></option></select><p class="err" data-err="symptomDuration"></p></div>
+      <div id="changesBlock">
+        <div class="field"><label class="check"><input type="checkbox" id="noHealthChange"><span data-t="no_change"></span></label></div>
+        <div class="field" id="healthChangesField"><label for="healthChanges" data-t="changes"></label><textarea id="healthChanges" rows="1"></textarea></div>
+      </div>
+    </section>
+
     <section class="panel"><h2 data-t="s_health"></h2>
       <p class="hint" data-t="health_hint"></p>
       <div class="field"><label for="medicalHistory" data-t="history"></label><textarea id="medicalHistory" rows="1"></textarea><p class="hint" data-t="lines_hint"></p></div>
@@ -94,6 +103,6 @@ textarea{resize:none;overflow:hidden;min-height:48px}.zones{display:grid;grid-te
     <button type="submit" id="send"></button>
   </form>
 </main>
-<script src="fiche.js?v=4"></script>
+<script src="fiche.js?v=5"></script>
 </body>
 </html>

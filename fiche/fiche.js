@@ -22,6 +22,8 @@
       send: 'Send', sending: 'Sending…', checking: 'Checking the link…', thanks: 'Thank you! Your information has been sent to João.', bad: 'This link is not valid.', fix: 'Please check the highlighted fields.', net: 'Sending is not possible right now. Please try again shortly.', hello: 'Hello '
     }
   };
+  Object.assign(T.fr,{s_session:'Cette séance (facultatif)',reason:'Motif de la séance',duration:'Depuis quand ressentez-vous ces symptômes ?',d_none:'Pas de symptôme particulier',d_lt1w:'Moins d’une semaine',d_1to4w:'1 à 4 semaines',d_1to3m:'1 à 3 mois',d_3to12m:'3 à 12 mois',d_gt1y:'Plus d’un an',no_change:'Aucun changement de mon état de santé depuis ma dernière séance',changes:'Changements de votre état de santé depuis la dernière séance'});
+  Object.assign(T.en,{s_session:'This session (optional)',reason:'Reason for the session',duration:'How long have you had these symptoms?',d_none:'No particular symptom',d_lt1w:'Less than a week',d_1to4w:'1 to 4 weeks',d_1to3m:'1 to 3 months',d_3to12m:'3 to 12 months',d_gt1y:'More than a year',no_change:'No change in my health since my last session',changes:'Changes in your health since the last session'});
   Object.assign(T.fr,{"painZones":"Zones douloureuses","painLevel":"Douleur (0 à 10)","stressLevel":"Stress (0 à 10)","tobaccoConsumption":"Tabac","alcoholConsumption":"Alcool","never":"Jamais","occasional":"Occasionnel","regular":"Régulier","former":"Ancien fumeur","daily":"Quotidien","undisclosed":"Préfère ne pas répondre","zone0":"Cervicales","zone1":"Trapèzes","zone2":"Épaules","zone3":"Haut du dos (Dorsales)","zone4":"Bas du dos (Lombaires L4-L5/L5-S1)","zone5":"Hanches / Glutéaux / Piriforme","zone6":"Ischio-jambiers","zone7":"Mollets / Tendon d'Achille","zone8":"Bras / Avant-bras","zone9":"Autre zone"}); Object.assign(T.en,{"painZones":"Pain areas","painLevel":"Pain (0 to 10)","stressLevel":"Stress (0 to 10)","tobaccoConsumption":"Tobacco","alcoholConsumption":"Alcohol","never":"Never","occasional":"Occasional","regular":"Regular","former":"Former smoker","daily":"Daily","undisclosed":"Prefer not to say","zone0":"Neck","zone1":"Trapezius","zone2":"Shoulders","zone3":"Upper back","zone4":"Lower back","zone5":"Hips / glutes","zone6":"Hamstrings","zone7":"Calves / Achilles tendon","zone8":"Arms / forearms","zone9":"Other area"});
   document.querySelectorAll('textarea').forEach(function(el){el.addEventListener('input',function(){el.style.height='auto';el.style.height=el.scrollHeight+'px';});});
   var lang = 'fr', firstName = '', token = '', ready = false, userChoseLanguage=false, stateKey='', stateOk=false;
@@ -60,10 +62,13 @@
     firstName = res.json.firstName || '';
     if(!userChoseLanguage) lang = res.json.formLanguage === 'en' || res.json.language === 'English' ? 'en' : 'fr';
     var prefill=res.json.prefill||{}; ['phone','email','dateOfBirth','gender','profession','address','postalCode','city','country','emergencyContactName','emergencyContactRelation','emergencyContactPhone','preferredLanguage'].forEach(function(k){if(typeof prefill[k]==='string'&&prefill[k])$(k).value=prefill[k];});
+    // Première fiche : pas de question sur les changements depuis la dernière séance.
+    if (res.json.mode === 'premiere') $('changesBlock').hidden = true;
     ready = true; showState(''); $('form').hidden = false; render();
   }).catch(function () { showState('net'); });
 
   var val = function (id) { return $(id).value; };
+  $('noHealthChange').addEventListener('change', function () { $('healthChangesField').hidden = $('noHealthChange').checked; });
   $('form').addEventListener('submit', function (e) {
     e.preventDefault();
     if (!ready || $('send').disabled) return;
@@ -77,7 +82,8 @@
       consents: { personalData: $('personalData').checked, massageCare: $('massageCare').checked },
       anamnesis: {
         medicalHistory: val('medicalHistory'), currentTreatments: val('currentTreatments'), allergies: val('allergies'), contraindications: val('contraindications'),
-        workPosture: val('workPosture'), physicalActivity: val('physicalActivity'), sleepQuality: val('sleepQuality'), therapeuticGoals: val('therapeuticGoals'), notes: val('notes'), painZones:Array.from(document.querySelectorAll('[name=painZone]:checked')).map(function(el){return el.value;}), ...(val('painLevel')!==''?{painLevel:Number(val('painLevel'))}:{}), ...(val('stressLevel')!==''?{stressLevel:Number(val('stressLevel'))}:{}), tobaccoConsumption:val('tobaccoConsumption'), alcoholConsumption:val('alcoholConsumption')
+        workPosture: val('workPosture'), physicalActivity: val('physicalActivity'), sleepQuality: val('sleepQuality'), therapeuticGoals: val('therapeuticGoals'), notes: val('notes'), painZones:Array.from(document.querySelectorAll('[name=painZone]:checked')).map(function(el){return el.value;}), ...(val('painLevel')!==''?{painLevel:Number(val('painLevel'))}:{}), ...(val('stressLevel')!==''?{stressLevel:Number(val('stressLevel'))}:{}), tobaccoConsumption:val('tobaccoConsumption'), alcoholConsumption:val('alcoholConsumption'),
+        sessionReason: val('sessionReason'), symptomDuration: val('symptomDuration'), noHealthChange: !$('changesBlock').hidden && $('noHealthChange').checked, healthChanges: $('changesBlock').hidden || $('noHealthChange').checked ? '' : val('healthChanges')
       }
     };
     var btn = $('send'); btn.disabled = true; btn.textContent = t('sending');
