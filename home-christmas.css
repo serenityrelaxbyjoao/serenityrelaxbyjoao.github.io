@@ -1,33 +1,6 @@
-.hero .home-christmas {
-  grid-column: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-  margin-bottom: .85rem;
-  width: fit-content;
-  max-width: 100%;
-}
-.hero .home-christmas[hidden] { display: none; }
-.hero .home-christmas a {
-  display: grid;
-  flex: 1 1 8rem;
-  align-content: center;
-  padding: .45rem .7rem;
-  border: 1px solid #dbc49c;
-  border-radius: .6rem;
-  background: #293b30;
-  color: #fff8e9;
-  text-decoration: none;
-  line-height: 1.25;
-}
-.hero .home-christmas a:hover,
-.hero .home-christmas a:focus-visible {
-  background: #3b5142;
-  text-decoration: none;
-}
-.hero .home-christmas a:focus-visible {
-  outline: 2px solid #fff8e9;
+.hero .home-christmas .hero-bf-art img { aspect-ratio: auto; }
+.hero .home-christmas .hero-bf-button { text-decoration: none; }
+.hero .home-christmas .hero-bf-more:focus-visible {
+  outline: 2px solid #e4cba5;
   outline-offset: 2px;
 }
-.hero .home-christmas strong { font-size: .92rem; }
-.hero .home-christmas span { font-size: .76rem; color: #f0d9ae; }
