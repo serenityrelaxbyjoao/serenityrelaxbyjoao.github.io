@@ -10,7 +10,7 @@
     if (/^(www\.)?serenityrelaxbyjoao\.ch$/.test(host)) return production;
     return null;
   }
-  var endpoints = { config: 'getBookingConfig', availability: 'getAvailability', book: 'createBookingV2', voucher: 'checkBookingVoucherV2' };
+  var endpoints = { config: 'getBookingConfig', availability: 'getAvailability', book: 'createBookingV2', voucher: 'checkBookingVoucherV2', shared: 'getSharedSlot' };
   var messages = {
     fr: ['Code promo ou recommandation (facultatif)', 'La réservation est momentanément indisponible. Contactez-moi sur WhatsApp.', 'Contactez le cabinet pour réserver avec un bon cadeau.', 'Je souhaite recevoir les offres et actualités de Serenity & Relax by João (facultatif).'],
 
