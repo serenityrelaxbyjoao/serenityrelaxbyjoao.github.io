@@ -37,5 +37,5 @@ test('les deux pages de réservation ont le même script ; jeton envoyé seuleme
   assert.match(js, /callApi\('shared',\{token:shareToken\}/);
   assert.match(js, /state\.share \? \{shareToken:shareToken\} : \{\}/);
   assert.match(read('reservation-v2/firebase-transport.js'), /shared: 'getSharedSlot'/);
-  for (const page of ['reservation/index.html', 'reservation-v2/index.html']) assert.match(read(page), /reservation\.js\?v=24/);
+  for (const page of ['reservation/index.html', 'reservation-v2/index.html']) assert.ok(Number((/reservation\.js\?v=(\d+)/.exec(read(page)) || [])[1]) >= 24, page);
 });

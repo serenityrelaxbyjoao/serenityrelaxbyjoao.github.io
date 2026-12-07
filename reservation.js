@@ -272,7 +272,7 @@
     en:{'offer-min-duration':'applies from 60 minutes','offer-ended':'is no longer valid on this date','offer-not-started':'is not valid yet','offer-first-session-only':'is for a first session only','promo-voucher':'cannot be combined with a gift voucher',lead:'Code',tail:'booking at the usual price.'}
   };
   function promoNoticeHtml(n){
-    if(state.voucher || !n || !n.code) return '';
+    if(!n || !n.code) return '';
     var p=PROMO_NOTICE[lang]||PROMO_NOTICE.fr; var why=p[n.reason]||(lang==='en'?'does not apply':'ne s’applique pas');
     return '<div class="sum-email"><small>'+esc(p.lead+' '+n.code+' '+why+' : '+p.tail)+'</small></div>';
   }
@@ -280,7 +280,7 @@
     var box=$('summary');
     if(!state.quote || !state.time || !$('date').value){ box.hidden=true; return; }
     box.hidden=false;
-    box.innerHTML='<strong>'+esc(state.quote.service)+'</strong><br>'+esc(state.quote.totalMinutes)+' min'+(state.quote.extraMinutes?' (+'+esc(state.quote.extraMinutes)+' min)':'')+' · '+(state.voucher?esc(voucherPaymentLabel()):esc(state.quote.price)+' CHF')+'<br>'+esc(fmtDate($('date').value))+' · '+esc(state.time)+'<br>Cointrin, Genève'+promoNoticeHtml(state.quote.promoNotice)+emailLine();
+    box.innerHTML='<strong>'+esc(state.quote.service)+'</strong><br>'+esc(state.quote.totalMinutes)+' min'+(state.quote.extraMinutes?' (+'+esc(state.quote.extraMinutes)+' min)':'')+' · '+(state.voucher?esc(voucherPaymentLabel()):esc(state.quote.price)+' CHF')+'<br>'+esc(fmtDate($('date').value))+' · '+esc(state.time)+'<br>Cointrin, Genève'+(state.voucher?'':promoNoticeHtml(state.quote.promoNotice))+emailLine();
   }
 
   $('service').onchange=function(){ state.service=(state.cfg.services||[]).find(function(s){return s.id===$('service').value;})||null; state.minutes=null; renderDurations(); loadSlots({preserveTime:false}); };
@@ -344,7 +344,7 @@
       if(!res || !res.ok){ btn.disabled=false; btn.textContent=t.confirm; showMsg((res&&voucherError(res.code))||(res&&res.error)||t.connection); if(res&&/^(too-soon|slot-unavailable|invalid-datetime)$/.test(res.code||'')) loadSlots({preserveTime:false}); return; }
       var r=res.receipt||{};
       if(r.review){ document.querySelector('#doneCard h1').textContent=t.doneReviewTitle; var mail=document.querySelector('#doneCard [data-i18n="doneMail"]'); if(mail) mail.textContent=t.doneReviewMail; }
-      $('doneBox').innerHTML='<strong>'+esc(r.service||state.quote.service)+'</strong><br>'+esc(r.totalMinutes||state.quote.totalMinutes)+' min · '+(state.voucher?esc(voucherPaymentLabel()):esc(r.price||state.quote.price)+' CHF')+'<br>'+esc(fmtDate(r.date||$('date').value))+' · '+esc(r.time||state.time)+'<br>'+esc(r.location||'Cointrin, Genève')+promoNoticeHtml(r.promoNotice);
+      $('doneBox').innerHTML='<strong>'+esc(r.service||state.quote.service)+'</strong><br>'+esc(r.totalMinutes||state.quote.totalMinutes)+' min · '+(state.voucher?esc(voucherPaymentLabel()):esc(r.price||state.quote.price)+' CHF')+'<br>'+esc(fmtDate(r.date||$('date').value))+' · '+esc(r.time||state.time)+'<br>'+esc(r.location||'Cointrin, Genève')+(state.voucher?'':promoNoticeHtml(r.promoNotice));
       if(!firebaseTransport && r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(!firebaseTransport && state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
       $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0);
       try{
