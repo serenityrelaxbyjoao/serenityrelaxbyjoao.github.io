@@ -2,6 +2,10 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <script>/* « Partager ce créneau » : jeton lu puis retiré de l'adresse avant tout autre script (jamais envoyé ailleurs). */
+  (function(){var m=/^#creneau=([A-Za-z0-9_-]{22})$/.exec(location.hash||'');if(!location.hash||!/^#creneau=/.test(location.hash))return;
+  if(m)Object.defineProperty(window,'__srSlotShare',{value:m[1],enumerable:false,configurable:true});
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}})();</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Réservation | Serenity &amp; Relax by João</title>
@@ -120,7 +124,7 @@
   <p class="cookie-settings"><a href="../conditions.html" data-cookies id="bookingCookieSettings">Choix des cookies</a></p>
   <script src="../app.js?v=10" defer></script>
   <script src="../reservation-v2/firebase-transport.js" defer></script>
-  <script src="../reservation.js?v=21" defer></script>
+  <script src="../reservation.js?v=24" defer></script>
 <script>document.addEventListener("input",function(e){var t=e.target;if(t.tagName==="TEXTAREA"&&t.id!=="transportPayload"){t.style.height="auto";t.style.height=t.scrollHeight+"px";}});</script>
 </body>
 </html>
