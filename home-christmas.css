@@ -1,0 +1,6 @@
+.hero .home-christmas .hero-bf-art img { aspect-ratio: auto; }
+.hero .home-christmas .hero-bf-button { text-decoration: none; }
+.hero .home-christmas .hero-bf-more:focus-visible {
+  outline: 2px solid #e4cba5;
+  outline-offset: 2px;
+}

@@ -21,6 +21,19 @@
   var t = TXT[lang];
   var firebaseTransport = window.serenityBookingV2;
   if (firebaseTransport) t = Object.assign({}, t, firebaseTransport.translations[lang]);
+  // Bon cadeau sécurisé : le lien personnel (#bon=NUMÉRO-CODE) permet la réservation directe ; le numéro seul donne une demande à confirmer.
+  var VK = {
+    fr: {giftKeyLabel:'Code de réservation du bon (facultatif)',voucherReview:'Bon cadeau n° {n} : votre demande sera confirmée par le cabinet. Pour réserver immédiatement, utilisez le lien personnel reçu avec votre bon ou saisissez ci-dessous le code de réservation indiqué sur le bon.',voucherReviewLabel:'bon cadeau à confirmer',voucherInvalid:'Bon ou code de réservation non valable. Vérifiez le lien reçu avec votre bon, ou contactez le cabinet.',voucherReviewFull:'Pour réserver avec ce bon, utilisez le lien personnel reçu avec votre bon, ou contactez le cabinet.',doneReviewTitle:'Votre demande est enregistrée',doneReviewMail:'Le créneau est réservé pour vous en attendant la vérification de votre bon cadeau par le cabinet. Vous recevrez un e-mail de confirmation dès que la séance sera confirmée. Sans confirmation, le créneau est libéré et vous en êtes informé(e) par e-mail.'},
+    en: {giftKeyLabel:'Voucher booking code (optional)',voucherReview:'Gift voucher no. {n}: your request will be confirmed by the practice. To book instantly, use the personal link received with your voucher or enter the booking code shown on the voucher below.',voucherReviewLabel:'gift voucher to be confirmed',voucherInvalid:'Voucher or booking code not valid. Check the link received with your voucher, or contact the practice.',voucherReviewFull:'To book with this voucher, use the personal link received with your voucher, or contact the practice.',doneReviewTitle:'Your request has been received',doneReviewMail:'The slot is held for you while the practice checks your gift voucher. You will receive a confirmation e-mail as soon as the session is confirmed. Without confirmation, the slot is released and you will be informed by e-mail.'}
+  };
+  t = Object.assign({}, t, VK[lang] || VK.fr);
+  // Clé lue par le script d'en-tête puis retirée de window : elle ne vit que dans cette fermeture (jamais stockée, jamais dans l'URL).
+  var voucherLink = window.__srVoucherLink || null;
+  try { delete window.__srVoucherLink; } catch (e) {}
+  function normalizeVoucherKey(v) {
+    var k = String(v || '').toUpperCase().replace(/[\s-]+/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
+    return /^[0-9A-HJKMNP-TV-Z]{26}$/.test(k) ? k : '';
+  }
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -34,7 +47,8 @@
       ['service', 'bon', 'code'].forEach(function(key) {
         if (params.has(key)) languageParams.set(key, params.get(key));
       });
-      a.href = './?' + languageParams.toString();
+      // Lien personnel : la clé suit le changement de langue dans le fragment (#), jamais dans la requête.
+      a.href = './?' + languageParams.toString() + (voucherLink && normalizeVoucherKey(voucherLink.key) ? '#bon=' + voucherLink.number + '-' + normalizeVoucherKey(voucherLink.key) : '');
     });
   }
   tr();
@@ -69,11 +83,21 @@
   $('phoneDial').innerHTML = DIALS.map(function(d){return '<option value="'+d[0]+'">'+(d[0]==='other'?'':d[0]+' ')+d[1]+'</option>';}).join('');
   $('phoneDial').onchange=function(){ $('phoneOther').hidden=this.value!=='other'; };
 
-  var state={cfg:null,service:null,minutes:null,time:null,quote:null,availabilitySeq:0,voucher:null};
+  var state={cfg:null,service:null,minutes:null,time:null,quote:null,availabilitySeq:0,voucher:null,share:null};
+  // « Partager ce créneau » (#133) : lien personnel envoyé par le cabinet ; date et heure imposées, durées compatibles.
+  var shareToken = (function(){ var v = window.__srSlotShare; try { delete window.__srSlotShare; } catch(e) {} return typeof v === 'string' ? v : ''; })();
+  var SH = {
+    fr:{banner:'Créneau proposé par le cabinet :',choose:'Choisissez votre massage et sa durée, puis complétez vos coordonnées.',invalid:'Ce lien de réservation n’est plus valable (déjà utilisé, expiré ou annulé). Vous pouvez choisir un autre horaire ci-dessous ou contacter le cabinet.',full:'Ce créneau n’est plus disponible. Choisissez un autre horaire ci-dessous ou contactez le cabinet.',tooLong:'Cette durée ne tient pas dans le créneau proposé. Choisissez une durée plus courte.',mismatch:'Ce lien concerne un autre horaire.',at:'à'},
+    en:{banner:'Time offered by the practice:',choose:'Choose your massage and its duration, then fill in your details.',invalid:'This booking link is no longer valid (already used, expired or cancelled). You can choose another time below or contact the practice.',full:'This time is no longer available. Please choose another time below or contact the practice.',tooLong:'This duration does not fit in the offered time. Please choose a shorter one.',mismatch:'This link is for another time.',at:'at'}
+  }[lang==='en'?'en':'fr'];
+  function shareAllows(serviceId, minutes){ return !state.share || state.share.options.some(function(o){ return o.serviceId===serviceId && (minutes===undefined || o.minutes===Number(minutes)); }); }
+  function dropShare(text){
+    state.share=null; shareToken=''; $('date').disabled=false;
+    renderServices(); shareBanner(text, 'error'); showMsg(text);
+  }
   var bookingRequestId = makeId('booking');
 
   // ---- Bon cadeau : il fixe la durée (le type de massage reste libre) et la séance est « déjà payée ».
-  var VOUCHER_API='https://europe-west6-serenity-relax-gestion.cloudfunctions.net/checkGiftVoucherForBooking';
   var GV={
     fr:{ok:'Bon cadeau reconnu : séance de {m} minutes associée à votre bon cadeau.',unknown:'Numéro de bon cadeau introuvable. Vérifiez-le ou écrivez-nous.',closed:'Ce bon cadeau n’est plus valable. Écrivez-nous si besoin.',used:'Ce bon cadeau est déjà associé à une réservation. Écrivez-nous si besoin.',none:'Ce bon couvre {m} minutes : choisissez un massage disponible en {m} minutes.',busy:'Vérification du bon impossible pour le moment. Réessayez dans un instant.',linked:'séance associée à un bon cadeau'},
 
@@ -88,15 +112,9 @@
     var seq=++voucherSeq;
     state.voucher=null; giftMsg('');
     if(!/^\d{8}$/.test(number)){ renderDurations(); loadSlots({preserveTime:true}); return; }
-    try{
-      var r=await fetch(VOUCHER_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({number:number}),referrerPolicy:'no-referrer',cache:'no-store'});
-      var j=await r.json().catch(function(){return {};});
-      if(seq!==voucherSeq) return;
-      if(r.status===200 && j.valid){ state.voucher={number:number,minutes:Number(j.durationMinutes)}; giftMsg(firebaseTransport ? voucherPaymentLabel() : mins(gv.ok,state.voucher.minutes),'ok'); }
-      else if(r.status===200){ giftMsg(gv[j.reason]||gv.unknown,'error'); }
-      else { giftMsg(gv.busy,'error'); }
-    }catch(e){ if(seq===voucherSeq) giftMsg(gv.busy,'error'); return; }
-    renderDurations(); loadSlots({preserveTime:false});
+    // Ancienne vérification retirée (X-01) : sans transport Firebase, aucune réservation avec bon depuis cette page.
+    if(seq===voucherSeq) giftMsg(t.voucherUnavailable||gv.busy,'error');
+    renderDurations();
   }
 
   function voucherError(code) {
@@ -104,12 +122,14 @@
     var messages = firebaseTransport.voucherMessages[lang];
     return ({
       'voucher-review': t.voucherUnavailable, 'voucher-expired': messages[1], 'voucher-cancelled': messages[2],
-      'voucher-used': gv.used, 'invalid-voucher': gv.unknown, 'voucher-busy': gv.busy, 'promo-voucher': firebaseTransport.voucherExclusive[lang]
+      'voucher-used': gv.used, 'invalid-voucher': gv.unknown, 'voucher-busy': gv.busy, 'promo-voucher': firebaseTransport.voucherExclusive[lang],
+      'voucher-invalid': t.voucherInvalid, 'voucher-review-full': t.voucherReviewFull
     })[code];
   }
   // Confidentialité financière (règle de João du 7.12.2026) : le bénéficiaire ne voit jamais le prix, le paiement
   // ni son état (« déjà payé », « à payer au cabinet ») ; seulement la mention d'une séance associée à un bon cadeau.
   function voucherPaymentLabel() {
+    if (state.voucher && state.voucher.review) return t.voucherReviewLabel;
     return gv.linked;
   }
   function validateFirebaseVoucher() {
@@ -125,11 +145,26 @@
     giftMsg('');
     if (!number) return loadSlots();
     if (!/^\d{8}$/.test(number)) return;
+    // Code : celui du lien personnel (même numéro), sinon celui saisi. Envoyé seulement aux fonctions du bon, jamais à la disponibilité.
+    var key = voucherLink && voucherLink.number === number ? normalizeVoucherKey(voucherLink.key) : '';
+    if (!key && $('giftKey')) key = normalizeVoucherKey($('giftKey').value);
     giftMsg(t.searching);
-    return callApi('voucher', { number: number, date: $('date').value }).then(function(reply) {
+    return callApi('voucher', Object.assign({ number: number, date: $('date').value }, key ? { key: key } : {})).then(function(reply) {
       if (seq !== voucherSeq) return;
-      if (!reply.ok) { giftMsg(voucherError(reply.code) || gv.busy, 'error'); return; }
-      state.voucher = { number: number, minutes: Number(reply.durationMinutes) };
+      if (!reply.ok) {
+        if (reply.code === 'voucher-invalid' && $('giftKeyBlock')) $('giftKeyBlock').hidden = false;
+        giftMsg(voucherError(reply.code) || gv.busy, 'error'); return;
+      }
+      if (reply.review) {
+        // Numéro seul : demande « à confirmer » (le serveur ne dit rien du bon) ; toutes les durées restent possibles.
+        state.voucher = { number: number, review: true };
+        if ($('giftKeyBlock')) $('giftKeyBlock').hidden = false;
+        renderDurations();
+        giftMsg(t.voucherReview.split('{n}').join(number), 'info');
+        return loadSlots();
+      }
+      state.voucher = { number: number, minutes: Number(reply.durationMinutes), key: reply.verified ? key : '' };
+      if ($('giftKeyBlock') && reply.verified) $('giftKeyBlock').hidden = true;
       // Bon lié à une prestation précise : elle est présélectionnée (le client peut encore choisir une autre prestation de la même durée).
       var hinted = reply.serviceId && (state.cfg.services || []).some(function(s){ return s.id === reply.serviceId; });
       if (hinted && !$('service').value) { $('service').value = reply.serviceId; state.service = (state.cfg.services || []).find(function(s){ return s.id === reply.serviceId; }); }
@@ -157,9 +192,9 @@
     var box=$('durations'); box.innerHTML='';
     if(!state.service){ $('durationBlock').hidden=true; return; }
     $('durationBlock').hidden=false;
-    var options=state.service.options;
+    var options=state.service.options.filter(function(o){ return shareAllows(state.service.id, o.minutes); });
     if(options.length===1) state.minutes=Number(options[0].minutes);
-    if(state.voucher){
+    if(state.voucher && !state.voucher.review){
       // Le bon fixe la durée : seule la durée du bon est proposée, quel que soit le type de massage.
       options=options.filter(function(o){return Number(o.minutes)===state.voucher.minutes;});
       if(options.length){ state.minutes=state.voucher.minutes; giftMsg(firebaseTransport ? voucherPaymentLabel() : mins(gv.ok,state.voucher.minutes),'ok'); }
@@ -172,7 +207,7 @@
     });
   }
 
-  function quoteInput(){ return Object.assign(firebaseTransport && state.voucher ? {giftVoucherNumber:state.voucher.number} : {}, {serviceId:state.service?state.service.id:'',minutes:state.minutes,code:$('code').value.trim(),date:$('date').value,lang:lang}); }
+  function quoteInput(){ return Object.assign(firebaseTransport && state.voucher ? {giftVoucherNumber:state.voucher.number} : {}, {serviceId:state.service?state.service.id:'',minutes:state.minutes,code:$('code').value.trim(),date:$('date').value,lang:lang}, state.share ? {shareToken:shareToken} : {}); }
 
   // Message affiché quand l'horaire choisi n'est plus proposé (délai minimum, réservation par quelqu'un d'autre…).
   var slotGoneMsg = lang === 'en'
@@ -196,13 +231,14 @@
     try{
       var res=await callApi('availability',quoteInput(),12000);
       if(seq!==state.availabilitySeq) return;
-      if(!res || !res.ok){ if(silent) return; $('slots').innerHTML=''; showMsg((res&&voucherError(res.code))||(res&&res.error)||t.connection); return; }
+      if(!res || !res.ok){ if(silent) return; $('slots').innerHTML=''; if(res&&res.code==='share-invalid'){ dropShare(SH.invalid); return; } showMsg((res&&voucherError(res.code))||(res&&res.error)||t.connection); return; }
       state.quote=res.quote;
       var offered=res.slots||[];
       // L'horaire choisi n'est plus proposé : on le désélectionne et on le dit à la cliente.
       var lost=!!previousTime && offered.indexOf(previousTime)<0;
       if(lost) state.time=null;
-      if(!offered.length){ $('slots').innerHTML='<span class="loading">'+esc(t.none)+'</span>'; renderSummary(); if(lost) showMsg(slotGoneMsg); return; }
+      if(!offered.length){ $('slots').innerHTML='<span class="loading">'+esc(state.share?SH.tooLong:t.none)+'</span>'; renderSummary(); if(lost) showMsg(slotGoneMsg); return; }
+      if(state.share && offered.indexOf(state.share.time)>=0 && !silent){ previousTime=state.share.time; lost=false; }
       $('slots').innerHTML='';
       offered.forEach(function(h){
         var b=document.createElement('button'); b.type='button'; b.className='chip slot'; b.textContent=h;
@@ -230,11 +266,21 @@
     if(!v) return '<div class="sum-email"><small>'+esc(t.checkEmail)+'</small></div>';
     return '<div class="sum-email">'+esc(t.sentTo)+' <strong>'+esc(v)+'</strong><br><small>'+esc(t.checkEmail)+'</small></div>';
   }
+  // #135 : un code reconnu mais non applicable ne bloque jamais la réservation (tarif habituel) ; on explique pourquoi.
+  var PROMO_NOTICE = {
+    fr:{'offer-min-duration':'s’applique dès 60 minutes','offer-ended':'n’est plus valable à cette date','offer-not-started':'n’est pas encore valable','offer-first-session-only':'est réservé à une première séance','promo-voucher':'ne se cumule pas avec un bon cadeau',lead:'Code',tail:'réservation au tarif habituel.'},
+    en:{'offer-min-duration':'applies from 60 minutes','offer-ended':'is no longer valid on this date','offer-not-started':'is not valid yet','offer-first-session-only':'is for a first session only','promo-voucher':'cannot be combined with a gift voucher',lead:'Code',tail:'booking at the usual price.'}
+  };
+  function promoNoticeHtml(n){
+    if(state.voucher || !n || !n.code) return '';
+    var p=PROMO_NOTICE[lang]||PROMO_NOTICE.fr; var why=p[n.reason]||(lang==='en'?'does not apply':'ne s’applique pas');
+    return '<div class="sum-email"><small>'+esc(p.lead+' '+n.code+' '+why+' : '+p.tail)+'</small></div>';
+  }
   function renderSummary(){
     var box=$('summary');
     if(!state.quote || !state.time || !$('date').value){ box.hidden=true; return; }
     box.hidden=false;
-    box.innerHTML='<strong>'+esc(state.quote.service)+'</strong><br>'+esc(state.quote.totalMinutes)+' min'+(state.quote.extraMinutes?' (+'+esc(state.quote.extraMinutes)+' min)':'')+' · '+(state.voucher?esc(voucherPaymentLabel()):esc(state.quote.price)+' CHF')+'<br>'+esc(fmtDate($('date').value))+' · '+esc(state.time)+'<br>Cointrin, Genève'+emailLine();
+    box.innerHTML='<strong>'+esc(state.quote.service)+'</strong><br>'+esc(state.quote.totalMinutes)+' min'+(state.quote.extraMinutes?' (+'+esc(state.quote.extraMinutes)+' min)':'')+' · '+(state.voucher?esc(voucherPaymentLabel()):esc(state.quote.price)+' CHF')+'<br>'+esc(fmtDate($('date').value))+' · '+esc(state.time)+'<br>Cointrin, Genève'+promoNoticeHtml(state.quote.promoNotice)+emailLine();
   }
 
   $('service').onchange=function(){ state.service=(state.cfg.services||[]).find(function(s){return s.id===$('service').value;})||null; state.minutes=null; renderDurations(); loadSlots({preserveTime:false}); };
@@ -249,6 +295,15 @@
       $('slots').textContent='';
       giftMsg('');
       voucherTimer=setTimeout(validateFirebaseVoucher,260);
+    });
+  }
+  if($('giftKey')) {
+    var keyTimer;
+    $('giftKey').addEventListener('input',function(){
+      var raw=$('giftKey').value.replace(/[\s-]+/g,'');
+      if(raw && !normalizeVoucherKey(raw)) return; // attendre les 26 caractères
+      clearTimeout(keyTimer);
+      keyTimer=setTimeout(validateFirebaseVoucher,260);
     });
   }
   function syncCodeGift(){if(firebaseTransport){ $('code').value=$('codeGift').value.trim(); return; } var v=$('codeGift').value.trim();var digits=v.replace(/\s+/g,'');var isGift=/^\d{8}$/.test(digits);$('giftVoucher').value=isGift?digits:'';$('code').value=isGift?'':v;}
@@ -274,6 +329,8 @@
 
   $('submit').onclick=async function(){
     clearMsg(); var data=validate(); if(!data)return;
+    // Code du bon vérifié : seulement pour la réservation elle-même.
+    if(state.voucher && state.voucher.key) data.giftVoucherKey=state.voucher.key;
     // Le tarif affiché provient du devis du serveur. Le renvoyer lors de la réservation
     // permet au serveur de refuser toute différence de prix pour l'offre du mois.
     if (data.serviceId === 'offre-du-mois' && state.quote && Number.isFinite(Number(state.quote.price))) {
@@ -282,9 +339,12 @@
     var btn=$('submit'); btn.disabled=true; btn.textContent=t.booking;
     try{
       var res=await callApi('book',data,20000);
+      if(res && state.share && /^share-/.test(res.code||'')){ btn.disabled=false; btn.textContent=t.confirm; if(res.code==='share-invalid') dropShare(SH.invalid); else showMsg(res.code==='share-too-long'?SH.tooLong:SH.mismatch); return; }
+      if(res && state.share && res.code==='slot-unavailable'){ btn.disabled=false; btn.textContent=t.confirm; dropShare(SH.full); return; }
       if(!res || !res.ok){ btn.disabled=false; btn.textContent=t.confirm; showMsg((res&&voucherError(res.code))||(res&&res.error)||t.connection); if(res&&/^(too-soon|slot-unavailable|invalid-datetime)$/.test(res.code||'')) loadSlots({preserveTime:false}); return; }
       var r=res.receipt||{};
-      $('doneBox').innerHTML='<strong>'+esc(r.service||state.quote.service)+'</strong><br>'+esc(r.totalMinutes||state.quote.totalMinutes)+' min · '+(state.voucher?esc(voucherPaymentLabel()):esc(r.price||state.quote.price)+' CHF')+'<br>'+esc(fmtDate(r.date||$('date').value))+' · '+esc(r.time||state.time)+'<br>'+esc(r.location||'Cointrin, Genève');
+      if(r.review){ document.querySelector('#doneCard h1').textContent=t.doneReviewTitle; var mail=document.querySelector('#doneCard [data-i18n="doneMail"]'); if(mail) mail.textContent=t.doneReviewMail; }
+      $('doneBox').innerHTML='<strong>'+esc(r.service||state.quote.service)+'</strong><br>'+esc(r.totalMinutes||state.quote.totalMinutes)+' min · '+(state.voucher?esc(voucherPaymentLabel()):esc(r.price||state.quote.price)+' CHF')+'<br>'+esc(fmtDate(r.date||$('date').value))+' · '+esc(r.time||state.time)+'<br>'+esc(r.location||'Cointrin, Genève')+promoNoticeHtml(r.promoNotice);
       if(!firebaseTransport && r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(!firebaseTransport && state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
       $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0);
       try{
@@ -292,6 +352,28 @@
       }catch(trackErr){}
     }catch(e){ btn.disabled=false; btn.textContent=t.confirm; showMsg(t.connection); }
   };
+
+  function renderServices(){
+    var list=(state.cfg.services||[]).filter(function(s){ return shareAllows(s.id); });
+    var keep=$('service').value;
+    $('service').innerHTML='<option value="">'+esc(t.choose)+'</option>'+list.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(serviceName(s))+'</option>';}).join('');
+    if(keep && list.some(function(s){return s.id===keep;})) $('service').value=keep;
+  }
+  // Lien du cabinet : date et heure fixées ; le serveur indique les massages et durées compatibles.
+  // Message du lien en haut du formulaire (visible sur téléphone sans défiler).
+  function shareBanner(text, type){
+    var b=document.getElementById('shareBanner'); if(!b){ b=document.createElement('p'); b.id='shareBanner'; var card=$('bookingCard'); card.insertBefore(b, card.firstChild); }
+    b.className='msg '+type; b.setAttribute('role', type==='error'?'alert':'status'); b.textContent=text;
+  }
+  async function openShare(){
+    try{
+      var r=await callApi('shared',{token:shareToken},12000);
+      if(!r || !r.ok || !r.options || !r.options.length){ shareToken=''; shareBanner(r && r.ok ? SH.full : SH.invalid, 'error'); return; }
+      state.share={time:r.time,date:r.date,options:r.options};
+      $('date').value=r.date; $('date').disabled=true;
+      shareBanner(SH.banner+' '+fmtDate(r.date)+' '+SH.at+' '+r.time+'. '+SH.choose, 'ok');
+    }catch(e){ shareToken=''; shareBanner(SH.invalid, 'error'); }
+  }
 
   async function init(){
     clearMsg();
@@ -302,10 +384,11 @@
       var todayZurich=cfg.today||new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
       if(todayZurich>OFFER_LAST_DAY) cfg.services=cfg.services.filter(function(s){return s.id!=='offre-du-mois';});
       $('service').disabled=false;
-      $('service').innerHTML='<option value="">'+esc(t.choose)+'</option>'+cfg.services.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(serviceName(s))+'</option>';}).join('');
+      if(shareToken) await openShare();
+      renderServices();
       $('date').min=cfg.today||''; $('date').max=cfg.lastDate||''; $('birthDate').max=cfg.today||'';
       if(cfg.anamnesisUrl) $('anamLink').href=cfg.anamnesisUrl;
-      if(firebaseTransport && !cfg.onlineBookingEnabled) throw new Error('closed');
+      if(firebaseTransport && !cfg.onlineBookingEnabled && !state.share) throw new Error('closed');
       $('submit').disabled=false;
       setInterval(refreshSlotsSilently, SLOTS_REFRESH_MS);
       document.addEventListener('visibilitychange',function(){ if(!document.hidden) refreshSlotsSilently(); });
@@ -313,6 +396,8 @@
       if(preselect && cfg.services.some(function(s){return s.id===preselect;})){ $('service').value=preselect; $('service').dispatchEvent(new Event('change')); }
       // Lien du e-mail du bon : ?bon=20261105 remplit le champ et applique la durée du bon.
       var bon=(params.get('bon')||'').replace(/\s+/g,'');
+      // Lien personnel sécurisé (#bon=NUMÉRO-CODE) : prioritaire sur ?bon=.
+      if(voucherLink) bon=voucherLink.number;
       if(firebaseTransport && /^\d{8}$/.test(bon)){ $('giftVoucher').value=bon; validateFirebaseVoucher(); }
       if(!firebaseTransport && /^\d{8}$/.test(bon)){ $('codeGift').value=bon; syncCodeGift(); checkVoucher(bon); }
       // Lien des offres : ?code=GOOGLE30 remplit le code promotionnel.
