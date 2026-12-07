@@ -55,7 +55,7 @@ const services = (h) => `<section class="section soins" id="soins"><div class="w
 
 const steps = `<section class="section" id="deroulement"><div class="wrap">
       <div class="section-head reveal"><div><span class="eyebrow">How it works</span><h2>Your session, step by step</h2></div></div>
-      <ol class="steps"><li class="reveal"><h3>Book online</h3><p>Choose the treatment, the duration and the time. The confirmation arrives straight away by email.</p></li><li class="reveal"><h3>Fill in the health form</h3><p>Before your first session, 3 minutes for the <a href="https://forms.gle/MMfG9SJ82raP97PB9" target="_blank" rel="noopener">health questionnaire</a> (in French).</p></li><li class="reveal"><h3>Your session</h3><p>We talk about your needs, then the massage is adapted and the pressure adjusted with you.</p></li><li class="reveal"><h3>Afterwards</h3><p>A few simple tips to prolong the benefits, and a short follow-up questionnaire.</p></li></ol>
+      <ol class="steps"><li class="reveal"><h3>Book online</h3><p>Choose the treatment, the duration and the time. The confirmation arrives straight away by email.</p></li><li class="reveal"><h3>Fill in the health form</h3><p>The secure link to your health form (in French) comes with the confirmation email: 3 minutes before your session.</p></li><li class="reveal"><h3>Your session</h3><p>We talk about your needs, then the massage is adapted and the pressure adjusted with you.</p></li><li class="reveal"><h3>Afterwards</h3><p>A few simple tips to prolong the benefits, and a follow-up message the next day.</p></li></ol>
     </div></section>`;
 
 const WA = 'https://wa.me/41783336823?text=Hello%20Jo%C3%A3o%2C%20I%20have%20a%20question.';
