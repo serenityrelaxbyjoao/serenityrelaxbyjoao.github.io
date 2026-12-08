@@ -103,9 +103,9 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 </article>
 <article class="offer-card" id="offerNoel">
 <a class="offer-img" href="#acheter" data-pick="noel" tabindex="-1" aria-hidden="true"><img src="/images/noel-2026-banner-horizontal.webp" width="1600" height="533" loading="lazy" alt=""></a>
-<div class="offer-text"><span class="offer-tag">Christmas gift vouchers</span><h3>Give well-being</h3><p>The massage of your choice, at regular prices, received as a PDF by email.</p><a class="offer-btn" href="#acheter" data-pick="noel">Give a Christmas voucher</a></div>
+<div class="offer-text"><span class="offer-tag">Christmas gift vouchers</span><h3>To give or to treat yourself</h3><p data-christmas-gift hidden>Get 30 extra minutes on gift vouchers of 60 minutes or more purchased by 31 December 2026, Geneva time. The full session can be used in 2027 within the voucher’s 12-month validity. Excludes Cyber Week and other offers.</p><p>Choose your massage and receive the gift voucher by email as a PDF.</p><a class="offer-btn" href="#acheter" data-pick="noel">Give a Christmas voucher</a></div>
 </article>
-<article class="offer-card" id="offerNoel30">
+<article class="offer-card" id="offerNoel30" hidden>
 <a class="offer-img" href="/reservation/?lang=en&amp;code=NOEL30" tabindex="-1" aria-hidden="true"><img src="/images/noel30-bandeau.webp?v=4" width="1600" height="534" loading="lazy" alt=""></a>
 <div class="offer-text"><span class="offer-tag">Offer of the month · December 2026</span><h3>30 minutes of massage free</h3><p>From 60 minutes, with code <b class="offer-code">NOEL30</b>. Sessions until 31 December 2026. Cannot be combined with other offers; closed on 24, 25 and 31 December.</p><a class="offer-btn" href="/reservation/?lang=en&amp;code=NOEL30">Book with the offer</a></div>
 </article>
@@ -171,7 +171,7 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 <h2><span id="termsStep">5</span>. Terms of sale</h2>
 <p class="note">The gift voucher is issued once payment is confirmed, sent by email and can be used once. Best used within 12 months of issue. Non-refundable.</p>
 <div class="options"><label><input type="checkbox" id="acceptTerms" required> I have read and accept the terms of sale for gift vouchers (in French; the French version is legally binding).</label></div>
-<p class="note">The <a href="/conditions-bons-cadeaux.html" target="_blank" rel="noopener">terms of sale</a> and the <a href="/confidentialite-bons-cadeaux.html" target="_blank" rel="noopener">privacy policy</a> (both in French) apply to your purchase.</p>
+<p class="note">The <a href="/en/gift-vouchers/terms.html" target="_blank" rel="noopener">terms of sale</a> and the <a href="/confidentialite-bons-cadeaux.html" target="_blank" rel="noopener">privacy policy</a> (in French) apply to your purchase.</p>
 </section>
 </form>
 <aside class="summary panel" aria-live="polite">
@@ -245,8 +245,8 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 <p class="footer"><a href="/en/">Back to the site</a></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.0/bundle/libphonenumber-js.min.js" defer></script>
-<script src="/bons-cadeaux/test-config.js" defer></script>
-<script src="/bons-cadeaux/bons-cadeaux.js?v=gift-flow-8" defer></script>
+<script src="/bons-cadeaux/test-config.js?v=2026-12-08" defer></script>
+<script src="/bons-cadeaux/bons-cadeaux.js?v=gift-flow-9" defer></script>
 <script>
 (function(){
   var header=document.querySelector('header.site-subnav');
@@ -256,6 +256,7 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
   window.addEventListener('resize',updateOffset);
   window.addEventListener('load',function(){updateOffset();if(location.hash==='#acheter')document.getElementById('acheter').scrollIntoView({block:'start',behavior:'instant'});},{once:true});
   var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
+  if(d>='2026-12-07'&&d<='2026-12-31'){document.getElementById('offerNoel30').hidden=false;}
   // Cyber Week : visible comme le choix correspondant du formulaire (mêmes dates), puis disparaît toute seule.
   if(d>='2026-11-25'&&d<='2026-12-06'){var c=document.getElementById('offerCyber');if(c)c.hidden=false;}
   document.addEventListener('click',function(e){
