@@ -113,3 +113,20 @@ test('code saisi à la main : normalisé (minuscules, tirets) puis envoyé à la
   assert.equal(keyed.payload.key, KEY);
   for (const c of calls.filter(c => c.action !== 'voucher')) assert.equal(JSON.stringify(c.payload).includes(KEY), false, c.action);
 });
+
+test('bon de Noël : la disponibilité de 2027 reçoit les minutes offertes et garde la clé privée', async () => {
+  const { nodes, calls } = harness({
+    link: { number: NUMBER, key: KEY },
+    voucherReply: { ok: true, durationMinutes: 60, bonusMinutes: 30, serviceId: 'therapeutique', verified: true },
+  });
+  await settle();
+  nodes.date.value = '2027-02-15';
+  nodes.date.onchange();
+  await settle();
+  const availability = calls.filter(call => call.action === 'availability').pop()?.payload;
+  assert.equal(availability.date, '2027-02-15');
+  assert.equal(availability.minutes, 60);
+  assert.equal(availability.voucherBonusMinutes, 30);
+  assert.equal(Object.hasOwn(availability, 'giftVoucherKey'), false);
+  assert.equal(JSON.stringify(availability).includes(KEY), false);
+});

@@ -50,6 +50,7 @@
   const chosenService = () => services.find(service => service.id === $('service').value);
   // Black Friday : seulement les massages dont le tarif habituel 90 min est de 150 CHF (liste fournie par le serveur).
   let blackFridayIds = null;
+  let christmas = null;
   const blackFridayEligible = service => Boolean(service) && (blackFridayIds ? blackFridayIds.includes(service.id) : service.prices[90] === 150);
   const option = (value, label) => {
     const element = document.createElement('option');
@@ -92,16 +93,19 @@
     const regular = service?.prices[duration];
     if (!Number.isFinite(regular)) return null;
     if (isPromo(offer) && duration !== 90) return null;
-    return { service, duration, offer, amount: isPromo(offer) ? PROMOS[offer].price : regular };
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' });
+    const bonus = offer === 'standard' && christmas && today <= christmas.endsOn && duration >= christmas.minMinutes
+      ? christmas.bonusMinutes : 0;
+    return { service, duration, bonus, offer, amount: isPromo(offer) ? PROMOS[offer].price : regular };
   }
   function updateSummary() {
     const q = quote();
     if (!q) return;
     $('summaryService').textContent = serviceName(q.service);
-    $('summaryDuration').textContent = q.duration + ' min';
+    $('summaryDuration').textContent = (q.duration + q.bonus) + ' min' + (q.bonus ? L(' (dont 30 offertes)', ' (30 extra minutes included)') : '');
     $('summaryOffer').textContent = isPromo(q.offer) ? PROMOS[q.offer].label : L('Tarif habituel', 'Regular price');
     $('summaryTotal').textContent = q.amount + ' CHF';
-    renderCertificate(q);
+    renderCertificate({ ...q, duration: q.duration + q.bonus });
   }
   function updatePersonalization() {
     $('recipientField').hidden = $('recipientMode').value !== 'gift';
@@ -462,6 +466,9 @@
         item.prices && typeof item.prices === 'object'
       );
       if (!services.length) throw new Error('Aucune prestation disponible.');
+      const campaign = catalogue.offers?.christmas;
+      christmas = campaign?.enabled === true && campaign.bonusMinutes === 30 ? campaign : null;
+      document.querySelectorAll('[data-christmas-gift]').forEach(node => { node.hidden = !christmas; });
       fillServices();
       if (Array.isArray(catalogue.offers?.blackFriday?.serviceIds)) blackFridayIds = catalogue.offers.blackFriday.serviceIds;
       const previousChoice = chosenChoice();

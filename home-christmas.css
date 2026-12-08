@@ -4,3 +4,17 @@
   outline: 2px solid #e4cba5;
   outline-offset: 2px;
 }
+.hero .hero-christmas-gifts {
+  display: grid;
+  gap: .25rem;
+  margin-top: .3rem;
+  padding: .7rem .9rem;
+  border: 1px solid #c7a776;
+  border-radius: .5rem;
+  color: #ffedcd;
+  text-decoration: none;
+  line-height: 1.4;
+}
+.hero .hero-christmas-gifts:hover { background: #ffffff12; }
+.hero .hero-christmas-gifts:focus-visible { outline: 2px solid #e4cba5; outline-offset: 2px; }
+.hero .hero-christmas-gifts span { font-size: .83rem; }

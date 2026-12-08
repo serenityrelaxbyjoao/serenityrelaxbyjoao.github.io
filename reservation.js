@@ -148,7 +148,7 @@
     giftMsg('');
     if (!number) return loadSlots();
     if (!/^\d{8}$/.test(number)) return;
-    // Code : celui du lien personnel (même numéro), sinon celui saisi. Envoyé seulement aux fonctions du bon, jamais à la disponibilité.
+    // Code du lien personnel (même numéro) ou code saisi. Envoyé seulement à la vérification et à la réservation.
     var key = voucherLink && voucherLink.number === number ? normalizeVoucherKey(voucherLink.key) : '';
     if (!key && $('giftKey')) key = normalizeVoucherKey($('giftKey').value);
     giftMsg(t.searching);
@@ -166,7 +166,7 @@
         giftMsg(t.voucherReview.split('{n}').join(number), 'info');
         return loadSlots();
       }
-      state.voucher = { number: number, minutes: Number(reply.durationMinutes), key: reply.verified ? key : '' };
+      state.voucher = { number: number, minutes: Number(reply.durationMinutes), bonus: reply.bonusMinutes === 30 ? 30 : 0, key: reply.verified ? key : '' };
       if ($('giftKeyBlock') && reply.verified) $('giftKeyBlock').hidden = true;
       // Bon lié à une prestation précise : elle est présélectionnée (le client peut encore choisir une autre prestation de la même durée).
       var hinted = reply.serviceId && (state.cfg.services || []).some(function(s){ return s.id === reply.serviceId; });
@@ -204,7 +204,7 @@
       else { state.minutes=null; giftMsg(mins(gv.none,state.voucher.minutes),'error'); }
     }
     options.forEach(function(o){
-      var b=document.createElement('button'); b.type='button'; b.className='chip'; b.setAttribute('aria-pressed',state.minutes===Number(o.minutes)); b.textContent=o.minutes+' min · '+(state.voucher?voucherPaymentLabel():o.price+' CHF');
+      var b=document.createElement('button'); b.type='button'; b.className='chip'; b.setAttribute('aria-pressed',state.minutes===Number(o.minutes)); b.textContent=(Number(o.minutes)+(state.voucher?.bonus || 0))+' min · '+(state.voucher?voucherPaymentLabel():o.price+' CHF');
       b.onclick=function(){ state.minutes=Number(o.minutes); renderDurations(); loadSlots({preserveTime:false}); };
       box.appendChild(b);
     });
@@ -232,7 +232,9 @@
     if(!silent && (!state.service || !state.minutes || !$('date').value)){ $('slotsBlock').hidden=true; return; }
     if(!silent){ $('slotsBlock').hidden=false; $('slots').innerHTML='<span class="loading">'+esc(t.searching)+'</span>'; }
     try{
-      var res=await callApi('availability',quoteInput(),12000);
+      var availabilityInput = quoteInput();
+      if (state.voucher?.bonus) availabilityInput.voucherBonusMinutes = state.voucher.bonus;
+      var res=await callApi('availability',availabilityInput,12000);
       if(seq!==state.availabilitySeq) return;
       if(!res || !res.ok){ if(silent) return; $('slots').innerHTML=''; if(res&&res.code==='share-invalid'){ dropShare(SH.invalid); return; } showMsg((res&&voucherError(res.code))||(res&&res.error)||t.connection); return; }
       state.quote=res.quote;
