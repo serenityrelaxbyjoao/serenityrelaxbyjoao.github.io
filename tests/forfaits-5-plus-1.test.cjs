@@ -5,7 +5,7 @@ const path = require('node:path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'forfaits.html'), 'utf8');
 
 test('forfaits 5+1 : le tableau affiche exactement cinq séances au tarif individuel', () => {
-  const rows = [...html.matchAll(/<tr><td>(\d+) CHF<\/td><td><strong>([\d\s  ]+) CHF<\/strong>/g)]
+  const rows = [...html.matchAll(/<tr><td>(\d+) CHF<\/td><td><strong>([^<]+?) CHF<\/strong>/g)]
     .map(m => [Number(m[1]), Number(m[2].replace(/\D/g, ''))]);
   assert.deepEqual(rows.map(r => r[0]), [60, 90, 110, 120, 150, 170, 220]);
   for (const [unit, pack] of rows) assert.equal(pack, unit * 5);
