@@ -288,7 +288,8 @@
     box.innerHTML='<strong>'+esc(nameFor(state.quote.serviceId, state.quote.service))+'</strong><br>'+esc(state.quote.totalMinutes)+' min'+(state.quote.extraMinutes?' (+'+esc(state.quote.extraMinutes)+' min)':'')+' · '+(state.voucher?esc(voucherPaymentLabel()):esc(state.quote.price)+' CHF')+'<br>'+esc(fmtDate($('date').value))+' · '+esc(state.time)+'<br>Cointrin, Genève'+(state.voucher?'':promoNoticeHtml(state.quote.promoNotice))+emailLine();
   }
 
-  $('service').onchange=function(){ state.service=(state.cfg.services||[]).find(function(s){return s.id===$('service').value;})||null; state.minutes=null; renderDurations(); loadSlots({preserveTime:false}); };
+  var bookingStarted=false;
+  $('service').onchange=function(){ if(!bookingStarted && $('service').value && window.SR && typeof window.SR.event==='function'){ bookingStarted=true; window.SR.event('booking_start',{service_id:$('service').value}); } state.service=(state.cfg.services||[]).find(function(s){return s.id===$('service').value;})||null; state.minutes=null; renderDurations(); loadSlots({preserveTime:false}); };
   $('email').addEventListener('input',renderSummary);
   $('date').onchange=function(){ if(firebaseTransport && $('giftVoucher').value.trim()) validateFirebaseVoucher(); else loadSlots({preserveTime:false}); };
   if(firebaseTransport) {
