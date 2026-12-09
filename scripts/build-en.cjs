@@ -172,7 +172,7 @@ ${steps}
 ${cabinet('h2')}
 <section class="section avis" id="avis"><div class="wrap">
       <div class="section-head reveal"><div><span class="eyebrow">What people say</span><h2>What my clients say</h2></div>
-        <div class="score"><b>5.0</b><div><span class="stars">★★★★★</span><small>15 Google reviews</small></div></div></div>
+        <div class="score"><b>5.0</b><div><span class="stars">★★★★★</span><small>16 Google reviews</small></div></div></div>
       ${reviews}
       <div class="more"><a class="btn gold small" href="https://search.google.com/local/reviews?placeid=ChIJlWuC86F7jEcRk5HXPHpgX24" target="_blank" rel="noopener">Read all reviews</a><a class="btn ghost small" href="https://g.page/r/CZOR1zx6YF9uEBM/review" target="_blank" rel="noopener">Leave a review</a></div>
       <p class="fine" style="color:rgba(255,255,255,.6)">Reviews published on Google, in their original language.</p>
@@ -208,7 +208,7 @@ write('contact.html', page(head({ title: 'The practice: contact and directions |
 <section class="section" id="contact"><div class="wrap">
       <div class="section-head reveal"><div><h2>Contact me</h2></div></div>
       <div class="infos">
-        <div class="info"><h3>Opening hours</h3><p>Monday to Sunday<br>9:30 am – 10:30 pm, by appointment</p><p><a href="/avis.html">★★★★★ 5.0 · 15 Google reviews</a></p></div>
+        <div class="info"><h3>Opening hours</h3><p>Monday to Sunday<br>9:30 am – 10:30 pm, by appointment</p><p><a href="/avis.html">★★★★★ 5.0 · 16 Google reviews</a></p></div>
         <div class="info"><h3>Phone</h3><p><a href="tel:+41783336823">+41 78 333 68 23</a></p><p><a href="${WA}">WhatsApp</a></p></div>
         <div class="info"><h3>Email</h3><p><a href="mailto:contact@serenityrelaxbyjoao.ch">contact@serenityrelaxbyjoao.ch</a></p></div>
         <div class="info"><h3>Social media</h3><p><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a> · <a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
