@@ -353,7 +353,7 @@
       if(!firebaseTransport && r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(!firebaseTransport && state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
       $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0);
       try{
-        if(!firebaseTransport && window.SR && typeof window.SR.trackBooking==='function') window.SR.trackBooking(bookingRequestId);
+        if(window.SR && typeof window.SR.trackBooking==='function') window.SR.trackBooking(bookingRequestId);
       }catch(trackErr){}
     }catch(e){ btn.disabled=false; btn.textContent=t.confirm; showMsg(t.connection); }
   };
