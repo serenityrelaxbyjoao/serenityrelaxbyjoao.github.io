@@ -4,18 +4,19 @@
   const EN = document.documentElement.lang === 'en';
   const L = (fr, en) => (EN ? en : fr);
   const ART_BASE = '/bons-cadeaux/artwork/';
-  const SERVICE_EN = { therapeutique: 'Therapeutic massage', sportif: 'Sports massage', relaxant: 'Relaxing massage', thai: 'Thai massage', myofascial: 'Myofascial massage', 'deep-tissue': 'Deep Tissue', 'deep-relax': 'Deep Relax', drainage: 'Lymphatic drainage', signature: 'Signature massage' };
+  const SERVICE_EN = { therapeutique: 'Therapeutic massage', sportif: 'Sports massage', relaxant: 'Relaxing massage', thai: 'Thai oil massage', myofascial: 'Myofascial release', 'deep-tissue': 'Deep Tissue', 'deep-relax': 'Deep Relax', drainage: 'Manual lymphatic drainage', signature: 'Serenity Signature', 'pierres-chaudes': 'Hot stone massage' };
   const serviceName = service => (EN && SERVICE_EN[service.id]) || service.name;
   let services = [
     { id: 'therapeutique', name: 'Massage thérapeutique', prices: { 60: 110, 90: 150 } },
     { id: 'sportif', name: 'Massage sportif', prices: { 60: 110, 90: 150 } },
     { id: 'relaxant', name: 'Massage relaxant', prices: { 60: 110, 90: 150 } },
-    { id: 'thai', name: 'Massage thaï', prices: { 60: 110, 90: 150 } },
-    { id: 'myofascial', name: 'Massage myofascial', prices: { 60: 110, 90: 150 } },
+    { id: 'thai', name: 'Massage thaï aux huiles', prices: { 60: 110, 90: 150 } },
+    { id: 'myofascial', name: 'Libération myofasciale', prices: { 60: 110, 90: 150 } },
     { id: 'deep-tissue', name: 'Deep Tissue', prices: { 60: 120, 90: 170 } },
     { id: 'deep-relax', name: 'Deep Relax', prices: { 60: 120, 90: 170 } },
-    { id: 'drainage', name: 'Drainage lymphatique', prices: { 60: 110 } },
-    { id: 'signature', name: 'Massage Signature', prices: { 90: 170, 120: 220 } },
+    { id: 'drainage', name: 'Drainage lymphatique manuel', prices: { 60: 110 } },
+    { id: 'signature', name: 'Serenity Signature', prices: { 90: 170, 120: 220 } },
+    { id: 'pierres-chaudes', name: 'Massage aux pierres chaudes', prices: { 60: 110, 90: 150 } },
   ];
   const STANDARD_LABELS = {
     anniversaire: L('BON CADEAU · MASSAGE & BIEN-ÊTRE', 'GIFT VOUCHER · MASSAGE & WELLNESS'),
