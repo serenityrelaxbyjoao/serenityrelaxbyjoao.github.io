@@ -10,6 +10,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Réservation | Serenity &amp; Relax by João</title>
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#26402f">
   <link rel="stylesheet" href="../reservation.css?v=13">
   <link rel="stylesheet" href="../site-navigation.css?v=1">
@@ -113,7 +114,7 @@
     <main class="card done" id="doneCard" hidden>
       <h1 data-i18n="doneTitle">Votre séance est réservée</h1>
       <div class="done-box" id="doneBox"></div>
-      <p data-i18n="doneMail">Un e-mail de confirmation vous a été envoyé. Vous ne le voyez pas dans quelques minutes ? Regardez dans votre dossier « Spam » ou « Courrier indésirable ».</p>
+      <p data-i18n="doneMail">La confirmation par e-mail peut prendre quelques minutes. Si elle n’arrive pas, vérifiez vos courriers indésirables ou contactez-nous sur WhatsApp.</p>
       <p><a id="anamLink" class="back" href="#" target="_blank" rel="noopener" data-i18n="anam">Remplir la fiche d’anamnèse</a></p>
     </main>
   </div>
@@ -126,7 +127,7 @@
   <p class="cookie-settings"><a href="../conditions.html" data-cookies id="bookingCookieSettings">Choix des cookies</a></p>
   <script src="../app.js?v=11" defer></script>
   <script src="../reservation-v2/firebase-transport.js" defer></script>
-  <script src="../reservation.js?v=29" defer></script>
+  <script src="../reservation.js?v=30" defer></script>
 <script>document.addEventListener("input",function(e){var t=e.target;if(t.tagName==="TEXTAREA"&&t.id!=="transportPayload"){t.style.height="auto";t.style.height=t.scrollHeight+"px";}});</script>
 </body>
 </html>
