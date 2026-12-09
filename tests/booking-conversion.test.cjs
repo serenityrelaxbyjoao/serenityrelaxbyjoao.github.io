@@ -19,5 +19,21 @@ test('conversion : mesure soumise au consentement, identifiant aléatoire, sans 
   assert.match(fn, /getC\(\) !== 'yes'/, 'consentement requis');
   assert.match(fn, /\^booking-\[a-z0-9-\]\+\$/i, 'identifiant restreint');
   assert.doesNotMatch(fn, /email|phone|name/i, 'aucune donnée personnelle');
-  assert.match(read('reservation/index.html'), /reservation\.js\?v=28/);
+  assert.match(read('reservation/index.html'), /reservation\.js\?v=29/);
+});
+
+test('mesure : événements consentis, sans donnée personnelle ; achat de bon seulement si le serveur confirme le paiement', () => {
+  const app = read('app.js');
+  const evt = app.slice(app.indexOf('SR.event ='), app.indexOf('function bookingUrl'));
+  assert.match(evt, /getC\(\) !== 'yes'/, 'consentement requis');
+  assert.match(evt, /select_service\|booking_start/, 'liste fermée d\'événements');
+  assert.doesNotMatch(evt, /email|phone|mail|birth/i, 'aucune donnée personnelle');
+  assert.match(read('reservation.js'), /SR\.event\('booking_start'/);
+  const track = read('bons-cadeaux/confirmation/track.js');
+  assert.match(track, /sr-cookies/, 'consentement requis');
+  assert.match(track, /d\.paid === true/, 'achat seulement si payé côté serveur');
+  assert.match(track, /history\.replaceState/, 'identifiant Stripe retiré de l\'adresse');
+  assert.match(track, /\^cs_live_/, 'session de production seulement');
+  assert.doesNotMatch(track, /email|phone|birth/i, 'aucune donnée personnelle');
+  assert.match(read('bons-cadeaux/confirmation/index.html'), /track\.js/);
 });

@@ -78,6 +78,17 @@
     return true;
   };
 
+  // Événements de mesure : jamais sans consentement, seulement des valeurs de catalogue (aucune donnée personnelle).
+  SR.event = function (evt, params) {
+    if (getC() !== 'yes' || !/^(select_service|booking_start)$/.test(evt)) return false;
+    var clean = {};
+    if (params && typeof params.service_id === 'string' && /^[a-z0-9-]{1,40}$/.test(params.service_id)) clean.service_id = params.service_id;
+    startAnalytics();
+    clean.send_to = GA4;
+    gtag("event", evt, clean);
+    return true;
+  };
+
   function bookingUrl(service) {
     var base = '/reservation/?lang=' + encodeURIComponent(SR.lang || 'fr');
     return base + (service ? '&service=' + encodeURIComponent(service) : '');
@@ -193,6 +204,7 @@
       if (!a) return;
       e.preventDefault();
       conv(LABELS.bookingClick);
+      SR.event('select_service', { service_id: a.getAttribute('data-book') || '' });
       goBooking(a.getAttribute('data-book') || '');
     });
 
