@@ -25,10 +25,20 @@
   function loadAds() {
     if (loaded) return;
     loaded = true;
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ADS;
-    document.head.appendChild(s);
+    // La bibliothèque Google est téléchargée après l'affichage (première interaction ou 3 s après le chargement).
+    // Les événements émis entre-temps restent en file (dataLayer) et partent dès que la bibliothèque arrive.
+    var injected = false;
+    var inject = function () {
+      if (injected) return;
+      injected = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ADS;
+      document.head.appendChild(s);
+    };
+    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, inject, { once: true, passive: true }); });
+    if (document.readyState === 'complete') setTimeout(inject, 3000);
+    else window.addEventListener('load', function () { setTimeout(inject, 3000); });
     gtag('js', new Date());
     gtag('config', ADS, { page_location: location.origin + location.pathname, page_referrer: document.referrer ? document.referrer.split('?')[0].split('#')[0] : '' });
   }
