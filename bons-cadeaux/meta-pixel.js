@@ -42,10 +42,22 @@
   /* Bandeau de consentement (page bons cadeaux seulement) */
   var en = /^en/i.test(document.documentElement.lang || '');
   var T = en
-    ? { p: 'With your consent, this page uses the Meta Pixel (Facebook / Instagram) to find out whether a visit from an ad leads to a voucher purchase. Nothing is sent to Meta unless you accept. No name, e-mail or health data is transmitted.', no: 'Decline', ok: 'Accept', more: 'Learn more', href: '/en/' }
-    : { p: 'Avec votre accord, cette page utilise le Pixel Meta (Facebook / Instagram) pour savoir si une visite venue d’une annonce mène à l’achat d’un bon cadeau. Rien n’est envoyé à Meta sans votre accord. Aucun nom, e-mail ni donnée de santé n’est transmis.', no: 'Refuser', ok: 'Accepter', more: 'En savoir plus', href: '/conditions.html#cookies' };
-  function banner() {
-    if (get() || document.getElementById('metaBar')) return;
+    ? { p: 'With your prior consent, this page uses the Meta Pixel (Facebook / Instagram) to measure whether an ad leads to a gift voucher purchase. If you accept, Meta may receive technical information (IP address, browser, cookies), the start of your order and, after a confirmed payment, the amount and a technical order ID. We send no name, e-mail, phone number or health data. You can withdraw your consent at any time from the link at the bottom of this page.', no: 'Decline', ok: 'Accept', more: 'Meta privacy policy', href: 'https://www.facebook.com/privacy/policy/', manage: 'Manage Meta consent' }
+    : { p: 'Avec votre consentement préalable, cette page utilise le Pixel Meta (Facebook / Instagram) pour mesurer si une annonce mène à l’achat d’un bon cadeau. Si vous acceptez, Meta peut recevoir des informations techniques (adresse IP, navigateur, cookies), le début de votre commande et, après un paiement confirmé, le montant et un identifiant technique de commande. Nous n’envoyons ni nom, ni e-mail, ni téléphone, ni donnée de santé. Vous pouvez retirer votre consentement à tout moment avec le lien en bas de cette page.', no: 'Refuser', ok: 'Accepter', more: 'Politique de confidentialité de Meta', href: 'https://www.facebook.com/privacy/policy/', manage: 'Gérer le consentement Meta' };
+  function clearCookies() {
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (/^(_fbp|_fbc)$/.test(n)) {
+        document.cookie = n + '=; Max-Age=0; path=/';
+        document.cookie = n + '=; Max-Age=0; path=/; domain=' + location.hostname;
+        document.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname.replace(/^www\./, '');
+      }
+    });
+  }
+  function banner(force) {
+    var old = document.getElementById('metaBar');
+    if (old && force) { old.hidden = false; return; }
+    if ((!force && get()) || old) return;
     var st = document.createElement('style');
     st.textContent = '#metaBar{position:fixed;left:16px;right:16px;bottom:16px;z-index:999;max-width:640px;margin:0 auto;background:#fff;color:#26392e;border:1px solid #e1d8c8;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:18px 20px;font:15px/1.5 system-ui,sans-serif}#metaBar[hidden]{display:none}#metaBar p{margin:0 0 12px}#metaBar a{color:#264b37}#metaBar .btns{display:flex;gap:10px;flex-wrap:wrap}#metaBar button{flex:1;min-width:120px;padding:11px 14px;border-radius:999px;font:500 15px system-ui,sans-serif;cursor:pointer;border:1px solid #264b37}#metaBar .ok{background:#264b37;color:#fff}#metaBar .no{background:#fff;color:#264b37}';
     document.head.appendChild(st);
@@ -53,13 +65,20 @@
     b.id = 'metaBar'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Meta');
     b.innerHTML = '<p></p><div class="btns"><button class="no" type="button"></button><button class="ok" type="button"></button></div>';
     b.querySelector('p').textContent = T.p + ' ';
-    var a = document.createElement('a'); a.href = T.href; a.textContent = T.more; b.querySelector('p').appendChild(a);
+    var a = document.createElement('a'); a.href = T.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = T.more; b.querySelector('p').appendChild(a);
     b.querySelector('.no').textContent = T.no; b.querySelector('.ok').textContent = T.ok;
-    b.querySelector('.no').onclick = function () { set('no'); b.hidden = true; };
+    b.querySelector('.no').onclick = function () { var was = get() === 'yes'; set('no'); b.hidden = true; if (was) { clearCookies(); location.reload(); } };
     b.querySelector('.ok').onclick = function () { set('yes'); b.hidden = true; load(); };
     document.body.appendChild(b);
   }
   document.addEventListener('DOMContentLoaded', function () {
+    if (document.getElementById('giftForm')) {
+      var p = document.createElement('p');
+      p.style.cssText = 'text-align:center;margin:24px 16px;font:14px system-ui,sans-serif';
+      var m = document.createElement('a'); m.href = '#'; m.id = 'metaManage'; m.textContent = T.manage; m.style.color = '#264b37';
+      m.addEventListener('click', function (e) { e.preventDefault(); banner(true); });
+      p.appendChild(m); document.body.appendChild(p);
+    }
     if (get() === 'yes') load(); else banner();
     var c = document.getElementById('checkout');
     if (c) c.addEventListener('click', function () { if (get() === 'yes' && window.fbq) window.fbq('track', 'InitiateCheckout'); });
