@@ -23,6 +23,8 @@
       if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
       t = b.createElement(e); t.async = true; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
     })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    /* Mode « manuel seulement » : Meta n'envoie ni clics de boutons ni métadonnées de page (Open Graph / Schema.org). Aucune donnée client n'est passée à init (pas de correspondance avancée manuelle). */
+    window.fbq('set', 'autoConfig', false, PIXEL_ID);
     window.fbq('init', PIXEL_ID);
     window.fbq('track', 'PageView');
     return true;
