@@ -9,7 +9,8 @@
   var sid = params.get('session_id') || '';
   if (sid) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }   // l'identifiant Stripe ne reste pas dans l'adresse
   var consent = null; try { consent = localStorage.getItem('sr-cookies'); } catch (e) {}
-  if (consent !== 'yes' || !/^cs_live_[A-Za-z0-9]{10,200}$/.test(sid)) return;
+  var metaOk = false; try { metaOk = localStorage.getItem('sr-meta') === 'yes'; } catch (e) {}
+  if ((consent !== 'yes' && !metaOk) || !/^cs_live_[A-Za-z0-9]{10,200}$/.test(sid)) return;
   var attempts = 0;
   function check() {
     attempts += 1;
@@ -22,6 +23,9 @@
       .catch(function () { if (attempts < 8) setTimeout(check, 3000); });
   }
   function send(d) {
+    // Meta : seulement si le visiteur a accepté Meta sur la page des bons cadeaux (consentement séparé, clé sr-meta).
+    if (metaOk && window.SRMeta && window.SRMeta.purchase) window.SRMeta.purchase(d.orderRef, d.valueCHF);
+    if (consent !== 'yes') return;
     var key = 'sr-measured-' + d.orderRef;
     try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
     window.dataLayer = window.dataLayer || [];
