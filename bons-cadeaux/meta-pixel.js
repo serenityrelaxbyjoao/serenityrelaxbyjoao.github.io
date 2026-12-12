@@ -1,0 +1,65 @@
+/* Mesure Meta (Pixel) pour la vente de bons cadeaux. Inactive tant que PIXEL_ID est vide.
+   - Aucun chargement de Meta, aucun cookie, aucune requête vers Meta sans clic sur « Accepter » (clé de consentement propre : sr-meta).
+   - Seuls PageView, InitiateCheckout (sans valeur) et Purchase (identifiant de commande opaque + montant en CHF) sont envoyés.
+   - Aucun nom, e-mail, téléphone ni texte saisi n'est transmis. Purchase n'est envoyé que si le serveur confirme le paiement. */
+(function () {
+  'use strict';
+  var PIXEL_ID = '';   // identifiant du Pixel (10 à 20 chiffres), à renseigner quand João l'a créé dans le Gestionnaire d'événements Meta
+  var KEY = 'sr-meta';
+  var SR = window.SRMeta = window.SRMeta || {};
+  var enabled = /^\d{10,20}$/.test(PIXEL_ID);
+  SR.enabled = enabled;
+  if (!enabled) { SR.purchase = function () { return false; }; return; }
+
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var loaded = false;
+  function load() {
+    if (loaded || get() !== 'yes') return false;
+    loaded = true;
+    /* Bibliothèque officielle de Meta, chargée seulement après consentement. */
+    (function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = true; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', PIXEL_ID);
+    window.fbq('track', 'PageView');
+    return true;
+  }
+  SR.load = load;
+  SR.purchase = function (orderRef, value) {
+    if (get() !== 'yes' || !/^gift-[0-9a-f]{16}$/.test(orderRef) || !Number.isFinite(value)) return false;
+    var key = 'sr-meta-measured-' + orderRef;
+    try { if (localStorage.getItem(key)) return false; localStorage.setItem(key, '1'); } catch (e) {}
+    load();
+    window.fbq('track', 'Purchase', { value: value, currency: 'CHF' }, { eventID: orderRef });
+    return true;
+  };
+
+  /* Bandeau de consentement (page bons cadeaux seulement) */
+  var en = /^en/i.test(document.documentElement.lang || '');
+  var T = en
+    ? { p: 'With your consent, this page uses the Meta Pixel (Facebook / Instagram) to find out whether a visit from an ad leads to a voucher purchase. Nothing is sent to Meta unless you accept. No name, e-mail or health data is transmitted.', no: 'Decline', ok: 'Accept', more: 'Learn more', href: '/en/' }
+    : { p: 'Avec votre accord, cette page utilise le Pixel Meta (Facebook / Instagram) pour savoir si une visite venue d’une annonce mène à l’achat d’un bon cadeau. Rien n’est envoyé à Meta sans votre accord. Aucun nom, e-mail ni donnée de santé n’est transmis.', no: 'Refuser', ok: 'Accepter', more: 'En savoir plus', href: '/conditions.html#cookies' };
+  function banner() {
+    if (get() || document.getElementById('metaBar')) return;
+    var st = document.createElement('style');
+    st.textContent = '#metaBar{position:fixed;left:16px;right:16px;bottom:16px;z-index:999;max-width:640px;margin:0 auto;background:#fff;color:#26392e;border:1px solid #e1d8c8;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:18px 20px;font:15px/1.5 system-ui,sans-serif}#metaBar[hidden]{display:none}#metaBar p{margin:0 0 12px}#metaBar a{color:#264b37}#metaBar .btns{display:flex;gap:10px;flex-wrap:wrap}#metaBar button{flex:1;min-width:120px;padding:11px 14px;border-radius:999px;font:500 15px system-ui,sans-serif;cursor:pointer;border:1px solid #264b37}#metaBar .ok{background:#264b37;color:#fff}#metaBar .no{background:#fff;color:#264b37}';
+    document.head.appendChild(st);
+    var b = document.createElement('div');
+    b.id = 'metaBar'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Meta');
+    b.innerHTML = '<p></p><div class="btns"><button class="no" type="button"></button><button class="ok" type="button"></button></div>';
+    b.querySelector('p').textContent = T.p + ' ';
+    var a = document.createElement('a'); a.href = T.href; a.textContent = T.more; b.querySelector('p').appendChild(a);
+    b.querySelector('.no').textContent = T.no; b.querySelector('.ok').textContent = T.ok;
+    b.querySelector('.no').onclick = function () { set('no'); b.hidden = true; };
+    b.querySelector('.ok').onclick = function () { set('yes'); b.hidden = true; load(); };
+    document.body.appendChild(b);
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (get() === 'yes') load(); else banner();
+    var c = document.getElementById('checkout');
+    if (c) c.addEventListener('click', function () { if (get() === 'yes' && window.fbq) window.fbq('track', 'InitiateCheckout'); });
+  });
+})();
