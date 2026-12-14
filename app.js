@@ -50,6 +50,18 @@
     gtag('event', 'conversion', p);
   }
 
+  // Adresse transmise à Google Analytics : seuls les identifiants d'annonce et de campagne sont gardés (liste fermée), sinon les visites venant d'une annonce sont comptées comme « recherche » ou « direct ».
+  var CAMPAIGN_KEYS = /^(gclid|gbraid|wbraid|gad_source|gad_campaignid|utm_source|utm_medium|utm_campaign|utm_term|utm_content|utm_id)$/;
+  function campaignUrl() {
+    var kept = [];
+    try {
+      new URLSearchParams(location.search).forEach(function (v, k) {
+        if (CAMPAIGN_KEYS.test(k) && /^[A-Za-z0-9\u00C0-\u00FF _.~+|()-]{1,200}$/.test(v)) kept.push(k + '=' + encodeURIComponent(v));
+      });
+    } catch (e) {}
+    return location.origin + location.pathname + (kept.length ? '?' + kept.join('&') : '');
+  }
+
   function startAnalytics() {
     window['ga-disable-' + GA4] = false;
     if (analyticsStarted) return;
@@ -58,7 +70,7 @@
       send_page_view: !isBookingPage,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      page_location: location.origin + location.pathname,
+      page_location: campaignUrl(),
       page_referrer: document.referrer ? document.referrer.split('?')[0].split('#')[0] : ''
     });
   }
