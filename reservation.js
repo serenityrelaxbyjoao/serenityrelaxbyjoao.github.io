@@ -30,6 +30,12 @@
     en: {giftKeyLabel:'Voucher booking code (optional)',voucherReview:'Gift voucher no. {n}: your request will be confirmed by the practice. To book instantly, use the personal link received with your voucher or enter the booking code shown on the voucher below.',voucherReviewLabel:'gift voucher to be confirmed',voucherInvalid:'Voucher or booking code not valid. Check the link received with your voucher, or contact the practice.',voucherReviewFull:'To book with this voucher, use the personal link received with your voucher, or contact the practice.',doneReviewTitle:'Your request has been received',doneReviewMail:'The slot is held for you while the practice checks your gift voucher. You will receive a confirmation e-mail as soon as the session is confirmed. Without confirmation, the slot is released and you will be informed by e-mail.'}
   };
   t = Object.assign({}, t, VK[lang] || VK.fr);
+  // Un numéro de bon tapé dans le champ « code » serait pris pour une recommandation (séance au plein tarif) : on arrête la réservation.
+  var CODE_IS_VOUCHER = {
+    fr:'Ce numéro est celui d’un bon cadeau : ouvrez le lien de réservation reçu par e-mail avec votre bon, ou contactez le cabinet. Pour réserver sans bon, effacez ce numéro.',
+    en:'This is a gift voucher number: open the booking link received by e-mail with your voucher, or contact the practice. To book without a voucher, delete this number.'
+  }[lang];
+  function voucherTypedAsCode(){ var field=$('codeGift'); return !!(firebaseTransport && !state.voucher && field && /^\d{8}$/.test(field.value.replace(/\s+/g,''))); }
   // Clé lue par le script d'en-tête puis retirée de window : elle ne vit que dans cette fermeture (jamais stockée, jamais dans l'URL).
   var voucherLink = window.__srVoucherLink || null;
   try { delete window.__srVoucherLink; } catch (e) {}
@@ -285,7 +291,7 @@
     var box=$('summary');
     if(!state.quote || !state.time || !$('date').value){ box.hidden=true; return; }
     box.hidden=false;
-    box.innerHTML='<strong>'+esc(nameFor(state.quote.serviceId, state.quote.service))+'</strong><br>'+esc(state.quote.totalMinutes)+' min'+(state.quote.extraMinutes?' (+'+esc(state.quote.extraMinutes)+' min)':'')+' · '+(state.voucher?esc(voucherPaymentLabel()):esc(state.quote.price)+' CHF')+'<br>'+esc(fmtDate($('date').value))+' · '+esc(state.time)+'<br>Cointrin, Genève'+(state.voucher?'':promoNoticeHtml(state.quote.promoNotice))+emailLine();
+    box.innerHTML='<strong>'+esc(nameFor(state.quote.serviceId, state.quote.service))+'</strong><br>'+esc(state.quote.totalMinutes)+' min'+(state.quote.extraMinutes?' ('+(lang==='en'?'incl. '+esc(state.quote.extraMinutes)+' min free':'dont '+esc(state.quote.extraMinutes)+' min offertes')+')':'')+' · '+(state.voucher?esc(voucherPaymentLabel()):esc(state.quote.price)+' CHF')+'<br>'+esc(fmtDate($('date').value))+' · '+esc(state.time)+'<br>Cointrin, Genève'+(state.voucher?'':promoNoticeHtml(state.quote.promoNotice))+emailLine();
   }
 
   var bookingStarted=false;
@@ -314,7 +320,7 @@
   }
   function syncCodeGift(){if(firebaseTransport){ $('code').value=$('codeGift').value.trim(); return; } var v=$('codeGift').value.trim();var digits=v.replace(/\s+/g,'');var isGift=/^\d{8}$/.test(digits);$('giftVoucher').value=isGift?digits:'';$('code').value=isGift?'':v;}
   $('codeGift').addEventListener('input',function(){syncCodeGift();var d=$('codeGift').value.replace(/\s+/g,''); if(!firebaseTransport && /^\d{8}$/.test(d)) checkVoucher(d); else if(state.voucher){ checkVoucher(''); }});
-  $('codeGift').addEventListener('change',function(){syncCodeGift();var d=$('codeGift').value.replace(/\s+/g,''); if(!/^\d{8}$/.test(d)) loadSlots({preserveTime:true});});
+  $('codeGift').addEventListener('change',function(){syncCodeGift();var d=$('codeGift').value.replace(/\s+/g,''); if(!/^\d{8}$/.test(d)) loadSlots({preserveTime:true}); if(voucherTypedAsCode()) showMsg(CODE_IS_VOUCHER); else clearMsg(); });
   $('code').onchange=function(){ loadSlots({preserveTime:true}); };
 
   function validate(){
@@ -329,6 +335,7 @@
     var gift=$('giftVoucher')?$('giftVoucher').value.replace(/\s+/g,''):'';
     if(firebaseTransport && gift && (!state.voucher || state.voucher.number!==gift)){showMsg(voucherError('invalid-voucher'));return null;}
     if(gift&&!/^\d{8}$/.test(gift)){showMsg(t.giftErr);return null;}
+    if(voucherTypedAsCode()){showMsg(CODE_IS_VOUCHER);return null;}
     if(!$('accepted').checked){showMsg(t.termsErr);return null;}
     return Object.assign(quoteInput(),{time:state.time,firstName:$('firstName').value.trim(),lastName:$('lastName').value.trim(),email:$('email').value.trim(),phoneDial:dial,phoneNumber:$('phoneNumber').value.trim(),birthDate:$('birthDate').value,street:$('street').value.trim(),zip:$('zip').value.trim(),city:$('city').value.trim(),country:$('country').value.trim(),area:[['À travailler',$('areaWork').value],['À éviter',$('areaAvoid').value],['Autre',$('area').value],['Bon cadeau',!firebaseTransport&&$('giftVoucher')?$('giftVoucher').value.replace(/\s+/g,''):'']].map(function(x){return [x[0],x[1].trim()];}).filter(function(x){return x[1];}).map(function(x){return x[0]+' : '+x[1];}).join(' | '),website:$('website').value.trim(),accepted:true,birthdayOk:$('birthdayOk').checked,marketingOk:$('marketingOk').checked,lang:lang,requestId:bookingRequestId});
   }
