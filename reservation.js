@@ -44,6 +44,28 @@
     return /^[0-9A-HJKMNP-TV-Z]{26}$/.test(k) ? k : '';
   }
 
+  // Le serveur répond en français : sur la page anglaise, le message est traduit d’après le code d’erreur.
+  var EN_ERRORS = {
+    'patient-review':'Please contact the practice on WhatsApp (+41 78 333 68 23) to complete your booking.',
+    'too-soon':'This time is too soon or has already passed. Please choose another one.',
+    'slot-unavailable':'This time is no longer available. Please choose another one.',
+    'invalid-datetime':'Please choose one of the times offered in the form.',
+    'date-out-of-range':'Please choose a date closer to today.',
+    'online-closed':'Online booking is temporarily closed. Please message me on WhatsApp.',
+    'invalid-email':'Enter a valid email address.',
+    'invalid-email-domain':'This email address looks wrong: please check the part after the @.',
+    'invalid-phone':'Please check your phone number and country code (enter the number without the country code).',
+    'invalid-birthdate':'Please check your date of birth.',
+    'invalid-field':'Please check the information you entered.',
+    'invalid-service':'Choose a massage and duration.',
+    'terms-required':'Please accept the terms and conditions.',
+    'request-changed':'This request has changed. Please reload the page before booking.',
+    'reload':'Please reload the page before booking.',
+    'booking-cancelled':'This booking was cancelled. Please reload the page to make a new one.',
+    'unavailable':'The service is temporarily unavailable. Please try again or message me on WhatsApp.'
+  };
+  function serverMessage(res){ return (res && (voucherError(res.code) || (lang==='en' && EN_ERRORS[res.code]) || res.error)) || t.connection; }
+
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function tr(){
@@ -242,7 +264,7 @@
       if (state.voucher?.bonus) availabilityInput.voucherBonusMinutes = state.voucher.bonus;
       var res=await callApi('availability',availabilityInput,12000);
       if(seq!==state.availabilitySeq) return;
-      if(!res || !res.ok){ if(silent) return; $('slots').innerHTML=''; if(res&&res.code==='share-invalid'){ dropShare(SH.invalid); return; } showMsg((res&&voucherError(res.code))||(res&&res.error)||t.connection); return; }
+      if(!res || !res.ok){ if(silent) return; $('slots').innerHTML=''; if(res&&res.code==='share-invalid'){ dropShare(SH.invalid); return; } showMsg(serverMessage(res)); return; }
       state.quote=res.quote;
       var offered=res.slots||[];
       // L'horaire choisi n'est plus proposé : on le désélectionne et on le dit à la cliente.
@@ -354,7 +376,7 @@
       var res=await callApi('book',data,20000);
       if(res && state.share && /^share-/.test(res.code||'')){ btn.disabled=false; btn.textContent=t.confirm; if(res.code==='share-invalid') dropShare(SH.invalid); else showMsg(res.code==='share-too-long'?SH.tooLong:SH.mismatch); return; }
       if(res && state.share && res.code==='slot-unavailable'){ btn.disabled=false; btn.textContent=t.confirm; dropShare(SH.full); return; }
-      if(!res || !res.ok){ btn.disabled=false; btn.textContent=t.confirm; showMsg((res&&voucherError(res.code))||(res&&res.error)||t.connection); if(res&&/^(too-soon|slot-unavailable|invalid-datetime)$/.test(res.code||'')) loadSlots({preserveTime:false}); return; }
+      if(!res || !res.ok){ btn.disabled=false; btn.textContent=t.confirm; showMsg(serverMessage(res)); if(res&&/^(too-soon|slot-unavailable|invalid-datetime)$/.test(res.code||'')) loadSlots({preserveTime:false}); return; }
       var r=res.receipt||{};
       if(r.review){ document.querySelector('#doneCard h1').textContent=t.doneReviewTitle; var mail=document.querySelector('#doneCard [data-i18n="doneMail"]'); if(mail) mail.textContent=t.doneReviewMail; }
       $('doneBox').innerHTML='<strong>'+esc(nameFor(r.serviceId||state.quote.serviceId, r.service||state.quote.service))+'</strong><br>'+esc(r.totalMinutes||state.quote.totalMinutes)+' min · '+(state.voucher?esc(voucherPaymentLabel()):esc(r.price||state.quote.price)+' CHF')+'<br>'+esc(fmtDate(r.date||$('date').value))+' · '+esc(r.time||state.time)+'<br>'+esc(r.location||'Cointrin, Genève')+(state.voucher?'':promoNoticeHtml(r.promoNotice));

@@ -19,7 +19,7 @@ test('conversion : mesure soumise au consentement, identifiant aléatoire, sans 
   assert.match(fn, /getC\(\) !== 'yes'/, 'consentement requis');
   assert.match(fn, /\^booking-\[a-z0-9-\]\+\$/i, 'identifiant restreint');
   assert.doesNotMatch(fn, /email|phone|name/i, 'aucune donnée personnelle');
-  assert.match(read('reservation/index.html'), /reservation\.js\?v=31/);
+  assert.match(read('reservation/index.html'), /reservation\.js\?v=32/);
 });
 
 test('mesure : événements consentis, sans donnée personnelle ; achat de bon seulement si le serveur confirme le paiement', () => {
