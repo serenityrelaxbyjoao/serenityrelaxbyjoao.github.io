@@ -68,6 +68,7 @@
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  var shareToken = (function(){ var v = window.__srSlotShare; try { delete window.__srSlotShare; } catch(e) {} return typeof v === 'string' ? v : ''; })();
   function tr(){
     document.querySelectorAll('[data-i18n]').forEach(function(el){ var k=el.getAttribute('data-i18n'); if(t[k]) el.textContent=t[k]; });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){ var k=el.getAttribute('data-i18n-placeholder'); if(t[k]) el.placeholder=t[k]; });
@@ -79,6 +80,8 @@
         if (params.has(key)) languageParams.set(key, params.get(key));
       });
       // Lien personnel : la clé suit le changement de langue dans le fragment (#), jamais dans la requête.
+      // Le jeton reste dans le fragment, jamais dans la requête HTTP.
+      if (shareToken) { a.href = './?' + languageParams.toString() + '#creneau=' + shareToken; return; }
       a.href = './?' + languageParams.toString() + (voucherLink && normalizeVoucherKey(voucherLink.key) ? '#bon=' + voucherLink.number + '-' + normalizeVoucherKey(voucherLink.key) : '');
     });
   }
@@ -116,7 +119,6 @@
 
   var state={cfg:null,service:null,minutes:null,time:null,quote:null,availabilitySeq:0,voucher:null,share:null};
   // « Partager ce créneau » (#133) : lien personnel envoyé par le cabinet ; date et heure imposées, durées compatibles.
-  var shareToken = (function(){ var v = window.__srSlotShare; try { delete window.__srSlotShare; } catch(e) {} return typeof v === 'string' ? v : ''; })();
   var SH = {
     fr:{banner:'Créneau proposé par le cabinet :',choose:'Choisissez votre massage et sa durée, puis complétez vos coordonnées.',invalid:'Ce lien de réservation n’est plus valable (déjà utilisé, expiré ou annulé). Vous pouvez choisir un autre horaire ci-dessous ou contacter le cabinet.',full:'Ce créneau n’est plus disponible. Choisissez un autre horaire ci-dessous ou contactez le cabinet.',tooLong:'Cette durée ne tient pas dans le créneau proposé. Choisissez une durée plus courte.',mismatch:'Ce lien concerne un autre horaire.',at:'à'},
     en:{banner:'Time offered by the practice:',choose:'Choose your massage and its duration, then fill in your details.',invalid:'This booking link is no longer valid (already used, expired or cancelled). You can choose another time below or contact the practice.',full:'This time is no longer available. Please choose another time below or contact the practice.',tooLong:'This duration does not fit in the offered time. Please choose a shorter one.',mismatch:'This link is for another time.',at:'at'}
@@ -163,6 +165,17 @@
     if (state.voucher && state.voucher.review) return t.voucherReviewLabel;
     return gv.linked;
   }
+  function dateAllowed(input){
+    return !!input.value && (!input.min || input.value >= input.min) &&
+      (!input.max || input.value <= input.max) && input.validity.valid;
+  }
+  function invalidDay(){
+    return $('date').value && !dateAllowed($('date'));
+  }
+  function showDateError(){
+    $('slotsBlock').hidden=true;
+    showMsg(lang==='en'?'Select a date within the booking period.':'Choisissez une date dans la période de réservation.');
+  }
   function validateFirebaseVoucher() {
     var number = $('giftVoucher').value.replace(/\s+/g, '');
     var seq = ++voucherSeq;
@@ -174,6 +187,7 @@
     $('slots').textContent = '';
     ++state.availabilitySeq;
     giftMsg('');
+    if (invalidDay()) return showDateError();
     if (!number) return loadSlots();
     if (!/^\d{8}$/.test(number)) return;
     // Code du lien personnel (même numéro) ou code saisi. Envoyé seulement à la vérification et à la réservation.
@@ -251,11 +265,18 @@
   async function loadSlots(opts){
     opts=opts||{};
     var silent=!!opts.silent;
+    if(invalidDay()){
+      if(!silent){
+        ++state.availabilitySeq;
+        state.time=null; state.quote=null; renderSummary(); showDateError();
+      }
+      return;
+    }
     if(silent && (!state.service || !state.minutes || !$('date').value || (firebaseTransport && $('giftVoucher').value.trim() && !state.voucher))) return;
     var seq=++state.availabilitySeq;
     var previousTime=opts.preserveTime ? state.time : null;
     if(!opts.preserveTime) state.time=null;
-    if(!silent){ state.quote=null; renderSummary(); clearMsg(); }
+    if(!silent){ state.quote=null; renderSummary(); if(!opts.keepMessage) clearMsg(); }
     if(!silent && firebaseTransport && $('giftVoucher').value.trim() && !state.voucher) { $('slotsBlock').hidden=true; return; }
     if(!silent && (!state.service || !state.minutes || !$('date').value)){ $('slotsBlock').hidden=true; return; }
     if(!silent){ $('slotsBlock').hidden=false; $('slots').innerHTML='<span class="loading">'+esc(t.searching)+'</span>'; }
@@ -360,11 +381,21 @@
   function validate(){
     var dial=$('phoneDial').value==='other'?$('phoneDialOther').value.trim():$('phoneDial').value;
     if(!state.service||!state.minutes){showMsg(t.pickMassage);return null;}
-    if(!$('date').value||!state.time){showMsg(t.pickDate);return null;}
+    if(invalidDay()){showDateError();return null;}
+    if(!$('date').value||!state.time||!state.quote){showMsg(t.pickDate);return null;}
     if(!$('firstName').value.trim()||!$('lastName').value.trim()){showMsg(t.nameErr);return null;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())){showMsg(t.emailErr);return null;}
-    if(!/^\+\d{1,4}$/.test(dial)||!/[\d\s().\/-]{6,20}/.test($('phoneNumber').value.trim())){showMsg(t.phoneErr);return null;}
-    if(!$('birthDate').value){showMsg(t.birthErr);return null;}
+    var phone=$('phoneNumber').value.trim(), digits=phone.replace(/\D/g,'');
+    var national=digits.replace(/^0/,'');
+    if(!/^\+[1-9]\d{0,3}$/.test(dial) || !/^[\d\s().\/-]+$/.test(phone) ||
+       digits.length<6 || !/[1-9]/.test(digits) || digits.length+dial.length-1>15 ||
+       (dial==='+41' && !/^[1-9]\d{8}$/.test(national))){
+      showMsg(t.phoneErr); return null;
+    }
+    if(!dateAllowed($('birthDate'))){
+      showMsg(!$('birthDate').value ? t.birthErr : (lang==='en'?'Check your date of birth.':'Vérifiez votre date de naissance.'));
+      return null;
+    }
     if(!$('street').value.trim()||!$('zip').value.trim()||!$('city').value.trim()||!$('country').value.trim()){showMsg(t.addressErr);return null;}
     var gift=$('giftVoucher')?$('giftVoucher').value.replace(/\s+/g,''):'';
     if(firebaseTransport && gift && (!state.voucher || state.voucher.number!==gift)){showMsg(voucherError('invalid-voucher'));return null;}
@@ -375,7 +406,10 @@
   }
 
   $('submit').onclick=async function(){
+    if($('submit').disabled) return;
     clearMsg(); var data=validate(); if(!data)return;
+    // Ne pas relire une sélection modifiée pendant la réponse du serveur.
+    var submittedQuote=state.quote, giftLabel=state.voucher ? voucherPaymentLabel() : '';
     // Code du bon vérifié : seulement pour la réservation elle-même.
     if(state.voucher && state.voucher.key) data.giftVoucherKey=state.voucher.key;
     // Le tarif affiché provient du devis du serveur. Le renvoyer lors de la réservation
@@ -388,15 +422,22 @@
       var res=await callApi('book',data,20000);
       if(res && state.share && /^share-/.test(res.code||'')){ btn.disabled=false; btn.textContent=t.confirm; if(res.code==='share-invalid') dropShare(SH.invalid); else showMsg(res.code==='share-too-long'?SH.tooLong:SH.mismatch); return; }
       if(res && state.share && res.code==='slot-unavailable'){ btn.disabled=false; btn.textContent=t.confirm; dropShare(SH.full); return; }
-      if(!res || !res.ok){ btn.disabled=false; btn.textContent=t.confirm; showMsg(serverMessage(res)); if(res&&/^(too-soon|slot-unavailable|invalid-datetime)$/.test(res.code||'')) loadSlots({preserveTime:false}); return; }
+      if(!res || !res.ok){
+        btn.disabled=false; btn.textContent=t.confirm;
+        var unavailable=res && /^(too-soon|slot-unavailable|invalid-datetime)$/.test(res.code||'');
+        showMsg(unavailable ? slotGoneMsg : serverMessage(res));
+        if(unavailable) loadSlots({preserveTime:false,keepMessage:true});
+        return;
+      }
       var r=res.receipt||{};
       if(r.review){ document.querySelector('#doneCard h1').textContent=t.doneReviewTitle; var mail=document.querySelector('#doneCard [data-i18n="doneMail"]'); if(mail) mail.textContent=t.doneReviewMail; }
-      $('doneBox').innerHTML='<strong>'+esc(nameFor(r.serviceId||state.quote.serviceId, r.service||state.quote.service))+'</strong><br>'+esc(r.totalMinutes||state.quote.totalMinutes)+' min · '+(state.voucher?esc(voucherPaymentLabel()):esc(r.price||state.quote.price)+' CHF')+'<br>'+esc(fmtDate(r.date||$('date').value))+' · '+esc(r.time||state.time)+'<br>'+esc(r.location||'Cointrin, Genève')+(state.voucher?'':promoNoticeHtml(r.promoNotice));
+      var amount=r.price == null ? submittedQuote.price : r.price;
+      $('doneBox').innerHTML='<strong>'+esc(nameFor(r.serviceId||submittedQuote.serviceId, r.service||submittedQuote.service))+'</strong><br>'+esc(r.totalMinutes||submittedQuote.totalMinutes)+' min · '+(giftLabel?esc(giftLabel):esc(amount)+' CHF')+'<br>'+esc(fmtDate(r.date||data.date))+' · '+esc(r.time||data.time)+'<br>'+esc(r.location||'Cointrin, Genève')+(giftLabel?'':promoNoticeHtml(r.promoNotice));
       if(!firebaseTransport && r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(!firebaseTransport && state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
       $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0);
       try{
         // Une demande encore à confirmer par le cabinet n’est pas une réservation confirmée : pas de conversion.
-        if(!r.review && window.SR && typeof window.SR.trackBooking==='function') window.SR.trackBooking(bookingRequestId, state.voucher ? 0 : Number(r.price || state.quote.price));
+        if(!r.review && window.SR && typeof window.SR.trackBooking==='function') window.SR.trackBooking(bookingRequestId, giftLabel ? 0 : Number(amount));
       }catch(trackErr){}
     }catch(e){ btn.disabled=false; btn.textContent=t.confirm; showMsg(t.connection); }
   };
@@ -434,7 +475,7 @@
       $('service').disabled=false;
       if(shareToken) await openShare();
       renderServices();
-      $('date').min=cfg.today||''; $('date').max=cfg.lastDate||''; $('birthDate').max=cfg.today||'';
+      $('date').min=todayZurich; $('date').max=cfg.lastDate||''; $('birthDate').max=todayZurich;
       if(cfg.anamnesisUrl) $('anamLink').href=cfg.anamnesisUrl;
       if(firebaseTransport && !cfg.onlineBookingEnabled && !state.share) throw new Error('closed');
       $('submit').disabled=false;
