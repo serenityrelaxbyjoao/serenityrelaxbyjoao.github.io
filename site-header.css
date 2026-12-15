@@ -36,6 +36,7 @@ html.bf-topbar-on{scroll-padding-top:90px!important}
 /* Page des avis : tous les textes en entier, sans défilement horizontal ni coupure. */
 .site-content-page .avis .reviews{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));overflow:visible}
 .site-content-page .avis .review blockquote{display:block;-webkit-line-clamp:unset;overflow:visible}
+.site-content-page .avis .fine{color:#56625b!important}
 .site-content-page .avis .review blockquote{color:#1c2621}
 .site-content-page .avis .review cite{color:#56625b}
 /* Signature sous le logo */
