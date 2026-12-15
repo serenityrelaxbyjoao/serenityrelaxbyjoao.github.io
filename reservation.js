@@ -466,8 +466,8 @@
     function build(){
       modal=document.createElement('div'); modal.className='cg-modal'; modal.hidden=true;
       modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true'); modal.setAttribute('aria-label',c.read);
-      modal.innerHTML='<div class="cg-box"><button type="button" class="cg-x" aria-label="'+esc(c.close)+'">×</button>'+
-        (c.note?'<p class="cg-note">'+esc(c.note)+'</p>':'')+'<div class="cg-body"></div>'+
+      modal.innerHTML='<div class="cg-box"><button type="button" class="cg-x" aria-label="'+esc(c.close)+'">×</button><div class="cg-scroll" tabindex="0" role="region" aria-label="'+esc(link ? link.textContent : c.read)+'">'+
+        (c.note?'<p class="cg-note">'+esc(c.note)+'</p>':'')+'<div class="cg-body"></div></div>'+
         '<button type="button" class="main cg-ok">'+esc(c.read)+'</button></div>';
       document.body.appendChild(modal);
       modal.querySelector('.cg-body').innerHTML=html;
@@ -487,7 +487,8 @@
         }).catch(function(){ window.open(url,'_blank','noopener'); read=true; });
         return;
       }
-      modal.hidden=false; document.body.style.overflow='hidden'; modal.querySelector('.cg-box').scrollTop=0; modal.querySelector('.cg-ok').focus({preventScroll:true});
+      modal.hidden=false; document.body.style.overflow='hidden'; var scroll=modal.querySelector('.cg-scroll');
+      scroll.scrollTop=0; scroll.focus({preventScroll:true});
     }
     box.addEventListener('click',function(e){ if(box.checked&&!read){ e.preventDefault(); box.checked=false; open(); } });
     if(link) link.addEventListener('click',function(e){ e.preventDefault(); open(); });
