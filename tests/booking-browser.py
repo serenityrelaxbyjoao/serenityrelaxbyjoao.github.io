@@ -1,0 +1,125 @@
+"""Tests locaux. Python + playwright + chromium. Aucun accès réseau ni réservation réelle."""
+import os
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "http://localhost/"
+orders = []
+errors = []
+
+
+def serve(route):
+    url = urlsplit(route.request.url)
+    if url.hostname not in ("localhost", "127.0.0.1"):
+        return route.abort()
+    path = url.path.lstrip("/")
+    if path.endswith("getBookingConfig"):
+        service = dict(id="therapeutique", name="Test", options=[
+            dict(minutes=60, price=110), dict(minutes=90, price=150)])
+        return route.fulfill(json=dict(today="2026-12-15", lastDate="2027-02-28",
+                                       onlineBookingEnabled=True, services=[service]))
+    if path.endswith("getSharedSlot"):
+        return route.fulfill(json=dict(ok=True, date="2026-12-18", time="17:00",
+                                       options=[dict(serviceId="therapeutique", minutes=60)]))
+    if path.endswith("getAvailability"):
+        quote = dict(serviceId="therapeutique", service="Test", price=110,
+                     minutes=60, totalMinutes=90, extraMinutes=30)
+        return route.fulfill(json=dict(ok=True, slots=["11:00", "17:00"], quote=quote))
+    if path.endswith("createBookingV2"):
+        orders.append(route.request.post_data_json)
+        return route.fulfill(json=dict(ok=False, code="slot-unavailable"))
+    file = (ROOT / path).resolve()
+    if file.is_dir():
+        file = file / "index.html"
+    if ROOT in file.parents and file.is_file():
+        return route.fulfill(path=file)
+    return route.abort()
+
+
+def booking(page):
+    page.goto(BASE + "reservation/?lang=fr#creneau=" + "a"*22)
+    page.locator("#shareBanner").wait_for()
+    page.locator("#ckNo").click()
+    for lang in ("en", "fr"):
+        page.locator("[data-lang=" + lang + "]").click()
+        page.locator("#shareBanner").wait_for()
+        assert page.input_value("#date") == "2026-12-18"
+        assert "17:00" in page.inner_text("#shareBanner")
+        assert "creneau" not in page.url
+
+    page.goto(BASE + "reservation/?lang=fr&service=therapeutique&code=NOEL30")
+    page.locator("#durations button").first.click()
+    page.fill("#date", "2026-12-18")
+    page.locator("#slots button").first.click()
+    fields = dict(firstName="Test", lastName="Fictif", street="Test", zip="1000",
+                  city="Test", country="Suisse", email="test@example.invalid",
+                  birthDate="1990-01-01", phoneNumber="791234567")
+    for field, value in fields.items():
+        page.fill("#" + field, value)
+    page.locator("#accepted").click()
+    page.locator(".cg-scroll:focus").wait_for()
+    page.keyboard.press("End")
+    page.wait_for_function("""() => {
+      const el = document.querySelector('.cg-scroll');
+      return el.scrollHeight - el.clientHeight - el.scrollTop < 2;
+    }""")
+    assert page.locator(".cg-ok").evaluate("b=>b.getBoundingClientRect().bottom <= innerHeight")
+    page.keyboard.press("Escape")
+    assert not page.is_checked("#accepted")
+    page.locator("#accepted").click()
+    page.locator(".cg-ok").click()
+    assert page.is_checked("#accepted")
+    for field, bad in [("phoneNumber", "------"), ("phoneNumber", "abc123456def"),
+                       ("birthDate", "2027-01-01"), ("birthDate", "1800-01-01")]:
+        page.fill("#" + field, bad)
+        page.click("#submit")
+        assert page.inner_text("#msg") and not orders
+        page.fill("#" + field, fields[field])
+    page.click("#submit")
+    page.wait_for_function("document.querySelector('#msg').textContent.includes('plus disponible')")
+    page.locator("#slots button").first.wait_for()
+    assert len(orders) == 1 and orders[0]["code"] == "NOEL30"
+    assert "plus disponible" in page.inner_text("#msg")
+    assert not page.is_visible("#summary")
+    for day in ("2026-12-01", "2027-03-01"):
+        page.fill("#date", day)
+        page.locator("#date").blur()
+        assert not page.is_visible("#slotsBlock")
+        assert "période" in page.inner_text("#msg")
+
+
+def mobile(page):
+    page.goto(BASE + "en/")
+    for width in (320, 390, 667, 1280):
+        page.set_viewport_size(dict(width=width, height=568))
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(BASE + "en/massages.html")
+    href = page.get_by_text("Other ways to get in touch", exact=True).get_attribute("href")
+    page.goto(BASE + href.lstrip("/"))
+    assert page.locator(":target").count() == 1
+    page.set_viewport_size(dict(width=568, height=250))
+    page.goto(BASE + "bons-cadeaux/")
+    assert page.locator("#metaBar").bounding_box()["y"] >= 0
+    page.locator("#metaBar .ok").click()
+    page.locator("#fullName").evaluate("e=>e.value='Test'")
+    page.locator("#metaManage").click()
+    page.locator("#metaBar .no").click()
+    assert page.input_value("#fullName") == "Test"
+    assert page.evaluate("localStorage.getItem('sr-meta')==='no'")
+    assert page.evaluate("Array.from(fbq.queue.at(-1)).join(',')==='consent,revoke'")
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
+    tab = browser.new_page(service_workers="block")
+    tab.set_default_timeout(4000)
+    tab.route("**/*", serve)
+    tab.on("pageerror", lambda err: errors.append(str(err)))
+    booking(tab)
+    mobile(tab)
+    browser.close()
+    assert not errors, errors
+    print("OK : réservation, conditions, créneau, saisie, conflit, mobile et consentement")
