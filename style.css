@@ -387,3 +387,6 @@ header.solid .pro-access:hover,header.open .pro-access:hover{background:var(--sa
  .hero .lead{font-size:17px}
 }
 .card .card-prices{margin:10px 0 0;font-weight:600;color:var(--deep);line-height:1.5;font-size:15px}
+.foot-contact{margin:0;padding:22px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:rgba(255,255,255,.85)}
+.foot-contact a{color:inherit}
+.site-compact-footer .foot-contact{padding-top:0;margin-bottom:12px}
