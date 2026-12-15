@@ -329,7 +329,10 @@
   }
 
   var bookingStarted=false;
-  $('service').onchange=function(){ if(!bookingStarted && $('service').value && window.SR && typeof window.SR.event==='function'){ bookingStarted=true; window.SR.event('booking_start',{service_id:$('service').value}); } state.service=(state.cfg.services||[]).find(function(s){return s.id===$('service').value;})||null; state.minutes=null; renderDurations(); loadSlots({preserveTime:false}); };
+  function measureStart(){ if(!bookingStarted && $('service').value && window.SR && typeof window.SR.event==='function') bookingStarted=window.SR.event('booking_start',{service_id:$('service').value}); }
+  // Visiteur qui accepte après une présélection : le départ est envoyé à ce moment-là.
+  if($('ckOk')) $('ckOk').addEventListener('click',function(){ setTimeout(measureStart,0); });
+  $('service').onchange=function(){ measureStart(); state.service=(state.cfg.services||[]).find(function(s){return s.id===$('service').value;})||null; state.minutes=null; renderDurations(); loadSlots({preserveTime:false}); };
   $('email').addEventListener('input',renderSummary);
   $('date').onchange=function(){ if(firebaseTransport && $('giftVoucher').value.trim()) validateFirebaseVoucher(); else loadSlots({preserveTime:false}); };
   if(firebaseTransport) {

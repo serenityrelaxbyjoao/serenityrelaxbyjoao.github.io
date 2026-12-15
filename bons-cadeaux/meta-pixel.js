@@ -67,8 +67,8 @@
     b.querySelector('p').textContent = T.p + ' ';
     var a = document.createElement('a'); a.href = T.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = T.more; b.querySelector('p').appendChild(a);
     b.querySelector('.no').textContent = T.no; b.querySelector('.ok').textContent = T.ok;
-    b.querySelector('.no').onclick = function () { var was = get() === 'yes'; set('no'); b.hidden = true; if (was) { clearCookies(); location.reload(); } };
-    b.querySelector('.ok').onclick = function () { set('yes'); b.hidden = true; load(); };
+    b.querySelector('.no').onclick = function () { var was = get() === 'yes'; set('no'); b.hidden = true; if (was) { if (window.fbq) window.fbq('consent', 'revoke'); clearCookies(); } };
+    b.querySelector('.ok').onclick = function () { set('yes'); b.hidden = true; if (loaded && window.fbq) window.fbq('consent', 'grant'); else load(); };
     document.body.appendChild(b);
   }
   document.addEventListener('DOMContentLoaded', function () {
