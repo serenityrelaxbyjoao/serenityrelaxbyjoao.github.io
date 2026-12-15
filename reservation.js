@@ -395,7 +395,8 @@
       if(!firebaseTransport && r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(!firebaseTransport && state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
       $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0);
       try{
-        if(window.SR && typeof window.SR.trackBooking==='function') window.SR.trackBooking(bookingRequestId);
+        // Une demande encore à confirmer par le cabinet n’est pas une réservation confirmée : pas de conversion.
+        if(!r.review && window.SR && typeof window.SR.trackBooking==='function') window.SR.trackBooking(bookingRequestId);
       }catch(trackErr){}
     }catch(e){ btn.disabled=false; btn.textContent=t.confirm; showMsg(t.connection); }
   };
