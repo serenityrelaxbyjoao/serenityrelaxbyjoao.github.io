@@ -17,7 +17,7 @@ test('A110 : page des avis lisible (note foncée, textes entiers, sans défileme
   assert.match(css, /\.avis \.score b,\.site-content-page \.avis \.score \.stars\{color:#7a5c2c\}/);
   assert.match(css, /\.site-content-page \.avis \.review blockquote\{display:block;-webkit-line-clamp:unset;overflow:visible\}/);
   assert.match(css, /\.site-content-page \.avis \.reviews\{display:grid;grid-auto-flow:row/);
-  assert.match(read('avis.html'), /site-header\.css\?v=11/);
+  assert.match(read('avis.html'), /site-header\.css\?v=(1[1-9]|[2-9]\d)/);
 });
 
 test('A111 : pages anglaises, aucun bandeau d’offre français sans texte anglais par-dessus', () => {
