@@ -12,7 +12,7 @@
   <title>Réservation | Serenity &amp; Relax by João</title>
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#26402f">
-  <link rel="stylesheet" href="../reservation.css?v=13">
+  <link rel="stylesheet" href="../reservation.css?v=14">
   <link rel="stylesheet" href="../site-navigation.css?v=1">
 <link rel="stylesheet" href="../site-menu.css?v=4"><script src="../site-menu.js?v=1" defer></script>
 <link rel="stylesheet" href="../site-header.css?v=10">
@@ -80,6 +80,7 @@
         <div class="offer" id="offerBox" hidden></div>
       </section>
 
+      <div class="summary" id="summary" hidden></div>
       <section class="step">
         <span class="step-title" data-i18n="step4">4. Vos coordonnées</span>
         <div class="grid2">
@@ -107,7 +108,6 @@
         <div class="check"><input type="checkbox" id="accepted"><label for="accepted"><span data-i18n="termsStart">J’ai lu et j’accepte les</span> <a href="../conditions.html" target="_blank" rel="noopener" data-i18n="terms">conditions générales</a> <span data-i18n="termsEnd">et la politique de confidentialité. Je consens au traitement de mes données de santé (fiche d’anamnèse) afin d’adapter mes séances.</span></label></div>
       </section>
 
-      <div class="summary" id="summary" hidden></div>
       <button class="main" id="submit" type="button" disabled data-i18n="confirm">Confirmer la réservation</button>
       <div class="msg" id="msg" role="alert" aria-live="assertive"></div>
       <p class="fallback"><span data-i18n="problem">Un problème avec la réservation ?</span> <a href="https://wa.me/41783336823" data-i18n="whatsapp">WhatsApp</a></p>
@@ -129,7 +129,7 @@
   <p class="cookie-settings"><a href="../conditions.html" data-cookies id="bookingCookieSettings">Choix des cookies</a></p>
   <script src="../app.js?v=14" defer></script>
   <script src="../reservation-v2/firebase-transport.js" defer></script>
-  <script src="../reservation.js?v=37" defer></script>
+  <script src="../reservation.js?v=42" defer></script>
 <script>document.addEventListener("input",function(e){var t=e.target;if(t.tagName==="TEXTAREA"&&t.id!=="transportPayload"){t.style.height="auto";t.style.height=t.scrollHeight+"px";}});</script>
 </body>
 </html>

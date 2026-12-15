@@ -8,7 +8,8 @@ test('booking uses quoted monthly-offer price for server-side verification', () 
   const source = fs.readFileSync(path.join(__dirname, '..', 'reservation.js'), 'utf8');
   const submit = source.split("  $('submit').onclick=async function(){")[1]?.split("  async function init(){")[0];
   assert.ok(submit, 'booking submission handler must be present');
-  assert.match(submit, /data\.serviceId === 'offre-du-mois'/);
+  // Tout massage hors bon : le tarif affiché (devis du serveur) est renvoyé pour vérification.
+  assert.match(submit, /!state\.voucher && state\.quote/);
   assert.match(submit, /state\.quote/);
   assert.match(submit, /data\.expectedPrice\s*=\s*Number\(state\.quote\.price\)/);
   assert.match(submit, /callApi\('book',data,/);

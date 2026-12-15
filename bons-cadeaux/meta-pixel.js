@@ -59,7 +59,7 @@
     if (old && force) { old.hidden = false; return; }
     if ((!force && get()) || old) return;
     var st = document.createElement('style');
-    st.textContent = '#metaBar{position:fixed;left:16px;right:16px;bottom:16px;z-index:999;max-width:640px;margin:0 auto;background:#fff;color:#26392e;border:1px solid #e1d8c8;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:18px 20px;font:15px/1.5 system-ui,sans-serif}#metaBar[hidden]{display:none}#metaBar p{margin:0 0 12px}#metaBar a{color:#264b37}#metaBar .btns{display:flex;gap:10px;flex-wrap:wrap}#metaBar button{flex:1;min-width:120px;padding:11px 14px;border-radius:999px;font:500 15px system-ui,sans-serif;cursor:pointer;border:1px solid #264b37}#metaBar .ok{background:#264b37;color:#fff}#metaBar .no{background:#fff;color:#264b37}';
+    st.textContent = '#metaBar{position:fixed;box-sizing:border-box;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;left:16px;right:16px;bottom:16px;z-index:999;max-width:640px;margin:0 auto;background:#fff;color:#26392e;border:1px solid #e1d8c8;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:18px 20px;font:15px/1.5 system-ui,sans-serif}#metaBar[hidden]{display:none}#metaBar p{margin:0 0 12px}#metaBar a{color:#264b37}#metaBar .btns{display:flex;gap:10px;flex-wrap:wrap}#metaBar button{flex:1;min-width:120px;padding:11px 14px;border-radius:999px;font:500 15px system-ui,sans-serif;cursor:pointer;border:1px solid #264b37}#metaBar .ok{background:#264b37;color:#fff}#metaBar .no{background:#fff;color:#264b37}';
     document.head.appendChild(st);
     var b = document.createElement('div');
     b.id = 'metaBar'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Meta');
@@ -67,8 +67,24 @@
     b.querySelector('p').textContent = T.p + ' ';
     var a = document.createElement('a'); a.href = T.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = T.more; b.querySelector('p').appendChild(a);
     b.querySelector('.no').textContent = T.no; b.querySelector('.ok').textContent = T.ok;
-    b.querySelector('.no').onclick = function () { var was = get() === 'yes'; set('no'); b.hidden = true; if (was) { if (window.fbq) window.fbq('consent', 'revoke'); clearCookies(); } };
-    b.querySelector('.ok').onclick = function () { set('yes'); b.hidden = true; if (loaded && window.fbq) window.fbq('consent', 'grant'); else load(); };
+    b.querySelector('.no').onclick = function () {
+      var was = get() === 'yes';
+      set('no');
+      b.hidden = true;
+      // Retrait de l'accord : on révoque et on efface seulement si l'accord avait été donné ;
+      // le formulaire reste en mémoire, sans enregistrer de coordonnées.
+      if (was) {
+        try {
+          if (loaded && window.fbq) window.fbq('consent', 'revoke');
+        } finally { clearCookies(); }
+      }
+    };
+    b.querySelector('.ok').onclick = function () {
+      set('yes');
+      b.hidden = true;
+      if (loaded && window.fbq && get() === 'yes') window.fbq('consent', 'grant');
+      else load();
+    };
     document.body.appendChild(b);
   }
   document.addEventListener('DOMContentLoaded', function () {

@@ -322,7 +322,8 @@ body.bk-open{overflow:hidden}
   #apropos .portrait{position:sticky;top:105px;max-width:100%}
   #apropos .portrait img{display:block;max-height:650px;aspect-ratio:4/5;object-fit:cover}
 }
-#apropos .about-grid>div{min-width:0}
+#apropos .about-grid>*{min-width:0;overflow-wrap:anywhere}
+#apropos .portrait img{display:block;max-width:100%;height:auto}
 #apropos .about-grid .lead{line-height:1.7}
 #apropos .about-body{max-width:68ch}
 #apropos .about-body h3{margin:28px 0 10px;font-size:clamp(22px,2.2vw,29px);line-height:1.2}
