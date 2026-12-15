@@ -18,7 +18,7 @@ test('résumé et confirmation finale avec bon : libellé neutre, jamais l’ét
   assert.doesNotMatch(fn, /paid|voucherMessages/);
   assert.match(fn, /gv\.linked/);
   // Avec un bon, le prix n'est jamais affiché à la place du libellé (résumé, liste des durées, page finale).
-  for (const marker of ["(state.voucher?esc(voucherPaymentLabel()):esc(state.quote.price)+' CHF')", "(state.voucher?esc(voucherPaymentLabel()):esc(r.price||state.quote.price)+' CHF')", "(state.voucher?voucherPaymentLabel():o.price+' CHF')"]) {
+  for (const marker of ["(state.voucher?esc(voucherPaymentLabel()):esc(state.quote.price)+' CHF')", "(giftLabel?esc(giftLabel):esc(amount)+' CHF')", "(state.voucher?voucherPaymentLabel():o.price+' CHF')"]) {
     assert.ok(source.includes(marker), marker);
   }
 });

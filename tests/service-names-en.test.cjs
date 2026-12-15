@@ -16,5 +16,5 @@ test('page EN : noms des massages en anglais (noms déjà publiés sur en/), fra
   assert.equal(nameFor('fr', {}, names)('relaxant', 'Massage relaxant'), 'Massage relaxant');
   assert.equal(nameFor('en', {}, names)('inconnu', 'Nouveau soin'), 'Nouveau soin');
   assert.match(js, /nameFor\(state\.quote\.serviceId, state\.quote\.service\)/);
-  assert.match(js, /nameFor\(r\.serviceId\|\|state\.quote\.serviceId/);
+  assert.match(js, /nameFor\(r\.serviceId\|\|submittedQuote\.serviceId/);
 });

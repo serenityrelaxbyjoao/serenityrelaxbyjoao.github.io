@@ -68,12 +68,16 @@
     var a = document.createElement('a'); a.href = T.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = T.more; b.querySelector('p').appendChild(a);
     b.querySelector('.no').textContent = T.no; b.querySelector('.ok').textContent = T.ok;
     b.querySelector('.no').onclick = function () {
+      var was = get() === 'yes';
       set('no');
       b.hidden = true;
-      // Préserver le formulaire en mémoire, sans enregistrer de coordonnées.
-      try {
-        if (loaded && window.fbq) window.fbq('consent', 'revoke');
-      } finally { clearCookies(); }
+      // Retrait de l'accord : on révoque et on efface seulement si l'accord avait été donné ;
+      // le formulaire reste en mémoire, sans enregistrer de coordonnées.
+      if (was) {
+        try {
+          if (loaded && window.fbq) window.fbq('consent', 'revoke');
+        } finally { clearCookies(); }
+      }
     };
     b.querySelector('.ok').onclick = function () {
       set('yes');

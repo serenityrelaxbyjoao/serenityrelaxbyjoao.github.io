@@ -32,10 +32,10 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     var s = document.createElement('script'); s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4; document.head.appendChild(s);
-    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'granted' });
     gtag('js', new Date());
     gtag('config', GA4, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
-      page_location: location.origin + location.pathname });
+      page_location: location.origin + location.pathname, page_referrer: location.origin + '/bons-cadeaux/' });
     gtag('event', 'purchase', { send_to: GA4, transaction_id: d.orderRef, value: d.valueCHF, currency: 'CHF',
       items: [{ item_id: 'bon-cadeau', item_name: 'Bon cadeau' }] });
   }
