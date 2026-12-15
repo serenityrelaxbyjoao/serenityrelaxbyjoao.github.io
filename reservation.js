@@ -418,8 +418,8 @@
     // Code du bon vérifié : seulement pour la réservation elle-même.
     if(state.voucher && state.voucher.key) data.giftVoucherKey=state.voucher.key;
     // Le tarif affiché provient du devis du serveur. Le renvoyer lors de la réservation
-    // permet au serveur de refuser toute différence de prix pour l'offre du mois.
-    if (data.serviceId === 'offre-du-mois' && state.quote && Number.isFinite(Number(state.quote.price))) {
+    // permet au serveur de refuser une différence sur toute séance hors bon.
+    if (!state.voucher && state.quote && state.quote.price != null && Number.isFinite(Number(state.quote.price))) {
       data.expectedPrice = Number(state.quote.price);
     }
     // Durée affichée : le serveur refuse (« offer-changed ») plutôt que de raccourcir la séance si l'historique du patient la modifie.
@@ -433,7 +433,17 @@
         btn.disabled=false; btn.textContent=t.confirm;
         var unavailable=res && /^(too-soon|slot-unavailable|invalid-datetime)$/.test(res.code||'');
         var changed=res && res.code==='offer-changed';
-        showMsg(unavailable ? slotGoneMsg : serverMessage(res));
+        var declined = changed && !state.voucher && /^GOOGLE30$/i.test(data.code || '') &&
+          /^GOOGLE30$/i.test($('codeGift').value.trim());
+        if(declined){
+          // Le devis public ne connaît pas l’historique du patient.
+          $('codeGift').value='';
+          syncCodeGift();
+        }
+        showMsg(declined ? (lang==='en'
+          ? 'GOOGLE30 was removed after verification. Select a time and check the new duration and price before confirming.'
+          : 'GOOGLE30 a été retiré après vérification. Sélectionnez un horaire et vérifiez la nouvelle durée et le prix avant de confirmer.')
+          : unavailable ? slotGoneMsg : serverMessage(res));
         if(unavailable || changed) loadSlots({preserveTime:false,keepMessage:true});
         return;
       }

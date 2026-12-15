@@ -25,11 +25,14 @@ def serve(route):
         return route.fulfill(json=dict(ok=True, date="2026-12-18", time="17:00",
                                        options=[dict(serviceId="therapeutique", minutes=60)]))
     if path.endswith("getAvailability"):
+        promo = route.request.post_data_json.get("code")
         quote = dict(serviceId="therapeutique", service="Test", price=110,
-                     minutes=60, totalMinutes=90, extraMinutes=30)
+                     minutes=60, totalMinutes=90 if promo else 60, extraMinutes=30 if promo else 0, promo=promo)
         return route.fulfill(json=dict(ok=True, slots=["11:00", "17:00"], quote=quote))
     if path.endswith("createBookingV2"):
         orders.append(route.request.post_data_json)
+        if orders[-1]["code"] == "GOOGLE30":
+            return route.fulfill(json=dict(ok=False, code="offer-changed"))
         return route.fulfill(json=dict(ok=False, code="slot-unavailable"))
     file = (ROOT / path).resolve()
     if file.is_dir():
@@ -91,6 +94,42 @@ def booking(page):
         assert "période" in page.inner_text("#msg")
 
 
+def recover(page, lang):
+    page.goto(BASE + "reservation/?lang=" + lang + "&service=therapeutique&code=GOOGLE30")
+    page.locator("#durations button").first.click()
+    page.fill("#date", "2026-12-18")
+    page.locator("#slots button").first.click()
+    fields = dict(firstName="Test", lastName="Fictif", street="Test", zip="1000",
+                  city="Test", country="Suisse", email="test@example.invalid",
+                  birthDate="1990-01-01", phoneNumber="791234567")
+    for field, value in fields.items():
+        page.fill("#" + field, value)
+    page.locator("#accepted").click()
+    page.locator(".cg-scroll:focus").wait_for()
+    page.keyboard.press("End")
+    page.wait_for_function("""() => {
+      const el = document.querySelector('.cg-scroll');
+      return el.scrollHeight - el.clientHeight - el.scrollTop < 2;
+    }""")
+    assert page.locator(".cg-ok").evaluate("b=>b.getBoundingClientRect().bottom <= innerHeight")
+    page.keyboard.press("Escape")
+    assert not page.is_checked("#accepted")
+    page.locator("#accepted").click()
+    page.locator(".cg-ok").click()
+    assert page.is_checked("#accepted")
+    page.click("#submit")
+    page.wait_for_function("document.querySelector('#msg').textContent.includes('GOOGLE30')")
+    assert ("removed" if lang == "en" else "retiré") in page.inner_text("#msg")
+    assert orders[-1]["expectedMinutes"] == 90 and orders[-1]["expectedPrice"] == 110
+    assert page.input_value("#codeGift") == ""
+    page.locator("#slots button").first.click()
+    assert "60 min" in page.inner_text("#summary")
+    assert all(page.input_value("#"+k) == v for k,v in fields.items())
+    page.click("#submit")
+    page.wait_for_function("document.querySelector('#msg').textContent.length > 0")
+    assert orders[-1]["expectedMinutes"] == 60 and not orders[-1]["code"]
+
+
 def mobile(page):
     page.goto(BASE + "en/")
     for width in (320, 390, 667, 1280):
@@ -119,6 +158,8 @@ with sync_playwright() as pw:
     tab.route("**/*", serve)
     tab.on("pageerror", lambda err: errors.append(str(err)))
     booking(tab)
+    recover(tab, "fr")
+    recover(tab, "en")
     mobile(tab)
     browser.close()
     assert not errors, errors
