@@ -487,10 +487,11 @@
       last=document.activeElement;
       if(html===null){
         fetch(url,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(txt){
-          var doc=new DOMParser().parseFromString(txt,'text/html'), card=doc.querySelector('.card.cg')||doc.body;
+          var doc=new DOMParser().parseFromString(txt,'text/html'), card=doc.querySelector('.card.cg');
+          if(!card || !card.textContent.trim()) throw new Error('conditions');
           card.querySelectorAll('a.back,script').forEach(function(n){ n.remove(); });
           html=card.innerHTML; build(); open();
-        }).catch(function(){ window.open(url,'_blank','noopener'); read=true; });
+        }).catch(function(){ showMsg(lang==='en'?'Unable to load the terms. Please try again.':'Impossible de charger les conditions. Veuillez réessayer.'); });
         return;
       }
       modal.hidden=false; document.body.style.overflow='hidden'; var scroll=modal.querySelector('.cg-scroll');
