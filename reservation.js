@@ -49,6 +49,7 @@
     'patient-review':'Please contact the practice on WhatsApp (+41 78 333 68 23) to complete your booking.',
     'too-soon':'This time is too soon or has already passed. Please choose another one.',
     'slot-unavailable':'This time is no longer available. Please choose another one.',
+    'offer-changed':'The offer shown does not apply to your situation, so the duration or price has changed. Please check the updated summary, then confirm again.',
     'invalid-datetime':'Please choose one of the times offered in the form.',
     'date-out-of-range':'Please choose a date closer to today.',
     'online-closed':'Online booking is temporarily closed. Please message me on WhatsApp.',
@@ -421,6 +422,8 @@
     if (data.serviceId === 'offre-du-mois' && state.quote && Number.isFinite(Number(state.quote.price))) {
       data.expectedPrice = Number(state.quote.price);
     }
+    // Durée affichée : le serveur refuse (« offer-changed ») plutôt que de raccourcir la séance si l'historique du patient la modifie.
+    if(!state.voucher && state.quote && Number.isFinite(Number(state.quote.totalMinutes))) data.expectedMinutes = Number(state.quote.totalMinutes);
     var btn=$('submit'); btn.disabled=true; btn.textContent=t.booking;
     try{
       var res=await callApi('book',data,20000);
@@ -429,8 +432,9 @@
       if(!res || !res.ok){
         btn.disabled=false; btn.textContent=t.confirm;
         var unavailable=res && /^(too-soon|slot-unavailable|invalid-datetime)$/.test(res.code||'');
+        var changed=res && res.code==='offer-changed';
         showMsg(unavailable ? slotGoneMsg : serverMessage(res));
-        if(unavailable) loadSlots({preserveTime:false,keepMessage:true});
+        if(unavailable || changed) loadSlots({preserveTime:false,keepMessage:true});
         return;
       }
       var r=res.receipt||{};

@@ -50,3 +50,11 @@ test('A109 : code inconnu → avertissement clair, réservation jamais bloquée 
   assert.match(read('bons-cadeaux/index.html'), /meta-pixel\.js\?v=3/);
   assert.match(read('bons-cadeaux/confirmation/index.html'), /meta-pixel\.js\?v=3/);
 });
+
+test('GOOGLE30 : la durée affichée est envoyée ; « offer-changed » est expliqué (FR serveur, EN site) et recharge le devis sans effacer les données', () => {
+  const js = read('reservation.js');
+  assert.match(js, /data\.expectedMinutes = Number\(state\.quote\.totalMinutes\)/);
+  assert.match(js, /'offer-changed':'The offer shown does not apply/);
+  assert.match(js, /res\.code==='offer-changed'/);
+  assert.match(js, /if\(unavailable \|\| changed\) loadSlots\(\{preserveTime:false,keepMessage:true\}\)/);
+});
