@@ -471,6 +471,12 @@
         '<button type="button" class="main cg-ok">'+esc(c.read)+'</button></div>';
       document.body.appendChild(modal);
       modal.querySelector('.cg-body').innerHTML=html;
+      modal.addEventListener('keydown',function(e){
+        if(e.key!=='Tab') return;
+        var first=modal.querySelector('.cg-x'), lastButton=modal.querySelector('.cg-ok');
+        if(e.shiftKey && e.target===first){ e.preventDefault(); lastButton.focus(); }
+        else if(!e.shiftKey && e.target===lastButton){ e.preventDefault(); first.focus(); }
+      });
       modal.querySelector('.cg-x').onclick=close;
       modal.addEventListener('click',function(e){ if(e.target===modal) close(); });
       modal.querySelector('.cg-ok').onclick=function(){ read=true; box.checked=true; close(); clearMsg(); };
