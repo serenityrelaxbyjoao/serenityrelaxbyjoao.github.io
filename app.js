@@ -79,24 +79,36 @@
   if (getC() === 'yes') startAnalytics();
 
   // Only called after the booking API confirms success. Never pass patient data.
+  // value = montant à payer pour la séance en CHF (0 si réglée par un bon cadeau, déjà compté à l'achat).
   var measuredBookings = {};
-  SR.trackBooking = function (id) {
-    if (getC() !== 'yes' || typeof id !== 'string' || !/^booking-[a-z0-9-]+$/i.test(id)) return false;
+  SR.trackBooking = function (id, value) {
+    if (typeof id !== 'string' || !/^booking-[a-z0-9-]+$/i.test(id) || measuredBookings[id]) return false;
+    var consent = getC() === 'yes';
     var key = 'sr-measured-' + id;
-    if (measuredBookings[id]) return false;
-    try { if (sessionStorage.getItem(key)) return false; } catch (e) {}
+    if (consent) { try { if (sessionStorage.getItem(key)) return false; } catch (e) {} }
     measuredBookings[id] = true;
+    var safePage = location.origin + '/reservation/';
+    var money = (typeof value === 'number' && value >= 0 && value <= 2000) ? { value: value, currency: 'CHF' } : {};
+    var ads = { page_location: safePage, page_title: 'Réservation confirmée' };
+    for (var m in money) ads[m] = money[m];
+    if (!consent) {
+      // Refus ou pas de réponse : seul le signal anonyme du mode de consentement (sans cookie ni identifiant), comme annoncé dans les conditions.
+      conv('JmD-CMfCmKYdEIivtfBD', ads);
+      return true;
+    }
     try { sessionStorage.setItem(key, '1'); } catch (e) {}
     startAnalytics();
-    var safePage = location.origin + '/reservation/';
-    gtag('event', 'booking_complete', {
+    var ga = {
       send_to: GA4,
       event_id: id,
       page_location: safePage,
       page_title: 'Réservation confirmée',
       page_referrer: document.referrer ? document.referrer.split('?')[0].split('#')[0] : ''
-    });
-    conv('JmD-CMfCmKYdEIivtfBD', { transaction_id: id, page_location: safePage, page_title: 'Réservation confirmée' });
+    };
+    for (var g in money) ga[g] = money[g];
+    gtag('event', 'booking_complete', ga);
+    ads.transaction_id = id;
+    conv('JmD-CMfCmKYdEIivtfBD', ads);
     return true;
   };
 

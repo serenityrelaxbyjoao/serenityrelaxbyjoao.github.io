@@ -98,9 +98,9 @@
   }
 
   var cookieText = {
-    fr:['Avec votre accord, Google Analytics et Google Ads mesurent les visites et réservations, sans les données du formulaire. Refuser ne bloque pas la réservation.','Refuser','Accepter','Choix des cookies'],
+    fr:['Avec votre accord, Google Analytics et Google Ads mesurent les visites et réservations, sans les données du formulaire. Refuser ne bloque pas la réservation. En cas de refus, seul un signal anonyme, sans cookie, indique qu’une réservation a eu lieu.','Refuser','Accepter','Choix des cookies'],
 
-    en:['With your consent, Google Analytics and Google Ads measure visits and bookings, without form data. Declining does not prevent booking.','Decline','Accept','Cookie choices'],
+    en:['With your consent, Google Analytics and Google Ads measure visits and bookings, without form data. Declining does not prevent booking. If you decline, only an anonymous, cookie-free signal reports that a booking was made.','Decline','Accept','Cookie choices'],
 
   }[lang];
   if($('bookingCookieText')) {
@@ -396,7 +396,7 @@
       $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0);
       try{
         // Une demande encore à confirmer par le cabinet n’est pas une réservation confirmée : pas de conversion.
-        if(!r.review && window.SR && typeof window.SR.trackBooking==='function') window.SR.trackBooking(bookingRequestId);
+        if(!r.review && window.SR && typeof window.SR.trackBooking==='function') window.SR.trackBooking(bookingRequestId, state.voucher ? 0 : Number(r.price || state.quote.price));
       }catch(trackErr){}
     }catch(e){ btn.disabled=false; btn.textContent=t.confirm; showMsg(t.connection); }
   };
