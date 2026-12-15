@@ -391,3 +391,8 @@ header.solid .pro-access:hover,header.open .pro-access:hover{background:var(--sa
 .foot-contact{margin:0;padding:22px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:rgba(255,255,255,.85)}
 .foot-contact a{color:inherit}
 .site-compact-footer .foot-contact{padding-top:0;margin-bottom:12px}
+/* Premier écran : un seul bouton (Réserver) ; le reste en liens de texte. */
+.hero .ctas{align-items:center;gap:12px 22px}
+.hero-link{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.hero-link:hover{text-decoration-thickness:2px}
+.hero-link:focus-visible{outline:2px solid #e4cba5;outline-offset:4px}
