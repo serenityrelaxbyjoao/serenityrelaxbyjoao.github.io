@@ -32,6 +32,9 @@ html.bf-topbar-on{scroll-padding-top:90px!important}
 .site-content-page .avis .score small{color:#56625b}
 .site-content-page .avis .reviews{scrollbar-color:#c9bda6 transparent}
 .site-content-page .avis .review{background:#fff;border-color:#e3d8c4}
+/* Page Avis : textes complets (pas de coupure à 4 lignes) et note lisible sur fond clair. */
+.site-content-page .avis .review blockquote{display:block;-webkit-line-clamp:unset;overflow:visible;color:#1c2621}
+.site-content-page .avis .fine{color:#56625b!important}
 .site-content-page .avis .review .stars{color:#b08d57}
 .site-content-page .avis .review blockquote{color:#1c2621}
 .site-content-page .avis .review cite{color:#56625b}
