@@ -46,6 +46,7 @@
         <span class="step-title" data-i18n="step1">1. Votre massage</span>
         <label for="service" data-i18n="serviceLabel">Quel massage souhaitez-vous ?</label>
         <select id="service" disabled><option data-i18n="loading">Chargement…</option></select>
+        <p style="margin:6px 0 0;font-size:.9rem"><span data-i18n="homeVisit">Massage à domicile (+20 CHF, à confirmer) ?</span> <a href="https://wa.me/41783336823?text=Bonjour%20Jo%C3%A3o%2C%20je%20souhaite%20un%20massage%20%C3%A0%20domicile." data-i18n="homeVisitLink">Écrivez-moi sur WhatsApp</a></p>
         <div id="durationBlock" hidden>
           <span class="lbl" data-i18n="duration">Durée</span>
           <div class="chips" id="durations"></div>
@@ -73,6 +74,7 @@
         <label for="codeGift" data-i18n="codeLabel">Code promo, n° de bon cadeau ou recommandation (facultatif)</label>
         <input id="codeGift" maxlength="150" autocomplete="off" placeholder="Ex. NOEL30">
         <div class="msg" id="giftMsg" role="status" aria-live="polite"></div>
+        <p id="codeMsg" role="status" aria-live="polite" style="margin:6px 0 0;font-weight:600"></p>
         <div id="giftKeyBlock" hidden><label for="giftKey" data-i18n="giftKeyLabel">Code de réservation du bon (facultatif)</label><input id="giftKey" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXXX"></div>
         <input type="hidden" id="code"><input type="hidden" id="giftVoucher">
         <div class="offer" id="offerBox" hidden></div>
@@ -127,7 +129,7 @@
   <p class="cookie-settings"><a href="../conditions.html" data-cookies id="bookingCookieSettings">Choix des cookies</a></p>
   <script src="../app.js?v=13" defer></script>
   <script src="../reservation-v2/firebase-transport.js" defer></script>
-  <script src="../reservation.js?v=33" defer></script>
+  <script src="../reservation.js?v=34" defer></script>
 <script>document.addEventListener("input",function(e){var t=e.target;if(t.tagName==="TEXTAREA"&&t.id!=="transportPayload"){t.style.height="auto";t.style.height=t.scrollHeight+"px";}});</script>
 </body>
 </html>

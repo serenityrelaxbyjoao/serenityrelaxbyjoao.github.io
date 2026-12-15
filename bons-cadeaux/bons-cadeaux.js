@@ -52,6 +52,8 @@
   // Black Friday : seulement les massages dont le tarif habituel 90 min est de 150 CHF (liste fournie par le serveur).
   let blackFridayIds = null;
   let christmas = null;
+  let occasionChosen = false;
+  document.addEventListener('change', event => { if (event.isTrusted && event.target.name === 'offer') occasionChosen = true; }, true);
   const blackFridayEligible = service => Boolean(service) && (blackFridayIds ? blackFridayIds.includes(service.id) : service.prices[90] === 150);
   const option = (value, label) => {
     const element = document.createElement('option');
@@ -104,7 +106,8 @@
     if (!q) return;
     $('summaryService').textContent = serviceName(q.service);
     $('summaryDuration').textContent = (q.duration + q.bonus) + ' min' + (q.bonus ? L(' (dont 30 offertes)', ' (30 extra minutes included)') : '');
-    $('summaryOffer').textContent = isPromo(q.offer) ? PROMOS[q.offer].label : L('Tarif habituel', 'Regular price');
+    $('summaryOffer').textContent = isPromo(q.offer) ? PROMOS[q.offer].label
+      : q.bonus ? L('Offre de décembre : +30 minutes', 'December offer: 30 extra minutes') : L('Tarif habituel', 'Regular price');
     $('summaryTotal').textContent = q.amount + ' CHF';
     renderCertificate({ ...q, duration: q.duration + q.bonus });
   }
@@ -476,6 +479,13 @@
       showPromo('black-friday', catalogue.offers?.blackFriday?.enabled === true);
       showPromo('novembre-bleu', catalogue.offers?.novembreBleu?.enabled === true);
       syncOffer(previousChoice !== chosenChoice());
+      // En décembre, « Noël » est proposé d'office ; un choix déjà fait par la personne n'est jamais remplacé.
+      const noel = document.querySelector('input[name="offer"][value="noel"]');
+      if (christmas && noel && !occasionChosen && !directBlackFriday && chosenChoice() === 'anniversaire'
+        && new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' }) <= christmas.endsOn) {
+        noel.checked = true;
+        noel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
       catalogReady = true;
       $('checkout').disabled = !emailProof;
     } catch (error) {
@@ -491,7 +501,7 @@
     $('previewTerms').textContent = liveMode ? '' : L('Aperçu de test. Utilisez uniquement une carte de test Stripe.', 'Test preview. Use a Stripe test card only.');
     $('checkout').textContent = L('Vérifiez votre adresse email pour continuer', 'Verify your email address to continue');
     $('checkoutStatus').textContent = liveMode
-      ? L('Paiement sécurisé par Stripe. Votre bon cadeau en PDF vous est envoyé par e-mail dès la confirmation du paiement.', 'Secure payment by Stripe. Your gift voucher is emailed to you as a PDF as soon as the payment is confirmed.')
+      ? L('Paiement sécurisé par Stripe. Le bon cadeau en PDF est envoyé à votre adresse e-mail (pas directement au destinataire) dès la confirmation du paiement.', 'Secure payment by Stripe. Your gift voucher is emailed to you (not directly to the recipient) as a PDF as soon as the payment is confirmed.')
       : L('Le PDF est envoyé après confirmation du paiement simulé.', 'The PDF is sent after the simulated payment is confirmed.');
   }
   const requested = new URLSearchParams(window.location.search).get('offre');

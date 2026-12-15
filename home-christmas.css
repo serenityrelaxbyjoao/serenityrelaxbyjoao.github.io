@@ -18,3 +18,6 @@
 .hero .hero-christmas-gifts:hover { background: #ffffff12; }
 .hero .hero-christmas-gifts:focus-visible { outline: 2px solid #e4cba5; outline-offset: 2px; }
 .hero .hero-christmas-gifts span { font-size: .83rem; }
+
+.hero .hero-christmas-terms { margin: 8px 0; font-size: .86rem; line-height: 1.45; text-align: center; }
+.hero .hero-christmas-terms strong { display: block; color: #e4cba5; }

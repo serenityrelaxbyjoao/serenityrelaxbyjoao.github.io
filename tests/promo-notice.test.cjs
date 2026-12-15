@@ -34,5 +34,5 @@ test('résumé et confirmation affichent le motif ; cache du script renouvelé',
 test('conditions : codes réutilisables, non cumulables, jamais bloquants', () => {
   const c = fs.readFileSync(path.join(__dirname, '..', 'conditions.html'), 'utf8');
   assert.doesNotMatch(c, /une seule fois par patient/);
-  assert.match(c, /nouveaux comme pour les anciens clients/);
+  assert.match(c, /nouveaux comme pour les anciens patients/);
 });
