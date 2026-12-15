@@ -337,7 +337,8 @@
     if(typed && q && !state.voucher){
       var n=q.promoNotice, p=PROMO_NOTICE[lang]||PROMO_NOTICE.fr;
       if(n && n.code) text=p.lead+' '+n.code+' '+(p[n.reason]||(lang==='en'?'does not apply':'ne s’applique pas'))+' : '+p.tail;
-      else if(q.extraMinutes) text=lang==='en'?'Code accepted: '+q.extraMinutes+' extra minutes':'Code accepté : '+q.extraMinutes+' minutes offertes';
+      else if(q.extraMinutes && q.promo) text=lang==='en'?'Code accepted: '+q.extraMinutes+' extra minutes':'Code accepté : '+q.extraMinutes+' minutes offertes';
+      else if(typeof q.promo==='string' && !q.promo && !/^\d{8}$/.test(typeof typed==='string'?typed.replace(/\s+/g,''):'')) text=lang==='en'?'No offer matches “'+typed+'”. It will be kept as a recommendation or name; the booking stays possible at the usual price.':'Aucune offre ne correspond à « '+typed+' ». Ce texte sera conservé comme recommandation ou nom ; la réservation reste possible au tarif habituel.';
     }
     out.textContent=text;
   }

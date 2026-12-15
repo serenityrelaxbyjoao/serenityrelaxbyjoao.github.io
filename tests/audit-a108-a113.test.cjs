@@ -39,3 +39,14 @@ test('A113 : le résumé (massage, durée, date, prix) précède les coordonnée
   assert.ok(summary > 0 && summary < html.indexOf('data-i18n="step4"'));
   assert.ok(summary > html.indexOf('data-i18n="step3"'));
 });
+
+test('A109 : code inconnu → avertissement clair, réservation jamais bloquée ; version du pixel Meta incrémentée', () => {
+  const js = read('reservation.js');
+  const fb = js.slice(js.indexOf('function codeFeedback'), js.indexOf('function renderSummary'));
+  assert.match(fb, /Aucune offre ne correspond à/);
+  assert.match(fb, /No offer matches/);
+  assert.match(fb, /typeof q\.promo==='string' && !q\.promo/);
+  assert.doesNotMatch(fb, /value\s*=\s*['"]{2}/, 'aucun champ vidé');
+  assert.match(read('bons-cadeaux/index.html'), /meta-pixel\.js\?v=3/);
+  assert.match(read('bons-cadeaux/confirmation/index.html'), /meta-pixel\.js\?v=3/);
+});
