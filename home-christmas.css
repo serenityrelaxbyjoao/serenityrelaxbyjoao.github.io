@@ -21,3 +21,9 @@
 
 .hero .hero-christmas-terms { margin: 8px 0; font-size: .86rem; line-height: 1.45; text-align: center; }
 .hero .hero-christmas-terms strong { display: block; color: #e4cba5; }
+/* Offre de Noël : liens de texte, sans second bouton ni cadre. */
+.hero .home-christmas .hero-promo-link{display:block;margin-top:12px;color:#e4cba5;font-weight:600;font-size:1.05rem;text-align:center;text-decoration:underline;text-underline-offset:4px}
+.hero .home-christmas .hero-promo-link:focus-visible{outline:2px solid #e4cba5;outline-offset:4px}
+.hero .hero-christmas-gifts{border:0;border-top:1px solid #ffffff2e;border-radius:0;padding:.7rem 0 0;margin-top:.5rem}
+.hero .hero-christmas-gifts strong{color:#e4cba5;text-decoration:underline;text-underline-offset:4px}
+.hero .hero-christmas-gifts:hover{background:transparent}
