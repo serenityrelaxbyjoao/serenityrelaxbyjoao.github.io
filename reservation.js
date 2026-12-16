@@ -339,16 +339,27 @@
       var n=q.promoNotice, p=PROMO_NOTICE[lang]||PROMO_NOTICE.fr;
       if(n && n.code) text=p.lead+' '+n.code+' '+(p[n.reason]||(lang==='en'?'does not apply':'ne s’applique pas'))+' : '+p.tail;
       else if(q.extraMinutes && q.promo) text=lang==='en'?'Code accepted: '+q.extraMinutes+' extra minutes':'Code accepté : '+q.extraMinutes+' minutes offertes';
-      else if(typeof q.promo==='string' && !q.promo && !/^\d{8}$/.test(typeof typed==='string'?typed.replace(/\s+/g,''):'')) text=lang==='en'?'No offer matches “'+typed+'”. It will be kept as a recommendation or name; the booking stays possible at the usual price.':'Aucune offre ne correspond à « '+typed+' ». Ce texte sera conservé comme recommandation ou nom ; la réservation reste possible au tarif habituel.';
+      else if(unknownCode(q,typed)) text=looksLikeCode(typed)
+        ? (lang==='en'?'No offer matches “'+typed+'”. Please check the spelling of the code; otherwise you can book at the usual price.':'Aucune offre ne correspond à « '+typed+' ». Vérifiez l’orthographe du code ; sinon, vous pouvez réserver au tarif habituel.')
+        : (lang==='en'?'Thank you: “'+typed+'” will be noted as a referral. Booking at the usual price.':'Merci : « '+typed+' » sera noté comme recommandation. Réservation au tarif habituel.');
     }
     out.textContent=text;
+  }
+  // Texte saisi qui n'est ni une offre ni un numéro de bon cadeau : gardé comme recommandation, tarif habituel.
+  function unknownCode(q,typed){ return !!(typed && q && !state.voucher && !(q.promoNotice&&q.promoNotice.code) && typeof q.promo==='string' && !q.promo && !/^\d{8}$/.test(typed.replace(/\s+/g,''))); }
+  // Un seul mot avec au moins un chiffre (NOEL20, GOOGLE3O…) : la personne a voulu saisir un code, pas un nom.
+  function looksLikeCode(typed){ return /^[A-Za-z0-9-]{3,20}$/.test(typed) && /\d/.test(typed); }
+  function unknownCodeHtml(q){
+    var typed=$('code').value.trim();
+    if(!unknownCode(q,typed) || !looksLikeCode(typed)) return '';
+    return '<div class="sum-email"><small>'+esc(lang==='en'?'Code '+typed.toUpperCase()+': no matching offer, usual price.':'Code '+typed.toUpperCase()+' : aucune offre correspondante, tarif habituel.')+'</small></div>';
   }
   function renderSummary(){
     codeFeedback();
     var box=$('summary');
     if(!state.quote || !state.time || !$('date').value){ box.hidden=true; return; }
     box.hidden=false;
-    box.innerHTML='<strong>'+esc(nameFor(state.quote.serviceId, state.quote.service))+'</strong><br>'+esc(state.quote.totalMinutes)+' min'+(state.quote.extraMinutes?' ('+(lang==='en'?'incl. '+esc(state.quote.extraMinutes)+' min free':'dont '+esc(state.quote.extraMinutes)+' min offertes')+')':'')+' · '+(state.voucher?esc(voucherPaymentLabel()):esc(state.quote.price)+' CHF')+'<br>'+esc(fmtDate($('date').value))+' · '+esc(state.time)+'<br>Cointrin, Genève'+(state.voucher?'':promoNoticeHtml(state.quote.promoNotice))+emailLine();
+    box.innerHTML='<strong>'+esc(nameFor(state.quote.serviceId, state.quote.service))+'</strong><br>'+esc(state.quote.totalMinutes)+' min'+(state.quote.extraMinutes?' ('+(lang==='en'?'incl. '+esc(state.quote.extraMinutes)+' min free':'dont '+esc(state.quote.extraMinutes)+' min offertes')+')':'')+' · '+(state.voucher?esc(voucherPaymentLabel()):esc(state.quote.price)+' CHF')+'<br>'+esc(fmtDate($('date').value))+' · '+esc(state.time)+'<br>Cointrin, Genève'+(state.voucher?'':promoNoticeHtml(state.quote.promoNotice)+unknownCodeHtml(state.quote))+emailLine();
   }
 
   var bookingStarted=false;
