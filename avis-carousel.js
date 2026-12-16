@@ -83,45 +83,7 @@
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     play();
-    if (visible && key) { const token = key; key = ''; refresh(token).catch(() => {}); }
   }).observe(list);
 
-  // Inactive by default. Only enable after billing, quota, privacy and
-  // website/API restrictions are approved. No persistent storage of reviews.
-  let key = root.dataset.placesKey || '';
-  async function refresh(token) {
-    const url = new URL('https://places.googleapis.com/v1/places/ChIJlWuC86F7jEcRk5HXPHpgX24');
-    url.searchParams.set('languageCode',en?'en':'fr');
-    const response = await fetch(url,{credentials:'omit',referrerPolicy:'origin',
-      cache:'no-store',signal:AbortSignal.timeout(5000),
-      headers:{'X-Goog-Api-Key':token,'X-Goog-FieldMask':'rating,userRatingCount,reviews'}});
-    if (!response.ok) return;
-    const {rating,userRatingCount,reviews} = await response.json();
-    if (!(rating>=1 && rating<=5) || !Number.isInteger(userRatingCount) || !Array.isArray(reviews)) return;
-    const stars = n => '★'.repeat(n)+'☆'.repeat(5-n);
-    const cards = [];
-    for (const r of reviews) {
-      const author = r.authorAttribution;
-      const body = r.originalText?.text;
-      if (!body || !author?.displayName || !Number.isInteger(r.rating) || r.rating<1 || r.rating>5) continue;
-      const card = el('figure','','review');
-      const cite = el('cite');
-      const a = el('a',author.displayName);
-      if (author.uri && /^https:\/\//.test(author.uri)) a.href = author.uri;
-      cite.append(a);
-      const q = el('blockquote',body);
-      q.lang = r.originalText.languageCode || '';
-      card.append(el('span',stars(r.rating),'stars'),q,cite);
-      cards.push(card);
-    }
-    if (!cards.length || paused && list.contains(document.activeElement) || list.querySelector('.open')) return;
-    const score = root.querySelector('.score');
-    score.querySelector('b').textContent = rating.toFixed(1).replace('.',en?'.':',');
-    score.querySelector('.stars').textContent = stars(Math.round(rating));
-    score.querySelector('small').textContent = userRatingCount + t(' avis sur Google Maps',' Google Maps reviews');
-    root.querySelector('.fine').textContent = t('Google Maps · Avis classés par pertinence','Google Maps · Reviews sorted by relevance');
-    list.replaceChildren(...cards);
-    list.scrollLeft = 0;
-    layout();
-  }
+
 })();
