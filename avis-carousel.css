@@ -1,0 +1,13 @@
+#avis .reviews{grid-auto-columns:calc((100% - 36px)/3);scrollbar-width:none}
+#avis .reviews::-webkit-scrollbar{display:none}
+#avis .review{min-width:0;overflow-wrap:anywhere}
+#avis .review.open blockquote{display:block;overflow:visible}
+#avis button{color:var(--gold-light);font:inherit;cursor:pointer;background:none;border:none}
+#avis .review button{align-self:start;padding:6px 0;text-decoration:underline;text-underline-offset:4px}
+#avis .rail{display:flex;gap:12px;align-items:center;justify-content:center;color:white}
+#avis .rail button{min-height:44px;min-width:44px;border-radius:24px;border:1px solid #ffffff60;padding:6px 12px}
+#avis .rail button:hover{background:#ffffff20}
+#avis button:focus-visible{outline:2px solid white;outline-offset:3px}
+#avis .review a{color:inherit}
+@media(max-width:940px){#avis .reviews{grid-auto-columns:calc((100% - 18px)/2)}}
+@media(max-width:640px){#avis .reviews{grid-auto-columns:100%}}
