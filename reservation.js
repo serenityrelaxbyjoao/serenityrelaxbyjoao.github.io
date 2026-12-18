@@ -585,6 +585,8 @@
         '<button type="button" class="main cg-ok">'+esc(c.read)+'</button></div>';
       document.body.appendChild(modal);
       modal.querySelector('.cg-body').innerHTML=html;
+      // Liens relatifs des conditions (ex. conditions-bons-cadeaux.html) : résolus depuis la page des conditions, pas depuis /reservation/ (404).
+      Array.prototype.forEach.call(modal.querySelectorAll('.cg-body a[href]'),function(a){ var h=a.getAttribute('href'); if(h && !/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(h)) a.setAttribute('href', new URL(h, new URL(url, location.href)).href); });
       modal.addEventListener('keydown',function(e){
         if(e.key!=='Tab') return;
         var first=modal.querySelector('.cg-x'), lastButton=modal.querySelector('.cg-ok');

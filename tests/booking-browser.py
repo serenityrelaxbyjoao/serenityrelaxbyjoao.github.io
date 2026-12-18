@@ -70,6 +70,8 @@ def booking(page):
       return el.scrollHeight - el.clientHeight - el.scrollTop < 2;
     }""")
     assert page.locator(".cg-ok").evaluate("b=>b.getBoundingClientRect().bottom <= innerHeight")
+    # Liens des conditions : jamais vers /reservation/… (page introuvable).
+    assert not [h for h in page.eval_on_selector_all(".cg-body a[href]", "as=>as.map(a=>a.href)") if "/reservation/" in h]
     page.keyboard.press("Escape")
     assert not page.is_checked("#accepted")
     page.locator("#accepted").click()
