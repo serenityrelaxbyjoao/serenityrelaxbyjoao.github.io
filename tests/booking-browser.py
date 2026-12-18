@@ -16,6 +16,8 @@ def serve(route):
     if url.hostname not in ("localhost", "127.0.0.1"):
         return route.abort()
     path = url.path.lstrip("/")
+    if url.query == "warm=1":  # réveil du serveur (reveil.js) : réponse vide
+        return route.fulfill(status=204, body="")
     if path.endswith("getBookingConfig"):
         service = dict(id="therapeutique", name="Test", options=[
             dict(minutes=60, price=110), dict(minutes=90, price=150)])
