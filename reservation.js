@@ -55,7 +55,7 @@
     'online-closed':'Online booking is temporarily closed. Please message me on WhatsApp.',
     'invalid-email':'Enter a valid email address.',
     'invalid-email-domain':'This email address looks wrong: please check the part after the @.',
-    'invalid-phone':'Please check your phone number and country code (enter the number without the country code).',
+    'invalid-phone':'Please check your phone number, with or without the country code (e.g. 079 123 45 67 or +41 79 123 45 67).',
     'invalid-birthdate':'Please check your date of birth.',
     'invalid-field':'Please check the information you entered.',
     'invalid-service':'Choose a massage and duration.',
@@ -117,6 +117,23 @@
   var DIALS = [['+41','CH'],['+33','FR'],['+351','PT'],['+55','BR'],['+39','IT'],['+49','DE'],['+34','ES'],['+32','BE'],['+352','LU'],['+44','UK'],['+1','US/CA'],['other','+…']];
   $('phoneDial').innerHTML = DIALS.map(function(d){return '<option value="'+d[0]+'">'+(d[0]==='other'?'':d[0]+' ')+d[1]+'</option>';}).join('');
   $('phoneDial').onchange=function(){ $('phoneOther').hidden=this.value!=='other'; };
+  // Indicatif reconnu dans le numéro (remplissage automatique iPhone/Android, numéro collé) : la liste suit.
+  function syncPhoneDial(dial){
+    var known=DIALS.some(function(d){return d[0]===dial;});
+    var current=$('phoneDial').value==='other'?$('phoneDialOther').value.replace(/\s/g,''):$('phoneDial').value;
+    if(current===dial) return;
+    $('phoneDial').value=known?dial:'other';
+    if(!known) $('phoneDialOther').value=dial;
+    $('phoneOther').hidden=known;
+  }
+  function phoneAutofill(){
+    var v=$('phoneNumber').value.replace(/^[\s\u200B-\u200F\u202A-\u202E\u2060\uFEFF]+/,'');
+    if(!/^(\+|\uFF0B|00)/.test(v)) return;
+    var tel=window.SerenityPhone.normalize('',v);
+    if(tel.ok) syncPhoneDial(tel.dial);
+  }
+  $('phoneNumber').addEventListener('change',phoneAutofill);
+  $('phoneNumber').addEventListener('blur',phoneAutofill);
 
   var state={cfg:null,service:null,minutes:null,time:null,quote:null,availabilitySeq:0,voucher:null,share:null};
   // « Partager ce créneau » (#133) : lien personnel envoyé par le cabinet ; date et heure imposées, durées compatibles.
@@ -401,13 +418,10 @@
     if(!$('date').value||!state.time||!state.quote){showMsg(t.pickDate);return null;}
     if(!$('firstName').value.trim()||!$('lastName').value.trim()){showMsg(t.nameErr);return null;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())){showMsg(t.emailErr);return null;}
-    var phone=$('phoneNumber').value.trim(), digits=phone.replace(/\D/g,'');
-    var national=digits.replace(/^0/,'');
-    if(!/^\+[1-9]\d{0,3}$/.test(dial) || !/^[\d\s().\/-]+$/.test(phone) ||
-       digits.length<6 || !/[1-9]/.test(digits) || digits.length+dial.length-1>15 ||
-       (dial==='+41' && !/^[1-9]\d{8}$/.test(national))){
-      showMsg(t.phoneErr); return null;
-    }
+    // Avec ou sans indicatif (+41, 0041, 41…), espaces ou tirets : normalisé en indicatif + numéro national (reservation-phone.js).
+    var tel=window.SerenityPhone.normalize(dial,$('phoneNumber').value);
+    if(!tel.ok){ showMsg(window.SerenityPhone.message(tel,lang)); $('phoneNumber').focus(); return null; }
+    syncPhoneDial(tel.dial);
     if(!dateAllowed($('birthDate'))){
       showMsg(!$('birthDate').value ? t.birthErr : (lang==='en'?'Check your date of birth.':'Vérifiez votre date de naissance.'));
       return null;
@@ -418,7 +432,7 @@
     if(gift&&!/^\d{8}$/.test(gift)){showMsg(t.giftErr);return null;}
     if(voucherTypedAsCode()){showMsg(CODE_IS_VOUCHER);return null;}
     if(!$('accepted').checked){showMsg(t.termsErr);return null;}
-    return Object.assign(quoteInput(),{time:state.time,firstName:$('firstName').value.trim(),lastName:$('lastName').value.trim(),email:$('email').value.trim(),phoneDial:dial,phoneNumber:$('phoneNumber').value.trim(),birthDate:$('birthDate').value,street:$('street').value.trim(),zip:$('zip').value.trim(),city:$('city').value.trim(),country:$('country').value.trim(),area:[['À travailler',$('areaWork').value],['À éviter',$('areaAvoid').value],['Autre',$('area').value],['Bon cadeau',!firebaseTransport&&$('giftVoucher')?$('giftVoucher').value.replace(/\s+/g,''):'']].map(function(x){return [x[0],x[1].trim()];}).filter(function(x){return x[1];}).map(function(x){return x[0]+' : '+x[1];}).join(' | '),website:$('website').value.trim(),accepted:true,birthdayOk:$('birthdayOk').checked,marketingOk:$('marketingOk').checked,lang:lang,requestId:bookingRequestId});
+    return Object.assign(quoteInput(),{time:state.time,firstName:$('firstName').value.trim(),lastName:$('lastName').value.trim(),email:$('email').value.trim(),phoneDial:tel.dial,phoneNumber:tel.national,birthDate:$('birthDate').value,street:$('street').value.trim(),zip:$('zip').value.trim(),city:$('city').value.trim(),country:$('country').value.trim(),area:[['À travailler',$('areaWork').value],['À éviter',$('areaAvoid').value],['Autre',$('area').value],['Bon cadeau',!firebaseTransport&&$('giftVoucher')?$('giftVoucher').value.replace(/\s+/g,''):'']].map(function(x){return [x[0],x[1].trim()];}).filter(function(x){return x[1];}).map(function(x){return x[0]+' : '+x[1];}).join(' | '),website:$('website').value.trim(),accepted:true,birthdayOk:$('birthdayOk').checked,marketingOk:$('marketingOk').checked,lang:lang,requestId:bookingRequestId});
   }
 
   $('submit').onclick=async function(){
