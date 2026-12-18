@@ -396,3 +396,10 @@ header.solid .pro-access:hover,header.open .pro-access:hover{background:var(--sa
 .hero-link{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .hero-link:hover{text-decoration-thickness:2px}
 .hero-link:focus-visible{outline:2px solid #e4cba5;outline-offset:4px}
+
+/* Téléphone : pas de zoom lent sur la photo d'accueil ni de flou sous les pastilles posées dessus.
+   Ensemble, ils obligeaient le téléphone à redessiner l'accueil à chaque image pendant 18 s. Ordinateur inchangé. */
+@media (max-width:700px){
+  .hero img{animation:none;transform:none}
+  .trust li{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.14)}
+}

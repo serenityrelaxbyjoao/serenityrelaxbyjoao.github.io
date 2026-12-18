@@ -55,6 +55,9 @@
     rail.style.display = max ? '' : 'none';
   }
   function layout() {
+    // Écritures d'abord, puis toutes les mesures, puis les écritures finales :
+    // une seule mise en page au lieu d'une par avis (page plus fluide sur téléphone).
+    const cards = [];
     for (const card of list.children) {
       const q = card.querySelector('blockquote');
       if (!q) continue;
@@ -69,8 +72,10 @@
         more.setAttribute('aria-expanded','false');
         q.after(more);
       }
-      more.hidden = !card.classList.contains('open') && q.scrollHeight <= q.clientHeight+1;
+      cards.push({card, q, more});
     }
+    const hide = cards.map(({card,q}) => !card.classList.contains('open') && q.scrollHeight <= q.clientHeight+1);
+    cards.forEach(({more}, i) => { more.hidden = hide[i]; });
     update(); play();
   }
   list.addEventListener('scroll',update);
