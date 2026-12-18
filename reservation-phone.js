@@ -41,7 +41,7 @@
 
   /**
    * normalize('+41', '+33 6 12 34 56 78') → { ok:true, dial:'+33', national:'612345678', e164:'+33612345678' }
-   * En cas d'erreur : { ok:false, reason:'empty'|'chars'|'dial'|'country'|'length', cc? }
+   * En cas d'erreur : { ok:false, reason:'empty'|'chars'|'dial'|'country'|'twice'|'length', cc? }
    */
   function normalize(dial, raw) {
     var value = String(raw == null ? '' : raw)
@@ -51,7 +51,7 @@
       .replace(/[\s().\/\-\u2010-\u2015\u2212]/g, '');
     if (!value) return { ok: false, reason: 'empty' };
     if (/^00/.test(value)) value = '+' + value.slice(2);
-    if (!/^\+?\d+$/.test(value)) return { ok: false, reason: 'chars' };
+    if (!/^\+?\d[\d+]*$/.test(value)) return { ok: false, reason: 'chars' };
 
     var cc, national;
     if (value.charAt(0) === '+') {
@@ -64,13 +64,20 @@
       if (!/^\+[1-9]\d{0,3}$/.test(d)) return { ok: false, reason: 'dial' };
       cc = d.slice(1);
       national = value;
-      // « 41 79 123 45 67 » avec +41 choisi : indicatif tapé sans le +, retiré seulement si la longueur le prouve.
-      var len = FIXED[cc];
-      if (len && national.indexOf(cc) === 0 && nationalOf(cc, national).length !== len &&
-          nationalOf(cc, national.slice(cc.length)).length === len) {
-        national = national.slice(cc.length);
-      }
     }
+    // Indicatif répété (+41 +41…, +41 0041…, 0041 41…, « 41 79… » avec +41 choisi) : retiré, jamais en double.
+    // Sans « + » ni « 00 », il n'est retiré que si le numéro est trop long pour ce pays (longueur fixe connue).
+    var len = FIXED[cc];
+    for (var i = 0; i < 3; i++) {
+      if (national.indexOf('+' + cc) === 0) national = national.slice(1 + cc.length);
+      else if (national.indexOf('00' + cc) === 0 && (!len || nationalOf(cc, national).length > len)) national = national.slice(2 + cc.length);
+      else if (len && national.indexOf(cc) === 0 && nationalOf(cc, national).length > len &&
+               nationalOf(cc, national.slice(cc.length)).length >= len) national = national.slice(cc.length);
+      else break;
+    }
+    var other = /^(\+|00)(\d+)/.exec(national);
+    if (other && countryOf(other[2])) return { ok: false, reason: 'twice', cc: cc, other: countryOf(other[2]) };
+    if (!/^\d+$/.test(national)) return { ok: false, reason: 'chars' };
     national = nationalOf(cc, national);
     var total = cc.length + national.length;
     if (!/[1-9]/.test(national) || national.length < 6 || total < 8 || total > 15 ||
@@ -100,6 +107,9 @@
       case 'dial': return en
         ? 'Enter the country code of your phone, for example +971.'
         : 'Indiquez l’indicatif du pays de votre téléphone, par exemple +971.';
+      case 'twice': return en
+        ? 'The number contains two different country codes (+' + result.cc + ' and +' + result.other + '). Keep only one.'
+        : 'Le numéro contient deux indicatifs différents (+' + result.cc + ' et +' + result.other + '). Gardez-en un seul.';
       case 'country': return en
         ? 'The country code at the start of the number was not recognised. Check it, for example +41 79 123 45 67.'
         : 'L’indicatif au début du numéro n’est pas reconnu. Vérifiez-le, par exemple +41 79 123 45 67.';

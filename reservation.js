@@ -126,14 +126,40 @@
     if(!known) $('phoneDialOther').value=dial;
     $('phoneOther').hidden=known;
   }
-  function phoneAutofill(){
-    var v=$('phoneNumber').value.replace(/^[\s\u200B-\u200F\u202A-\u202E\u2060\uFEFF]+/,'');
-    if(!/^(\+|\uFF0B|00)/.test(v)) return;
-    var tel=window.SerenityPhone.normalize('',v);
-    if(tel.ok) syncPhoneDial(tel.dial);
+  // Erreur affich\u00E9e sous le champ, d\u00E8s qu'on le quitte (et pas seulement \u00E0 la confirmation, tout en bas).
+  var phoneErr=document.createElement('div');
+  phoneErr.id='phoneErr'; phoneErr.className='msg'; phoneErr.setAttribute('aria-live','polite');
+  $('phoneOther').parentNode.insertBefore(phoneErr,$('phoneOther').nextSibling);
+  $('phoneNumber').setAttribute('aria-describedby','phoneErr');
+  function phoneFieldError(text){
+    phoneErr.textContent=text||''; phoneErr.className=text?'msg error':'msg';
+    if(text) $('phoneNumber').setAttribute('aria-invalid','true'); else $('phoneNumber').removeAttribute('aria-invalid');
   }
-  $('phoneNumber').addEventListener('change',phoneAutofill);
-  $('phoneNumber').addEventListener('blur',phoneAutofill);
+  function currentDial(){ return $('phoneDial').value==='other'?$('phoneDialOther').value.trim():$('phoneDial').value; }
+  // Affichage du num\u00E9ro national seul, l'indicatif \u00E9tant dans la liste : 79 123 45 67, 6 12 34 56 78, 912 345 678.
+  function displayNational(tel){
+    var n=tel.national;
+    if(tel.dial==='+41' && n.length===9) return n.replace(/^(\d{2})(\d{3})(\d{2})(\d{2})$/,'$1 $2 $3 $4');
+    if(tel.dial==='+33' && n.length===9) return n.replace(/^(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/,'$1 $2 $3 $4 $5');
+    return n.replace(/(\d{3})(?=\d{2})/g,'$1 ');
+  }
+  // Normalise et v\u00E9rifie le num\u00E9ro (remplissage automatique iPhone/Android, collage, saisie) : true si valable.
+  function checkPhoneField(showEmpty){
+    var raw=$('phoneNumber').value;
+    if(!raw.trim() && !showEmpty){ phoneFieldError(''); return false; }
+    var tel=window.SerenityPhone.normalize(currentDial(),raw);
+    if(!tel.ok){ phoneFieldError(window.SerenityPhone.message(tel,lang)); return false; }
+    syncPhoneDial(tel.dial);
+    var shown=displayNational(tel);
+    if($('phoneNumber').value!==shown) $('phoneNumber').value=shown;
+    phoneFieldError('');
+    return true;
+  }
+  $('phoneNumber').addEventListener('change',function(){ checkPhoneField(false); });
+  $('phoneNumber').addEventListener('blur',function(){ checkPhoneField(false); });
+  $('phoneNumber').addEventListener('input',function(){ if(phoneErr.textContent) phoneFieldError(''); });
+  $('phoneDial').addEventListener('change',function(){ if($('phoneNumber').value.trim()) checkPhoneField(false); });
+  $('phoneDialOther').addEventListener('change',function(){ if($('phoneNumber').value.trim()) checkPhoneField(false); });
 
   var state={cfg:null,service:null,minutes:null,time:null,quote:null,availabilitySeq:0,voucher:null,share:null};
   // « Partager ce créneau » (#133) : lien personnel envoyé par le cabinet ; date et heure imposées, durées compatibles.
@@ -419,9 +445,8 @@
     if(!$('firstName').value.trim()||!$('lastName').value.trim()){showMsg(t.nameErr);return null;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())){showMsg(t.emailErr);return null;}
     // Avec ou sans indicatif (+41, 0041, 41…), espaces ou tirets : normalisé en indicatif + numéro national (reservation-phone.js).
-    var tel=window.SerenityPhone.normalize(dial,$('phoneNumber').value);
-    if(!tel.ok){ showMsg(window.SerenityPhone.message(tel,lang)); $('phoneNumber').focus(); return null; }
-    syncPhoneDial(tel.dial);
+    if(!checkPhoneField(true)){ showMsg(phoneErr.textContent); $('phoneNumber').focus(); return null; }
+    var tel=window.SerenityPhone.normalize(currentDial(),$('phoneNumber').value);
     if(!dateAllowed($('birthDate'))){
       showMsg(!$('birthDate').value ? t.birthErr : (lang==='en'?'Check your date of birth.':'Vérifiez votre date de naissance.'));
       return null;
