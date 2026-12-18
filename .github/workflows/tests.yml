@@ -1,0 +1,74 @@
+name: Tests du site
+# Issue serenity-relax-gestion-patients#232. Dépôt public : minutes GitHub Actions gratuites.
+# Sur chaque PR et chaque jour : tests unitaires, tests navigateur hors ligne (aucune réservation réelle),
+# puis, le matin seulement, lecture publique de la production (aucune écriture). Échec quotidien → issue « alerte-tests ».
+on:
+  pull_request:
+  schedule:
+    - cron: '45 4 * * *'
+  workflow_dispatch:
+    inputs:
+      simuler_echec:
+        description: 'Faire échouer volontairement pour tester l’alerte'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Tests unitaires
+        run: node --test "tests/*.test.cjs"
+      - name: Navigateur (Chromium)
+        run: |
+          pip install --quiet playwright==1.66.0
+          python -m playwright install --with-deps chromium
+          for f in tests/*.py; do echo "== $f"; python -I "$f"; done
+      - name: Simulation d’échec (test de l’alerte)
+        if: ${{ inputs.simuler_echec }}
+        run: exit 1
+  production:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Production en lecture seule
+        run: |
+          set -e
+          for p in / /reservation/?lang=fr /bons-cadeaux/ /en/ /massages.html; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://serenityrelaxbyjoao.ch$p"); echo "$p $code"; test "$code" = 200
+          done
+          curl -sf -H 'Origin: https://serenityrelaxbyjoao.ch' https://europe-west6-serenity-relax-gestion.cloudfunctions.net/getBookingConfig \
+            | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['ok'] and d['onlineBookingEnabled'] and len(d['services'])>=5, 'configuration de réservation'; print('réservation en ligne OK')"
+  alerte:
+    needs: [tests, production]
+    if: ${{ always() && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ECHEC: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TESTS: ${{ needs.tests.result }}
+          PROD: ${{ needs.production.result }}
+        run: |
+          open=$(gh issue list --label alerte-tests --state open --json number --jq '.[0].number')
+          if [ "$ECHEC" = "true" ]; then
+            gh label create alerte-tests --color B60205 --description 'Contrôle automatique en échec' 2>/dev/null || true
+            body="@serenityrelaxbyjoao Contrôle du site du $(TZ=Europe/Zurich date '+%d.%m.%Y %H:%M') en échec. Tests : $TESTS ; production (lecture seule) : $PROD. Détails : $RUN . Rien n'a été modifié en production ; aucune donnée de patient ici."
+            if [ -n "$open" ]; then gh issue comment "$open" --body "$body"; else gh issue create --title 'Alerte : contrôle automatique du site en échec' --label alerte-tests --body "$body"; fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Contrôle du $(TZ=Europe/Zurich date '+%d.%m.%Y %H:%M') réussi ($RUN). Alerte close automatiquement."
+          fi
