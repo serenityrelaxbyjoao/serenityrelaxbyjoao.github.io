@@ -11,6 +11,21 @@ orders = []
 errors = []
 
 
+def scroll_terms_to_end(page):
+    # Touche Fin dans les conditions. Sur une machine lente (GitHub), la touche peut arriver avant la fin
+    # de la mise en page (polices, hauteur qui grandit) : on la répète jusqu'à 15 s au lieu d'échouer à 4 s.
+    at_end = """() => { const el = document.querySelector('.cg-scroll');
+      return el.scrollHeight - el.clientHeight - el.scrollTop < 2; }"""
+    for _ in range(5):
+        page.locator(".cg-scroll").focus()
+        page.keyboard.press("End")
+        try:
+            page.wait_for_function(at_end, timeout=3000)
+            return
+        except Exception:
+            pass
+    page.wait_for_function(at_end, timeout=3000)
+
 def serve(route):
     url = urlsplit(route.request.url)
     if url.hostname not in ("localhost", "127.0.0.1"):
@@ -66,11 +81,7 @@ def booking(page):
         page.fill("#" + field, value)
     page.locator("#accepted").click()
     page.locator(".cg-scroll:focus").wait_for()
-    page.keyboard.press("End")
-    page.wait_for_function("""() => {
-      const el = document.querySelector('.cg-scroll');
-      return el.scrollHeight - el.clientHeight - el.scrollTop < 2;
-    }""")
+    scroll_terms_to_end(page)
     assert page.locator(".cg-ok").evaluate("b=>b.getBoundingClientRect().bottom <= innerHeight")
     # Liens des conditions : jamais vers /reservation/… (page introuvable).
     assert not [h for h in page.eval_on_selector_all(".cg-body a[href]", "as=>as.map(a=>a.href)") if "/reservation/" in h]
@@ -110,11 +121,7 @@ def recover(page, lang):
         page.fill("#" + field, value)
     page.locator("#accepted").click()
     page.locator(".cg-scroll:focus").wait_for()
-    page.keyboard.press("End")
-    page.wait_for_function("""() => {
-      const el = document.querySelector('.cg-scroll');
-      return el.scrollHeight - el.clientHeight - el.scrollTop < 2;
-    }""")
+    scroll_terms_to_end(page)
     assert page.locator(".cg-ok").evaluate("b=>b.getBoundingClientRect().bottom <= innerHeight")
     page.keyboard.press("Escape")
     assert not page.is_checked("#accepted")
