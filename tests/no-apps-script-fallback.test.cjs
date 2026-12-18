@@ -31,7 +31,7 @@ test('pages de réservation : transport Firebase chargé avant reservation.js, s
 });
 
 test('transport absent : callApi échoue au lieu de basculer vers un autre moteur', async () => {
-  const el = () => ({ parentNode: { querySelector: () => null }, querySelector: () => null, querySelectorAll: () => [], classList: { add() {}, remove() {}, toggle() {} }, dataset: {}, value: '', hidden: false, innerHTML: '', textContent: '', style: {}, appendChild() {}, setAttribute() {}, getAttribute() {}, addEventListener() {} });
+  const el = () => ({ parentNode: { querySelector: () => null, insertBefore() {} }, nextSibling: null, querySelector: () => null, querySelectorAll: () => [], classList: { add() {}, remove() {}, toggle() {} }, dataset: {}, value: '', hidden: false, innerHTML: '', textContent: '', style: {}, appendChild() {}, setAttribute() {}, removeAttribute() {}, getAttribute() {}, addEventListener() {} });
   const nodes = {};
   const submitted = [];
   const context = {

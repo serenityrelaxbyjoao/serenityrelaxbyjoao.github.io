@@ -70,6 +70,8 @@ def booking(page):
       return el.scrollHeight - el.clientHeight - el.scrollTop < 2;
     }""")
     assert page.locator(".cg-ok").evaluate("b=>b.getBoundingClientRect().bottom <= innerHeight")
+    # Liens des conditions : jamais vers /reservation/… (page introuvable).
+    assert not [h for h in page.eval_on_selector_all(".cg-body a[href]", "as=>as.map(a=>a.href)") if "/reservation/" in h]
     page.keyboard.press("Escape")
     assert not page.is_checked("#accepted")
     page.locator("#accepted").click()
@@ -124,7 +126,8 @@ def recover(page, lang):
     assert page.input_value("#codeGift") == ""
     page.locator("#slots button").first.click()
     assert "60 min" in page.inner_text("#summary")
-    assert all(page.input_value("#"+k) == v for k,v in fields.items())
+    # Le téléphone est affiché groupé (79 123 45 67) depuis #135 : on compare les chiffres.
+    assert all(page.input_value("#"+k).replace(" ", "") == v for k,v in fields.items())
     page.click("#submit")
     page.wait_for_function("document.querySelector('#msg').textContent.length > 0")
     assert orders[-1]["expectedMinutes"] == 60 and not orders[-1]["code"]
