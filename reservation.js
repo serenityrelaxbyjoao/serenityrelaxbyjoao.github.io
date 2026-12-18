@@ -155,8 +155,12 @@
     phoneFieldError('');
     return true;
   }
-  $('phoneNumber').addEventListener('change',function(){ checkPhoneField(false); });
-  $('phoneNumber').addEventListener('blur',function(){ checkPhoneField(false); });
+  // Appui sur « Confirmer » : ne pas afficher l'erreur au moment où le champ perd le focus, sinon le bouton descend
+  // sous le doigt ou la souris et le clic est perdu ; la confirmation vérifie le numéro et affiche l'erreur elle-même.
+  var pressingSubmit=false;
+  $('submit').addEventListener('pointerdown',function(){ pressingSubmit=true; setTimeout(function(){ pressingSubmit=false; },1500); });
+  $('phoneNumber').addEventListener('change',function(){ if(!pressingSubmit) checkPhoneField(false); });
+  $('phoneNumber').addEventListener('blur',function(){ if(!pressingSubmit) checkPhoneField(false); });
   $('phoneNumber').addEventListener('input',function(){ if(phoneErr.textContent) phoneFieldError(''); });
   $('phoneDial').addEventListener('change',function(){ if($('phoneNumber').value.trim()) checkPhoneField(false); });
   $('phoneDialOther').addEventListener('change',function(){ if($('phoneNumber').value.trim()) checkPhoneField(false); });
@@ -462,6 +466,7 @@
 
   $('submit').onclick=async function(){
     if($('submit').disabled) return;
+    pressingSubmit=false;
     clearMsg(); var data=validate(); if(!data)return;
     // Ne pas relire une sélection modifiée pendant la réponse du serveur.
     var submittedQuote=state.quote, giftLabel=state.voucher ? voucherPaymentLabel() : '';

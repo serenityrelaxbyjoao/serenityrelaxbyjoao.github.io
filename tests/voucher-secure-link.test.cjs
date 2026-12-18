@@ -55,7 +55,7 @@ test('X-01 : plus aucune page ni script ne vérifie un bon par l’ancienne fonc
 });
 
 function harness({ link, voucherReply, search = '?lang=fr' }) {
-  const el = () => ({ parentNode: { querySelector: () => null }, querySelector: () => null, querySelectorAll: () => [], classList: { add() {}, remove() {}, toggle() {} }, dataset: {}, value: '', hidden: true, disabled: false, innerHTML: '', textContent: '', style: {}, appendChild() {}, setAttribute() {}, getAttribute() {}, listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; }, dispatchEvent() {} });
+  const el = () => ({ parentNode: { querySelector: () => null, insertBefore() {} }, nextSibling: null, querySelector: () => null, querySelectorAll: () => [], classList: { add() {}, remove() {}, toggle() {} }, dataset: {}, value: '', hidden: true, disabled: false, innerHTML: '', textContent: '', style: {}, appendChild() {}, setAttribute() {}, removeAttribute() {}, getAttribute() {}, listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; }, dispatchEvent() {} });
   const nodes = {};
   const calls = [];
   const services = [{ id: 'therapeutique', name: 'Massage thérapeutique', options: [{ minutes: 60, price: 120 }, { minutes: 90, price: 160 }] }];

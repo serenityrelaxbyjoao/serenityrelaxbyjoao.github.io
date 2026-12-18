@@ -124,7 +124,8 @@ def recover(page, lang):
     assert page.input_value("#codeGift") == ""
     page.locator("#slots button").first.click()
     assert "60 min" in page.inner_text("#summary")
-    assert all(page.input_value("#"+k) == v for k,v in fields.items())
+    # Le téléphone est affiché groupé (79 123 45 67) depuis #135 : on compare les chiffres.
+    assert all(page.input_value("#"+k).replace(" ", "") == v for k,v in fields.items())
     page.click("#submit")
     page.wait_for_function("document.querySelector('#msg').textContent.length > 0")
     assert orders[-1]["expectedMinutes"] == 60 and not orders[-1]["code"]
