@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Tests unitaires
-        run: node --test tests/
+        run: node --test "tests/*.test.cjs"
       - name: Navigateur (Chromium)
         run: |
           pip install --quiet playwright==1.66.0
