@@ -378,15 +378,24 @@
   function codeFeedback(){
     var out=$('codeMsg'); if(!out) return;
     var q=state.quote, typed=$('code').value.trim(), text='';
-    if(typed && q && !state.voucher){
+    // Offre appliquée par le serveur sans le code saisi (NOEL30 automatique, 18.12.2026).
+    var autoOffer=!!(q && !state.voucher && q.extraMinutes && q.promo && q.promo!==typed.toUpperCase());
+    if(autoOffer && !typed) text=autoOfferText(q);
+    else if(typed && q && !state.voucher){
       var n=q.promoNotice, p=PROMO_NOTICE[lang]||PROMO_NOTICE.fr;
       if(n && n.code) text=p.lead+' '+n.code+' '+(p[n.reason]||(lang==='en'?'does not apply':'ne s’applique pas'))+' : '+p.tail;
+      else if(autoOffer) text=(looksLikeCode(typed)?'':(lang==='en'?'Thank you: “'+typed+'” will be noted as a referral. ':'Merci : « '+typed+' » sera noté comme recommandation. '))+autoOfferText(q);
       else if(q.extraMinutes && q.promo) text=lang==='en'?'Code accepted: '+q.extraMinutes+' extra minutes':'Code accepté : '+q.extraMinutes+' minutes offertes';
       else if(unknownCode(q,typed)) text=looksLikeCode(typed)
         ? (lang==='en'?'No offer matches “'+typed+'”. Please check the spelling of the code; otherwise you can book at the usual price.':'Aucune offre ne correspond à « '+typed+' ». Vérifiez l’orthographe du code ; sinon, vous pouvez réserver au tarif habituel.')
         : (lang==='en'?'Thank you: “'+typed+'” will be noted as a referral. Booking at the usual price.':'Merci : « '+typed+' » sera noté comme recommandation. Réservation au tarif habituel.');
     }
     out.textContent=text;
+  }
+  function autoOfferText(q){
+    return lang==='en'
+      ? 'Christmas offer '+q.promo+' applied automatically: '+q.extraMinutes+' extra minutes, same price.'
+      : 'Offre de Noël '+q.promo+' appliquée automatiquement : '+q.extraMinutes+' minutes offertes, même prix.';
   }
   // Texte saisi qui n'est ni une offre ni un numéro de bon cadeau : gardé comme recommandation, tarif habituel.
   function unknownCode(q,typed){ return !!(typed && q && !state.voucher && !(q.promoNotice&&q.promoNotice.code) && typeof q.promo==='string' && !q.promo && !/^\d{8}$/.test(typed.replace(/\s+/g,''))); }
