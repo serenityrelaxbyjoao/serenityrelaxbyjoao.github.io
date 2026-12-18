@@ -81,7 +81,18 @@ test('remplissage automatique iPhone / Android : espaces insécables, marques de
 });
 
 test("jamais d'indicatif en double", () => {
-  for (const [dial, raw] of [['+41', '+41 41 79 123 45 67'], ['+41', '41 41 79 123 45 67']]) ko(dial, raw, 'length');
+  // Indicatif tapé deux fois (cas réel sur iPhone : +41 rempli automatiquement, puis +41 ou 41 retapé).
+  for (const raw of ['+41 41 79 123 45 67', '41 41 79 123 45 67', '+41+41 79 123 45 67', '+41 +41 79 123 45 67',
+    '+41 0041 79 123 45 67', '0041 41 79 123 45 67', '0041 +41 79 123 45 67', '0041 0041 79 123 45 67', '+41 41 079 123 45 67'])
+    ok('+41', raw, '+41791234567');
+  ok('+33', '+33 33 6 12 34 56 78', '+33612345678');
+  ok('+33', '+33 +33 6 12 34 56 78', '+33612345678');
+  ok('+41', '+351 351 912 345 678', '+351912345678');
+  ok('+39', '+39 +39 333 123 4567', '+393331234567');
+  ok('+41', '+41 41 123 45 67', '+41411234567'); // Lucerne : 41 fait partie du numéro, pas retiré
+  ok('+39', '+39 39 333 123 4567', '+39393331234567'); // Italie : longueur variable, rien n'est deviné
+  ko('+41', '+41 +33 6 12 34 56 78', 'twice');
+  ok('+41', '+41 41 41 41 79 123 45 67', '+41791234567');
   // « 41 » au début d'un vrai numéro suisse n'est pas retiré (pas de numéro 041… raccourci).
   ok('+41', '041 123 45 67', '+41411234567'); // fixe Lucerne
   ok('+33', '03 33 12 34 56', '+33333123456');  // fixe commençant par 33
@@ -117,5 +128,6 @@ test('messages clairs, en français et en anglais', () => {
   assert.match(P.message(P.normalize('+49', '12'), 'fr'), /Vérifiez l’indicatif et le numéro/);
   assert.match(P.message(P.normalize('+41', ''), 'fr'), /Indiquez votre numéro/);
   assert.match(P.message(P.normalize('+41', '+999 1'), 'en'), /country code/);
+  assert.match(P.message(P.normalize('+41', '+41 +33 6 12 34 56 78'), 'fr'), /deux indicatifs différents \(\+41 et \+33\)/);
   for (const lang of ['fr', 'en']) for (const raw of ['', 'x', '1', '+999 1']) assert.ok(P.message(P.normalize('+41', raw), lang).length > 10);
 });
