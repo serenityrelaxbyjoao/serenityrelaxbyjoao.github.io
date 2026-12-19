@@ -19,9 +19,10 @@ for (const [file, url] of Object.entries(pages)) {
 test('chaque page française liée a son alternative anglaise (hreflang réciproque)', () => {
   for (const f of ['index.html', 'massages.html', 'contact.html', 'faq.html']) assert.match(read(f), /hreflang="en" href="https:\/\/serenityrelaxbyjoao\.ch\/en\//);
 });
-test('sitemap contient les pages anglaises et la campagne reste intacte', () => {
+test('sitemap contient les pages anglaises ; Cyber Week (terminée le 6.12) retirée de l’accueil, NOEL30 intact', () => {
   const s = read('sitemap.xml'); for (const u of Object.values(pages)) assert.ok(s.includes(`https://serenityrelaxbyjoao.ch${u}`));
-  assert.ok(read('index.html').includes("d<='2026-12-06'")); assert.ok(read('bons-cadeaux/index.html').includes('NOEL30'));
+  assert.ok(!read('index.html').includes("d<='2026-12-06'")); assert.ok(!read('index.html').includes('data-bf-topbar'));
+  assert.ok(read('bons-cadeaux/index.html').includes('NOEL30'));
 });
 test('la réservation reçoit la langue depuis la racine', () => { assert.ok(read('app.js').includes("'/reservation/?lang='")); });
 

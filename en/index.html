@@ -18,7 +18,11 @@
   <meta property="og:image" content="https://serenityrelaxbyjoao.ch/images/partage.jpg">
   <meta name="theme-color" content="#26402f">
   <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css?v=15">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/images/cabinet.webp?v=2" as="image">
+  <link rel="stylesheet" href="/style.css?v=16">
   <link rel="stylesheet" href="/site-navigation.css?v=2">
   <link rel="stylesheet" href="/site-menu.css?v=4"><script src="/site-menu.js?v=1" defer></script>
   <link rel="stylesheet" href="/site-header.css?v=10">
@@ -32,7 +36,7 @@
   <script src="/home-christmas.js?v=2" defer></script>
 <link rel="stylesheet" href="/en-banners.css?v=4">
   <link rel="stylesheet" href="/avis-carousel.css?v=1">
-  <script defer src="/avis-carousel.js?v=2"></script>
+  <script defer src="/avis-carousel.js?v=3"></script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -44,7 +48,7 @@
   <main id="top">
 
 <section class="hero">
-      <img src="/images/cabinet.webp" width="1200" height="900" alt="The practice in Cointrin: massage table, soft light and a soothing setting" fetchpriority="high">
+      <img src="/images/cabinet.webp?v=2" width="1200" height="900" alt="The practice in Cointrin: massage table, soft light and a soothing setting" fetchpriority="high">
       <div class="wrap">
         <h1>A massage <em>tailored to you</em>, minutes from Geneva Airport.</h1>
         <p class="lead">Therapeutic, sports or relaxing: I take the time to understand your tension and offer the right treatment.</p>
@@ -52,7 +56,7 @@
         <p class="hero-langs">I welcome you in English, français, português and español. Open 7 days a week, 9:30 am – 10:30 pm, by appointment, subject to availability.</p>
         <aside class="hero-promo hero-bf home-christmas" aria-label="NOEL30 offer and Christmas gift vouchers" hidden>
           <div class="hero-bf-art en-art">
-            <img src="/images/noel30-bandeau.webp?v=4" srcset="/images/noel30-bandeau-800.webp?v=1 800w, /images/noel30-bandeau.webp?v=4 1600w" sizes="(max-width:900px) 340px, 400px" decoding="async" width="1600" height="534" alt="30 extra minutes of massage on bookings of 60 minutes or more, code NOEL30"><span class="en-banner en-noel30" aria-hidden="true"><span class="l1">30 minutes of massage</span><b class="l2 en-gold">free</b><span class="l3">From 60 minutes</span><span class="l4">Code <i>NOEL30</i></span><span class="l5">Until 31 December</span></span>
+            <img src="/images/noel30-bandeau.webp?v=4" srcset="/images/noel30-bandeau-600.webp?v=1 600w, /images/noel30-bandeau-800.webp?v=1 800w, /images/noel30-bandeau.webp?v=4 1600w" sizes="(max-width:900px) 340px, 400px" decoding="async" width="1600" height="534" alt="30 extra minutes of massage on bookings of 60 minutes or more, code NOEL30"><span class="en-banner en-noel30" aria-hidden="true"><span class="l1">30 minutes of massage</span><b class="l2 en-gold">free</b><span class="l3">From 60 minutes</span><span class="l4">Code <i>NOEL30</i></span><span class="l5">Until 31 December</span></span>
           </div>
           <a class="hero-promo-link" href="/reservation/?lang=en&amp;code=NOEL30">Book with NOEL30 <span aria-hidden="true">→</span></a>
           <p class="hero-christmas-terms">30 extra minutes from 60 minutes, applied automatically when you book (code NOEL30), for a session taking place by 31 December 2026. <strong>Open over the festive season, by appointment, subject to availability.</strong></p>
@@ -112,7 +116,7 @@
       <details><summary>Legal notice</summary><p>Practitioner and site owner: João Alberto de Jesus da Costa, Serenity &amp; Relax by João, Alpha Business Center, 4th floor, chemin de Joinville 26, 1216 Cointrin, Geneva, Switzerland. Personal data is used only to organise your sessions and, if needed, invoicing; it is never sold. Details in the <a href="/conditions.html#confidentialite">terms and privacy policy</a> (French; the French version is legally binding).</p></details></div>
   </div></footer>
   <div class="cookie-bar" id="cookieBar" hidden role="dialog" aria-label="Cookies">
-    <p>With your consent, Google Analytics and Google Ads measure visits and bookings, without form data. No cookies are set unless you accept; otherwise only anonymous signals are sent. No health data is shared. <a href="/conditions.html#cookies">Learn more</a></p>
+    <p>With your consent, Google Analytics and Google Ads measure visits and bookings, without form data. No cookies are set unless you accept; otherwise only anonymous signals are sent. No health data is shared. <a href="/conditions.html#cookies">Learn more about cookies</a></p>
     <div class="btns"><button class="no" id="ckNo" type="button">Decline</button><button class="ok" id="ckOk" type="button">Accept</button></div>
   </div>
 <div class="mbar"><a class="btn gold" href="/reservation/?lang=en" data-book="">Book now</a><a class="btn wa" href="https://wa.me/41783336823?text=Hello%20Jo%C3%A3o%2C%20I%20have%20a%20question." aria-label="WhatsApp">WhatsApp</a></div>
