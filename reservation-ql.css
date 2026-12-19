@@ -5,6 +5,10 @@ body{background:linear-gradient(180deg,#e9ddca 0,var(--ivory) 520px) no-repeat v
 .wrap.ql{width:min(1120px,100% - 20px);padding:16px 0 40px}
 .ql .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 28px 60px -34px rgba(111,89,66,.5);padding:22px 16px 26px}
 
+/* En-tête bleu pétrole, comme le reste de la page */
+header,header.solid,header.site-subnav,header.open .menu{background:var(--blue-deep)!important}
+.site-subnav nav a[aria-current],.site-subnav nav a.nav-book,.site-subnav nav a.nav-book[aria-current],.site-subnav nav a.nav-gift:hover{color:var(--blue-deep)!important}
+
 /* Titre, langue, étapes */
 .ql-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .ql .card h1{font-size:clamp(2rem,7vw,2.9rem);line-height:1.05;color:var(--blue-deep);margin:0 0 6px}
@@ -12,8 +16,8 @@ body{background:linear-gradient(180deg,#e9ddca 0,var(--ivory) 520px) no-repeat v
 .ql .langline{margin:0;flex:none;gap:0;flex-wrap:nowrap;border:1px solid var(--edge);border-radius:999px;overflow:hidden}
 .ql .langline a{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:0;font-size:15px;font-weight:500;color:var(--taupe)}
 .ql .langline a[aria-current]{background:var(--blue);color:#fff}
-.ql-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px 0 0;padding:14px 0;border:solid var(--line);border-width:1px 0}
-.ql-steps li{display:grid;justify-items:center;gap:5px;text-align:center;font-size:14px;line-height:1.2;color:var(--muted)}
+.ql-steps{list-style:none;display:flex;justify-content:space-between;gap:8px;margin:18px 0 0;padding:14px 0;border:solid var(--line);border-width:1px 0}
+.ql-steps li{display:grid;justify-items:center;align-content:start;gap:7px;width:min-content;min-width:52px;text-align:center;font-size:14px;line-height:1.2;color:var(--muted)}
 .ql-steps .dot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--edge);font-size:15px}
 .ql-steps .current{color:var(--blue-deep);font-weight:500}
 .ql-steps .current .dot{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -31,21 +35,28 @@ body{background:linear-gradient(180deg,#e9ddca 0,var(--ivory) 520px) no-repeat v
 .ql-on .ql-native,.ql-on #step1:not(.ql-picked) #durationBlock{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Massages */
-.ql-offer{min-height:98px;margin:0 0 16px;padding:12px 14px;border-radius:12px;background:var(--sage);color:var(--blue-deep);font-size:16px}
+.ql-offer{min-height:139px;margin:0 0 20px;padding:16px 18px;border:1px solid #c9a561;border-radius:14px;background:linear-gradient(150deg,#fffaf0,#f3e4c4);color:var(--ink);font-size:16px;line-height:1.4}
+.ql-offer strong{display:block;margin-bottom:4px;font:600 1.9rem/1.1 "Cormorant",Georgia,serif;color:var(--blue-deep)}
 .ql-offer[hidden]{display:none}
 .ql-services{display:grid;gap:10px}
 .ql-skel{height:150px;border-radius:14px;background:var(--ivory)}
 /* Place réservée pendant le chargement : rien ne bouge à l’arrivée des massages. */
-.ql-services:has(.ql-skel){min-height:1934px;align-content:start}
+.ql-services:has(.ql-skel){min-height:1989px;align-content:start}
 .ql-off .ql-services,.ql-off .ql-offer,.ql-off .ql-week,.ql-off .ql-note,.ql-off .ql-aside{display:none}
 .ql-group{margin:12px 0 0;font-size:1.4rem;line-height:1.2;color:var(--taupe)}
 .ql-group:first-child{margin-top:0}
 .ql-card{display:flex;flex-direction:column;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--ivory)}
 .ql-card.on{border-color:var(--sage-dark);box-shadow:inset 0 0 0 1px var(--sage-dark);background:#f1f4eb}
+.ql-card.star{border-color:var(--blue-deep);background:linear-gradient(165deg,#3d6478,var(--blue-deep) 80%)}
+.ql-card.star .ql-pill{padding:6px 2px;gap:0 6px}
+.star .ql-name{font-size:1.8rem;color:#ecd3a0}
+.star .ql-desc,.star .ql-change{color:var(--ivory)}
+.ql .star .ql-pill[aria-pressed=true]{background:#ecd3a0;border-color:#ecd3a0;color:var(--ink)}
+.star .ql-pill[aria-pressed=true] b{color:var(--ink)}
 .ql-name{font:600 1.5rem/1.15 "Cormorant",Georgia,serif;color:var(--blue-deep)}
 .ql-desc{margin-top:4px;font-size:16px;line-height:1.4;color:var(--muted)}
 .ql-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
-.ql-pill{flex:1 1 84px;min-height:50px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;padding:6px 8px;border:1px solid var(--edge);border-radius:10px;background:#fff;color:var(--ink);font-size:16px;line-height:1.25;cursor:pointer}
+.ql-card .ql-pill{flex:1 1 84px;min-height:50px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;padding:6px 8px;border:1px solid var(--edge);border-radius:10px;background:#fff;color:var(--ink);font-size:16px;line-height:1.25;cursor:pointer}
 .ql-pill b{font-weight:500;color:var(--blue-deep)}
 .ql-change{align-self:flex-start;min-height:44px;margin:4px 0 -8px;padding:0;border:0;background:none;color:var(--blue);font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .ql .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
@@ -116,13 +127,14 @@ body{background:linear-gradient(180deg,#e9ddca 0,var(--ivory) 520px) no-repeat v
   .ql .grid2{grid-template-columns:1fr 1fr}
   .ql .address-row{grid-template-columns:120px 1fr 1fr}
   .ql-services:not(.one){grid-template-columns:1fr 1fr}
-  .ql-group{grid-column:1/-1}
-  .ql-offer{min-height:74px}
-  .ql-services:has(.ql-skel){min-height:1164px}
+  .ql-group,.ql-card.star{grid-column:1/-1}
+  .ql-offer{min-height:116px}
+  .ql-services:has(.ql-skel){min-height:1376px}
 }
 @media(min-width:1000px){
   .ql .card{padding:38px 40px 40px}
-  .ql-steps li{display:flex;justify-content:center;align-items:center;gap:10px;font-size:16px}
+  .ql-steps{justify-content:space-around}
+  .ql-steps li{width:auto;white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:10px;font-size:16px}
   .ql-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:44px;align-items:start}
   .ql-aside{display:block;position:sticky;top:110px;margin-top:28px;padding:24px 22px;border-radius:16px;background:linear-gradient(165deg,#3d6478,var(--blue-deep) 80%);color:var(--ivory)}
   .ql-aside h2{margin:0 0 10px;font-size:1.8rem;line-height:1.1;color:var(--ivory)}
@@ -138,6 +150,6 @@ body{background:linear-gradient(180deg,#e9ddca 0,var(--ivory) 520px) no-repeat v
   .ql-fine{margin:14px 0 0;font-size:15px;line-height:1.45;color:rgba(250,245,236,.9)}
   .ql-bar{display:none}
   .cookie-settings{padding-bottom:16px}
-  .ql-services:has(.ql-skel){min-height:1272px}
+  .ql-services:has(.ql-skel){min-height:1506px}
 }
-@media(min-width:1200px){.ql-services:has(.ql-skel){min-height:1031px}}
+@media(min-width:1200px){.ql-services:has(.ql-skel){min-height:1243px}}

@@ -4,23 +4,25 @@
   'use strict';
   var lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'fr';
   var T = {
-    fr: {p1:'Massage',p2:'Jour et heure',p3:'Coordonnées',p4:'Confirmer',s1:'Votre massage',s2:'Jour et heure',s3:'Vos coordonnées',s4:'Confirmer',
+    fr: {p1:'Massage',p2:'Jour et heure',p3:'Coordonnées',p4:'Confirmer',s1:'Votre massage',s2:'Jour et heure',s3:'Vos coordonnées',s4:'Confirmer',
       otherDate:'Autre date',aside:'Votre rendez-vous',fine:'Confirmation par e-mail. 7 jours sur 7, sur rendez-vous, selon disponibilités.',
       change:'Changer de massage',prev:'Jours précédents',next:'Jours suivants',days:'Choisir un jour',
       first:'Première date avec des horaires libres : ',noSlots:'Choisissez un autre jour.',pickFirst:'Choisissez d’abord votre massage ci-dessus.',
       parts:['Matin','Après-midi','Soir'],rows:['Massage','Durée','Jour','Heure','Lieu','Total'],todo:'À choisir',free:'dont {n} offertes',
       goTime:'Choisir l’heure',goInfo:'Mes coordonnées',goEnd:'Vérifier',goBook:'Confirmer',
-      offer:'{n} minutes offertes dès {m} minutes, ajoutées automatiquement, pour une séance réalisée jusqu’au {d}.',required:'À compléter',badMail:'Vérifiez votre adresse e-mail.'},
-    en: {p1:'Massage',p2:'Day and time',p3:'Your details',p4:'Confirm',s1:'Your massage',s2:'Day and time',s3:'Your details',s4:'Confirm',
+      offerTitle:'{n} minutes offertes',offer:'Ajoutées automatiquement dès {m} minutes, au même prix, pour une séance réalisée jusqu’au {d}.',required:'À compléter',badMail:'Vérifiez votre adresse e-mail.'},
+    en: {p1:'Massage',p2:'Day and time',p3:'Your details',p4:'Confirm',s1:'Your massage',s2:'Day and time',s3:'Your details',s4:'Confirm',
       otherDate:'Another date',aside:'Your appointment',fine:'Confirmation by email. 7 days a week, by appointment, subject to availability.',
       change:'Change massage',prev:'Previous days',next:'Next days',days:'Choose a day',
       first:'First date with available times: ',noSlots:'Please choose another day.',pickFirst:'Choose your massage above first.',
       parts:['Morning','Afternoon','Evening'],rows:['Massage','Duration','Day','Time','Location','Total'],todo:'To choose',free:'incl. {n} free',
       goTime:'Choose a time',goInfo:'My details',goEnd:'Review',goBook:'Confirm',
-      offer:'{n} extra minutes from {m} minutes, added automatically, for a session taking place by {d}.',required:'Please complete',badMail:'Please check your email address.'}
+      offerTitle:'{n} minutes free',offer:'Added automatically from {m} minutes, at the same price, for a session taking place by {d}.',required:'Please complete',badMail:'Please check your email address.'}
   }[lang];
   // Textes déjà publiés sur les pages Massages (FR et EN).
   var GROUPS = [
+    {t:{fr:'Sur mesure',en:'Tailor-made'},s:{
+      signature:{fr:'Mon massage sur mesure, qui associe plusieurs techniques selon vos besoins.',en:'My tailor-made massage, combining several techniques according to your needs.'}}},
     {t:{fr:'Soulager les tensions',en:'Relieve tension'},s:{
       therapeutique:{fr:'Un travail ciblé sur vos zones de tension, adapté à vos besoins du jour.',en:'Targeted work on your areas of tension, adapted to how you feel that day.'},
       sportif:{fr:'Pour préparer ou récupérer après l’effort, avec un travail adapté à votre pratique.',en:'To prepare for or recover after exercise, tailored to your activity.'},
@@ -31,8 +33,7 @@
       deep_relax:{fr:'Une séance de relaxation profonde, pensée pour déconnecter complètement.',en:'A deep relaxation session designed to help you fully switch off.'},
       pierres_chaudes:{fr:'La chaleur des pierres associée au massage pour détendre les muscles.',en:'The warmth of the stones combined with massage to ease tight muscles.'},
       thai:{fr:'Des pressions et des étirements inspirés du massage thaï, réalisés avec de l’huile.',en:'Pressure and stretching inspired by Thai massage, performed with oil.'}}},
-    {t:{fr:'Soins spécifiques',en:'Specific treatments'},s:{
-      signature:{fr:'Mon massage sur mesure, qui associe plusieurs techniques selon vos besoins.',en:'My tailor-made massage, combining several techniques according to your needs.'},
+    {t:{fr:'Soin spécifique',en:'Specific treatment'},s:{
       drainage:{fr:'Une technique douce et rythmée, en une zone, deux zones ou sur le corps entier.',en:'A gentle, rhythmic technique for one area, two areas or the whole body.'}}}
   ];
   function $(id) { return document.getElementById(id); }
@@ -89,7 +90,7 @@
     return '';
   }
   function card(s, pills) {
-    var c = el('div', 'ql-card' + (s.id === view.serviceId ? ' on' : ''));
+    var c = el('div', 'ql-card' + (s.id === 'signature' ? ' star' : '') + (s.id === view.serviceId ? ' on' : ''));
     c.appendChild(el('strong', 'ql-name', s.name));
     if (describe(s.id)) c.appendChild(el('span', 'ql-desc', describe(s.id)));
     if (!pills) return c;
@@ -111,7 +112,10 @@
   function renderOffer() {
     var o = view.offer, p = $('qlOffer');
     p.hidden = !o;
-    if (o) p.textContent = T.offer.replace('{n}', o.extraMinutes).replace('{m}', o.minMinutes).replace('{d}', fmt(o.end, { day: 'numeric', month: 'long' }));
+    if (!o) return;
+    p.textContent = '';
+    p.appendChild(el('strong', '', T.offerTitle.replace('{n}', o.extraMinutes)));
+    p.appendChild(el('span', '', T.offer.replace('{m}', o.minMinutes).replace('{d}', fmt(o.end, { day: 'numeric', month: 'long' }))));
   }
 
   // 2. Jour et heure.
