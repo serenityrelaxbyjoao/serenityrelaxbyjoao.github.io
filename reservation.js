@@ -268,6 +268,34 @@
     });
   }
 
+  // Habillage « Quiet Luxury » (reservation-ui.js, facultatif) : reçoit un état lisible, sans clé de bon ni jeton de lien.
+  // Absent (autres pages, tests, script non chargé) : le formulaire natif fonctionne seul.
+  var UI = window.SRBookingUI || null, slotsState = '';
+  function uiView(){
+    var cfg=state.cfg, v=state.voucher, q=state.quote;
+    return {
+      services:(cfg.services||[]).filter(function(s){ return shareAllows(s.id); }).map(function(s){
+        return {id:s.id, name:serviceName(s), options:s.options.filter(function(o){ return shareAllows(s.id,o.minutes) && (!v || v.review || Number(o.minutes)===v.minutes); })
+          .map(function(o){ return {minutes:Number(o.minutes), shown:Number(o.minutes)+((v && v.bonus)||0), price:v?null:o.price}; })};
+      }).filter(function(s){ return s.options.length; }),
+      serviceId:state.service?state.service.id:'', minutes:state.minutes, time:state.time,
+      date:$('date').value, min:$('date').min, max:$('date').max, shared:!!state.share, location:'Cointrin, Genève',
+      voucherPending:!!($('giftVoucher').value.trim() && !v), voucherLabel:v?voucherPaymentLabel():'', slotsState:slotsState,
+      offer:v?null:((cfg.offers||[]).filter(function(o){ return o.automatic && o.end && o.end>=(cfg.today||''); })[0]||null),
+      quote:q?{totalMinutes:q.totalMinutes, extraMinutes:q.extraMinutes||0, price:v?null:q.price}:null
+    };
+  }
+  function uiChanged(){ if(UI && state.cfg) UI.render(uiView()); }
+  function setSlotsState(name){ slotsState=name; uiChanged(); }
+  if(UI) UI.attach({
+    pick:function(serviceId, minutes){
+      if($('service').value!==serviceId){ $('service').value=serviceId; $('service').onchange(); }
+      if(state.minutes!==minutes){ state.minutes=minutes; renderDurations(); loadSlots({preserveTime:false}); }
+      uiChanged();
+    },
+    setDate:function(value){ $('date').value=value; $('date').onchange(); uiChanged(); }
+  });
+
   function makeId(prefix){
     var rnd = (self.crypto && crypto.randomUUID) ? crypto.randomUUID().replace(/-/g,'') : Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
     return prefix+'-'+Date.now().toString(36)+'-'+rnd;
@@ -298,6 +326,7 @@
       b.onclick=function(){ state.minutes=Number(o.minutes); renderDurations(); loadSlots({preserveTime:false}); };
       box.appendChild(b);
     });
+    uiChanged();
   }
 
   function quoteInput(){ return Object.assign(firebaseTransport && state.voucher ? {giftVoucherNumber:state.voucher.number} : {}, {serviceId:state.service?state.service.id:'',minutes:state.minutes,code:$('code').value.trim(),date:$('date').value,lang:lang}, state.share ? {shareToken:shareToken} : {}); }
@@ -324,7 +353,7 @@
     var seq=++state.availabilitySeq;
     var previousTime=opts.preserveTime ? state.time : null;
     if(!opts.preserveTime) state.time=null;
-    if(!silent){ state.quote=null; renderSummary(); if(!opts.keepMessage) clearMsg(); }
+    if(!silent){ slotsState='loading'; state.quote=null; renderSummary(); if(!opts.keepMessage) clearMsg(); }
     if(!silent && firebaseTransport && $('giftVoucher').value.trim() && !state.voucher) { $('slotsBlock').hidden=true; return; }
     if(!silent && (!state.service || !state.minutes || !$('date').value)){ $('slotsBlock').hidden=true; return; }
     if(!silent){ $('slotsBlock').hidden=false; $('slots').innerHTML='<span class="loading">'+esc(t.searching)+'</span>'; }
@@ -333,13 +362,13 @@
       if (state.voucher?.bonus) availabilityInput.voucherBonusMinutes = state.voucher.bonus;
       var res=await callApi('availability',availabilityInput,12000);
       if(seq!==state.availabilitySeq) return;
-      if(!res || !res.ok){ if(silent) return; $('slots').innerHTML=''; if(res&&res.code==='share-invalid'){ dropShare(SH.invalid); return; } showMsg(serverMessage(res)); return; }
+      if(!res || !res.ok){ if(silent) return; $('slots').innerHTML=''; setSlotsState('error'); if(res&&res.code==='share-invalid'){ dropShare(SH.invalid); return; } showMsg(serverMessage(res)); return; }
       state.quote=res.quote;
       var offered=res.slots||[];
       // L'horaire choisi n'est plus proposé : on le désélectionne et on le dit à la cliente.
       var lost=!!previousTime && offered.indexOf(previousTime)<0;
       if(lost) state.time=null;
-      if(!offered.length){ $('slots').innerHTML='<span class="loading">'+esc(state.share?SH.tooLong:t.none)+'</span>'; renderSummary(); if(lost) showMsg(slotGoneMsg); return; }
+      if(!offered.length){ $('slots').innerHTML='<span class="loading">'+esc(state.share?SH.tooLong:t.none)+'</span>'; setSlotsState('empty'); renderSummary(); if(lost) showMsg(slotGoneMsg); return; }
       if(state.share && offered.indexOf(state.share.time)>=0 && !silent){ previousTime=state.share.time; lost=false; }
       $('slots').innerHTML='';
       offered.forEach(function(h){
@@ -347,15 +376,16 @@
         var selected=!lost && previousTime===h;
         if(selected) state.time=h;
         b.setAttribute('aria-pressed',selected?'true':'false');
-        b.onclick=function(){ state.time=h; clearMsg(); Array.from($('slots').children).forEach(function(x){ if(x.setAttribute)x.setAttribute('aria-pressed',x===b?'true':'false'); }); renderSummary(); };
+        b.onclick=function(){ state.time=h; clearMsg(); Array.from($('slots').children).forEach(function(x){ if(x.setAttribute && x.className!=='slot-part')x.setAttribute('aria-pressed',x===b?'true':'false'); }); renderSummary(); };
         $('slots').appendChild(b);
       });
+      slotsState='ok';
       renderSummary();
       if(lost) showMsg(slotGoneMsg);
     }catch(e){
       if(seq!==state.availabilitySeq) return;
       if(silent) return;
-      $('slots').innerHTML=''; showRetry(t.connection, function(){ loadSlots({preserveTime:true}); });
+      $('slots').innerHTML=''; setSlotsState('error'); showRetry(t.connection, function(){ loadSlots({preserveTime:true}); });
     }
   }
 
@@ -412,6 +442,7 @@
   }
   function renderSummary(){
     codeFeedback();
+    uiChanged();
     var box=$('summary');
     if(!state.quote || !state.time || !$('date').value){ box.hidden=true; return; }
     box.hidden=false;
@@ -516,7 +547,7 @@
       var amount=r.price == null ? submittedQuote.price : r.price;
       $('doneBox').innerHTML='<strong>'+esc(nameFor(r.serviceId||submittedQuote.serviceId, r.service||submittedQuote.service))+'</strong><br>'+esc(r.totalMinutes||submittedQuote.totalMinutes)+' min · '+(giftLabel?esc(giftLabel):esc(amount)+' CHF')+'<br>'+esc(fmtDate(r.date||data.date))+' · '+esc(r.time||data.time)+'<br>'+esc(r.location||'Cointrin, Genève')+(giftLabel?'':promoNoticeHtml(r.promoNotice));
       if(!firebaseTransport && r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(!firebaseTransport && state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
-      $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0);
+      $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0); if(UI) UI.done();
       try{
         // Une demande encore à confirmer par le cabinet n’est pas une réservation confirmée : pas de conversion.
         if(!r.review && window.SR && typeof window.SR.trackBooking==='function') window.SR.trackBooking(bookingRequestId, giftLabel ? 0 : Number(amount));
@@ -561,6 +592,7 @@
       if(cfg.anamnesisUrl) $('anamLink').href=cfg.anamnesisUrl;
       if(firebaseTransport && !cfg.onlineBookingEnabled && !state.share) throw new Error('closed');
       $('submit').disabled=false;
+      uiChanged();
       setInterval(refreshSlotsSilently, SLOTS_REFRESH_MS);
       document.addEventListener('visibilitychange',function(){ if(!document.hidden) refreshSlotsSilently(); });
       window.addEventListener('pageshow',refreshSlotsSilently);
