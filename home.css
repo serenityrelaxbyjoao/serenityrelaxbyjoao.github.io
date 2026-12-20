@@ -73,11 +73,20 @@ section{padding:clamp(64px,9vw,120px) 0}
 .stars{color:#8f6b29;letter-spacing:.12em;font-size:.95rem;line-height:1.2}
 
 /* Offre de fin d'année */
-.noel{background:linear-gradient(100deg,#4e6452,#5a7160);color:var(--ivory)}
-.noel-in{display:grid;grid-template-columns:1fr 1fr;gap:18px 64px;padding:34px 0}
-.noel p{margin:0 0 .5rem}
-.noel .noel-title{font:500 1.75rem/1.15 var(--serif);color:#f2dfb6}
-.noel a{font-weight:500;display:inline-block;padding:8px 0}
+.noel{position:relative;background:#26392f;color:var(--ivory);overflow:hidden}
+.noel-photo{position:absolute;inset:0 0 0 42%}
+.noel-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.noel-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#26392f 0,rgba(38,57,47,.72) 24%,rgba(38,57,47,0) 58%)}
+.noel-in{position:relative;padding:64px 0}
+.noel-text{max-width:520px}
+.noel p{margin:0 0 1.4rem}
+.noel .noel-eyebrow{margin:0;font-size:.8rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#ecd39d}
+.noel .noel-title{color:#fffdf7;font-size:clamp(2.2rem,4.2vw,3.2rem);margin:.5rem 0 1rem}
+.noel .noel-title em{display:block;color:#ecd39d}
+.noel .noel-note{font-size:.95rem;margin:1rem 0 0}
+.noel .noel-gift{font-size:.95rem;margin:1.4rem 0 0;padding-top:1.1rem;border-top:1px solid rgba(236,211,157,.35)}
+.noel-gift a{font-weight:500;white-space:nowrap}
+@media(max-width:760px){.noel-photo{position:relative;inset:auto;height:230px}.noel-photo::after{background:linear-gradient(0deg,#26392f 0,rgba(38,57,47,0) 55%)}.noel-in{padding:8px 0 44px}.noel .btn{width:100%}}
 
 /* Présentation et Signature */
 .about{background:radial-gradient(70% 60% at 8% 0,rgba(125,148,125,.18),transparent 60%)}
@@ -203,7 +212,7 @@ summary{cursor:pointer;min-height:44px;padding:8px 0}
 .topbar.open{background:var(--ivory)}
 }
 @media(max-width:860px){
-.two,.cols,.noel-in,.news-in,.foot{grid-template-columns:1fr}
+.two,.cols,.news-in,.foot{grid-template-columns:1fr}
 .steps{grid-template-columns:1fr 1fr}
 .frame img{height:auto;max-height:560px}
 .gallery{grid-template:auto/1fr}

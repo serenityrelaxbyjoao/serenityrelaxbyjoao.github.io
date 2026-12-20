@@ -40,7 +40,7 @@
     anniversaire: 'Joyeux anniversaire', noel: '',
     'saint-valentin': 'Joyeuse Saint-Valentin', 'fete-meres': 'Joyeuse fête des Mères',
     'fete-peres': 'Joyeuse fête des Pères', mariage: 'Félicitations pour votre mariage',
-    remerciement: 'Juste un remerciement', 'novembre-bleu': 'Novembre Bleu', 'black-friday': 'Cyber Week',
+    remerciement: 'Juste un remerciement', 'novembre-bleu': 'Novembre Bleu', 'black-friday': 'Cyber Week', 'toute-occasion': '',
   };
   const chosenChoice = () => document.querySelector('input[name="offer"]:checked')?.value || 'anniversaire';
   const chosenOffer = () => PROMOS[chosenChoice()] ? chosenChoice() : 'standard';
@@ -164,6 +164,8 @@
   }
   // Choisir une occasion règle aussi le modèle du bon (modifiable à l'étape 3).
   const ART = {anniversaire:'anniversaire',remerciement:'anniversaire',noel:'noel','saint-valentin':'saint-valentin','fete-meres':'fete-des-meres','fete-peres':'fete-des-peres',mariage:'mariage','black-friday':'black-friday'};
+  // « Toute occasion » : même visuel que la Cyber Week, au tarif habituel et avec les offres ordinaires.
+  const lookOf = choice => choice === 'novembre-bleu' ? 'anniversaire' : choice === 'toute-occasion' ? 'black-friday' : choice;
   const SPECIAL_FIT = {
     noel: { Message: [38, 22], Service: [60, 32], Duration: [46, 28], Recipient: [48, 26], Sender: [34, 20] },
     'black-friday': { Message: [40, 22], Service: [64, 32], Duration: [52, 30], Recipient: [58, 30], Sender: [56, 30] },
@@ -211,13 +213,13 @@
       ? $('dedication').value.trim()
       : DEFAULT_DEDICATIONS[$('recipientMode').value];
     // Les modèles à titre fixe n'impriment que la dédicace sous le titre.
-    const title = SPECIAL_FIT[design] ? '' : $('giftTitle').value.trim();
+    const title = SPECIAL_FIT[lookOf(design)] ? '' : $('giftTitle').value.trim();
     return [title, message].filter(Boolean).join('\n');
   }
 
   function renderCertificate({service, duration}) {
     const choice = chosenChoice();
-    const design = choice === 'novembre-bleu' ? 'anniversaire' : choice;
+    const design = lookOf(choice);
     const isBlackFriday = design === 'black-friday';
     const isNoel = design === 'noel';
     const special = SPECIAL_FIT[design];
@@ -271,8 +273,8 @@
     $('offerPanel').hidden = direct;
     $('directOffer').hidden = !direct;
     $('offerUnavailable').hidden = !directBlackFriday || blackFriday;
-    $('titleField').hidden = Boolean(SPECIAL_FIT[choice]);
-    $('giftTitle').disabled = Boolean(SPECIAL_FIT[choice]);
+    $('titleField').hidden = Boolean(SPECIAL_FIT[lookOf(choice)]);
+    $('giftTitle').disabled = Boolean(SPECIAL_FIT[lookOf(choice)]);
     if (resetTitle) $('giftTitle').value = titles[choice];
     ['serviceStep', 'personalizationStep', 'contactStep', 'termsStep'].forEach((id, index) => {
       $(id).textContent = index + (direct ? 1 : 2);

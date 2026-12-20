@@ -14,7 +14,9 @@ test('aperçu : mêmes titres, dédicace, images et textes que la page d’achat
   for (const [k, v] of Object.entries(table(gift, 'LABELS'))) assert.equal(v, labels[k], k);
   for (const [k, v] of Object.entries(table(gift, 'TITLES'))) assert.equal(v, titles[k], k);
   for (const [k, v] of Object.entries(table(gift, 'HEADINGS'))) assert.equal(v, pdf[k] || titles[k], k);
-  for (const [k, v] of Object.entries(table(gift, 'ART'))) assert.equal(v, art[k], k);
+  for (const [k, v] of Object.entries(table(gift, 'ART'))) assert.equal(v, art[k === 'toute-occasion' ? 'black-friday' : k], k);
+  const fit = table(shop, 'SPECIAL_FIT'), here = table(gift, 'SPECIAL_FIT');
+  for (const [k, look] of [['noel', 'noel'], ['toute-occasion', 'black-friday']]) for (const f of ['Message', 'Service', 'Duration']) assert.deepEqual(here[k][f], fit[look][f], k + f);
   assert.ok(gift.includes(/gift: ('Parce que[^\n]*'),/.exec(shop)[1]));
 });
 test('aucune réservation ni aucun achat depuis l’accueil ; rien de personnel dans les liens', () => {
@@ -25,4 +27,8 @@ test('« J’ai un bon cadeau » : avant les étapes, numéro et code exigés, s
   const h = read('reservation/index.html');
   assert.ok(h.indexOf('J’ai un bon cadeau') < h.indexOf('id="qlSteps"'));
   assert.match(h, /id="giftKey"[^>]*autocomplete="off"/); assert.match(page, /\$\('codeGift'\)\.value=''; syncCodeGift\(\);\n\s*\$\('giftVoucher'\)\.value=number/);
+});
+test('« Toute occasion » : visuel Cyber Week, mais jamais son prix ni son offre', () => {
+  for (const [f, n] of [['index.html', 'hgOccasion'], ['bons-cadeaux/index.html', 'offer']]) assert.match(read(f), new RegExp(`name="${n}" value="toute-occasion"`), f);
+  assert.ok(!Object.hasOwn(table(shop, 'PROMOS'), 'toute-occasion'));
 });

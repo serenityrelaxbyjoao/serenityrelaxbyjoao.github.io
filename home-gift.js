@@ -11,8 +11,9 @@
   // Titre repris au-dessus de la dédicace, comme sur la page d'achat avant personnalisation.
   var TITLES = { anniversaire: 'Joyeux anniversaire', 'saint-valentin': 'Joyeuse Saint-Valentin', 'fete-meres': 'Joyeuse fête des Mères', 'fete-peres': 'Joyeuse fête des Pères', mariage: 'Félicitations pour votre mariage', remerciement: 'Juste un remerciement' };
   var DEDICATION = 'Parce que tu mérites aussi de prendre soin de toi.\nUn moment de détente, rien que pour toi.';
-  var ART = { anniversaire: 'anniversaire', remerciement: 'anniversaire', noel: 'noel', 'saint-valentin': 'saint-valentin', 'fete-meres': 'fete-des-meres', 'fete-peres': 'fete-des-peres', mariage: 'mariage' };
-  var NOEL_FIT = { Message: [38, 22], Service: [60, 32], Duration: [46, 28] };
+  var ART = { anniversaire: 'anniversaire', remerciement: 'anniversaire', noel: 'noel', 'saint-valentin': 'saint-valentin', 'fete-meres': 'fete-des-meres', 'fete-peres': 'fete-des-peres', mariage: 'mariage', 'toute-occasion': 'black-friday' };
+  // Modèles à titre fixe : Noël, et « Toute occasion » (visuel de la Cyber Week, au tarif habituel).
+  var SPECIAL_FIT = { noel: { Message: [38, 22], Service: [60, 32], Duration: [46, 28] }, 'toute-occasion': { Message: [40, 22], Service: [64, 32], Duration: [52, 30] } };
   var production = /^(www\.)?serenityrelaxbyjoao\.ch$/.test(location.hostname);
   var CATALOG = (production ? 'https://europe-west6-serenity-relax-gestion.cloudfunctions.net/' : 'http://127.0.0.1:5007/demo-serenity-gifts-test/europe-west6/') + 'getGiftCatalogTest';
   // Tarifs publiés, remplacés par ceux du serveur dès leur arrivée.
@@ -41,17 +42,19 @@
     });
   }
   function certificateText(service, total) {
-    var o = occasion(), noel = o === 'noel';
-    certificate.className = 'gift-certificate gift-design-' + o;
+    var o = occasion(), noel = o === 'noel', special = SPECIAL_FIT[o], gold = o === 'toute-occasion';
+    certificate.className = 'gift-certificate gift-design-' + (gold ? 'black-friday' : o);
     if (shown) {
       var art = '/bons-cadeaux/artwork/' + ART[o] + '.webp?v=' + (noel ? '3' : '2');
       if ($('certificateArtwork').getAttribute('src') !== art) $('certificateArtwork').src = art;
     }
     $('certificateTitle').hidden = noel; $('certificateNoelTitle').hidden = !noel;
-    $('certificateStandard').hidden = $('certificateStandardMeta').hidden = noel;
-    $('certificateSpecial').hidden = $('certificateSpecialMeta').hidden = !noel;
-    if (noel) {
-      Object.keys(NOEL_FIT).forEach(function (k) { var n = $('certificatePromo' + k); n.dataset.fit = NOEL_FIT[k][0]; n.dataset.min = NOEL_FIT[k][1]; });
+    $('certificateStandard').hidden = $('certificateStandardMeta').hidden = Boolean(special);
+    $('certificateSpecial').hidden = $('certificateSpecialMeta').hidden = !special;
+    $('certificateBlackFriday').hidden = !gold;
+    if (gold) $('certificateTitle').textContent = 'BON CADEAU';
+    if (special) {
+      Object.keys(special).forEach(function (k) { var n = $('certificatePromo' + k); n.dataset.fit = special[k][0]; n.dataset.min = special[k][1]; });
       $('certificatePromoService').firstElementChild.textContent = service.name;
       $('certificatePromoDuration').firstElementChild.textContent = total + ' minutes';
       $('certificatePromoMessage').firstElementChild.textContent = DEDICATION;
