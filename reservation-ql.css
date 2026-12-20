@@ -180,3 +180,7 @@ html[lang^="en"] .ql-joao{display:none}
 #giftPanel label{margin:14px 0 6px}
 #giftPanel .ql-cta{margin-top:14px}
 #giftPanel .ql-gift-note{margin-top:14px;color:var(--muted)}
+
+/* Créneau retenu 5 minutes (discret, sous les horaires) */
+.hold-note{margin:10px 0 0;font-size:14px;line-height:1.4;color:#5f544a}
+.hold-note .hold-left{font-variant-numeric:tabular-nums;color:#34586b;font-weight:500}

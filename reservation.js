@@ -6,6 +6,9 @@
   // Une seule langue pour les patients (20.12.2026) : le français, même avec un ancien lien ?lang=en.
   var lang = 'fr';
   var preselect = params.get('service') || '';
+  // Créneau retenu 5 minutes pendant la saisie (fonction holdBookingSlot). Tant que le serveur répond « hold-off » ou n'existe pas,
+  // rien n'est affiché et la réservation fonctionne comme avant. Le jeton (aléatoire, sans donnée personnelle) reste en mémoire.
+  var hold = { token: '', until: 0, time: '', timer: 0, seq: 0, off: false };
   // Dernier jour de l'offre Novembre Bleu : à partir du lendemain, elle n'est plus proposée.
   var OFFER_LAST_DAY = '2026-11-24';
   document.documentElement.lang = lang;
@@ -302,7 +305,7 @@
     uiChanged();
   }
 
-  function quoteInput(){ return Object.assign(firebaseTransport && state.voucher ? {giftVoucherNumber:state.voucher.number} : {}, {serviceId:state.service?state.service.id:'',minutes:state.minutes,code:$('code').value.trim(),date:$('date').value,lang:lang}, state.share ? {shareToken:shareToken} : {}); }
+  function quoteInput(){ return Object.assign(firebaseTransport && state.voucher ? {giftVoucherNumber:state.voucher.number} : {}, {serviceId:state.service?state.service.id:'',minutes:state.minutes,code:$('code').value.trim(),date:$('date').value,lang:lang}, state.share ? {shareToken:shareToken} : {}, hold.token ? {holdToken:hold.token} : {}); }
 
   // Message affiché quand l'horaire choisi n'est plus proposé (délai minimum, réservation par quelqu'un d'autre…).
   var slotGoneMsg = lang === 'en'
@@ -325,7 +328,7 @@
     if(silent && (!state.service || !state.minutes || !$('date').value || (firebaseTransport && $('giftVoucher').value.trim() && !state.voucher))) return;
     var seq=++state.availabilitySeq;
     var previousTime=opts.preserveTime ? state.time : null;
-    if(!opts.preserveTime) state.time=null;
+    if(!opts.preserveTime){ state.time=null; hideHold(); }
     if(!silent){ slotsState='loading'; state.quote=null; renderSummary(); if(!opts.keepMessage) clearMsg(); }
     if(!silent && firebaseTransport && $('giftVoucher').value.trim() && !state.voucher) { $('slotsBlock').hidden=true; return; }
     if(!silent && (!state.service || !state.minutes || !$('date').value)){ $('slotsBlock').hidden=true; return; }
@@ -340,7 +343,7 @@
       var offered=res.slots||[];
       // L'horaire choisi n'est plus proposé : on le désélectionne et on le dit à la cliente.
       var lost=!!previousTime && offered.indexOf(previousTime)<0;
-      if(lost) state.time=null;
+      if(lost){ state.time=null; hideHold(); }
       // Horaire choisi sur l'accueil, pris entre-temps : annoncé en haut de la page.
       if(lost && state.resumed===previousTime) shareBanner('L’horaire de '+previousTime+' vient d’être pris. Choisissez un autre horaire ci-dessous.','error');
       if(!offered.length){ $('slots').innerHTML='<span class="loading">'+esc(state.share?SH.tooLong:t.none)+'</span>'; setSlotsState('empty'); renderSummary(); if(lost) showMsg(slotGoneMsg); return; }
@@ -351,7 +354,7 @@
         var selected=!lost && previousTime===h;
         if(selected) state.time=h;
         b.setAttribute('aria-pressed',selected?'true':'false');
-        b.onclick=function(){ state.time=h; clearMsg(); if(!state.share && $('shareBanner')) $('shareBanner').hidden=true; Array.from($('slots').children).forEach(function(x){ if(x.setAttribute && x.className!=='slot-part')x.setAttribute('aria-pressed',x===b?'true':'false'); }); renderSummary(); };
+        b.onclick=function(){ state.time=h; clearMsg(); if(!state.share && $('shareBanner')) $('shareBanner').hidden=true; Array.from($('slots').children).forEach(function(x){ if(x.setAttribute && x.className!=='slot-part')x.setAttribute('aria-pressed',x===b?'true':'false'); }); renderSummary(); holdSlot(h); };
         $('slots').appendChild(b);
       });
       slotsState='ok';
@@ -362,6 +365,36 @@
       if(silent) return;
       $('slots').innerHTML=''; setSlotsState('error'); showRetry(t.connection, function(){ loadSlots({preserveTime:true}); });
     }
+  }
+
+  function holdNote(){
+    var n=document.getElementById('holdNote');
+    if(!n){ n=document.createElement('p'); n.id='holdNote'; n.className='hold-note'; n.setAttribute('role','status'); n.hidden=true; var s=$('slots'); s.parentNode.insertBefore(n, s.nextSibling); }
+    return n;
+  }
+  function hideHold(){ clearInterval(hold.timer); hold.timer=0; hold.until=0; hold.time=''; var n=document.getElementById('holdNote'); if(n) n.hidden=true; }
+  function tickHold(){
+    if(!hold.time || state.time!==hold.time){ hideHold(); return; }
+    var left=Math.max(0, Math.round((hold.until-Date.now())/1000)), n=holdNote();
+    n.hidden=false;
+    if(left>0){ n.textContent='Votre créneau est réservé pendant 5 minutes. '; var c=document.createElement('span'); c.className='hold-left'; c.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0'); n.appendChild(c); return; }
+    clearInterval(hold.timer); hold.timer=0;
+    n.textContent='Les 5 minutes sont écoulées : l’horaire reste sélectionné tant qu’il est libre.';
+    loadSlots({preserveTime:true, silent:true});
+  }
+  async function holdSlot(time){
+    if(!firebaseTransport || hold.off || state.share) return;
+    var seq=++hold.seq; hideHold();
+    try{
+      var input=Object.assign(quoteInput(), state.voucher && state.voucher.bonus ? {voucherBonusMinutes:state.voucher.bonus} : {}, {time:time});
+      var r=await callApi('hold', input, 8000);
+      if(seq!==hold.seq || state.time!==time) return;
+      if(r && r.ok && /^[A-Za-z0-9_-]{22}$/.test(r.holdToken||'') && Date.parse(r.expiresAt)>Date.now()){
+        hold.token=r.holdToken; hold.until=Date.parse(r.expiresAt); hold.time=time; tickHold(); hold.timer=setInterval(tickHold,1000); return;
+      }
+      if(r && r.code==='slot-unavailable'){ loadSlots({preserveTime:true}); return; }
+      if(!r || r.code==='hold-off' || r.code==='disabled') hold.off=true;
+    }catch(e){ hold.off=true; }
   }
 
   function refreshSlotsSilently(){ loadSlots({preserveTime:true, silent:true}); }
@@ -558,6 +591,7 @@
       var amount=r.price == null ? submittedQuote.price : r.price;
       $('doneBox').innerHTML='<strong>'+esc(nameFor(r.serviceId||submittedQuote.serviceId, r.service||submittedQuote.service))+'</strong><br>'+esc(r.totalMinutes||submittedQuote.totalMinutes)+' min · '+(giftLabel?esc(giftLabel):esc(amount)+' CHF')+'<br>'+esc(fmtDate(r.date||data.date))+' · '+esc(r.time||data.time)+'<br>'+esc(r.location||'Cointrin, Genève')+(giftLabel?'':promoNoticeHtml(r.promoNotice));
       if(!firebaseTransport && r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(!firebaseTransport && state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
+      hideHold(); hold.token='';
       $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0); if(UI) UI.done();
       try{
         // Une demande encore à confirmer par le cabinet n’est pas une réservation confirmée : pas de conversion.
