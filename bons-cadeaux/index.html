@@ -34,6 +34,7 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 input,select,textarea{display:block;width:100%;font:inherit;border:1px solid #c7c9c4;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 .field{margin:0 0 16px}.field:last-child{margin-bottom:0}
+.terms-check label{align-items:flex-start}.terms-check input{margin-top:4px;flex:none}.news{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;min-width:0}.news legend{padding:0 6px;font-weight:600}.news p{margin:0 0 10px}.news-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.news-row label{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid var(--line);border-radius:9px;padding:8px 13px;cursor:pointer;margin:0;font-weight:400}.news-row input{width:20px;height:20px;margin:0;flex:none}@media(max-width:420px){.news-row{grid-template-columns:1fr}}
 .options{display:flex;flex-wrap:wrap;gap:10px}.options label{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);padding:10px 13px;border-radius:9px;cursor:pointer}
 .options input{width:auto}.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .note{font-size:13px;color:var(--muted)}.error{color:#9f302c;font-size:13px;min-height:19px}
@@ -74,6 +75,46 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 <link rel="stylesheet" href="../site-menu.css?v=4"><script src="../site-menu.js?v=1" defer></script>
 <link rel="stylesheet" href="../site-header.css?v=10">
 <link rel="stylesheet" href="../site-typo.css?v=1">
+<style>
+:root{--cream:#faf5ec;--ink:#38302a;--green:#34586b;--gold:#876728;--muted:#5c5148;--line:#ded3c2}
+main{max-width:1150px;margin-top:0;padding-inline:clamp(16px,4vw,48px)}
+.gift-lead{text-align:center;padding:clamp(32px,5vw,64px) 0 32px}
+.gift-kicker,.offer-strip>h2,.offer-tag{font:500 12px/1.45 var(--sans)!important;letter-spacing:.16em;text-transform:uppercase;color:#765621}
+.gift-kicker{margin:0 0 14px}
+.gift-lead h1{font-size:clamp(38px,5vw,62px);line-height:1.05;font-weight:500;color:#2c4859;text-wrap:balance}
+.gift-lead em{color:#4e6452}
+.gift-lead .intro{margin:16px auto 22px;max-width:530px;text-wrap:balance;font-size:17px}
+.gift-start,.offer-text .offer-btn,#giftForm button,#checkout{border-radius:32px;font:500 16px/1.35 var(--sans);padding:13px 23px}
+.gift-start{display:inline-block;background:#34586b;color:white;text-decoration:none}
+.gift-start:hover,.offer-text .offer-btn:hover,main button:enabled:hover{background:#223e4e;color:white}
+.offer-strip>h2{text-align:center;display:flex;align-items:center;gap:20px}
+.offer-strip>h2:before,.offer-strip>h2:after{content:"";height:1px;background:var(--line);flex:1}
+.offer-card,.layout>.panel,#giftForm>.panel{border-radius:18px;background:#fffdf7;box-shadow:0 9px 25px #51391008}
+.offer-cards{gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
+body header.site-subnav{background:#faf5ec!important;color:#2c4859!important;box-shadow:0 1px 0 #ded3c2}
+body header.site-subnav .site-subnav-brand,body header.site-subnav .site-subnav-brand b{color:#2c4859!important}
+body header.site-subnav .site-subnav-brand small{color:#765621!important}
+body .site-subnav nav a{color:#2c4859!important;border-top-color:#ded3c2!important}body .site-subnav-brand::after{color:#765621!important}body .site-subnav nav a.nav-gift[aria-current]{background:#e9ddca}
+main a:not(.gift-start,.offer-btn){color:#34586b}body .site-menu-toggle{border-color:#34586b!important}
+body .site-menu-toggle span{background:#34586b!important}
+@media(min-width:1161px){body .site-subnav nav a{color:#2c4859!important}body .site-subnav nav a:hover,body .site-subnav nav a[aria-current]{background:#e9ddca}body .site-subnav nav .nav-book{background:#34586b!important;color:#fff!important}}
+@media(min-width:800px){.offer-cards:has(>.offer-card:not([hidden]):only-child) .offer-img{max-height:260px}}
+.offer-text{padding:clamp(17px,2vw,26px);gap:9px}
+.offer-text h3{font-size:28px;color:#2c4859;line-height:1.06}
+.offer-text p{font-size:16px;line-height:1.42;padding:0 0 6px}
+.offer-text .offer-btn{font-size:15px}
+.offer-text .offer-code{font-weight:500}
+#acheter{font-size:clamp(34px,4vw,46px);text-align:center;color:#2c4859;margin:40px 0 26px}
+#giftForm>.panel>h2,.summary>h2{font-size:29px;color:#2c4859;line-height:1.1}
+#giftForm .field label,#giftForm .options label{font-size:16px}
+#giftForm input,#giftForm select,#giftForm textarea{accent-color:#34586b;min-width:0}
+#giftForm .columns>*{min-width:0}
+#giftForm .options label:has(:checked),.news-row label:has(:checked){background:#e7eee4;border-color:#4e6452}
+#giftForm .note,.summary .status{font-size:14px}
+#giftForm button:disabled,#checkout:disabled{background:#e9e4da;color:#625e57}
+.summary .total{color:#2c4859}
+@media(max-width:760px){.offer-cards{grid-template-columns:1fr}.gift-lead .intro{font-size:16px}.offer-text .offer-btn{align-self:stretch;text-align:center}.layout{grid-template-columns:minmax(0,1fr)}#giftForm>.panel,.layout>.panel{padding:17px}.gift-lead h1{font-size:clamp(33px,9.5vw,44px)}}
+</style>
 </head>
 <body>
 <header class="site-subnav"><div class="site-subnav-inner">
@@ -88,8 +129,12 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
   </nav>
 </div></header>
 <main>
-<h1>Offres &amp; bons cadeaux</h1>
-<p class="intro">Les offres du moment au cabinet, et le bon cadeau à offrir ou à se faire plaisir : choisissez, personnalisez et payez en ligne. <span id="previewTerms"></span></p>
+<div class="gift-lead">
+<p class="gift-kicker">Bons cadeaux &nbsp; · &nbsp; Cointrin, Genève</p>
+<h1>Offrez du temps <em>à ceux que vous aimez.</em></h1>
+<p class="intro">Choisissez le massage, ajoutez un mot et recevez votre bon par e-mail après le paiement. <span id="previewTerms"></span></p>
+<a class="gift-start" href="#acheter">Créer mon bon cadeau &nbsp; ↓</a>
+</div>
 <!--strip-->
 <section class="offer-strip" id="offres" aria-label="Offres du moment">
 <h2>Offres du moment</h2>
@@ -168,8 +213,14 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 <section class="panel">
 <h2><span id="termsStep">5</span>. Conditions de vente</h2>
 <p class="note">Le bon cadeau est délivré après confirmation du paiement, envoyé par email et utilisable une seule fois. À utiliser de préférence dans les 12 mois suivant l’émission. Bon non remboursable.</p>
-<div class="options"><label><input type="checkbox" id="acceptTerms" required> J'ai lu et j'accepte les conditions générales de vente des bons cadeaux.</label></div>
-<p class="note">Les <a href="../conditions-bons-cadeaux.html" target="_blank" rel="noopener">conditions de vente</a> et la <a href="../confidentialite-bons-cadeaux.html" target="_blank" rel="noopener">politique de confidentialité</a> s’appliquent à votre achat.</p>
+<div class="options terms-check"><label><input type="checkbox" id="acceptTerms" required> <span>J’accepte les <a href="/conditions-bons-cadeaux.html" target="_blank" rel="noopener">conditions de vente des bons cadeaux</a> et j’ai pris connaissance de la <a href="/conditions.html#confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label></div>
+<fieldset class="news" id="newsletterChoice" aria-describedby="newsletterNote newsletterError">
+<legend>Newsletter et offres exclusives</legend>
+<p>Souhaitez-vous recevoir par e-mail nos actualités, nos offres exclusives et nos conseils bien-être ?</p>
+<div class="news-row"><label><input type="radio" name="newsletterChoice" value="yes" required> Oui, avec plaisir.</label><label><input type="radio" name="newsletterChoice" value="no" required> Non, merci.</label></div>
+<p class="note" id="newsletterNote">Ce choix concerne uniquement votre adresse e-mail, jamais celle du bénéficiaire. Désinscription possible à tout moment.</p>
+<p class="error" id="newsletterError" role="alert"></p>
+</fieldset>
 </section>
 </form>
 <aside class="summary panel" aria-live="polite">
@@ -241,11 +292,13 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 </aside>
 </div>
 <p class="footer"><a href="../">Retour au site</a></p>
+<p class="footer"><a href="/conditions.html">Conditions générales et confidentialité</a> · <a href="/conditions-bons-cadeaux.html">Conditions des bons cadeaux</a> · <a href="#" data-cookies>Gérer les cookies</a></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.0/bundle/libphonenumber-js.min.js" defer></script>
-<script src="./test-config.js?v=2026-12-08" defer></script>
-<script src="./bons-cadeaux.js?v=gift-flow-10" defer></script>
-<script src="./meta-pixel.js?v=3" defer></script>
+<script src="./test-config.js?v=2026-12-20" defer></script>
+<script src="./bons-cadeaux.js?v=20261220-2" defer></script>
+<script src="../consent.js?v=1" defer></script>
+<script src="./meta-pixel.js?v=4" defer></script>
 <script>
 (function(){
   var header=document.querySelector('header.site-subnav');

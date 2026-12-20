@@ -31,8 +31,14 @@ test('résumé et confirmation affichent le motif ; cache du script renouvelé',
   }
 });
 
-test('conditions : codes réutilisables, non cumulables, jamais bloquants', () => {
-  const c = fs.readFileSync(path.join(__dirname, '..', 'conditions.html'), 'utf8');
+test('offres : pour tous les patients, non cumulables, jamais bloquantes', () => {
+  const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  const c = read('conditions.html');
   assert.doesNotMatch(c, /une seule fois par patient/);
-  assert.match(c, /nouveaux comme pour les anciens patients/);
+  assert.match(c, /ne sont pas cumulables/);
+  // Les conditions d'une campagne sont affichées avec l'offre, jamais dans les documents permanents.
+  assert.match(read('reservation-ui.js'), /Pour tous les patients, non cumulable/);
+  for (const f of ['conditions.html', 'conditions-bons-cadeaux.html']) {
+    assert.doesNotMatch(read(f), /NOEL30|GOOGLE30|Cyber|Black Friday/i);
+  }
 });

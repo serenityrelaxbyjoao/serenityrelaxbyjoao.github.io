@@ -16,9 +16,9 @@
   function serviceName(s){ return nameFor(s.id, s.name); }
 
   var TXT = {
-    fr:{homeVisit:'Massage à domicile (+20 CHF, à confirmer) ?',homeVisitLink:'Écrivez-moi sur WhatsApp',giftLabel:'N° de bon cadeau (facultatif)',giftErr:'Le numéro de bon cadeau comporte 8 chiffres (ex. 20261101).',back:'← Retour au site',title:'Réserver votre séance',subtitle:'Cabinet à Cointrin, près de l’aéroport de Genève · 7 jours sur 7 · sur rendez-vous',step1:'1. Votre massage',serviceLabel:'Quel massage souhaitez-vous ?',loading:'Chargement…',duration:'Durée',step2:'2. Date et heure',date:'Date',time:'Heure',step3:'3. Vos précisions',areaWork:'Zones à travailler en priorité (facultatif)',areaAvoid:'Zones à éviter (facultatif)',areaOther:'Tensions particulières ou autre demande (ex. zones à éviter, zones à travailler) (facultatif)',codeLabel:'Code promo, n° de bon cadeau ou recommandation (facultatif)',step4:'4. Vos coordonnées',firstName:'Prénom',lastName:'Nom',email:'Adresse e-mail',phone:'Numéro de téléphone',birthDate:'Date de naissance',birthdayOk:'J’accepte de recevoir un petit message le jour de mon anniversaire (facultatif).',marketingOk:'Je souhaite recevoir occasionnellement des offres et nouvelles de Serenity & Relax by João, ainsi qu’un message après ma séance pour donner mon avis (facultatif, désinscription à tout moment).',address:'Adresse complète pour la facturation',street:'Rue et numéro',zip:'NPA',city:'Localité',country:'Pays',cancel:'Important : toute annulation à moins de 24 heures du rendez-vous ou absence sans prévenir entraîne la facturation intégrale de la séance réservée.',termsStart:'J’ai lu et j’accepte les',terms:'conditions générales',termsEnd:'et la politique de confidentialité. Je consens au traitement de mes données de santé (fiche d’anamnèse) afin d’adapter mes séances.',confirm:'Confirmer la réservation',problem:'Un problème avec la réservation ?',direct:'Ouvrir le formulaire direct',whatsapp:'WhatsApp',doneTitle:'Votre séance est réservée',doneMail:'La confirmation par e-mail peut prendre quelques minutes. Si elle n’arrive pas, vérifiez vos courriers indésirables ou contactez-moi sur WhatsApp.',anam:'Remplir la fiche d’anamnèse',backSite:'Retour au site',choose:'Choisir un massage',searching:'Recherche des horaires disponibles…',none:'Aucun horaire disponible ce jour-là. Essayez une autre date.',connection:'Connexion impossible pour le moment. Contactez-moi sur WhatsApp.',retry:'Réessayer',pickMassage:'Choisissez un massage et une durée.',pickDate:'Choisissez une date et une heure.',nameErr:'Indiquez votre prénom et votre nom.',emailErr:'Indiquez une adresse e-mail valide.',phoneErr:'Indiquez un numéro de téléphone valide.',birthErr:'Indiquez votre date de naissance.',addressErr:'Indiquez votre adresse complète.',termsErr:'Veuillez accepter les conditions générales.',booking:'Réservation en cours…',sentTo:'Confirmation envoyée à :',checkEmail:'Vérifiez bien votre adresse e-mail : la confirmation y sera envoyée (elle arrive parfois dans les spams).'},
+    fr:{homeVisit:'Massage à domicile (+20 CHF, à confirmer) ?',homeVisitLink:'Écrivez-moi sur WhatsApp',giftLabel:'N° de bon cadeau (facultatif)',giftErr:'Le numéro de bon cadeau comporte 8 chiffres (ex. 20261101).',back:'← Retour au site',title:'Réserver votre séance',subtitle:'Cabinet à Cointrin, près de l’aéroport de Genève · 7 jours sur 7 · sur rendez-vous',step1:'1. Votre massage',serviceLabel:'Quel massage souhaitez-vous ?',loading:'Chargement…',duration:'Durée',step2:'2. Date et heure',date:'Date',time:'Heure',step3:'3. Vos précisions',areaWork:'Zones à travailler en priorité (facultatif)',areaAvoid:'Zones à éviter (facultatif)',areaOther:'Tensions particulières ou autre demande (ex. zones à éviter, zones à travailler) (facultatif)',codeLabel:'Code promo, n° de bon cadeau ou recommandation (facultatif)',step4:'4. Vos coordonnées',firstName:'Prénom',lastName:'Nom',email:'Adresse e-mail',phone:'Numéro de téléphone',birthDate:'Date de naissance',birthdayOk:'Je souhaite recevoir un message pour mon anniversaire.',address:'Adresse complète pour la facturation',street:'Rue et numéro',zip:'NPA',city:'Localité',country:'Pays',cancel:'Important : toute annulation à moins de 24 heures ou absence est facturée en totalité, sauf cas de force majeure.',termsStart:'J’accepte les',termsPrivacy:'politique de confidentialité',termsAnd:'et j’ai pris connaissance de la',terms:'conditions générales',termsEnd:'et la politique de confidentialité. Je consens au traitement de mes données de santé (fiche d’anamnèse) afin d’adapter mes séances.',marketingOk:'Je souhaite recevoir occasionnellement des offres et nouvelles de Serenity & Relax by João, ainsi qu’un message après ma séance pour donner mon avis (facultatif, désinscription à tout moment).',footTerms:'Conditions générales et confidentialité',footGifts:'Conditions des bons cadeaux',footCookies:'Gérer les cookies',consentTitle:'Conditions et consentements',healthOk:'Je consens au traitement de mes données de santé afin d’adapter mes séances.',healthErr:'Merci de donner votre accord pour les données de santé : il est nécessaire pour la séance.',newsTitle:'Newsletter et offres exclusives',newsAsk:'Souhaitez-vous recevoir par e-mail nos actualités, nos offres exclusives et nos conseils bien-être ?',newsYes:'Oui, avec plaisir.',newsNo:'Non, merci.',newsNote:'Désinscription possible à tout moment.',newsErr:'Merci de sélectionner « Oui » ou « Non » pour continuer.',moreTitle:'Facultatif',reviewOk:'J’accepte de recevoir une demande d’avis Google après ma séance.',cancelGift:'Important : en cas d’annulation à moins de 24 heures ou d’absence, votre bon cadeau est considéré comme utilisé, sauf cas de force majeure.',confirm:'Confirmer ma réservation',problem:'Un problème avec la réservation ?',direct:'Ouvrir le formulaire direct',whatsapp:'WhatsApp',doneTitle:'Votre séance est réservée',doneMail:'La confirmation par e-mail peut prendre quelques minutes. Si elle n’arrive pas, vérifiez vos courriers indésirables ou contactez-moi sur WhatsApp.',anam:'Remplir la fiche d’anamnèse',backSite:'Retour au site',choose:'Choisir un massage',searching:'Recherche des horaires disponibles…',none:'Aucun horaire disponible ce jour-là. Essayez une autre date.',connection:'Connexion impossible pour le moment. Contactez-moi sur WhatsApp.',retry:'Réessayer',pickMassage:'Choisissez un massage et une durée.',pickDate:'Choisissez une date et une heure.',nameErr:'Indiquez votre prénom et votre nom.',emailErr:'Indiquez une adresse e-mail valide.',phoneErr:'Indiquez un numéro de téléphone valide.',birthErr:'Indiquez votre date de naissance.',addressErr:'Indiquez votre adresse complète.',termsErr:'Veuillez accepter les conditions générales et les conditions de réservation.',booking:'Réservation en cours…',sentTo:'Confirmation envoyée à :',checkEmail:'Vérifiez bien votre adresse e-mail : la confirmation y sera envoyée (elle arrive parfois dans les spams).'},
 
-    en:{homeVisit:'Home visit (+20 CHF, to be confirmed)?',homeVisitLink:'Message me on WhatsApp',giftLabel:'Gift voucher number (optional)',giftErr:'The gift voucher number has 8 digits (e.g. 20261101).',back:'← Back to site',title:'Book your session',subtitle:'Studio in Cointrin, near Geneva Airport · 7 days a week · by appointment',step1:'1. Your massage',serviceLabel:'Which massage would you like?',loading:'Loading…',duration:'Duration',step2:'2. Date and time',date:'Date',time:'Time',step3:'3. Your preferences',areaWork:'Areas to focus on (optional)',areaAvoid:'Areas to avoid (optional)',areaOther:'Particular tension or other request (optional)',codeLabel:'Promo code or name of the person who referred you (optional)',step4:'4. Your details',firstName:'First name',lastName:'Last name',email:'Email address',phone:'Phone number',birthDate:'Date of birth',birthdayOk:'I agree to receive a small birthday message (optional).',marketingOk:'I would like to receive occasional offers and news from Serenity & Relax by João, and a message after my session asking for my feedback (optional, unsubscribe at any time).',address:'Full billing address',street:'Street and number',zip:'Postcode',city:'City',country:'Country',cancel:'Important: cancellations less than 24 hours before the appointment or no-shows are charged in full.',termsStart:'I have read and accept the',terms:'terms and conditions',termsEnd:'and privacy policy. I consent to the processing of my health data (health questionnaire) so that my sessions can be adapted.',confirm:'Confirm booking',problem:'Problem with booking?',direct:'Open the direct form',whatsapp:'WhatsApp',doneTitle:'Your session is booked',doneMail:'The email confirmation can take a few minutes. If it does not arrive, check your junk folder or contact me on WhatsApp.',anam:'Complete the health questionnaire',backSite:'Back to site',choose:'Choose a massage',searching:'Looking for available times…',none:'No times available that day. Try another date.',connection:'Unable to connect right now. Please message me on WhatsApp.',retry:'Try again',pickMassage:'Choose a massage and duration.',pickDate:'Choose a date and time.',nameErr:'Enter your first and last name.',emailErr:'Enter a valid email address.',phoneErr:'Enter a valid phone number.',birthErr:'Enter your date of birth.',addressErr:'Enter your full address.',termsErr:'Please accept the terms and conditions.',booking:'Booking…',sentTo:'Confirmation sent to:',checkEmail:'Please double-check your email address: the confirmation will be sent there (it sometimes lands in spam).'},
+    en:{homeVisit:'Home visit (+20 CHF, to be confirmed)?',homeVisitLink:'Message me on WhatsApp',giftLabel:'Gift voucher number (optional)',giftErr:'The gift voucher number has 8 digits (e.g. 20261101).',back:'← Back to site',title:'Book your session',subtitle:'Studio in Cointrin, near Geneva Airport · 7 days a week · by appointment',step1:'1. Your massage',serviceLabel:'Which massage would you like?',loading:'Loading…',duration:'Duration',step2:'2. Date and time',date:'Date',time:'Time',step3:'3. Your preferences',areaWork:'Areas to focus on (optional)',areaAvoid:'Areas to avoid (optional)',areaOther:'Particular tension or other request (optional)',codeLabel:'Promo code or name of the person who referred you (optional)',step4:'4. Your details',firstName:'First name',lastName:'Last name',email:'Email address',phone:'Phone number',birthDate:'Date of birth',birthdayOk:'I would like to receive a message for my birthday.',address:'Full billing address',street:'Street and number',zip:'Postcode',city:'City',country:'Country',cancel:'Important: cancellations less than 24 hours before the appointment or no-shows are charged in full, except in cases of force majeure.',termsStart:'I accept the',termsPrivacy:'privacy policy',termsAnd:'and I have read the',terms:'general terms',termsEnd:'and privacy policy. I consent to the processing of my health data (health questionnaire) so that my sessions can be adapted.',marketingOk:'I would like to receive occasional offers and news from Serenity & Relax by João, and a message after my session asking for my feedback (optional, unsubscribe at any time).',footTerms:'Terms and privacy (in French)',footGifts:'Gift voucher terms (in French)',footCookies:'Cookie settings',consentTitle:'Terms and consent',healthOk:'I consent to the processing of my health data so that my sessions can be adapted.',healthErr:'Please give your consent for health data: it is needed for the session.',newsTitle:'Newsletter and exclusive offers',newsAsk:'Would you like to receive our news, exclusive offers and wellness tips by email?',newsYes:'Yes, please.',newsNo:'No, thank you.',newsNote:'You can unsubscribe at any time.',newsErr:'Please select “Yes” or “No” to continue.',moreTitle:'Optional',reviewOk:'I agree to receive a Google review request after my session.',cancelGift:'Important: if you cancel less than 24 hours before the appointment or do not attend, your gift voucher is considered used, except in cases of force majeure.',confirm:'Confirm my booking',problem:'Problem with booking?',direct:'Open the direct form',whatsapp:'WhatsApp',doneTitle:'Your session is booked',doneMail:'The email confirmation can take a few minutes. If it does not arrive, check your junk folder or contact me on WhatsApp.',anam:'Complete the health questionnaire',backSite:'Back to site',choose:'Choose a massage',searching:'Looking for available times…',none:'No times available that day. Try another date.',connection:'Unable to connect right now. Please message me on WhatsApp.',retry:'Try again',pickMassage:'Choose a massage and duration.',pickDate:'Choose a date and time.',nameErr:'Enter your first and last name.',emailErr:'Enter a valid email address.',phoneErr:'Enter a valid phone number.',birthErr:'Enter your date of birth.',addressErr:'Enter your full address.',termsErr:'Please accept the general terms and the booking terms.',booking:'Booking…',sentTo:'Confirmation sent to:',checkEmail:'Please double-check your email address: the confirmation will be sent there (it sometimes lands in spam).'},
 
   };
   var t = TXT[lang];
@@ -101,17 +101,6 @@
     if (brand) { brand.href = '/en/'; brand.setAttribute('aria-label', 'Serenity & Relax by João, home'); }
   }
 
-  var cookieText = {
-    fr:['Avec votre accord, Google Analytics et Google Ads mesurent les visites et réservations, sans les données du formulaire. Refuser ne bloque pas la réservation. En cas de refus, seul un signal anonyme, sans cookie, indique qu’une réservation a eu lieu.','Refuser','Accepter','Choix des cookies'],
-
-    en:['With your consent, Google Analytics and Google Ads measure visits and bookings, without form data. Declining does not prevent booking. If you decline, only an anonymous, cookie-free signal reports that a booking was made.','Decline','Accept','Cookie choices'],
-
-  }[lang];
-  if($('bookingCookieText')) {
-    $('bookingCookieText').textContent=cookieText[0];
-    $('ckNo').textContent=cookieText[1]; $('ckOk').textContent=cookieText[2];
-    $('bookingCookieSettings').textContent=cookieText[3];
-  }
 
 
   var DIALS = [['+41','CH'],['+33','FR'],['+351','PT'],['+55','BR'],['+39','IT'],['+49','DE'],['+34','ES'],['+32','BE'],['+352','LU'],['+44','UK'],['+1','US/CA'],['other','+…']];
@@ -268,6 +257,34 @@
     });
   }
 
+  // Habillage « Quiet Luxury » (reservation-ui.js, facultatif) : reçoit un état lisible, sans clé de bon ni jeton de lien.
+  // Absent (autres pages, tests, script non chargé) : le formulaire natif fonctionne seul.
+  var UI = window.SRBookingUI || null, slotsState = '';
+  function uiView(){
+    var cfg=state.cfg, v=state.voucher, q=state.quote;
+    return {
+      services:(cfg.services||[]).filter(function(s){ return shareAllows(s.id); }).map(function(s){
+        return {id:s.id, name:serviceName(s), options:s.options.filter(function(o){ return shareAllows(s.id,o.minutes) && (!v || v.review || Number(o.minutes)===v.minutes); })
+          .map(function(o){ return {minutes:Number(o.minutes), shown:Number(o.minutes)+((v && v.bonus)||0), price:v?null:o.price}; })};
+      }).filter(function(s){ return s.options.length; }),
+      serviceId:state.service?state.service.id:'', minutes:state.minutes, time:state.time,
+      date:$('date').value, min:$('date').min, max:$('date').max, shared:!!state.share, location:'Cointrin, Genève',
+      voucherPending:!!($('giftVoucher').value.trim() && !v), voucherLabel:v?voucherPaymentLabel():'', slotsState:slotsState,
+      offer:v?null:((cfg.offers||[]).filter(function(o){ return o.automatic && o.end && o.end>=(cfg.today||''); })[0]||null),
+      quote:q?{totalMinutes:q.totalMinutes, extraMinutes:q.extraMinutes||0, price:v?null:q.price}:null
+    };
+  }
+  function uiChanged(){ if(UI && state.cfg) UI.render(uiView()); }
+  function setSlotsState(name){ slotsState=name; uiChanged(); }
+  if(UI) UI.attach({
+    pick:function(serviceId, minutes){
+      if($('service').value!==serviceId){ $('service').value=serviceId; $('service').onchange(); }
+      if(state.minutes!==minutes){ state.minutes=minutes; renderDurations(); loadSlots({preserveTime:false}); }
+      uiChanged();
+    },
+    setDate:function(value){ $('date').value=value; $('date').onchange(); uiChanged(); }
+  });
+
   function makeId(prefix){
     var rnd = (self.crypto && crypto.randomUUID) ? crypto.randomUUID().replace(/-/g,'') : Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
     return prefix+'-'+Date.now().toString(36)+'-'+rnd;
@@ -298,6 +315,7 @@
       b.onclick=function(){ state.minutes=Number(o.minutes); renderDurations(); loadSlots({preserveTime:false}); };
       box.appendChild(b);
     });
+    uiChanged();
   }
 
   function quoteInput(){ return Object.assign(firebaseTransport && state.voucher ? {giftVoucherNumber:state.voucher.number} : {}, {serviceId:state.service?state.service.id:'',minutes:state.minutes,code:$('code').value.trim(),date:$('date').value,lang:lang}, state.share ? {shareToken:shareToken} : {}); }
@@ -324,7 +342,7 @@
     var seq=++state.availabilitySeq;
     var previousTime=opts.preserveTime ? state.time : null;
     if(!opts.preserveTime) state.time=null;
-    if(!silent){ state.quote=null; renderSummary(); if(!opts.keepMessage) clearMsg(); }
+    if(!silent){ slotsState='loading'; state.quote=null; renderSummary(); if(!opts.keepMessage) clearMsg(); }
     if(!silent && firebaseTransport && $('giftVoucher').value.trim() && !state.voucher) { $('slotsBlock').hidden=true; return; }
     if(!silent && (!state.service || !state.minutes || !$('date').value)){ $('slotsBlock').hidden=true; return; }
     if(!silent){ $('slotsBlock').hidden=false; $('slots').innerHTML='<span class="loading">'+esc(t.searching)+'</span>'; }
@@ -333,13 +351,13 @@
       if (state.voucher?.bonus) availabilityInput.voucherBonusMinutes = state.voucher.bonus;
       var res=await callApi('availability',availabilityInput,12000);
       if(seq!==state.availabilitySeq) return;
-      if(!res || !res.ok){ if(silent) return; $('slots').innerHTML=''; if(res&&res.code==='share-invalid'){ dropShare(SH.invalid); return; } showMsg(serverMessage(res)); return; }
+      if(!res || !res.ok){ if(silent) return; $('slots').innerHTML=''; setSlotsState('error'); if(res&&res.code==='share-invalid'){ dropShare(SH.invalid); return; } showMsg(serverMessage(res)); return; }
       state.quote=res.quote;
       var offered=res.slots||[];
       // L'horaire choisi n'est plus proposé : on le désélectionne et on le dit à la cliente.
       var lost=!!previousTime && offered.indexOf(previousTime)<0;
       if(lost) state.time=null;
-      if(!offered.length){ $('slots').innerHTML='<span class="loading">'+esc(state.share?SH.tooLong:t.none)+'</span>'; renderSummary(); if(lost) showMsg(slotGoneMsg); return; }
+      if(!offered.length){ $('slots').innerHTML='<span class="loading">'+esc(state.share?SH.tooLong:t.none)+'</span>'; setSlotsState('empty'); renderSummary(); if(lost) showMsg(slotGoneMsg); return; }
       if(state.share && offered.indexOf(state.share.time)>=0 && !silent){ previousTime=state.share.time; lost=false; }
       $('slots').innerHTML='';
       offered.forEach(function(h){
@@ -347,15 +365,16 @@
         var selected=!lost && previousTime===h;
         if(selected) state.time=h;
         b.setAttribute('aria-pressed',selected?'true':'false');
-        b.onclick=function(){ state.time=h; clearMsg(); Array.from($('slots').children).forEach(function(x){ if(x.setAttribute)x.setAttribute('aria-pressed',x===b?'true':'false'); }); renderSummary(); };
+        b.onclick=function(){ state.time=h; clearMsg(); Array.from($('slots').children).forEach(function(x){ if(x.setAttribute && x.className!=='slot-part')x.setAttribute('aria-pressed',x===b?'true':'false'); }); renderSummary(); };
         $('slots').appendChild(b);
       });
+      slotsState='ok';
       renderSummary();
       if(lost) showMsg(slotGoneMsg);
     }catch(e){
       if(seq!==state.availabilitySeq) return;
       if(silent) return;
-      $('slots').innerHTML=''; showRetry(t.connection, function(){ loadSlots({preserveTime:true}); });
+      $('slots').innerHTML=''; setSlotsState('error'); showRetry(t.connection, function(){ loadSlots({preserveTime:true}); });
     }
   }
 
@@ -412,6 +431,8 @@
   }
   function renderSummary(){
     codeFeedback();
+    uiChanged();
+    var rule=document.querySelector('[data-i18n="cancel"]'); if(rule) rule.textContent=state.voucher?t.cancelGift:t.cancel;
     var box=$('summary');
     if(!state.quote || !state.time || !$('date').value){ box.hidden=true; return; }
     box.hidden=false;
@@ -421,7 +442,7 @@
   var bookingStarted=false;
   function measureStart(){ if(!bookingStarted && $('service').value && window.SR && typeof window.SR.event==='function') bookingStarted=window.SR.event('booking_start',{service_id:$('service').value}); }
   // Visiteur qui accepte après une présélection : le départ est envoyé à ce moment-là.
-  if($('ckOk')) $('ckOk').addEventListener('click',function(){ setTimeout(measureStart,0); });
+  document.addEventListener('sr-consent',function(){ setTimeout(measureStart,0); });
   $('service').onchange=function(){ measureStart(); state.service=(state.cfg.services||[]).find(function(s){return s.id===$('service').value;})||null; state.minutes=null; renderDurations(); loadSlots({preserveTime:false}); };
   $('email').addEventListener('input',renderSummary);
   $('date').onchange=function(){ if(firebaseTransport && $('giftVoucher').value.trim()) validateFirebaseVoucher(); else loadSlots({preserveTime:false}); };
@@ -450,6 +471,8 @@
   $('codeGift').addEventListener('change',function(){syncCodeGift();var d=$('codeGift').value.replace(/\s+/g,''); if(!/^\d{8}$/.test(d)) loadSlots({preserveTime:true}); if(voucherTypedAsCode()) showMsg(CODE_IS_VOUCHER); else clearMsg(); });
   $('code').onchange=function(){ loadSlots({preserveTime:true}); };
 
+  // Réponse obligatoire, accord libre : « Oui » ou « Non », jamais présélectionné.
+  function newsletterAnswer(){ var r=document.querySelector('input[name="newsletterChoice"]:checked'); return r ? r.value : ($('marketingOk') && $('marketingOk').checked ? 'yes' : ''); }
   function validate(){
     var dial=$('phoneDial').value==='other'?$('phoneDialOther').value.trim():$('phoneDial').value;
     if(!state.service||!state.minutes){showMsg(t.pickMassage);return null;}
@@ -470,7 +493,9 @@
     if(gift&&!/^\d{8}$/.test(gift)){showMsg(t.giftErr);return null;}
     if(voucherTypedAsCode()){showMsg(CODE_IS_VOUCHER);return null;}
     if(!$('accepted').checked){showMsg(t.termsErr);return null;}
-    return Object.assign(quoteInput(),{time:state.time,firstName:$('firstName').value.trim(),lastName:$('lastName').value.trim(),email:$('email').value.trim(),phoneDial:tel.dial,phoneNumber:tel.national,birthDate:$('birthDate').value,street:$('street').value.trim(),zip:$('zip').value.trim(),city:$('city').value.trim(),country:$('country').value.trim(),area:[['À travailler',$('areaWork').value],['À éviter',$('areaAvoid').value],['Autre',$('area').value],['Bon cadeau',!firebaseTransport&&$('giftVoucher')?$('giftVoucher').value.replace(/\s+/g,''):'']].map(function(x){return [x[0],x[1].trim()];}).filter(function(x){return x[1];}).map(function(x){return x[0]+' : '+x[1];}).join(' | '),website:$('website').value.trim(),accepted:true,birthdayOk:$('birthdayOk').checked,marketingOk:$('marketingOk').checked,lang:lang,requestId:bookingRequestId});
+    if($('healthOk') && !$('healthOk').checked){showMsg(t.healthErr);return null;}
+    if($('newsletterChoice') && !newsletterAnswer()){showMsg(t.newsErr);return null;}
+    return Object.assign(quoteInput(),{time:state.time,firstName:$('firstName').value.trim(),lastName:$('lastName').value.trim(),email:$('email').value.trim(),phoneDial:tel.dial,phoneNumber:tel.national,birthDate:$('birthDate').value,street:$('street').value.trim(),zip:$('zip').value.trim(),city:$('city').value.trim(),country:$('country').value.trim(),area:[['À travailler',$('areaWork').value],['À éviter',$('areaAvoid').value],['Autre',$('area').value],['Bon cadeau',!firebaseTransport&&$('giftVoucher')?$('giftVoucher').value.replace(/\s+/g,''):'']].map(function(x){return [x[0],x[1].trim()];}).filter(function(x){return x[1];}).map(function(x){return x[0]+' : '+x[1];}).join(' | '),website:$('website').value.trim(),accepted:true,birthdayOk:$('birthdayOk').checked,marketingOk:newsletterAnswer()==='yes',newsletterChoice:newsletterAnswer()||undefined,reviewOk:!!($('reviewOk') && $('reviewOk').checked),lang:lang,requestId:bookingRequestId});
   }
 
   $('submit').onclick=async function(){
@@ -516,7 +541,7 @@
       var amount=r.price == null ? submittedQuote.price : r.price;
       $('doneBox').innerHTML='<strong>'+esc(nameFor(r.serviceId||submittedQuote.serviceId, r.service||submittedQuote.service))+'</strong><br>'+esc(r.totalMinutes||submittedQuote.totalMinutes)+' min · '+(giftLabel?esc(giftLabel):esc(amount)+' CHF')+'<br>'+esc(fmtDate(r.date||data.date))+' · '+esc(r.time||data.time)+'<br>'+esc(r.location||'Cointrin, Genève')+(giftLabel?'':promoNoticeHtml(r.promoNotice));
       if(!firebaseTransport && r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(!firebaseTransport && state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
-      $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0);
+      $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0); if(UI) UI.done();
       try{
         // Une demande encore à confirmer par le cabinet n’est pas une réservation confirmée : pas de conversion.
         if(!r.review && window.SR && typeof window.SR.trackBooking==='function') window.SR.trackBooking(bookingRequestId, giftLabel ? 0 : Number(amount));
@@ -561,6 +586,7 @@
       if(cfg.anamnesisUrl) $('anamLink').href=cfg.anamnesisUrl;
       if(firebaseTransport && !cfg.onlineBookingEnabled && !state.share) throw new Error('closed');
       $('submit').disabled=false;
+      uiChanged();
       setInterval(refreshSlotsSilently, SLOTS_REFRESH_MS);
       document.addEventListener('visibilitychange',function(){ if(!document.hidden) refreshSlotsSilently(); });
       window.addEventListener('pageshow',refreshSlotsSilently);
@@ -579,23 +605,23 @@
 
   // Conditions générales : la case ne se coche qu'après lecture (comme le formulaire direct)
   (function(){
-    var CGT={fr:{read:'J’accepte les conditions générales',close:'Fermer',note:''},
+    var CGT={fr:{read:'J’accepte les conditions',close:'Fermer',note:''},
 
-      en:{read:'I accept the terms and conditions',close:'Close',note:'The terms are in French; the French version is legally binding.'}};
+      en:{read:'I accept the terms',close:'Close',note:''}};
 
     var c=CGT[lang]||CGT.fr, box=$('accepted'); if(!box) return;
-    var link=box.parentNode.querySelector('a'), url=link?link.getAttribute('href'):'../conditions.html';
-    var read=false, html=null, modal=null, last=null;
+    var links=document.querySelectorAll('label[for="accepted"] a'), urls=Array.prototype.map.call(links,function(a){ return a.getAttribute('href').split('#')[0]; }).filter(function(u,i,all){ return all.indexOf(u)===i; }), url=urls[0]||'../conditions.html';
+    var read=false, html=null, modal=null, last=null, target='';
     function build(){
       modal=document.createElement('div'); modal.className='cg-modal'; modal.hidden=true;
       modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true'); modal.setAttribute('aria-label',c.read);
-      modal.innerHTML='<div class="cg-box"><button type="button" class="cg-x" aria-label="'+esc(c.close)+'">×</button><div class="cg-scroll" tabindex="0" role="region" aria-label="'+esc(link ? link.textContent : c.read)+'">'+
+      modal.innerHTML='<div class="cg-box"><button type="button" class="cg-x" aria-label="'+esc(c.close)+'">×</button><div class="cg-scroll" tabindex="0" role="region" aria-label="'+esc(c.read)+'">'+
         (c.note?'<p class="cg-note">'+esc(c.note)+'</p>':'')+'<div class="cg-body"></div></div>'+
         '<button type="button" class="main cg-ok">'+esc(c.read)+'</button></div>';
       document.body.appendChild(modal);
       modal.querySelector('.cg-body').innerHTML=html;
       // Liens relatifs des conditions (ex. conditions-bons-cadeaux.html) : résolus depuis la page des conditions, pas depuis /reservation/ (404).
-      Array.prototype.forEach.call(modal.querySelectorAll('.cg-body a[href]'),function(a){ var h=a.getAttribute('href'); if(h && !/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(h)) a.setAttribute('href', new URL(h, new URL(url, location.href)).href); });
+      Array.prototype.forEach.call(modal.querySelectorAll('.cg-body a[href]'),function(a){ var h=a.getAttribute('href'); if(h && !/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(h)) a.setAttribute('href', new URL(h, new URL(url, location.href)).href); a.target='_blank'; a.rel='noopener'; });
       modal.addEventListener('keydown',function(e){
         if(e.key!=='Tab') return;
         var first=modal.querySelector('.cg-x'), lastButton=modal.querySelector('.cg-ok');
@@ -611,19 +637,26 @@
     function open(){
       last=document.activeElement;
       if(html===null){
-        fetch(url,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(txt){
-          var doc=new DOMParser().parseFromString(txt,'text/html'), card=doc.querySelector('.card.cg');
-          if(!card || !card.textContent.trim()) throw new Error('conditions');
-          card.querySelectorAll('a.back,script').forEach(function(n){ n.remove(); });
-          html=card.innerHTML; build(); open();
+        Promise.all(urls.map(function(u){ return fetch(u,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }); })).then(function(pages){
+          html=pages.map(function(txt){
+            var card=new DOMParser().parseFromString(txt,'text/html').querySelector('.card.cg');
+            if(!card || !card.textContent.trim()) throw new Error('conditions');
+            card.querySelectorAll('a.back,script').forEach(function(n){ n.remove(); });
+            card.querySelectorAll('[id]').forEach(function(n){ n.setAttribute('data-part',n.id); n.removeAttribute('id'); });
+            var h=card.querySelector('h1'); if(h){ var h2=document.createElement('h2'); h2.textContent=h.textContent; h.replaceWith(h2); }
+            return card.innerHTML;
+          }).join('<hr>');
+          build(); open();
         }).catch(function(){ showMsg(lang==='en'?'Unable to load the terms. Please try again.':'Impossible de charger les conditions. Veuillez réessayer.'); });
         return;
       }
       modal.hidden=false; document.body.style.overflow='hidden'; var scroll=modal.querySelector('.cg-scroll');
       scroll.scrollTop=0; scroll.focus({preventScroll:true});
+      // « Politique de confidentialité » : la fenêtre s'ouvre directement à cette partie.
+      var part=target && modal.querySelector('[data-part="'+target+'"]'); if(part) scroll.scrollTop=part.getBoundingClientRect().top-scroll.getBoundingClientRect().top-12;
     }
-    box.addEventListener('click',function(e){ if(box.checked&&!read){ e.preventDefault(); box.checked=false; open(); } });
-    if(link) link.addEventListener('click',function(e){ e.preventDefault(); open(); });
+    box.addEventListener('click',function(e){ if(box.checked&&!read){ e.preventDefault(); box.checked=false; target=''; open(); } });
+    Array.prototype.forEach.call(links,function(a){ a.addEventListener('click',function(e){ e.preventDefault(); target=(a.getAttribute('href').split('#')[1]||''); open(); }); });
   })();
 
   init();

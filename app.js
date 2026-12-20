@@ -6,21 +6,23 @@
   var GA4 = 'G-CCB168JXJR', analyticsStarted = false;
   window['ga-disable-' + GA4] = true;
   var LABELS = { bookingClick: 'bpnfCIP1ho8dEIivtfBD', whatsapp: '97HiCIb1ho8dEIivtfBD', phone: 'Q9zdCPn-jI8dEIivtfBD' };
-  var KEY = 'sr-cookies', loaded = false;
+  var loaded = false;
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
 
-  function getC() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function setC(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  // Choix du visiteur (consent.js) : « audience » = Google Analytics, « ads » = Google Ads. Absent = refus.
+  function getC(purpose) { return window.SRConsent && window.SRConsent.allows(purpose) ? 'yes' : 'no'; }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-  var GRANTED = { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'granted' };
-  var DENIED = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
-  gtag('consent', 'default', DENIED);
+  function consentState() {
+    var audience = getC('audience') === 'yes' ? 'granted' : 'denied', ads = getC('ads') === 'yes' ? 'granted' : 'denied';
+    return { ad_storage: ads, ad_user_data: ads, ad_personalization: 'denied', analytics_storage: audience };
+  }
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
   gtag('set', 'ads_data_redaction', true);
-  if (getC() === 'yes') gtag('consent', 'update', GRANTED);
+  if (getC('audience') === 'yes' || getC('ads') === 'yes') gtag('consent', 'update', consentState());
 
   function loadAds() {
     if (loaded) return;
@@ -76,27 +78,29 @@
   }
 
   loadAds();
-  if (getC() === 'yes') startAnalytics();
+  if (getC('audience') === 'yes') startAnalytics();
 
   // Only called after the booking API confirms success. Never pass patient data.
   // value = montant à payer pour la séance en CHF (0 si réglée par un bon cadeau, déjà compté à l'achat).
   var measuredBookings = {};
   SR.trackBooking = function (id, value) {
     if (typeof id !== 'string' || !/^booking-[a-z0-9-]+$/i.test(id) || measuredBookings[id]) return false;
-    var consent = getC() === 'yes';
+    var consent = getC('audience') === 'yes', adsConsent = getC('ads') === 'yes';
     var key = 'sr-measured-' + id;
-    if (consent) { try { if (sessionStorage.getItem(key)) return false; } catch (e) {} }
+    if (consent || adsConsent) { try { if (sessionStorage.getItem(key)) return false; } catch (e) {} }
     measuredBookings[id] = true;
     var safePage = location.origin + '/reservation/';
     var money = (typeof value === 'number' && value >= 0 && value <= 2000) ? { value: value, currency: 'CHF' } : {};
     var ads = { page_location: safePage, page_title: 'Réservation confirmée' };
     for (var m in money) ads[m] = money[m];
-    if (!consent) {
+    if (!consent && !adsConsent) {
       // Refus ou pas de réponse : seul le signal anonyme du mode de consentement (sans cookie ni identifiant), comme annoncé dans les conditions.
       conv('JmD-CMfCmKYdEIivtfBD', ads);
       return true;
     }
     try { sessionStorage.setItem(key, '1'); } catch (e) {}
+    if (adsConsent) ads.transaction_id = id;
+    if (!consent) { conv('JmD-CMfCmKYdEIivtfBD', ads); return true; }
     startAnalytics();
     var ga = {
       send_to: GA4,
@@ -107,14 +111,13 @@
     };
     for (var g in money) ga[g] = money[g];
     gtag('event', 'booking_complete', ga);
-    ads.transaction_id = id;
     conv('JmD-CMfCmKYdEIivtfBD', ads);
     return true;
   };
 
   // Événements de mesure : jamais sans consentement, seulement des valeurs de catalogue (aucune donnée personnelle).
   SR.event = function (evt, params) {
-    if (getC() !== 'yes' || !/^(select_service|booking_start)$/.test(evt)) return false;
+    if (getC('audience') !== 'yes' || !/^(select_service|booking_start)$/.test(evt)) return false;
     var clean = {};
     if (params && typeof params.service_id === 'string' && /^[a-z0-9-]{1,40}$/.test(params.service_id)) clean.service_id = params.service_id;
     startAnalytics();
@@ -198,33 +201,11 @@
       if (!mbar) return;
       mbar.classList.toggle('hide', !!(bar && !bar.hidden));
     }
-    function clearAdsCookies() {
-      document.cookie.split(';').forEach(function (c) {
-        var n = c.split('=')[0].trim();
-        if (/^(_gcl_|_gac_|_ga(?:_|$))/.test(n)) {
-          document.cookie = n + '=; Max-Age=0; path=/';
-          document.cookie = n + '=; Max-Age=0; path=/; domain=' + location.hostname;
-        }
-      });
-    }
-    function choose(v) {
-      setC(v);
-      if (bar) bar.hidden = true;
-      syncBar();
-      if (v === 'yes') { gtag('consent', 'update', GRANTED); startAnalytics(); }
-      else { window['ga-disable-' + GA4] = true; gtag('consent', 'update', DENIED); clearAdsCookies(); }
-    }
-    if (getC() === 'no') clearAdsCookies();
-    var ckOk = $('#ckOk'), ckNo = $('#ckNo');
-    if (ckOk) ckOk.onclick = function () { choose('yes'); };
-    if (ckNo) ckNo.onclick = function () { choose('no'); };
-    $$('[data-cookies]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (bar) { bar.hidden = false; syncBar(); }
-      });
+    document.addEventListener('sr-consent-bar', syncBar);
+    document.addEventListener('sr-consent', function () {
+      gtag('consent', 'update', consentState());
+      if (getC('audience') === 'yes') startAnalytics(); else window['ga-disable-' + GA4] = true;
     });
-    if (bar && !getC()) bar.hidden = false;
     syncBar();
 
     $$('[data-book]').forEach(function (a) {

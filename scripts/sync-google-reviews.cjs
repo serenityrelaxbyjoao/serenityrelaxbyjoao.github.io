@@ -10,7 +10,7 @@ if (!Number.isInteger(count) || count < 1 || !(rating >= 1 && rating <= 5)) thro
 const fr = rating.toFixed(1).replace('.', ',');
 const en = rating.toFixed(1);
 const RULES = [
-  [/(<b>)[0-9][,.][0-9](<\/b><div><span class="stars">★★★★★<\/span><small>)\d+( avis sur Google<\/small>)/, (m, a, b, c) => `${a}${fr}${b}${count}${c}`, ['avis.html', 'index.html']],
+  [/(<b>)[0-9][,.][0-9](<\/b><div><span class="stars">★★★★★<\/span><small>)\d+( avis sur Google<\/small>)/, (m, a, b, c) => `${a}${fr}${b}${count}${c}`, ['avis.html', 'index.html', 'reservation/index.html']],
   [/(★★★★★ )[0-9][,.][0-9]( · )\d+( avis Google<\/a>)/, (m, a, b, c) => `${a}${fr}${b}${count}${c}`, ['contact.html']],
   [/(<b>)[0-9][,.][0-9](<\/b><div><span class="stars">★★★★★<\/span><small>)\d+( Google reviews<\/small>)/, (m, a, b, c) => `${a}${en}${b}${count}${c}`, ['en/index.html', 'scripts/build-en.cjs']],
   [/(★★★★★ )[0-9][,.][0-9]( · )\d+( Google reviews<\/a>)/, (m, a, b, c) => `${a}${en}${b}${count}${c}`, ['en/contact.html', 'scripts/build-en.cjs']],
