@@ -1,19 +1,27 @@
 /* Couleurs de l'accueil « Quiet Luxury » pour les pages intérieures françaises. Couleurs seulement : ni texte, ni mise en page. */
 :root{--ink:#38302a;--muted:#5c5148;--green:#34586b;--deep:#2c4859;--deepest:#2c4859;--gold:#9b7a3e;--gold-dark:#765621;--gold-light:#dcbf85;--cream:#faf5ec;--paper:#fffdf7;--sage:#dfe6d8;--line:#ded3c2}
 body{color:var(--ink)}
-body header.site-subnav{background:#faf5ec!important;color:#2c4859!important;box-shadow:0 1px 0 #ded3c2}
-body header.site-subnav .site-subnav-brand,body header.site-subnav .site-subnav-brand b,body .site-subnav nav a{color:#2c4859!important}
-body header.site-subnav .site-subnav-brand small,body .site-subnav-brand::after{color:#765621!important}
-body .site-menu-toggle{border-color:#34586b!important}
-body .site-menu-toggle span{background:#34586b!important}
-body .site-subnav nav a{border-top-color:#ded3c2!important}
-@media(min-width:1161px){
-body .site-subnav nav a:hover,body .site-subnav nav a[aria-current]{background:#e9ddca;color:#2c4859!important}
-body .site-subnav nav a.nav-gift{border-color:#9b7a3e;color:#2c4859!important}
-body .site-subnav nav a.nav-book{background:#34586b!important;color:#fff!important}
-}
 .btn.gold{background:linear-gradient(160deg,#dcbf85,#c19b54);color:#241a06}
 .site-content-page .avis h1,.site-content-page .avis h2,.contact-grid .info h3{color:#2c4859}
 .site-content-page .avis,.site-content-page .avis .review blockquote{color:#38302a}
 .site-content-page .avis .eyebrow,.site-content-page .avis .score b,.site-content-page .avis .score .stars{color:#765621}
-body footer.site-compact-footer{background:linear-gradient(100deg,#2c4859,#34586b 60%,#4a6a62)}
+/* Massages & tarifs : titres, textes, prix et boutons sur les mêmes lignes d'une carte à l'autre. */
+.soins .group{margin-bottom:clamp(30px,4vw,46px)}
+.soins .section-head{margin-bottom:clamp(20px,3vw,32px)}
+.soins .card{padding:24px 22px 20px}
+.soins .card h3{font-size:26px;line-height:1.12;text-wrap:balance}
+.soins .card p{margin:0;font-size:16px;line-height:1.5}
+.soins .card .card-prices{margin:0;padding-top:12px;border-top:1px solid #ded3c2;font-size:17px;font-weight:500;color:#2c4859}
+.soins .card.featured .card-prices{border-color:rgba(255,255,255,.25);color:#f1dfbf}
+.soins .card .book{margin-top:auto;padding:11px 0 0;min-height:44px;font-size:17px}
+.soins .card.featured>.badge{position:absolute;top:0;right:20px;transform:translateY(-50%);margin:0}
+@media(min-width:620px){
+.soins .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@supports(grid-template-rows:subgrid){.soins .card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:12px;height:auto}.soins .cards{row-gap:0}.soins .card{margin-bottom:18px}}
+}
+@media(min-width:1080px){.soins .cards:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Espaces entre les blocs : réguliers et sans grand vide. */
+.site-content-page main>.section{padding-block:clamp(34px,4.5vw,60px)}
+.site-content-page main>.section+.section{padding-top:clamp(20px,2.5vw,32px)}
+.contact-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.contact-grid .info a{overflow-wrap:anywhere}

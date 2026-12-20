@@ -26,7 +26,7 @@
   <link rel="preload" href="fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="images/accueil/cabinet-matin-1086.webp" imagesrcset="images/accueil/cabinet-matin-750.webp 750w, images/accueil/cabinet-matin-1086.webp 1086w" imagesizes="100vw">
-  <link rel="stylesheet" href="home.css?v=5">
+  <link rel="stylesheet" href="home.css?v=6">
   <link rel="stylesheet" href="bons-cadeaux/gift-certificate.css?v=7">
   <link rel="stylesheet" href="home-blocs.css?v=1">
   <style>@font-face{font-family:"Great Vibes";src:url(fonts/great-vibes.woff2) format("woff2");font-display:swap}</style>
@@ -36,15 +36,16 @@
   <script src="reveil.js?v=1" data-reveil="config,availability" defer></script>
   <script src="/home-christmas.js?v=2" defer></script>
   <script defer src="/avis-carousel.js?v=4"></script>
+<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=1"><script src="/site-menu.js?v=3" defer></script><!-- /commun:tete -->
 </head>
 <body>
   <a class="skip" href="#top">Aller au contenu</a>
-  <header class="topbar"><div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Serenity &amp; Relax by João"><b>Serenity &amp; Relax</b><small>by João · Genève</small></a>
-    <nav class="menu" id="menu" aria-label="Menu"><a href="massages.html">Massages &amp; tarifs</a><a href="quel-massage.html">Quel massage ?</a><a href="qui-suis-je.html">Qui suis-je ?</a><a href="contact.html">Contact</a><a href="bons-cadeaux/">Offres &amp; bons cadeaux</a></nav>
-    <a class="btn gold small" href="reservation/?lang=fr" data-book="">Réserver</a>
-    <button class="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
-  </div></header>
+<!-- commun:en-tete --><header class="sh sh-home"><div class="sh-in">
+  <a class="sh-brand" href="/" aria-label="Accueil Serenity &amp; Relax by João"><b>Serenity &amp; Relax</b><small>by João · Genève</small></a>
+  <nav class="sh-menu" id="shMenu" aria-label="Menu principal"><a href="/massages.html">Massages &amp; tarifs</a><a href="/quel-massage.html">Quel massage ?</a><a href="/qui-suis-je.html">Qui suis-je ?</a><a href="/contact.html">Contact</a><a href="/bons-cadeaux/">Offres &amp; bons cadeaux</a></nav>
+  <a class="sh-book" href="/reservation/?lang=fr" data-book="">Réserver</a>
+  <button class="sh-burger" type="button" aria-label="Menu" aria-controls="shMenu" aria-expanded="false"><span></span><span></span></button>
+</div></header><!-- /commun:en-tete -->
 
   <main id="top">
 <section class="hero">
@@ -63,10 +64,10 @@
   <div class="wrap noel-in"><div class="noel-text">
     <p class="noel-eyebrow">Offre de décembre</p>
     <h2 class="noel-title" id="noelTitle">60 minutes réservées, <em>90 minutes de massage.</em></h2>
-    <p>30 minutes offertes dès 60 minutes, au même prix. Elles s’ajoutent automatiquement à votre réservation.</p>
-    <a class="btn gold" href="reservation/?lang=fr" data-book="">Choisir mon horaire</a>
-    <p class="noel-note">Pour une séance réalisée jusqu’au 31 décembre 2026. Offre non cumulable.</p>
-    <p class="noel-gift">Pour offrir : 30 minutes offertes aussi sur les bons cadeaux de 60 minutes ou plus achetés jusqu’au 31 décembre 2026. <a href="/bons-cadeaux/#offerNoel">Offrir un bon cadeau</a></p>
+    <p>Les 30 minutes s’ajoutent automatiquement à votre réservation, au même prix.</p>
+    <div class="ctas"><a class="btn gold" href="reservation/?lang=fr" data-book="">Choisir mon horaire</a><a class="btn noel-line" href="/bons-cadeaux/#offerNoel">Offrir un bon cadeau</a></div>
+    <p class="noel-note">30 minutes offertes dès 60 minutes de massage, sans code, jusqu’au 31 décembre 2026. Offre non cumulable.</p>
+    <p class="noel-note">Valable aussi sur les bons cadeaux de 60 minutes ou plus achetés jusqu’au 31 décembre 2026.</p>
   </div></div>
 </aside>
 <script>(function(){var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),c=document.querySelector('.home-christmas');if(c&&d>='2026-12-07'&&d<='2026-12-31')c.hidden=false;})();</script>
@@ -234,14 +235,14 @@
   <form id="newsForm" novalidate><label for="newsEmail">Votre adresse e-mail</label><div class="news-row"><input id="newsEmail" type="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="newsMsg"><button class="btn blue" type="submit">Je m’inscris</button></div><input class="news-trap" id="newsWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="news-note">Désinscription possible à tout moment.</p><p id="newsMsg" role="status"></p></form>
 </div></section>
 <script src="reservation-v2/firebase-transport.js" defer></script><script src="home-booking.js?v=1" defer></script><script src="home-gift.js?v=2" defer></script>
-<script src="newsletter.js?v=1" defer></script>
+<script src="newsletter.js?v=2" defer></script>
 </main>
 
-  <footer><div class="wrap">
-    <div class="foot"><p class="foot-brand">Serenity &amp; Relax <small>by João</small></p><p>Alpha Business Center, chemin de Joinville 26, 1216 Cointrin, Genève<br>7 jours sur 7, de 9h30 à 22h30, sur rendez-vous et selon disponibilités</p><p><a href="https://wa.me/41783336823">WhatsApp +41 78 333 68 23</a><br><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a> · <a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
-    <div class="legal"><span>© Serenity &amp; Relax by João</span><span><a href="avis.html">Avis</a> · <a href="faq.html">FAQ</a> · <a href="conditions.html">Conditions générales et confidentialité</a> · <a href="conditions-bons-cadeaux.html">Conditions des bons cadeaux</a> · <a href="#" data-cookies>Gérer les cookies</a></span>
-      <details><summary>Mentions légales</summary><p>Praticien et responsable du site : João Alberto de Jesus da Costa, Serenity &amp; Relax by João, Alpha Business Center, 4e étage, chemin de Joinville 26, 1216 Cointrin, Genève, Suisse. Données personnelles : utilisées uniquement pour organiser vos soins et, si nécessaire, la facturation ; jamais vendues. Détails dans les <a href="conditions.html#confidentialite">conditions générales</a>.</p></details></div>
-  </div></footer>
+<!-- commun:pied --><footer class="sf sf-bar"><div class="sf-in">
+  <div class="sf-top"><p class="sf-brand">Serenity &amp; Relax <small>by João · Genève</small></p><p>Alpha Business Center, chemin de Joinville 26, 1216 Cointrin, Genève<br>7 jours sur 7, de 9h30 à 22h30, sur rendez-vous et selon disponibilités</p><p><a href="https://wa.me/41783336823">WhatsApp +41 78 333 68 23</a><br><a href="mailto:contact@serenityrelaxbyjoao.ch">contact@serenityrelaxbyjoao.ch</a><br><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a> · <a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
+  <div class="sf-legal"><span>© Serenity &amp; Relax by João</span><span><a href="/avis.html">Avis</a> · <a href="/faq.html">FAQ</a> · <a href="/conditions.html">Conditions générales et confidentialité</a> · <a href="/conditions-bons-cadeaux.html">Conditions des bons cadeaux</a> · <a href="#" data-cookies>Gérer les cookies</a></span>
+    <details><summary>Mentions légales</summary><p>Praticien et responsable du site : João Alberto de Jesus da Costa, Serenity &amp; Relax by João, Alpha Business Center, 4e étage, chemin de Joinville 26, 1216 Cointrin, Genève, Suisse. Données personnelles : utilisées uniquement pour organiser vos soins et, si nécessaire, la facturation ; jamais vendues. Détails dans les <a href="/conditions.html#confidentialite">conditions générales</a>.</p></details></div>
+</div></footer><!-- /commun:pied -->
 
   <div class="mbar"><a class="btn gold" href="reservation/?lang=fr" data-book="">Réserver mon massage</a><a class="btn wa" href="https://wa.me/41783336823?text=Bonjour%20Jo%C3%A3o%2C%20j%E2%80%99ai%20une%20question." aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6A8.5 8.5 0 0 1 8 19.1L3.5 20.5 5 16.2a8.5 8.5 0 1 1 15.5-4.6Z"/><path d="M9 8.5c.3 2.6 2.3 4.8 5 5.4l1.3-1.3 2 1-.5 1.6c-3.8.3-8.4-3.4-8.6-7.6l1.6-.6 1 2Z"/></svg></a></div>
   <div class="cookie-bar" id="cookieBar" hidden role="dialog" aria-label="Cookies"></div>
