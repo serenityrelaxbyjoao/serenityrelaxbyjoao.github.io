@@ -15,6 +15,12 @@
   function load() {
     if (loaded || get() !== 'yes') return false;
     loaded = true;
+    /* Meta lit l'adresse de la page : le massage et la durée choisis en sont retirés avant, seuls les repères de campagne restent. */
+    try {
+      var kept = new URLSearchParams();
+      new URLSearchParams(location.search).forEach(function (v, k) { if (/^(utm_[a-z]+|fbclid|gclid|gbraid|wbraid|gad_[a-z]+)$/.test(k)) kept.append(k, v); });
+      history.replaceState(history.state, '', location.pathname + (kept.toString() ? '?' + kept : '') + location.hash);
+    } catch (e) {}
     /* Bibliothèque officielle de Meta, chargée seulement après consentement. */
     (function (f, b, e, v, n, t, s) {
       if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };

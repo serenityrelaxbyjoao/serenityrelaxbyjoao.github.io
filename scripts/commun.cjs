@@ -23,7 +23,7 @@ const PAGES = {
 const cur = (p, href) => p.here === href ? ' aria-current="page"' : '';
 const HEAD = `<link rel="stylesheet" href="/commun.css?v=${V}"><script src="/site-menu.js?v=3" defer></script>`;
 const header = p => `<header class="sh${p.home ? ' sh-home' : ''}"><div class="sh-in">
-  <a class="sh-brand" href="/" aria-label="Accueil Serenity &amp; Relax by João"><b>Serenity &amp; Relax</b><small>by João · Genève</small></a>
+  <a class="sh-brand" href="/" aria-label="Serenity &amp; Relax by João · Genève, accueil"><b>Serenity &amp; Relax</b><small>by João · Genève</small></a>
   <nav class="sh-menu" id="shMenu" aria-label="Menu principal">${MENU.map(([h, t]) => `<a href="${h}"${cur(p, h)}>${t}</a>`).join('')}</nav>
   <a class="sh-book" href="/reservation/?lang=fr"${p.track ? ' data-book=""' : ''}${cur(p, '/reservation/')}>Réserver</a>
   <button class="sh-burger" type="button" aria-label="Menu" aria-controls="shMenu" aria-expanded="false"><span></span><span></span></button>

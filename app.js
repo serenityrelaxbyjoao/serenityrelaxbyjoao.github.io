@@ -22,6 +22,8 @@
   }
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
   gtag('set', 'ads_data_redaction', true);
+  // Adresse sans aucun choix du visiteur (massage, date, heure) pour tous les envois à Google.
+  gtag('set', { page_location: location.origin + location.pathname, page_referrer: document.referrer ? document.referrer.split('?')[0].split('#')[0] : '' });
   if (getC('audience') === 'yes' || getC('ads') === 'yes') gtag('consent', 'update', consentState());
 
   function loadAds() {

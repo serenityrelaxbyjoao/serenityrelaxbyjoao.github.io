@@ -26,3 +26,9 @@ test('newsletter ouverte sur l’accueil', () => {
   assert.match(read('newsletter.js'), /var OUVERTE = true;/);
   assert.match(read('index.html'), /Recevez mes conseils bien-être, les nouveautés du cabinet et mes offres exclusives\./);
 });
+
+test('publicité : le massage, la date et l’heure choisis ne partent jamais avec l’adresse', () => {
+  assert.match(read('app.js'), /gtag\('set', \{ page_location: location\.origin \+ location\.pathname/);
+  const meta = read('bons-cadeaux/meta-pixel.js');
+  assert.ok(meta.indexOf('history.replaceState') > 0 && meta.indexOf('history.replaceState') < meta.indexOf("window.fbq('init'"));
+});
