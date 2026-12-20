@@ -7,6 +7,7 @@ const table = (src, name) => Function('return ' + new RegExp('(?:const|var) ' + 
 test('ordre : réservation, puis bon cadeau, puis avis', () => {
   const at = id => home.indexOf(`<section class="${id}"`);
   assert.ok(at('hb" id="reserver') > 0 && at('hb" id="reserver') < at('hg" id="offrir') && at('hg" id="offrir') < at('avis" id="avis'));
+  assert.doesNotMatch(home, /class="band"|id="cadeau"/, 'anciens blocs en double retirés');
 });
 test('aperçu : mêmes titres, dédicace, images et textes que la page d’achat', () => {
   const labels = table(shop, 'STANDARD_LABELS'), pdf = table(shop, 'PDF_OCCASIONS'), titles = table(shop, 'titles'), art = table(shop, 'ART');
