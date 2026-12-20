@@ -161,13 +161,23 @@ def mobile(page):
     assert page.locator(":target").count() == 1
     page.set_viewport_size(dict(width=568, height=250))
     page.goto(BASE + "bons-cadeaux/")
-    assert page.locator("#metaBar").bounding_box()["y"] >= 0
-    page.locator("#metaBar .ok").click()
+    # Avis unique (consent.js) : rien de Meta avant l'accord, finalités séparées, retrait possible.
+    page.evaluate("localStorage.clear()")
+    page.reload()
+    assert page.locator("#cookieBar").bounding_box()["y"] >= 0
+    assert page.evaluate("!window.fbq")
+    page.locator("#ckMore").click()
+    assert not page.is_checked("#ckAudience") and not page.is_checked("#ckAds")
+    page.check("#ckAudience")
+    page.locator("#ckSave").click()
+    assert page.evaluate("localStorage.getItem('sr-consent')==='a1p0' && !window.fbq")
+    page.locator("[data-cookies]").click()
+    page.locator("#ckOk").click()
     page.locator("#fullName").evaluate("e=>e.value='Test'")
-    page.locator("#metaManage").click()
-    page.locator("#metaBar .no").click()
+    page.locator("[data-cookies]").click()
+    page.locator("#ckNo").click()
     assert page.input_value("#fullName") == "Test"
-    assert page.evaluate("localStorage.getItem('sr-meta')==='no'")
+    assert page.evaluate("localStorage.getItem('sr-consent')==='a0p0'")
     assert page.evaluate("Array.from(fbq.queue.at(-1)).join(',')==='consent,revoke'")
 
 

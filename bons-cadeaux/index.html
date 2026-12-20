@@ -169,12 +169,12 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 <section class="panel">
 <h2><span id="termsStep">5</span>. Conditions de vente</h2>
 <p class="note">Le bon cadeau est délivré après confirmation du paiement, envoyé par email et utilisable une seule fois. À utiliser de préférence dans les 12 mois suivant l’émission. Bon non remboursable.</p>
-<div class="options terms-check"><label><input type="checkbox" id="acceptTerms" required> <span>J'ai lu et j'accepte les <a href="/conditions.html" target="_blank" rel="noopener">conditions générales</a> et les <a href="/conditions-bons-cadeaux.html" target="_blank" rel="noopener">conditions de vente des bons cadeaux</a>.</span></label></div>
+<div class="options terms-check"><label><input type="checkbox" id="acceptTerms" required> <span>J’accepte les <a href="/conditions-bons-cadeaux.html" target="_blank" rel="noopener">conditions de vente des bons cadeaux</a> et j’ai pris connaissance de la <a href="/conditions.html#confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label></div>
 <fieldset class="news" id="newsletterChoice" aria-describedby="newsletterNote newsletterError">
 <legend>Newsletter et offres exclusives</legend>
-<p>Souhaitez-vous recevoir par e-mail les actualités, les offres exclusives, les conseils bien-être et les nouveautés de Serenity &amp; Relax by João ?</p>
+<p>Souhaitez-vous recevoir par e-mail nos actualités, nos offres exclusives et nos conseils bien-être ?</p>
 <div class="news-row"><label><input type="radio" name="newsletterChoice" value="yes" required> Oui, avec plaisir.</label><label><input type="radio" name="newsletterChoice" value="no" required> Non, merci.</label></div>
-<p class="note" id="newsletterNote">Vous pouvez vous désinscrire à tout moment. Votre choix n’a aucune incidence sur votre réservation ou votre achat. Il concerne uniquement votre adresse, jamais celle du bénéficiaire.</p>
+<p class="note" id="newsletterNote">Ce choix concerne uniquement votre adresse e-mail, jamais celle du bénéficiaire. Désinscription possible à tout moment.</p>
 <p class="error" id="newsletterError" role="alert"></p>
 </fieldset>
 </section>
@@ -248,11 +248,13 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 </aside>
 </div>
 <p class="footer"><a href="../">Retour au site</a></p>
+<p class="footer"><a href="/conditions.html">Conditions générales et confidentialité</a> · <a href="/conditions-bons-cadeaux.html">Conditions des bons cadeaux</a> · <a href="#" data-cookies>Gérer les cookies</a></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.0/bundle/libphonenumber-js.min.js" defer></script>
 <script src="./test-config.js?v=2026-12-20" defer></script>
-<script src="./bons-cadeaux.js?v=20261220-1" defer></script>
-<script src="./meta-pixel.js?v=3" defer></script>
+<script src="./bons-cadeaux.js?v=20261220-2" defer></script>
+<script src="../consent.js?v=1" defer></script>
+<script src="./meta-pixel.js?v=4" defer></script>
 <script>
 (function(){
   var header=document.querySelector('header.site-subnav');

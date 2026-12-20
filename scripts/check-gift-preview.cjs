@@ -23,10 +23,10 @@ assert.ok(script.includes('checkout.stripe.com'), 'Only verified Stripe Checkout
 assert.ok(script.includes('getGiftCatalogTest'), 'Server-side catalog connection missing');
 const cgv = read('conditions-bons-cadeaux.html');
 const privacy = read('conditions.html');
-assert.ok(cgv.includes('douze mois'), 'Yearly advisory recommendation missing');
-assert.ok(cgv.includes('/conditions.html#bons'), 'CGV must link to the data protection text');
-assert.ok(privacy.includes('Stripe') && privacy.includes('Firestore'), 'Privacy information incomplete');
-for (const page of ['bons-cadeaux/index.html', 'en/gift-vouchers/index.html']) {
+assert.ok(cgv.includes('12 mois'), 'Yearly advisory recommendation missing');
+assert.ok(cgv.includes('/conditions.html#confidentialite'), 'CGV must link to the data protection text');
+assert.ok(privacy.includes('Stripe') && privacy.includes('Zurich'), 'Privacy information incomplete');
+for (const page of ['bons-cadeaux/index.html']) {
   const radios = read(page).match(/<input type="radio" name="newsletterChoice"[^>]*>/g) || [];
   assert.equal(radios.length, 2, page + ': newsletter answer yes/no');
   assert.ok(radios.every(r => r.includes('required') && !r.includes('checked')), page + ': mandatory answer, nothing preselected');

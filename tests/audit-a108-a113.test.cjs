@@ -47,8 +47,8 @@ test('A109 : code inconnu → avertissement clair, réservation jamais bloquée 
   assert.match(fb, /No offer matches/);
   assert.match(fb, /typeof q\.promo==='string' && !q\.promo/);
   assert.doesNotMatch(fb, /value\s*=\s*['"]{2}/, 'aucun champ vidé');
-  assert.match(read('bons-cadeaux/index.html'), /meta-pixel\.js\?v=3/);
-  assert.match(read('bons-cadeaux/confirmation/index.html'), /meta-pixel\.js\?v=3/);
+  assert.match(read('bons-cadeaux/index.html'), /meta-pixel\.js\?v=4/);
+  assert.match(read('bons-cadeaux/confirmation/index.html'), /meta-pixel\.js\?v=4/);
 });
 
 test('GOOGLE30 : la durée affichée est envoyée ; « offer-changed » est expliqué (FR serveur, EN site) et recharge le devis sans effacer les données', () => {

@@ -400,8 +400,9 @@
     if (!CHECKOUT_TEST.enabled || !CHECKOUT_TEST.endpoint || !catalogReady || !emailProof) return;
     const q = quote();
     // Réponse obligatoire, accord libre ; elle ne concerne que l'acheteur.
-    const newsletterChoice = document.querySelector('input[name="newsletterChoice"]:checked')?.value || '';
-    $('newsletterError').textContent = newsletterChoice ? '' : L('Merci de sélectionner « Oui » ou « Non » pour continuer.', 'Please select “Yes” or “No” to continue.');
+    // Page anglaise (en pause) : la question n'y figure pas, aucune réponse n'est envoyée.
+    const newsletterChoice = document.querySelector('input[name="newsletterChoice"]:checked')?.value || undefined;
+    if ($('newsletterError')) $('newsletterError').textContent = newsletterChoice ? '' : L('Merci de sélectionner « Oui » ou « Non » pour continuer.', 'Please select “Yes” or “No” to continue.');
     const firstMissing = $('giftForm').querySelector('input:invalid,select:invalid,textarea:invalid');
     if (firstMissing && firstMissing.name === 'newsletterChoice') {
       // Message du site, sous la question : la bulle du navigateur cacherait la réponse « Non ».

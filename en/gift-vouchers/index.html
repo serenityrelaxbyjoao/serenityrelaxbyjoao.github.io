@@ -37,7 +37,6 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 input,select,textarea{display:block;width:100%;font:inherit;border:1px solid #c7c9c4;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 .field{margin:0 0 16px}.field:last-child{margin-bottom:0}
-.terms-check label{align-items:flex-start}.terms-check input{margin-top:4px;flex:none}.news{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;min-width:0}.news legend{padding:0 6px;font-weight:600}.news p{margin:0 0 10px}.news-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.news-row label{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid var(--line);border-radius:9px;padding:8px 13px;cursor:pointer;margin:0;font-weight:400}.news-row input{width:20px;height:20px;margin:0;flex:none}@media(max-width:420px){.news-row{grid-template-columns:1fr}}
 .options{display:flex;flex-wrap:wrap;gap:10px}.options label{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);padding:10px 13px;border-radius:9px;cursor:pointer}
 .options input{width:auto}.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .note{font-size:13px;color:var(--muted)}.error{color:#9f302c;font-size:13px;min-height:19px}
@@ -173,14 +172,8 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 <section class="panel">
 <h2><span id="termsStep">5</span>. Terms of sale</h2>
 <p class="note">The gift voucher is issued once payment is confirmed, sent by email and can be used once. Best used within 12 months of issue. Non-refundable.</p>
-<div class="options terms-check"><label><input type="checkbox" id="acceptTerms" required> <span>I have read and accept the <a href="/en/terms.html" target="_blank" rel="noopener">general terms</a> and the <a href="/en/gift-vouchers/terms.html" target="_blank" rel="noopener">gift voucher terms of sale</a> (the French version is legally binding).</span></label></div>
-<fieldset class="news" id="newsletterChoice" aria-describedby="newsletterNote newsletterError">
-<legend>Newsletter and exclusive offers</legend>
-<p>Would you like to receive news, exclusive offers, wellness tips and updates from Serenity &amp; Relax by João by email?</p>
-<div class="news-row"><label><input type="radio" name="newsletterChoice" value="yes" required> Yes, please.</label><label><input type="radio" name="newsletterChoice" value="no" required> No, thank you.</label></div>
-<p class="note" id="newsletterNote">You can unsubscribe at any time. Your choice has no effect on your booking or purchase. It concerns only your own address, never the recipient’s.</p>
-<p class="error" id="newsletterError" role="alert"></p>
-</fieldset>
+<div class="options"><label><input type="checkbox" id="acceptTerms" required> I have read and accept the terms of sale for gift vouchers (in French; the French version is legally binding).</label></div>
+<p class="note">The <a href="/en/gift-vouchers/terms.html" target="_blank" rel="noopener">terms of sale</a> and the <a href="/confidentialite-bons-cadeaux.html" target="_blank" rel="noopener">privacy policy</a> (in French) apply to your purchase.</p>
 </section>
 </form>
 <aside class="summary panel" aria-live="polite">
@@ -255,7 +248,7 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 </main>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.0/bundle/libphonenumber-js.min.js" defer></script>
 <script src="/bons-cadeaux/test-config.js?v=2026-12-20" defer></script>
-<script src="/bons-cadeaux/bons-cadeaux.js?v=20261220-1" defer></script>
+<script src="/bons-cadeaux/bons-cadeaux.js?v=20261220-2" defer></script>
 <script>
 (function(){
   var header=document.querySelector('header.site-subnav');
