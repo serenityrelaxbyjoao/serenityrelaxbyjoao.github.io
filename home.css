@@ -30,7 +30,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 :focus-visible{outline:3px solid #9b7a3e;outline-offset:3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:999px;border:1px solid transparent;font:500 1rem/1.2 var(--sans);letter-spacing:.03em;text-align:center;text-decoration:none;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
 .btn.small{min-height:46px;padding:10px 22px}
-.gold{background:linear-gradient(160deg,#dcbf85,#c19b54);color:#241a06}
+.gold{background:#cfae6a linear-gradient(160deg,#dcbf85,#c19b54);color:#241a06}
 .gold:hover{background:#dcbf85}
 .line,.ghost{border-color:var(--taupe);color:var(--deep);background:rgba(255,253,247,.6)}
 .line:hover,.ghost:hover{background:var(--paper);border-color:var(--gold)}
@@ -40,21 +40,6 @@ section{padding:clamp(64px,9vw,120px) 0}
 .more-link{color:var(--blue);font-weight:500;display:inline-block;padding:8px 0}
 .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
 .js .reveal.in{opacity:1;transform:none}
-
-/* En-tête */
-.topbar{position:fixed;inset:0 0 auto;z-index:60;color:var(--deep);background:rgba(250,245,236,.86);transition:background .3s,box-shadow .3s}
-.topbar.solid{background:var(--ivory);box-shadow:0 1px 0 var(--line)}
-.bar{display:flex;align-items:center;gap:22px;min-height:74px}
-.brand{margin-right:auto;text-decoration:none;font-family:var(--serif);line-height:1.1}
-.brand b{display:block;font-weight:500;font-size:1.5rem;white-space:nowrap}
-.brand small{font:400 .875rem/1.2 var(--sans);letter-spacing:.08em;color:var(--taupe)}
-.menu{display:flex;gap:22px;align-items:center}
-.menu a{text-decoration:none;font-size:1rem;white-space:nowrap;padding:10px 0}
-.menu a:hover{color:var(--gold);text-decoration:underline}
-.burger{display:none;width:48px;height:48px;padding:12px;background:none;border:0;color:inherit;cursor:pointer}
-.burger span{display:block;height:2px;background:currentColor;margin:7px 0;transition:transform .25s}
-.open .burger span:first-child{transform:translateY(4.5px) rotate(45deg)}
-.open .burger span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
 
 /* Ouverture */
 .hero{position:relative;padding:0;min-height:min(100svh,860px);display:flex;align-items:center;overflow:hidden}
@@ -73,11 +58,21 @@ section{padding:clamp(64px,9vw,120px) 0}
 .stars{color:#8f6b29;letter-spacing:.12em;font-size:.95rem;line-height:1.2}
 
 /* Offre de fin d'année */
-.noel{background:linear-gradient(100deg,#4e6452,#5a7160);color:var(--ivory)}
-.noel-in{display:grid;grid-template-columns:1fr 1fr;gap:18px 64px;padding:34px 0}
-.noel p{margin:0 0 .5rem}
-.noel .noel-title{font:500 1.75rem/1.15 var(--serif);color:#f2dfb6}
-.noel a{font-weight:500;display:inline-block;padding:8px 0}
+.noel{position:relative;background:#26392f;color:var(--ivory);overflow:hidden}
+.noel-photo{position:absolute;inset:0 0 0 42%}
+.noel-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.noel-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#26392f 0,rgba(38,57,47,.72) 24%,rgba(38,57,47,0) 58%)}
+.noel-in{position:relative;padding:64px 0}
+.noel-text{max-width:520px}
+.noel p{margin:0 0 1.4rem}
+.noel .noel-eyebrow{margin:0;font-size:.8rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#ecd39d}
+.noel .noel-title{color:#fffdf7;font-size:clamp(2.2rem,4.2vw,3.2rem);margin:.5rem 0 1rem}
+.noel .noel-title em{display:block;color:#ecd39d}
+.noel .noel-note{font-size:.95rem;margin:1rem 0 0}
+.noel .ctas{margin-top:0}
+.noel-line{border-color:rgba(236,211,157,.7);color:#fffdf7}
+.noel-line:hover{background:rgba(236,211,157,.16)}
+@media(max-width:760px){.noel-photo{position:relative;inset:auto;height:230px}.noel-photo::after{background:linear-gradient(0deg,#26392f 0,rgba(38,57,47,0) 55%)}.noel-in{padding:8px 0 44px}.noel .btn{width:100%}}
 
 /* Présentation et Signature */
 .about{background:radial-gradient(70% 60% at 8% 0,rgba(125,148,125,.18),transparent 60%)}
@@ -184,26 +179,11 @@ section{padding:clamp(64px,9vw,120px) 0}
 .news input{flex:1;min-width:0;min-height:52px;border:1px solid var(--taupe);border-radius:26px;background:var(--paper);padding:10px 20px;font:400 1rem var(--sans);color:var(--ink)}
 .news p.news-note{color:var(--muted);margin-top:8px}
 #newsMsg{font-weight:500}
-footer:not(.gift-contact){background:linear-gradient(100deg,#2c4859,#34586b 60%,#4a6a62);color:#f3ead9;padding:52px 0 34px}
-.foot{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:28px;padding-bottom:24px;border-bottom:1px solid rgba(243,234,217,.28)}
-.foot p{margin:0}
-.foot p.foot-brand{font:500 1.7rem/1.15 var(--serif)}
-.foot-brand small{display:block;font:400 1rem var(--sans)}
-.legal{padding-top:20px;display:grid;gap:12px;font-size:1rem;line-height:1.9}
-.legal details p{max-width:70ch;line-height:1.6}
 summary{cursor:pointer;min-height:44px;padding:8px 0}
 .mbar{display:none}
 
-@media(max-width:1120px){
-.burger{display:block}
-.menu{display:none;position:fixed;inset:74px 0 0;height:calc(100dvh - 74px);background:var(--ivory);flex-direction:column;align-items:stretch;gap:0;padding:14px 24px 110px;overflow:auto}
-.open .menu{display:flex}
-.menu a{font:500 1.75rem/1.2 var(--serif);padding:16px 0;border-bottom:1px solid var(--line)}
-.bar{gap:10px}
-.topbar.open{background:var(--ivory)}
-}
 @media(max-width:860px){
-.two,.cols,.noel-in,.news-in,.foot{grid-template-columns:1fr}
+.two,.cols,.news-in{grid-template-columns:1fr}
 .steps{grid-template-columns:1fr 1fr}
 .frame img{height:auto;max-height:560px}
 .gallery{grid-template:auto/1fr}
@@ -215,7 +195,6 @@ summary{cursor:pointer;min-height:44px;padding:8px 0}
 .hero-bg{position:relative;height:46svh;min-height:300px;max-height:440px}
 .hero::after{inset:0 0 auto;height:46svh;min-height:300px;max-height:440px;background:linear-gradient(0deg,var(--ivory) 0%,rgba(250,245,236,.15) 34%,transparent)}
 .hero-in{padding:4px 0 44px}
-footer:not(.gift-contact){padding-bottom:110px}
 .mbar{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(250,245,236,.96);border-top:1px solid var(--line)}
 .mbar.hide{display:none}
 .mbar .btn:first-child{flex:1}
@@ -233,7 +212,5 @@ body{font-size:16.5px}
 .rows>div{grid-template-columns:1fr;gap:2px}
 .news-row{flex-direction:column}
 .news input{flex:none}
-.brand b{font-size:1.28rem}
-.topbar .btn.small{padding:10px 16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js .reveal{opacity:1;transform:none}}

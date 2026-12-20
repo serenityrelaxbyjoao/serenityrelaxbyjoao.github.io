@@ -2,7 +2,7 @@
    OUVERTE passe à true seulement quand le serveur accepte les inscriptions. En préproduction, le formulaire est toujours visible. */
 (function () {
   'use strict';
-  var OUVERTE = false;
+  var OUVERTE = true;
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var API = local ? 'http://127.0.0.1:5001/demo-serenity-bookings/europe-west6/' : 'https://europe-west6-serenity-relax-gestion.cloudfunctions.net/';
   function $(id) { return document.getElementById(id); }

@@ -1,0 +1,28 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { PAGES, render, ROOT } = require('../scripts/commun.cjs');
+
+const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
+
+test('en-tête, menu et pied de page identiques partout (node scripts/commun.cjs)', () => {
+  for (const f of Object.keys(PAGES)) {
+    const h = read(f);
+    assert.equal(h, render(f, h), f);
+    assert.equal((h.match(/<header class="sh/g) || []).length, 1, f);
+    assert.equal((h.match(/<footer class="sf/g) || []).length, 1, f);
+  }
+});
+
+test('toute page publique visible utilise les blocs communs', () => {
+  const solo = ['fiche/index.html', 'suivi/index.html', 'offres/novembre-bleu-2026.html'];
+  const walk = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap(e => /^[._]|node_modules/.test(e.name) ? [] : e.isDirectory() ? walk(path.posix.join(d, e.name)) : e.name.endsWith('.html') ? [path.posix.join(d, e.name)] : []);
+  const missing = walk('').filter(f => !PAGES[f] && !solo.includes(f) && !/http-equiv="refresh"/.test(read(f)));
+  assert.deepEqual(missing, []);
+});
+
+test('newsletter ouverte sur l’accueil', () => {
+  assert.match(read('newsletter.js'), /var OUVERTE = true;/);
+  assert.match(read('index.html'), /Recevez mes conseils bien-être, les nouveautés du cabinet et mes offres exclusives\./);
+});

@@ -67,10 +67,9 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 #offerNoel{grid-column:1/-1;order:-1}#offerNoel .offer-img{aspect-ratio:3/1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="../site-navigation.css?v=1">
+<link rel="stylesheet" href="../site-navigation.css?v=3">
 <link rel="stylesheet" href="gift-certificate.css?v=7">
-<link rel="stylesheet" href="../site-menu.css?v=4"><script src="../site-menu.js?v=1" defer></script>
-<link rel="stylesheet" href="../site-header.css?v=10">
+<link rel="stylesheet" href="../site-header.css?v=13">
 <link rel="stylesheet" href="../site-typo.css?v=1">
 <style>
 :root{--cream:#faf5ec;--ink:#38302a;--green:#34586b;--gold:#876728;--muted:#5c5148;--line:#ded3c2}
@@ -88,14 +87,8 @@ main{max-width:1150px;margin-top:0;padding-inline:clamp(16px,4vw,48px)}
 .offer-strip>h2:before,.offer-strip>h2:after{content:"";height:1px;background:var(--line);flex:1}
 .offer-card,.layout>.panel,#giftForm>.panel{border-radius:18px;background:#fffdf7;box-shadow:0 9px 25px #51391008}
 .offer-cards{gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
-body header.site-subnav{background:#faf5ec!important;color:#2c4859!important;box-shadow:0 1px 0 #ded3c2}
-body header.site-subnav .site-subnav-brand,body header.site-subnav .site-subnav-brand b{color:#2c4859!important}
-body header.site-subnav .site-subnav-brand small{color:#765621!important}
-body .site-subnav nav a{color:#2c4859!important;border-top-color:#ded3c2!important}body .site-subnav-brand::after{color:#765621!important}body .site-subnav nav a.nav-gift[aria-current]{background:#e9ddca}
-main a:not(.gift-start,.offer-btn){color:#34586b}body .site-menu-toggle{border-color:#34586b!important}
-body .site-menu-toggle span{background:#34586b!important}
-@media(min-width:1161px){body .site-subnav nav a{color:#2c4859!important}body .site-subnav nav a:hover,body .site-subnav nav a[aria-current]{background:#e9ddca}body .site-subnav nav .nav-book{background:#34586b!important;color:#fff!important}}
-@media(min-width:800px){.offer-cards:has(>.offer-card:not([hidden]):only-child) .offer-img{max-height:260px}}
+main a:not(.gift-start,.offer-btn){color:#34586b}
+@media(min-width:1161px){@media(min-width:800px){.offer-cards:has(>.offer-card:not([hidden]):only-child) .offer-img{max-height:260px}}
 .offer-text{padding:clamp(17px,2vw,26px);gap:9px}
 .offer-text h3{font-size:28px;color:#2c4859;line-height:1.06}
 .offer-text p{font-size:16px;line-height:1.42;padding:0 0 6px}
@@ -112,19 +105,15 @@ body .site-menu-toggle span{background:#34586b!important}
 .summary .total{color:#2c4859}
 @media(max-width:760px){.offer-cards{grid-template-columns:1fr}.gift-lead .intro{font-size:16px}.offer-text .offer-btn{align-self:stretch;text-align:center}.layout{grid-template-columns:minmax(0,1fr)}#giftForm>.panel,.layout>.panel{padding:17px}.gift-lead h1{font-size:clamp(33px,9.5vw,44px)}}
 </style>
+<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=1"><script src="/site-menu.js?v=3" defer></script><!-- /commun:tete -->
 </head>
 <body>
-<header class="site-subnav"><div class="site-subnav-inner">
-  <a class="site-subnav-brand" href="../" aria-label="Accueil Serenity &amp; Relax by João"><b>Serenity &amp; Relax</b><small>by João</small></a>
-  <nav aria-label="Menu principal">
-    <a href="../massages.html">Massages &amp; tarifs</a>
-    <a href="../quel-massage.html">Quel massage ?</a>
-    <a href="../qui-suis-je.html">Qui suis-je ?</a>
-    <a href="../contact.html">Le cabinet</a>
-<a class="nav-gift" href="../bons-cadeaux/" aria-current="page">Offres &amp; bons cadeaux</a>
-    <a class="nav-book" href="../reservation/?lang=fr">Réserver</a>
-  </nav>
-</div></header>
+<!-- commun:en-tete --><header class="sh"><div class="sh-in">
+  <a class="sh-brand" href="/" aria-label="Accueil Serenity &amp; Relax by João"><b>Serenity &amp; Relax</b><small>by João · Genève</small></a>
+  <nav class="sh-menu" id="shMenu" aria-label="Menu principal"><a href="/massages.html">Massages &amp; tarifs</a><a href="/quel-massage.html">Quel massage ?</a><a href="/qui-suis-je.html">Qui suis-je ?</a><a href="/contact.html">Contact</a><a href="/bons-cadeaux/" aria-current="page">Offres &amp; bons cadeaux</a></nav>
+  <a class="sh-book" href="/reservation/?lang=fr">Réserver</a>
+  <button class="sh-burger" type="button" aria-label="Menu" aria-controls="shMenu" aria-expanded="false"><span></span><span></span></button>
+</div></header><!-- /commun:en-tete -->
 <main>
 <div class="gift-lead">
 <p class="gift-kicker">Bons cadeaux &nbsp; · &nbsp; Cointrin, Genève</p>
@@ -171,6 +160,7 @@ body .site-menu-toggle span{background:#34586b!important}
 <label><input type="radio" name="offer" value="fete-peres"> Fête des Pères</label>
 <label><input type="radio" name="offer" value="mariage"> Mariage</label>
 <label><input type="radio" name="offer" value="remerciement"> Juste un remerciement</label>
+<label><input type="radio" name="offer" value="toute-occasion"> Toute occasion</label>
 </div>
 </section>
 <section class="panel">
@@ -291,17 +281,20 @@ body .site-menu-toggle span{background:#34586b!important}
 <p class="status" id="checkoutStatus"></p>
 </aside>
 </div>
-<p class="footer"><a href="../">Retour au site</a></p>
-<p class="footer"><a href="/conditions.html">Conditions générales et confidentialité</a> · <a href="/conditions-bons-cadeaux.html">Conditions des bons cadeaux</a> · <a href="#" data-cookies>Gérer les cookies</a></p>
 </main>
+<!-- commun:pied --><footer class="sf"><div class="sf-in">
+  <div class="sf-top"><p class="sf-brand">Serenity &amp; Relax <small>by João · Genève</small></p><p>Alpha Business Center, chemin de Joinville 26, 1216 Cointrin, Genève<br>7 jours sur 7, de 9h30 à 22h30, sur rendez-vous et selon disponibilités</p><p><a href="https://wa.me/41783336823">WhatsApp +41 78 333 68 23</a><br><a href="mailto:contact@serenityrelaxbyjoao.ch">contact@serenityrelaxbyjoao.ch</a><br><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a> · <a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
+  <div class="sf-legal"><span>© Serenity &amp; Relax by João</span><span><a href="/avis.html">Avis</a> · <a href="/faq.html">FAQ</a> · <a href="/conditions.html">Conditions générales et confidentialité</a> · <a href="/conditions-bons-cadeaux.html">Conditions des bons cadeaux</a> · <a href="#" data-cookies>Gérer les cookies</a></span>
+    <details><summary>Mentions légales</summary><p>Praticien et responsable du site : João Alberto de Jesus da Costa, Serenity &amp; Relax by João, Alpha Business Center, 4e étage, chemin de Joinville 26, 1216 Cointrin, Genève, Suisse. Données personnelles : utilisées uniquement pour organiser vos soins et, si nécessaire, la facturation ; jamais vendues. Détails dans les <a href="/conditions.html#confidentialite">conditions générales</a>.</p></details></div>
+</div></footer><!-- /commun:pied -->
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.0/bundle/libphonenumber-js.min.js" defer></script>
 <script src="./test-config.js?v=2026-12-20" defer></script>
-<script src="./bons-cadeaux.js?v=20261220-3" defer></script>
+<script src="./bons-cadeaux.js?v=20261220-4" defer></script>
 <script src="../consent.js?v=2" defer></script>
 <script src="./meta-pixel.js?v=4" defer></script>
 <script>
 (function(){
-  var header=document.querySelector('header.site-subnav');
+  var header=document.querySelector('header.sh');
   function updateOffset(){if(header)document.documentElement.style.setProperty('--gift-header-offset',(Math.ceil(header.getBoundingClientRect().height)+20)+'px');}
   updateOffset();
   if(header&&window.ResizeObserver)new ResizeObserver(updateOffset).observe(header);

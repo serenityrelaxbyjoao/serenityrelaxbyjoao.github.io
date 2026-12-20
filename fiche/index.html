@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://europe-west6-serenity-relax-gestion.cloudfunctions.net; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; connect-src https://europe-west6-serenity-relax-gestion.cloudfunctions.net; base-uri 'none'; form-action 'none'">
 <title>Ma fiche | Serenity &amp; Relax by João</title>
-<style>
+<style>@font-face{font-family:Cormorant;font-weight:500;src:url(/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-display:swap}@font-face{font-family:Jost;src:url(/fonts/jost-latin-400-normal.woff2) format("woff2");font-display:swap}
 :root{--ink:#26372c;--green:#2e4938;--gold:#af8750;--cream:#fbf8f1;--line:#dfd7c8;--muted:#657169}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -32,7 +32,7 @@ textarea{resize:none;overflow:hidden;min-height:48px}.zones{display:grid;grid-te
 </style>
 </head>
 <body>
-<header>Serenity &amp; Relax <span style="font-style:normal;font-size:14px;opacity:.8">by João</span></header>
+<header style="background:#faf5ec;color:#2c4859;box-shadow:0 1px 0 rgba(138,116,96,.34);padding:14px 20px;text-align:left"><span style="display:block;font:500 25px/1.1 Cormorant,Georgia,serif">Serenity &amp; Relax</span><span style="display:block;font:400 15px/1.3 Jost,system-ui,sans-serif;letter-spacing:.08em;color:#6f5942">by João · Genève</span></header>
 <main>
   <div id="state" class="msg" role="status"></div>
   <form id="form" hidden novalidate autocomplete="off">
