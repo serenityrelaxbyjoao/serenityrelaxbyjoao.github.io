@@ -8,7 +8,7 @@
   var preselect = params.get('service') || '';
   // Créneau retenu 5 minutes pendant la saisie (fonction holdBookingSlot). Tant que le serveur répond « hold-off » ou n'existe pas,
   // rien n'est affiché et la réservation fonctionne comme avant. Le jeton (aléatoire, sans donnée personnelle) reste en mémoire.
-  var hold = { token: '', until: 0, time: '', timer: 0, seq: 0, off: false };
+  var hold = { token: '', until: 0, time: '', timer: 0, seq: 0, off: false, note: null };
   // Dernier jour de l'offre Novembre Bleu : à partir du lendemain, elle n'est plus proposée.
   var OFFER_LAST_DAY = '2026-11-24';
   document.documentElement.lang = lang;
@@ -368,11 +368,11 @@
   }
 
   function holdNote(){
-    var n=document.getElementById('holdNote');
-    if(!n){ n=document.createElement('p'); n.id='holdNote'; n.className='hold-note'; n.setAttribute('role','status'); n.hidden=true; var s=$('slots'); s.parentNode.insertBefore(n, s.nextSibling); }
+    var n=hold.note;
+    if(!n){ n=hold.note=document.createElement('p'); n.id='holdNote'; n.className='hold-note'; n.setAttribute('role','status'); n.hidden=true; var s=$('slots'); s.parentNode.insertBefore(n, s.nextSibling); }
     return n;
   }
-  function hideHold(){ clearInterval(hold.timer); hold.timer=0; hold.until=0; hold.time=''; var n=document.getElementById('holdNote'); if(n) n.hidden=true; }
+  function hideHold(){ clearInterval(hold.timer); hold.timer=0; hold.until=0; hold.time=''; if(hold.note) hold.note.hidden=true; }
   function tickHold(){
     if(!hold.time || state.time!==hold.time){ hideHold(); return; }
     var left=Math.max(0, Math.round((hold.until-Date.now())/1000)), n=holdNote();
