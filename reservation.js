@@ -372,7 +372,7 @@
     if(!n){ n=hold.note=document.createElement('p'); n.id='holdNote'; n.className='hold-note'; n.setAttribute('role','status'); n.hidden=true; var s=$('slots'); s.parentNode.insertBefore(n, s.nextSibling); }
     return n;
   }
-  function hideHold(){ clearInterval(hold.timer); hold.timer=0; hold.until=0; hold.time=''; if(hold.note) hold.note.hidden=true; }
+  function hideHold(){ if(hold.timer) clearInterval(hold.timer); hold.timer=0; hold.until=0; hold.time=''; if(hold.note) hold.note.hidden=true; }
   function tickHold(){
     if(!hold.time || state.time!==hold.time){ hideHold(); return; }
     var left=Math.max(0, Math.round((hold.until-Date.now())/1000)), n=holdNote();
