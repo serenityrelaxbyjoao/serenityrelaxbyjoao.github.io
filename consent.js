@@ -79,7 +79,7 @@
     emit('sr-consent-bar');
   }
   document.addEventListener('DOMContentLoaded', function () {
-    var T = /^en/i.test(document.documentElement.lang || '') ? TEXT.en : TEXT.fr;
+    var T = TEXT.fr;
     var st = el('style'); st.textContent = CSS; document.head.appendChild(st);
     bar = document.getElementById('cookieBar');
     if (!bar) { bar = el('div'); bar.id = 'cookieBar'; bar.hidden = true; document.body.appendChild(bar); }

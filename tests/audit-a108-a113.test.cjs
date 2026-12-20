@@ -20,19 +20,6 @@ test('A110 : page des avis lisible (note foncée, textes entiers, sans défileme
   assert.match(read('avis.html'), /site-header\.css\?v=(1[1-9]|[2-9]\d)/);
 });
 
-test('A111 : pages anglaises, aucun bandeau d’offre français sans texte anglais par-dessus', () => {
-  for (const f of ['en/gift-vouchers/index.html', 'en/index.html']) {
-    const html = read(f);
-    assert.match(html, /en-banners\.css/);
-    for (const img of html.match(/<img[^>]+(noel-2026-banner-horizontal|noel30-bandeau)[^>]*>/g) || []) {
-      const at = html.indexOf(img);
-      assert.match(html.slice(at, at + 900), /class="en-banner /, f + ' : ' + img.slice(0, 60));
-    }
-  }
-  assert.match(read('en/gift-vouchers/index.html'), /Christmas<\/b><b class="l3">gift vouchers/);
-  assert.match(read('en/gift-vouchers/index.html'), /Code <i>NOEL30<\/i>/);
-});
-
 test('A113 : le résumé (massage, durée, date, prix) précède les coordonnées', () => {
   const html = read('reservation/index.html');
   const summary = html.indexOf('id="summary"');

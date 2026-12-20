@@ -2,7 +2,7 @@
   const root = document.querySelector('#avis');
   const list = root?.querySelector('.reviews');
   if (!list) return;
-  const en = document.documentElement.lang.startsWith('en');
+  const en = false;
   const t = (fr, eng) => en ? eng : fr;
   const el = (tag, text, cls) => {
     const n = document.createElement(tag);

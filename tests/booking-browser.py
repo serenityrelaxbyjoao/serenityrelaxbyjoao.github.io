@@ -63,9 +63,12 @@ def booking(page):
     page.goto(BASE + "reservation/?lang=fr#creneau=" + "a"*22)
     page.locator("#shareBanner").wait_for()
     page.locator("#ckNo").click()
+    # Ancien lien anglais : la page reste en français et garde le créneau.
     for lang in ("en", "fr"):
-        page.locator("[data-lang=" + lang + "]").click()
+        page.goto("about:blank")
+        page.goto(BASE + "reservation/?lang=" + lang + "#creneau=" + "a"*22)
         page.locator("#shareBanner").wait_for()
+        assert page.evaluate("document.documentElement.lang") == "fr"
         assert page.input_value("#date") == "2026-12-18"
         assert "17:00" in page.inner_text("#shareBanner")
         assert "creneau" not in page.url
@@ -138,7 +141,7 @@ def recover(page, lang):
     page.check("input[name=newsletterChoice][value=yes]")
     page.click("#submit")
     page.wait_for_function("document.querySelector('#msg').textContent.includes('GOOGLE30')")
-    assert ("removed" if lang == "en" else "retiré") in page.inner_text("#msg")
+    assert "retiré" in page.inner_text("#msg")
     assert orders[-1]["expectedMinutes"] == 90 and orders[-1]["expectedPrice"] == 110
     assert page.input_value("#codeGift") == ""
     page.locator("#slots button").first.click()
@@ -151,13 +154,12 @@ def recover(page, lang):
 
 
 def mobile(page):
-    page.goto(BASE + "en/")
+    page.goto(BASE)
     for width in (320, 390, 667, 1280):
         page.set_viewport_size(dict(width=width, height=568))
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    page.goto(BASE + "en/massages.html")
-    href = page.get_by_text("Other ways to get in touch", exact=True).get_attribute("href")
-    page.goto(BASE + href.lstrip("/"))
+    page.goto(BASE + "en/gift-vouchers/?lang=en&offre=noel#acheter")
+    page.wait_for_url("**/bons-cadeaux/?offre=noel#acheter")
     assert page.locator(":target").count() == 1
     page.set_viewport_size(dict(width=568, height=250))
     page.goto(BASE + "bons-cadeaux/")

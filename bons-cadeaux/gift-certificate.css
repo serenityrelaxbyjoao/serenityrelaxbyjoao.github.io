@@ -285,3 +285,5 @@
 .gift-design-noel .gift-special-sender { top: 578px; height: 40px; }
 .gift-design-noel .gift-meta--inline { top: 648px; }
 .gift-design-noel .gift-contact { top: 850px; color: #fff6e6; }
+/* Titre du bon : même écriture que sur le PDF (site-typo.css impose sinon la police des titres du site). */
+.gift-certificate .gift-occasion { font-family: "Great Vibes", cursive !important; }

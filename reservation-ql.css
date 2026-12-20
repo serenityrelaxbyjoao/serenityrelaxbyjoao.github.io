@@ -171,3 +171,16 @@ header,header.solid,header.site-subnav,header.open .menu{background:var(--blue-d
 /* João et la note Google (chiffres tenus à jour par sync-google-reviews.cjs) ; page anglaise en pause. */
 .ql-joao{display:flex;align-items:center;gap:14px;margin:4px 0 18px}.ql-joao img{width:64px;height:64px;border-radius:50%;object-fit:cover}.ql-joao .score,.ql-joao .score>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ql-joao .stars{color:#8f6b29;letter-spacing:.08em}.ql-joao small{font-size:16px}
 html[lang^="en"] .ql-joao{display:none}
+
+/* « J'ai un bon cadeau » : dès le début, distinct du code promo. */
+.ql .ql-gift{margin:0 0 18px;border:1px solid #c9a561;border-radius:14px;background:linear-gradient(150deg,#fffaf0,#f3e4c4)}
+.ql-gift-open{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:72px;padding:12px 18px;border:0;background:none;color:var(--ink);font:400 16px/1.35 "Jost",system-ui,sans-serif;text-align:left;cursor:pointer}
+.ql-gift-open strong{display:block;font:600 1.6rem/1.15 "Cormorant",Georgia,serif;color:var(--blue-deep)}
+.ql-gift-open small{font-size:16px}
+.ql-gift-arrow{font-size:26px;line-height:1;color:var(--blue-deep);transition:transform .2s}
+.ql-gift-open[aria-expanded=true] .ql-gift-arrow{transform:rotate(180deg)}
+#giftPanel{padding:0 18px 18px}
+#giftPanel p{margin:0;font-size:16px}
+#giftPanel label{margin:14px 0 6px}
+#giftPanel .ql-cta{margin-top:14px}
+#giftPanel .ql-gift-note{margin-top:14px;color:var(--muted)}

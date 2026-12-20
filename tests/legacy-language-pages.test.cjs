@@ -1,4 +1,4 @@
-// Régression : le site reste en français et en anglais. Les anciennes pages de / it / es / pt
+// Régression : le site est uniquement en français. Les anciennes pages de / it / es / pt
 // ne sont plus que des redirections techniques, non indexées et sans contenu actif.
 const test = require('node:test');
 const assert = require('node:assert/strict');

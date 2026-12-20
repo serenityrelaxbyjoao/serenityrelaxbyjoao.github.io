@@ -2,7 +2,7 @@
    reste dans reservation.js, qui transmet ici un état lisible (uiView) sans clé de bon ni jeton de lien. */
 (function () {
   'use strict';
-  var lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'fr';
+  var lang = 'fr';
   var T = {
     fr: {p1:'Massage',p2:'Jour et heure',p3:'Coordonnées',p4:'Confirmer',s1:'Votre massage',s2:'Jour et heure',s3:'Vos coordonnées',s4:'Confirmer',
       otherDate:'Autre date',aside:'Votre rendez-vous',fine:'Confirmation par e-mail. 7 jours sur 7, sur rendez-vous, selon disponibilités.',

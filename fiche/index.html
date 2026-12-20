@@ -34,7 +34,6 @@ textarea{resize:none;overflow:hidden;min-height:48px}.zones{display:grid;grid-te
 <body>
 <header>Serenity &amp; Relax <span style="font-style:normal;font-size:14px;opacity:.8">by João</span></header>
 <main>
-  <div class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
   <div id="state" class="msg" role="status"></div>
   <form id="form" hidden novalidate autocomplete="off">
     <h1 id="title"></h1>
@@ -90,7 +89,7 @@ textarea{resize:none;overflow:hidden;min-height:48px}.zones{display:grid;grid-te
       <div class="field"><label for="sleepQuality" data-t="sleep"></label><input id="sleepQuality"></div>
       <div class="field"><label for="therapeuticGoals" data-t="goals"></label><textarea id="therapeuticGoals" rows="1"></textarea></div>
       <fieldset><legend data-t="painZones"></legend><div class="zones"><label class="check"><input type="checkbox" name="painZone" value="Cervicales"><span data-t="zone0"></span></label><label class="check"><input type="checkbox" name="painZone" value="Trapèzes"><span data-t="zone1"></span></label><label class="check"><input type="checkbox" name="painZone" value="Épaules"><span data-t="zone2"></span></label><label class="check"><input type="checkbox" name="painZone" value="Haut du dos (Dorsales)"><span data-t="zone3"></span></label><label class="check"><input type="checkbox" name="painZone" value="Bas du dos (Lombaires L4-L5/L5-S1)"><span data-t="zone4"></span></label><label class="check"><input type="checkbox" name="painZone" value="Hanches / Glutéaux / Piriforme"><span data-t="zone5"></span></label><label class="check"><input type="checkbox" name="painZone" value="Ischio-jambiers"><span data-t="zone6"></span></label><label class="check"><input type="checkbox" name="painZone" value="Mollets / Tendon d'Achille"><span data-t="zone7"></span></label><label class="check"><input type="checkbox" name="painZone" value="Bras / Avant-bras"><span data-t="zone8"></span></label><label class="check"><input type="checkbox" name="painZone" value="Autre zone"><span data-t="zone9"></span></label></div><p class="err" data-err="painZones"></p></fieldset><div class="row"><div class="field"><label for="painLevel" data-t="painLevel"></label><input type="number" min="0" max="10" step="1" id="painLevel"><p class="err" data-err="painLevel"></p></div><div class="field"><label for="stressLevel" data-t="stressLevel"></label><input type="number" min="0" max="10" step="1" id="stressLevel"><p class="err" data-err="stressLevel"></p></div></div><div class="row"><div class="field"><label for="tobaccoConsumption" data-t="tobaccoConsumption"></label><select id="tobaccoConsumption"><option value="" data-t="choose"></option><option value="never" data-t="never"></option><option value="occasional" data-t="occasional"></option><option value="regular" data-t="regular"></option><option value="former" data-t="former"></option><option value="undisclosed" data-t="undisclosed"></option></select></div><div class="field"><label for="alcoholConsumption" data-t="alcoholConsumption"></label><select id="alcoholConsumption"><option value="" data-t="choose"></option><option value="never" data-t="never"></option><option value="occasional" data-t="occasional"></option><option value="regular" data-t="regular"></option><option value="daily" data-t="daily"></option><option value="undisclosed" data-t="undisclosed"></option></select></div></div><div class="field"><label for="notes" data-t="notes"></label><textarea id="notes" rows="1"></textarea></div>
-      <div class="field"><label for="preferredLanguage" data-t="language"></label><select id="preferredLanguage"><option value="" data-t="choose"></option><option>Français</option><option>English</option></select></div>
+      <div class="field" hidden><label for="preferredLanguage" data-t="language"></label><select id="preferredLanguage"><option value="" data-t="choose"></option><option>Français</option><option>English</option></select></div>
     </section>
 
     <section class="panel"><h2 data-t="s_consent"></h2>
@@ -103,6 +102,6 @@ textarea{resize:none;overflow:hidden;min-height:48px}.zones{display:grid;grid-te
     <button type="submit" id="send"></button>
   </form>
 </main>
-<script src="fiche.js?v=5"></script>
+<script src="fiche.js?v=6"></script>
 </body>
 </html>
