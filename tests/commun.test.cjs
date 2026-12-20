@@ -16,7 +16,7 @@ test('en-tête, menu et pied de page identiques partout (node scripts/commun.cjs
 });
 
 test('toute page publique visible utilise les blocs communs', () => {
-  const solo = ['fiche/index.html', 'suivi/index.html', 'offres/novembre-bleu-2026.html'];
+  const solo = ['fiche/index.html', 'suivi/index.html', 'offres/novembre-bleu-2026.html', 'archives/conditions-2026-12-20.html', 'archives/conditions-bons-cadeaux-2026-12-20.html'];
   const walk = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap(e => /^[._]|node_modules/.test(e.name) ? [] : e.isDirectory() ? walk(path.posix.join(d, e.name)) : e.name.endsWith('.html') ? [path.posix.join(d, e.name)] : []);
   const missing = walk('').filter(f => !PAGES[f] && !solo.includes(f) && !/http-equiv="refresh"/.test(read(f)));
   assert.deepEqual(missing, []);

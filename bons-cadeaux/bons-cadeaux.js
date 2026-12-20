@@ -102,7 +102,7 @@
     const q = quote();
     if (!q) return;
     $('summaryService').textContent = serviceName(q.service);
-    $('summaryDuration').textContent = (q.duration + q.bonus) + ' min' + (q.bonus ? ' (dont 30 offertes)' : '');
+    $('summaryDuration').textContent = q.bonus ? q.duration + ' min + ' + q.bonus + ' min offertes · ' + (q.duration + q.bonus) + ' minutes au total' : q.duration + ' min';
     $('summaryOffer').textContent = isPromo(q.offer) ? PROMOS[q.offer].label
       : q.bonus ? 'Offre de décembre : +30 minutes' : 'Tarif habituel';
     $('summaryTotal').textContent = q.amount + ' CHF';

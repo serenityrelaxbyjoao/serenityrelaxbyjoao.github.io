@@ -9,14 +9,14 @@
       change:'Changer de massage',prev:'Jours précédents',next:'Jours suivants',days:'Choisir un jour',
       first:'Première date avec des horaires libres : ',noSlots:'Choisissez un autre jour.',pickFirst:'Choisissez d’abord votre massage ci-dessus.',
       parts:['Matin','Après-midi','Soir'],rows:['Massage','Durée','Jour','Heure','Lieu','Total'],todo:'À choisir',free:'dont {n} offertes',
-      goTime:'Choisir l’heure',goInfo:'Mes coordonnées',goEnd:'Vérifier',goBook:'Confirmer',
+      goTime:'Choisir l’heure',goInfo:'Mes coordonnées',goEnd:'Vérifier',goBook:'Confirmer',cont:'Continuer',back:'Retour',needPick:'Choisissez un massage et sa durée.',needTime:'Choisissez un jour et une heure.',promo:'J’ai un code promo ou de recommandation',stepOf:'Étape {i} sur 4',
       offerTitle:'{n} minutes offertes',offer:'Ajoutées automatiquement dès {m} minutes, au même prix, pour une séance réalisée jusqu’au {d}. Pour tous les patients, non cumulable.',required:'À compléter',badMail:'Vérifiez votre adresse e-mail.'},
     en: {p1:'Massage',p2:'Day and time',p3:'Your details',p4:'Confirm',s1:'Your massage',s2:'Day and time',s3:'Your details',s4:'Confirm',
       otherDate:'Another date',aside:'Your appointment',fine:'Confirmation by email. 7 days a week, by appointment, subject to availability.',
       change:'Change massage',prev:'Previous days',next:'Next days',days:'Choose a day',
       first:'First date with available times: ',noSlots:'Please choose another day.',pickFirst:'Choose your massage above first.',
       parts:['Morning','Afternoon','Evening'],rows:['Massage','Duration','Day','Time','Location','Total'],todo:'To choose',free:'incl. {n} free',
-      goTime:'Choose a time',goInfo:'My details',goEnd:'Review',goBook:'Confirm',
+      goTime:'Choose a time',goInfo:'My details',goEnd:'Review',goBook:'Confirm',cont:'Continue',back:'Back',needPick:'Choose a massage and its duration.',needTime:'Choose a day and a time.',promo:'I have a promo or referral code',stepOf:'Step {i} of 4',
       offerTitle:'{n} minutes free',offer:'Added automatically from {m} minutes, at the same price, for a session taking place by {d}. For all patients, cannot be combined.',required:'Please complete',badMail:'Please check your email address.'}
   }[lang];
   // Textes déjà publiés sur les pages Massages (FR et EN).
@@ -40,7 +40,52 @@
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   var root = document.documentElement;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function goTo(node, block) { if (node) node.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: block || 'start' }); }
+  // Une étape à la fois (21.12.2026) : tous les champs restent dans la page, seule l'étape active est montrée ; rien n'est perdu au retour.
+  var STEPS = ['step1', 'step2', 'step3', 'step4'], page = 0, touched = false, born = Date.now();
+  function stepOf(node) { var s = node && node.closest ? node.closest('.step') : null; return s ? STEPS.indexOf(s.id) : -1; }
+  function show(i, focus) {
+    if (i < 0 || i > 3) return;
+    page = i;
+    STEPS.forEach(function (id, k) { $(id).classList.toggle('ql-here', k === i); });
+    root.setAttribute('data-ql-page', String(i + 1));
+    // Le message du moteur (erreur, horaire pris, période) suit l'étape visible.
+    var msg = $('msg'), nav = $(STEPS[i]).querySelector('.ql-stepnav');
+    if (i === 3) $('submit').after(msg); else if (nav) nav.before(msg);
+    if (view) progress();
+    if (focus) { var h = $(STEPS[i]).querySelector('.ql-title'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
+  function goTo(node, block) {
+    var i = stepOf(node);
+    if (i >= 0 && i !== page) show(i);
+    if (node && node.classList && node.classList.contains('step')) node = $('qlSteps');
+    if (!node) return;
+    var r = node.getBoundingClientRect(), top = window.scrollY + r.top - (block === 'center' ? (innerHeight - r.height) / 2 : 84);
+    if (Math.abs(r.top - 84) > 4 || block === 'center') window.scrollTo({ top: Math.max(0, top), behavior: calm ? 'auto' : 'smooth' });
+  }
+  function doneSteps() {
+    var v = view || {};
+    return [!!(v.serviceId && v.minutes), !!(v.date && v.time), !missing().length && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim()), !openConsents().length];
+  }
+  function cont() {
+    touched = true;
+    var d = doneSteps();
+    if (page === 0 && !d[0]) return hint('step1', T.needPick);
+    if (page === 1 && !d[1]) return hint('step2', T.needTime);
+    if (page === 2 && !d[2]) {
+      var m = missing();
+      m.forEach(function (id) { if (id !== 'phoneNumber') flag(id, T.required); });
+      if (!m.length) { flag('email', T.badMail); m = ['email']; }
+      $(m[0]).focus({ preventScroll: true }); return goTo($(m[0]), 'center');
+    }
+    if (page === 3) return $('submit').click();
+    show(page + 1, true); goTo($(STEPS[page]));
+  }
+  function hint(step, text) {
+    var n = $(step + 'Hint') || el('p', 'ql-todo ql-hint');
+    n.id = step + 'Hint'; n.textContent = text; n.setAttribute('role', 'status');
+    $(step).querySelector('.ql-stepnav').before(n);
+    setTimeout(function () { if (n.parentNode) n.remove(); }, 5000);
+  }
   function addDays(iso, n) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
   function fmt(iso, opt) { return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'fr-CH', Object.assign({ timeZone: 'UTC' }, opt)).format(new Date(iso + 'T12:00:00Z')); }
   function longDate(iso) { return fmt(iso, { weekday: 'long', day: 'numeric', month: 'long' }); }
@@ -102,7 +147,7 @@
       if (price) b.appendChild(el('b', '', price));
       b.setAttribute('aria-label', s.name + ', ' + o.shown + ' min' + (price ? ', ' + price : ''));
       b.setAttribute('aria-pressed', s.id === view.serviceId && o.minutes === view.minutes ? 'true' : 'false');
-      b.onclick = function () { reopened = false; engine.pick(s.id, o.minutes); goTo($('step2')); };
+      b.onclick = function () { touched = true; reopened = false; engine.pick(s.id, o.minutes); };
       row.appendChild(b);
     });
     c.appendChild(row);
@@ -226,13 +271,21 @@
     if (!view) return;
     var v = view, f = facts();
     var done = [!!(v.serviceId && v.minutes), !!(v.date && v.time), !missing().length, !openConsents().length];
-    var current = done.indexOf(false);
-    if (current < 0) current = 3;
+    var first = done.indexOf(false);
+    if (first < 0) first = 3;
+    // Avant tout geste du patient : un lien qui apporte déjà massage, jour ou heure ouvre directement la bonne étape.
+    if (!touched && Date.now() - born < 15000 && Math.min(first, 2) > page) show(Math.min(first, 2));
+    // Une étape déjà faite redevient incomplète (horaire pris entre-temps, bon retiré) : on y revient, avec le message.
+    if (page > first) { show(first); goTo($('qlSteps')); return; }
     Array.from($('qlSteps').children).forEach(function (li, i) {
-      li.className = i === current ? 'current' : done[i] ? 'done' : '';
-      if (i === current) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      li.className = i === page ? 'current' : done[i] ? 'done' : '';
+      var reach = i !== page && i <= first;
+      li.classList.toggle('reach', reach);
+      li.tabIndex = reach ? 0 : -1;
+      li.setAttribute('role', reach ? 'button' : 'listitem');
+      if (i === page) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     });
-    var label = !done[0] ? '' : !done[1] ? T.goTime : !done[2] ? T.goInfo : !done[3] ? T.goEnd : T.goBook;
+    var label = page < 3 ? T.cont : T.goBook;
     $('qlBarGo').textContent = $('qlAsideGo').textContent = label;
     $('qlAsideGo').hidden = !label;
     $('qlBar').hidden = !label || $('bookingCard').hidden;
@@ -296,7 +349,28 @@
   root.classList.add('ql-on');
   $('qlPrev').onclick = function () { shift(-7); };
   $('qlNext').onclick = function () { shift(7); };
-  $('qlBarGo').onclick = $('qlAsideGo').onclick = next;
+  $('qlBarGo').onclick = $('qlAsideGo').onclick = cont;
+  STEPS.forEach(function (id, i) {
+    var nav = el('div', 'ql-stepnav');
+    if (i) { var b = el('button', 'ql-back', T.back); b.type = 'button'; b.onclick = function () { touched = true; show(i - 1, true); goTo($(STEPS[i - 1])); }; nav.appendChild(b); }
+    if (i < 3) { var c = el('button', 'ql-cta ql-next', T.cont); c.type = 'button'; c.onclick = cont; nav.appendChild(c); $(id).appendChild(nav); }
+    else { $(id).insertBefore(nav, $('submit')); }
+  });
+  Array.from($('qlSteps').children).forEach(function (li, i) {
+    var go = function () { if (!li.classList.contains('reach')) return; touched = true; show(i, true); goTo($(STEPS[i])); };
+    li.addEventListener('click', go);
+    li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  // Code promo : une option discrète, ouverte d'elle-même si un code est déjà là.
+  (function () {
+    var d = el('details', 'ql-promo'), s = el('summary', '', T.promo), lab = document.querySelector('label[for=codeGift]');
+    d.appendChild(s); lab.before(d); d.appendChild(lab); d.appendChild($('codeGift')); d.appendChild($('codeMsg'));
+    var open = function () { if ($('codeGift').value.trim()) d.open = true; };
+    open(); setTimeout(open, 1500); $('codeGift').addEventListener('change', open);
+  })();
+  document.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('#bookingCard')) touched = true; }, true);
+  root.classList.add('ql-paged');
+  show(0);
   $('date').addEventListener('change', function () { auto.touched = true; });
   ['input', 'change'].forEach(function (type) {
     $('bookingCard').addEventListener(type, function (e) { unflag(e.target); if (e.target.name === 'newsletterChoice') $('newsletterChoice').classList.remove('missing'); progress(); });

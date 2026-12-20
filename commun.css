@@ -44,3 +44,16 @@ footer.sf{margin:0;padding:52px 0 34px;background:linear-gradient(100deg,#2c4859
 .sf summary{cursor:pointer;min-height:44px;padding:8px 0}
 .sf :focus-visible{outline:3px solid #dcbf85;outline-offset:3px}
 @media(max-width:860px){.sf-top{grid-template-columns:1fr}footer.sf.sf-bar{padding-bottom:110px}}
+/* Sobriété (21.12.2026) : en-tête 68 px (60 px sur téléphone), pied de page court, titres à la même échelle sur toutes les pages. */
+.sh-in{min-height:68px}
+.sh .sh-book{min-height:44px;padding:9px 20px}
+main h2{font-size:clamp(27px,calc(22px + 1.3vw),40px)}
+footer.sf{padding:28px 0 20px;font-size:15px;line-height:1.55}
+.sf-top{gap:14px 28px;padding-bottom:14px}
+.sf .sf-brand{font-size:1.4rem}
+.sf-legal{padding-top:12px;gap:4px;line-height:1.7}
+.sf summary{min-height:40px}
+@media(max-width:1120px){.sh-menu{inset:68px 0 0;height:calc(100dvh - 68px)}}
+@media(max-width:860px){.sf-top{grid-template-columns:1fr 1fr}.sf-top>p:nth-child(2){grid-column:1/-1;order:3}footer.sf.sf-bar{padding-bottom:90px}}
+@media(max-width:560px){.sh-in{min-height:60px}.sh-menu{inset:60px 0 0!important;height:calc(100dvh - 60px)!important}.sh-brand b{font-size:20px}.sh-brand small{font-size:13px}.sh .sh-book{min-height:42px;font-size:16px}.sf-top{grid-template-columns:1fr}}
+.review .orig{font-size:14px}.review .orig summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.review .orig p{margin:4px 0 0;font-style:italic}.review cite small{display:block;font-size:13px;opacity:.85}

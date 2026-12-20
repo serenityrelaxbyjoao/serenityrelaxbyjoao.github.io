@@ -59,6 +59,19 @@ def serve(route):
     return route.abort()
 
 
+STEP = {"#durations": 1, "#date": 2, "#slots": 2, "#accepted": 4, "#healthOk": 4, "#submit": 4, "input[name=newsletterChoice]": 4}
+for _f in ("firstName", "lastName", "street", "zip", "city", "country", "email", "birthDate", "phoneNumber"):
+    STEP["#" + _f] = 3
+
+
+def here(page, sel):
+    """Réservation en 4 étapes : ouvre l'étape qui contient le champ (déjà remplie ou accessible)."""
+    n = next((v for k, v in STEP.items() if sel.startswith(k)), None)
+    if n and not page.locator("#step%d" % n).is_visible():
+        page.locator("#qlSteps li:nth-child(%d)" % n).click()
+        page.locator("#step%d" % n).wait_for()
+
+
 def booking(page):
     page.goto(BASE + "reservation/?lang=fr#creneau=" + "a"*22)
     page.locator("#shareBanner").wait_for()
@@ -74,15 +87,15 @@ def booking(page):
         assert "creneau" not in page.url
 
     page.goto(BASE + "reservation/?lang=fr&service=therapeutique&code=NOEL30")
-    page.locator("#durations button").first.click()
-    page.fill("#date", "2026-12-18")
-    page.locator("#slots button").first.click()
+    here(page, "#durations button"); page.locator("#durations button").first.click()
+    here(page, "#date"); page.fill("#date", "2026-12-18")
+    here(page, "#slots button"); page.locator("#slots button").first.click()
     fields = dict(firstName="Test", lastName="Fictif", street="Test", zip="1000",
                   city="Test", country="Suisse", email="test@example.invalid",
                   birthDate="1990-01-01", phoneNumber="791234567")
     for field, value in fields.items():
-        page.fill("#" + field, value)
-    page.locator("#accepted").click()
+        here(page, "#" + field); page.fill("#" + field, value)
+    here(page, "#accepted"); page.locator("#accepted").click()
     page.locator(".cg-scroll:focus").wait_for()
     scroll_terms_to_end(page)
     assert page.locator(".cg-ok").evaluate("b=>b.getBoundingClientRect().bottom <= innerHeight")
@@ -90,29 +103,29 @@ def booking(page):
     assert not [h for h in page.eval_on_selector_all(".cg-body a[href]", "as=>as.map(a=>a.href)") if "/reservation/" in h]
     page.keyboard.press("Escape")
     assert not page.is_checked("#accepted")
-    page.locator("#accepted").click()
+    here(page, "#accepted"); page.locator("#accepted").click()
     page.locator(".cg-ok").click()
     assert page.is_checked("#accepted")
     # Question newsletter : sans réponse, aucun envoi.
-    page.check("#healthOk")
+    here(page, "#healthOk"); page.check("#healthOk")
     assert page.locator("input[name=newsletterChoice]:checked").count() == 0
-    page.click("#submit")
+    here(page, "#submit"); page.click("#submit")
     assert "« Oui » ou « Non »" in page.inner_text("#msg") and not orders
-    page.check("input[name=newsletterChoice][value=no]")
+    here(page, "input[name=newsletterChoice][value=no]"); page.check("input[name=newsletterChoice][value=no]")
     for field, bad in [("phoneNumber", "------"), ("phoneNumber", "abc123456def"),
                        ("birthDate", "2027-01-01"), ("birthDate", "1800-01-01")]:
-        page.fill("#" + field, bad)
-        page.click("#submit")
+        here(page, "#" + field); page.fill("#" + field, bad)
+        here(page, "#submit"); page.click("#submit")
         assert page.inner_text("#msg") and not orders
-        page.fill("#" + field, fields[field])
-    page.click("#submit")
+        here(page, "#" + field); page.fill("#" + field, fields[field])
+    here(page, "#submit"); page.click("#submit")
     page.wait_for_function("document.querySelector('#msg').textContent.includes('plus disponible')")
     page.locator("#slots button").first.wait_for()
     assert len(orders) == 1 and orders[0]["code"] == "NOEL30"
     assert "plus disponible" in page.inner_text("#msg")
     assert not page.is_visible("#summary")
     for day in ("2026-12-01", "2027-03-01"):
-        page.fill("#date", day)
+        here(page, "#date"); page.fill("#date", day)
         page.locator("#date").blur()
         assert not page.is_visible("#slotsBlock")
         assert "période" in page.inner_text("#msg")
@@ -120,35 +133,35 @@ def booking(page):
 
 def recover(page, lang):
     page.goto(BASE + "reservation/?lang=" + lang + "&service=therapeutique&code=GOOGLE30")
-    page.locator("#durations button").first.click()
-    page.fill("#date", "2026-12-18")
-    page.locator("#slots button").first.click()
+    here(page, "#durations button"); page.locator("#durations button").first.click()
+    here(page, "#date"); page.fill("#date", "2026-12-18")
+    here(page, "#slots button"); page.locator("#slots button").first.click()
     fields = dict(firstName="Test", lastName="Fictif", street="Test", zip="1000",
                   city="Test", country="Suisse", email="test@example.invalid",
                   birthDate="1990-01-01", phoneNumber="791234567")
     for field, value in fields.items():
-        page.fill("#" + field, value)
-    page.locator("#accepted").click()
+        here(page, "#" + field); page.fill("#" + field, value)
+    here(page, "#accepted"); page.locator("#accepted").click()
     page.locator(".cg-scroll:focus").wait_for()
     scroll_terms_to_end(page)
     assert page.locator(".cg-ok").evaluate("b=>b.getBoundingClientRect().bottom <= innerHeight")
     page.keyboard.press("Escape")
     assert not page.is_checked("#accepted")
-    page.locator("#accepted").click()
+    here(page, "#accepted"); page.locator("#accepted").click()
     page.locator(".cg-ok").click()
     assert page.is_checked("#accepted")
-    page.check("#healthOk")
-    page.check("input[name=newsletterChoice][value=yes]")
-    page.click("#submit")
+    here(page, "#healthOk"); page.check("#healthOk")
+    here(page, "input[name=newsletterChoice][value=yes]"); page.check("input[name=newsletterChoice][value=yes]")
+    here(page, "#submit"); page.click("#submit")
     page.wait_for_function("document.querySelector('#msg').textContent.includes('GOOGLE30')")
     assert "retiré" in page.inner_text("#msg")
     assert orders[-1]["expectedMinutes"] == 90 and orders[-1]["expectedPrice"] == 110
     assert page.input_value("#codeGift") == ""
-    page.locator("#slots button").first.click()
+    here(page, "#slots button"); page.locator("#slots button").first.click()
     assert "60 min" in page.inner_text("#summary")
     # Le téléphone est affiché groupé (79 123 45 67) depuis #135 : on compare les chiffres.
     assert all(page.input_value("#"+k).replace(" ", "") == v for k,v in fields.items())
-    page.click("#submit")
+    here(page, "#submit"); page.click("#submit")
     page.wait_for_function("document.querySelector('#msg').textContent.length > 0")
     assert orders[-1]["expectedMinutes"] == 60 and not orders[-1]["code"]
 

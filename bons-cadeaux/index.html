@@ -105,7 +105,7 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
 .summary .total{color:#2c4859}
 @media(max-width:760px){.offer-cards{grid-template-columns:1fr}.gift-lead .intro{font-size:16px}.offer-text .offer-btn{align-self:stretch;text-align:center}.layout{grid-template-columns:minmax(0,1fr)}#giftForm>.panel,.layout>.panel{padding:17px}.gift-lead h1{font-size:clamp(33px,9.5vw,44px)}}
 </style>
-<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=1"><script src="/site-menu.js?v=3" defer></script><!-- /commun:tete -->
+<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=2"><script src="/site-menu.js?v=3" defer></script><!-- /commun:tete -->
 </head>
 <body>
 <!-- commun:en-tete --><header class="sh"><div class="sh-in">
@@ -283,13 +283,13 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
 </div>
 </main>
 <!-- commun:pied --><footer class="sf"><div class="sf-in">
-  <div class="sf-top"><p class="sf-brand">Serenity &amp; Relax <small>by João · Genève</small></p><p>Alpha Business Center, chemin de Joinville 26, 1216 Cointrin, Genève<br>7 jours sur 7, de 9h30 à 22h30, sur rendez-vous et selon disponibilités</p><p><a href="https://wa.me/41783336823">WhatsApp +41 78 333 68 23</a><br><a href="mailto:contact@serenityrelaxbyjoao.ch">contact@serenityrelaxbyjoao.ch</a><br><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a> · <a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
+  <div class="sf-top"><p class="sf-brand">Serenity &amp; Relax <small>by João · Genève</small></p><p>Chemin de Joinville 26, 1216 Cointrin, Genève<br>7 jours sur 7, de 9h30 à 22h30, sur rendez-vous</p><p><a href="https://wa.me/41783336823">WhatsApp +41 78 333 68 23</a><br><a href="mailto:contact@serenityrelaxbyjoao.ch">contact@serenityrelaxbyjoao.ch</a><br><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a> · <a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
   <div class="sf-legal"><span>© Serenity &amp; Relax by João</span><span><a href="/avis.html">Avis</a> · <a href="/faq.html">FAQ</a> · <a href="/conditions.html">Conditions générales et confidentialité</a> · <a href="/conditions-bons-cadeaux.html">Conditions des bons cadeaux</a> · <a href="#" data-cookies>Gérer les cookies</a></span>
     <details><summary>Mentions légales</summary><p>Praticien et responsable du site : João Alberto de Jesus da Costa, Serenity &amp; Relax by João, Alpha Business Center, 4e étage, chemin de Joinville 26, 1216 Cointrin, Genève, Suisse. Données personnelles : utilisées uniquement pour organiser vos soins et, si nécessaire, la facturation ; jamais vendues. Détails dans les <a href="/conditions.html#confidentialite">conditions générales</a>.</p></details></div>
 </div></footer><!-- /commun:pied -->
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.0/bundle/libphonenumber-js.min.js" defer></script>
 <script src="./test-config.js?v=2026-12-20" defer></script>
-<script src="./bons-cadeaux.js?v=20261220-4" defer></script>
+<script src="./bons-cadeaux.js?v=20261221-1" defer></script>
 <script src="../consent.js?v=2" defer></script>
 <script src="./meta-pixel.js?v=5" defer></script>
 <script>
@@ -306,6 +306,9 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
   var live=/^(www\.)?serenityrelaxbyjoao\.ch$/.test(location.hostname);
   fetch((live?'https://europe-west6-serenity-relax-gestion.cloudfunctions.net/':'http://127.0.0.1:5001/demo-serenity-bookings/europe-west6/')+'getBookingConfig',{credentials:'omit'}).then(function(r){return r.json();}).then(function(c){
     var o=(c.offers||[]).filter(function(x){return x.code==='GOOGLE30';})[0],g=document.getElementById('offerGoogle30');
+    // Tant qu'une offre automatique donne le même avantage à tous (NOEL30), GOOGLE30 n'est pas présentée ; elle revient seule après.
+    var auto=(c.offers||[]).some(function(x){return x.automatic&&x.code!=='GOOGLE30'&&x.extraMinutes>=30&&(x.minMinutes||0)<=60&&(!x.end||x.end>=d);});
+    if(auto)return;
     if(!o||!g||o.extraMinutes!==30||o.minMinutes!==60||o.firstSessionOnly!==true||(o.end&&o.end<d))return;
     if(o.end)g.querySelector('[data-offer-end]').textContent='Séance à réaliser jusqu’au '+new Intl.DateTimeFormat('fr-CH',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(o.end+'T12:00:00Z'))+'.';
     g.hidden=false;
