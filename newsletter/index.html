@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletter | Serenity &amp; Relax by João</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2c4859">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/site-typo.css">
+<style>
+:root{--ink:#38302a;--blue:#34586b;--deep:#2c4859;--taupe:#6f5942;--line:rgba(138,116,96,.36);--muted:#5f544a}
+*{box-sizing:border-box}body{margin:0;background:#faf5ec;color:var(--ink);font:400 17px/1.65 Jost,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 64px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:10px;color:var(--blue);font-weight:500;text-decoration:none}
+.docs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.docs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;color:var(--deep);text-decoration:none;font-size:15px;background:#fffdf7}
+.docs a[aria-current]{background:var(--deep);color:#fffdf7;border-color:var(--deep)}
+.card{background:#fffdf7;border:1px solid var(--line);border-radius:18px;padding:32px 34px}
+.cg h1,.cg h2{font:500 36px/1.15 "Cormorant Garamond",Cormorant,Georgia,serif;color:var(--deep);margin:0 0 6px}
+.cg h3{font:600 22px/1.25 "Cormorant Garamond",Cormorant,Georgia,serif;color:var(--deep);margin:28px 0 6px}
+.cg p{margin:0 0 10px}.cg a{color:var(--blue)}
+.cg-version{color:var(--muted);font-size:15px}
+.cg details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:8px 0 12px}
+.cg summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--blue);font-weight:500}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:600px){.card{padding:24px 18px}.cg h1,.cg h2{font-size:30px}}
+.foot{margin:24px 0 0;text-align:center;font-size:15px;color:var(--muted)}.foot a{color:var(--blue)}
+.news-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 8px}.news-actions button{min-height:52px;padding:12px 26px;border-radius:999px;font:500 1rem Jost,system-ui,sans-serif;cursor:pointer;border:1px solid #6f5942;background:#fffdf7;color:#2c4859}.news-actions #newsConfirm{border-color:#c19b54;background:linear-gradient(160deg,#dcbf85,#c19b54);color:#241a06}.news-actions [hidden]{display:none}h1:focus{outline:0}
+</style>
+<script src="/newsletter.js?v=1" defer></script>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="/">← Retour au site</a>
+<main class="card cg">
+<h1 id="newsTitle" tabindex="-1">Newsletter</h1>
+<p id="newsText">Confirmez pour recevoir mes conseils bien-être, les nouveautés du cabinet et mes offres exclusives.</p>
+<div class="news-actions"><button type="button" id="newsConfirm">Confirmer mon inscription</button><button type="button" id="newsLeave">Me désinscrire</button></div>
+<p id="newsResult" role="status"></p>
+</main>
+<p class="foot"><a href="/conditions.html#confidentialite">Politique de confidentialité</a></p>
+</div>
+</body>
+</html>
