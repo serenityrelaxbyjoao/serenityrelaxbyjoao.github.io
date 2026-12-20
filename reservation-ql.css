@@ -168,3 +168,6 @@ header,header.solid,header.site-subnav,header.open .menu{background:var(--blue-d
 .ql .choice-row label:has(input:focus-visible){outline:3px solid var(--sage-dark);outline-offset:2px}
 .ql .choice-more{margin:22px 0 0;font-size:16px;color:var(--muted)}
 @media(max-width:420px){.ql .choice-row{grid-template-columns:1fr}}
+/* João et la note Google (chiffres tenus à jour par sync-google-reviews.cjs) ; page anglaise en pause. */
+.ql-joao{display:flex;align-items:center;gap:14px;margin:4px 0 18px}.ql-joao img{width:64px;height:64px;border-radius:50%;object-fit:cover}.ql-joao .score,.ql-joao .score>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ql-joao .stars{color:#8f6b29;letter-spacing:.08em}.ql-joao small{font-size:16px}
+html[lang^="en"] .ql-joao{display:none}
