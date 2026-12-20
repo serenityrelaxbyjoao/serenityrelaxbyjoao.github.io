@@ -1,11 +1,8 @@
 /* Serenity & Relax · Bons cadeaux · aperçu non transactionnel */
 (() => {
   'use strict';
-  const EN = document.documentElement.lang === 'en';
-  const L = (fr, en) => (EN ? en : fr);
   const ART_BASE = '/bons-cadeaux/artwork/';
-  const SERVICE_EN = { therapeutique: 'Therapeutic massage', sportif: 'Sports massage', relaxant: 'Relaxing massage', thai: 'Thai oil massage', myofascial: 'Myofascial release', 'deep-tissue': 'Deep Tissue', 'deep-relax': 'Deep Relax', drainage: 'Manual lymphatic drainage', signature: 'Serenity Signature', 'pierres-chaudes': 'Hot stone massage' };
-  const serviceName = service => (EN && SERVICE_EN[service.id]) || service.name;
+  const serviceName = service => service.name;
   let services = [
     { id: 'therapeutique', name: 'Massage thérapeutique', prices: { 60: 110, 90: 150 } },
     { id: 'sportif', name: 'Massage sportif', prices: { 60: 110, 90: 150 } },
@@ -19,31 +16,31 @@
     { id: 'pierres-chaudes', name: 'Massage aux pierres chaudes', prices: { 60: 110, 90: 150 } },
   ];
   const STANDARD_LABELS = {
-    anniversaire: L('BON CADEAU · MASSAGE & BIEN-ÊTRE', 'GIFT VOUCHER · MASSAGE & WELLNESS'),
-    remerciement: L('BON CADEAU · MASSAGE & BIEN-ÊTRE', 'GIFT VOUCHER · MASSAGE & WELLNESS'),
-    'saint-valentin': L('BON CADEAU · SAINT-VALENTIN', 'GIFT VOUCHER · VALENTINE’S DAY'),
-    'fete-meres': L('BON CADEAU · FÊTE DES MÈRES', 'GIFT VOUCHER · MOTHER’S DAY'),
-    'fete-peres': L('BON CADEAU · FÊTE DES PÈRES', 'GIFT VOUCHER · FATHER’S DAY'),
-    mariage: L('BON CADEAU · MARIAGE', 'GIFT VOUCHER · WEDDING'),
+    anniversaire: 'BON CADEAU · MASSAGE & BIEN-ÊTRE',
+    remerciement: 'BON CADEAU · MASSAGE & BIEN-ÊTRE',
+    'saint-valentin': 'BON CADEAU · SAINT-VALENTIN',
+    'fete-meres': 'BON CADEAU · FÊTE DES MÈRES',
+    'fete-peres': 'BON CADEAU · FÊTE DES PÈRES',
+    mariage: 'BON CADEAU · MARIAGE',
   };
   const PDF_OCCASIONS = {
-    'fete-meres': L('Bonne fête Maman', 'Happy Mother’s Day'),
-    'fete-peres': L('Bonne fête Papa', 'Happy Father’s Day'),
-    mariage: L('Félicitations', 'Congratulations'),
+    'fete-meres': 'Bonne fête Maman',
+    'fete-peres': 'Bonne fête Papa',
+    mariage: 'Félicitations',
   };
   const DEFAULT_DEDICATIONS = {
-    gift: L('Parce que tu mérites aussi de prendre soin de toi.\nUn moment de détente, rien que pour toi.', 'Because you deserve to look after yourself too.\nA moment of relaxation, just for you.'),
-    self: L('Parce que je mérite aussi de prendre soin de moi.\nUn moment de détente, rien que pour moi.', 'Because I deserve to look after myself too.\nA moment of relaxation, just for me.'),
+    gift: 'Parce que tu mérites aussi de prendre soin de toi.\nUn moment de détente, rien que pour toi.',
+    self: 'Parce que je mérite aussi de prendre soin de moi.\nUn moment de détente, rien que pour moi.',
   };
   const $ = id => document.getElementById(id);
   // Étape 1 : offres promotionnelles (prix fixe pour 90 min) ou occasions au tarif habituel.
-  const PROMOS = { 'black-friday': { price: 90, label: 'Cyber Week' }, 'novembre-bleu': { price: 110, label: L('Novembre Bleu', 'Blue November') } };
+  const PROMOS = { 'black-friday': { price: 90, label: 'Cyber Week' }, 'novembre-bleu': { price: 110, label: 'Novembre Bleu' } };
   const directBlackFriday = new URLSearchParams(location.search).get('offre') === 'black-friday';
   const titles = {
-    anniversaire: L('Joyeux anniversaire', 'Happy birthday'), noel: '',
-    'saint-valentin': L('Joyeuse Saint-Valentin', 'Happy Valentine’s Day'), 'fete-meres': L('Joyeuse fête des Mères', 'Happy Mother’s Day'),
-    'fete-peres': L('Joyeuse fête des Pères', 'Happy Father’s Day'), mariage: L('Félicitations pour votre mariage', 'Congratulations on your wedding'),
-    remerciement: L('Juste un remerciement', 'Just a thank you'), 'novembre-bleu': L('Novembre Bleu', 'Blue November'), 'black-friday': 'Cyber Week',
+    anniversaire: 'Joyeux anniversaire', noel: '',
+    'saint-valentin': 'Joyeuse Saint-Valentin', 'fete-meres': 'Joyeuse fête des Mères',
+    'fete-peres': 'Joyeuse fête des Pères', mariage: 'Félicitations pour votre mariage',
+    remerciement: 'Juste un remerciement', 'novembre-bleu': 'Novembre Bleu', 'black-friday': 'Cyber Week',
   };
   const chosenChoice = () => document.querySelector('input[name="offer"]:checked')?.value || 'anniversaire';
   const chosenOffer = () => PROMOS[chosenChoice()] ? chosenChoice() : 'standard';
@@ -76,7 +73,7 @@
     }
     const eligible = Object.keys(service.prices).map(Number).filter(duration => !isPromo(offer) || duration === 90);
     const previousDuration = Number($('duration').value);
-    $('duration').replaceChildren(...eligible.map(d => option(String(d), d + L(' minutes', ' minutes'))));
+    $('duration').replaceChildren(...eligible.map(d => option(String(d), d + ' minutes')));
     $('service').querySelectorAll('option').forEach(optionElement => {
       const selected = services.find(s => s.id === optionElement.value);
       optionElement.disabled = isPromo(offer) && !blackFridayEligible(selected);
@@ -105,9 +102,9 @@
     const q = quote();
     if (!q) return;
     $('summaryService').textContent = serviceName(q.service);
-    $('summaryDuration').textContent = (q.duration + q.bonus) + ' min' + (q.bonus ? L(' (dont 30 offertes)', ' (30 extra minutes included)') : '');
+    $('summaryDuration').textContent = (q.duration + q.bonus) + ' min' + (q.bonus ? ' (dont 30 offertes)' : '');
     $('summaryOffer').textContent = isPromo(q.offer) ? PROMOS[q.offer].label
-      : q.bonus ? L('Offre de décembre : +30 minutes', 'December offer: 30 extra minutes') : L('Tarif habituel', 'Regular price');
+      : q.bonus ? 'Offre de décembre : +30 minutes' : 'Tarif habituel';
     $('summaryTotal').textContent = q.amount + ' CHF';
     renderCertificate({ ...q, duration: q.duration + q.bonus });
   }
@@ -125,7 +122,7 @@
       return false;
     }
     if (!$('email').checkValidity()) {
-      $('emailError').textContent = L('Veuillez saisir une adresse email valide.', 'Please enter a valid email address.');
+      $('emailError').textContent = 'Veuillez saisir une adresse email valide.';
       return false;
     }
     $('emailError').textContent = '';
@@ -134,15 +131,15 @@
   function initializeWorldPhoneSelector() {
     const lib = window.libphonenumber;
     if (!lib?.getCountries || !lib?.getCountryCallingCode || !lib?.parsePhoneNumberFromString) {
-      $('phoneError').textContent = L('Validation internationale momentanément indisponible.', 'International number validation is temporarily unavailable.');
+      $('phoneError').textContent = 'Validation internationale momentanément indisponible.';
       return false;
     }
-    const names = new Intl.DisplayNames([EN ? 'en' : 'fr'], { type: 'region' });
+    const names = new Intl.DisplayNames(['fr'], { type: 'region' });
     const options = lib.getCountries().map(code => ({
       code,
       name: names.of(code) || code,
       callingCode: lib.getCountryCallingCode(code),
-    })).sort((a, b) => a.name.localeCompare(b.name, EN ? 'en' : 'fr'));
+    })).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
     $('countryCode').replaceChildren(...options.map(item =>
       option(item.code, item.name + ' (+' + item.callingCode + ')')
     ));
@@ -162,7 +159,7 @@
   function checkPhonePreview() {
     const raw = $('phone').value.trim();
     const formatted = validatedPhoneE164();
-    $('phoneError').textContent = raw && !formatted ? L('Numéro incomplet ou invalide pour le pays choisi.', 'Phone number incomplete or invalid for the chosen country.') : '';
+    $('phoneError').textContent = raw && !formatted ? 'Numéro incomplet ou invalide pour le pays choisi.' : '';
     return Boolean(formatted);
   }
   // Choisir une occasion règle aussi le modèle du bon (modifiable à l'étape 3).
@@ -237,7 +234,7 @@
     if ($('certificateArtwork').getAttribute('src') !== artwork) $('certificateArtwork').src = artwork;
     $('certificateTitle').hidden = isNoel;
     $('certificateNoelTitle').hidden = !isNoel;
-    $('certificateTitle').textContent = isBlackFriday ? L('BON CADEAU', 'GIFT VOUCHER') : (STANDARD_LABELS[design] || STANDARD_LABELS.anniversaire);
+    $('certificateTitle').textContent = isBlackFriday ? 'BON CADEAU' : (STANDARD_LABELS[design] || STANDARD_LABELS.anniversaire);
     $('certificateBlackFriday').hidden = !isBlackFriday;
     $('certificateStandard').hidden = Boolean(special);
     $('certificateStandardMeta').hidden = Boolean(special);
@@ -263,7 +260,7 @@
       $('certificateOccasion').textContent = PDF_OCCASIONS[design] || titles[design];
       $('certificateRecipient').textContent = recipient;
       $('certificateDedication').textContent = message;
-      $('certificateService').textContent = L('Soin offert · ', 'Treatment offered · ') + serviceName(service) + ' · ' + duration + ' minutes';
+      $('certificateService').textContent = 'Soin offert · ' + serviceName(service) + ' · ' + duration + ' minutes';
     }
     fitCertificateText();
   }
@@ -342,17 +339,17 @@
   async function sendEmailCodeTest() {
     if (!CHECKOUT_TEST.enabled || !CHECKOUT_TEST.sendCodeEndpoint || !checkEmails()) return;
     $('sendEmailCode').disabled = true;
-    $('emailVerifyStatus').textContent = L('Envoi du code…', 'Sending the code…');
+    $('emailVerifyStatus').textContent = 'Envoi du code…';
     try {
       const result = await fetch(CHECKOUT_TEST.sendCodeEndpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: $('email').value.trim(), emailConfirmation: $('email').value.trim() }),
       });
-      if (!result.ok) throw new Error((await result.json()).error || L('Envoi impossible.', 'Could not send the code.'));
-      $('emailVerifyStatus').textContent = L('Consultez votre messagerie et saisissez le code à 6 chiffres.', 'Check your inbox and enter the 6-digit code.');
+      if (!result.ok) throw new Error((await result.json()).error || 'Envoi impossible.');
+      $('emailVerifyStatus').textContent = 'Consultez votre messagerie et saisissez le code à 6 chiffres.';
       $('confirmEmailCode').disabled = false;
     } catch (error) {
-      $('emailVerifyStatus').textContent = error instanceof Error ? error.message : L('Envoi impossible.', 'Could not send the code.');
+      $('emailVerifyStatus').textContent = error instanceof Error ? error.message : 'Envoi impossible.';
     } finally {
       $('sendEmailCode').disabled = !CHECKOUT_TEST.enabled;
     }
@@ -372,18 +369,18 @@
       });
       const confirmation = await result.json();
       if (!result.ok || typeof confirmation.emailProof !== 'string') {
-        throw new Error(confirmation.error || L('Code incorrect.', 'Incorrect code.'));
+        throw new Error(confirmation.error || 'Code incorrect.');
       }
       if ($('email').value.trim() !== email) return;
       verifiedEmail = email.toLowerCase();
       emailProof = confirmation.emailProof;
-      $('emailVerifyStatus').textContent = L('Adresse email vérifiée.', 'Email address verified.');
+      $('emailVerifyStatus').textContent = 'Adresse email vérifiée.';
       $('checkout').disabled = !catalogReady;
-      $('checkout').textContent = liveMode ? L('Procéder au paiement', 'Proceed to payment') : L('Payer avec Stripe (test)', 'Pay with Stripe (test)');
+      $('checkout').textContent = liveMode ? 'Procéder au paiement' : 'Payer avec Stripe (test)';
     } catch (error) {
       verifiedEmail = '';
       emailProof = '';
-      $('emailVerifyStatus').textContent = error instanceof Error ? error.message : L('Vérification impossible.', 'Verification failed.');
+      $('emailVerifyStatus').textContent = error instanceof Error ? error.message : 'Vérification impossible.';
       $('confirmEmailCode').disabled = false;
     }
   }
@@ -393,8 +390,8 @@
     verifiedEmail = '';
     emailProof = '';
     $('checkout').disabled = true;
-    $('checkout').textContent = L('Vérifiez votre adresse email pour continuer', 'Verify your email address to continue');
-    $('emailVerifyStatus').textContent = L('Adresse email à vérifier.', 'Email address to verify.');
+    $('checkout').textContent = 'Vérifiez votre adresse email pour continuer';
+    $('emailVerifyStatus').textContent = 'Adresse email à vérifier.';
   }));
   async function startCheckoutTest() {
     if (!CHECKOUT_TEST.enabled || !CHECKOUT_TEST.endpoint || !catalogReady || !emailProof) return;
@@ -402,7 +399,7 @@
     // Réponse obligatoire, accord libre ; elle ne concerne que l'acheteur.
     // Page anglaise (en pause) : la question n'y figure pas, aucune réponse n'est envoyée.
     const newsletterChoice = document.querySelector('input[name="newsletterChoice"]:checked')?.value || undefined;
-    if ($('newsletterError')) $('newsletterError').textContent = newsletterChoice ? '' : L('Merci de sélectionner « Oui » ou « Non » pour continuer.', 'Please select “Yes” or “No” to continue.');
+    if ($('newsletterError')) $('newsletterError').textContent = newsletterChoice ? '' : 'Merci de sélectionner « Oui » ou « Non » pour continuer.';
     const firstMissing = $('giftForm').querySelector('input:invalid,select:invalid,textarea:invalid');
     if (firstMissing && firstMissing.name === 'newsletterChoice') {
       // Message du site, sous la question : la bulle du navigateur cacherait la réponse « Non ».
@@ -413,7 +410,7 @@
         verifiedEmail !== $('email').value.trim().toLowerCase()) return;
     const phoneE164 = validatedPhoneE164();
     if (!phoneE164) {
-      $('phoneError').textContent = L('Veuillez vérifier le pays et le numéro de téléphone.', 'Please check the country and phone number.');
+      $('phoneError').textContent = 'Veuillez vérifier le pays et le numéro de téléphone.';
       return;
     }
     const recipientMode = $('recipientMode').value;
@@ -424,12 +421,12 @@
     const model = chosenChoice();
     const dedication = certificateDedication(model);
     if (dedication.length > 300) {
-      $('dedication').setCustomValidity(L('Le titre et le message doivent totaliser 300 caractères maximum.', 'The title and message must total 300 characters or fewer.'));
+      $('dedication').setCustomValidity('Le titre et le message doivent totaliser 300 caractères maximum.');
       $('dedication').reportValidity();
       return;
     }
     $('checkout').disabled = true;
-    $('checkout').textContent = L('Ouverture du paiement sécurisé…', 'Opening secure payment…');
+    $('checkout').textContent = 'Ouverture du paiement sécurisé…';
     try {
       const response = await fetch(CHECKOUT_TEST.endpoint, {
         method: 'POST',
@@ -450,18 +447,18 @@
           acceptedTerms: true,
           newsletterChoice,
           acceptedTermsVersion: TERMS_VERSION,
-          lang: EN ? 'en' : 'fr',
+          lang: 'fr',
         }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || L('Paiement indisponible.', 'Payment unavailable.'));
+      if (!response.ok) throw new Error(result.error || 'Paiement indisponible.');
       const redirect = new URL(result.checkoutUrl);
       if (redirect.protocol !== 'https:' || redirect.hostname !== 'checkout.stripe.com') {
-        throw new Error(L('Adresse de paiement non reconnue.', 'Payment address not recognised.'));
+        throw new Error('Adresse de paiement non reconnue.');
       }
       location.assign(redirect.href);
     } catch (error) {
-      $('checkout').textContent = error instanceof Error ? error.message : L('Paiement indisponible.', 'Payment unavailable.');
+      $('checkout').textContent = error instanceof Error ? error.message : 'Paiement indisponible.';
       $('checkout').disabled = false;
     }
   }
@@ -502,7 +499,7 @@
       $('checkout').disabled = !emailProof;
     } catch (error) {
       $('checkout').disabled = true;
-      $('checkout').textContent = L('Tarifs indisponibles, réessayez plus tard', 'Prices unavailable, please try again later');
+      $('checkout').textContent = 'Tarifs indisponibles, réessayez plus tard';
       console.warn('Impossible de charger les tarifs officiels', error);
     }
   }
@@ -510,15 +507,21 @@
   initializeWorldPhoneSelector();
   $('sendEmailCode').disabled = !CHECKOUT_TEST.enabled;
   if (CHECKOUT_TEST.enabled) {
-    $('previewTerms').textContent = liveMode ? '' : L('Aperçu de test. Utilisez uniquement une carte de test Stripe.', 'Test preview. Use a Stripe test card only.');
-    $('checkout').textContent = L('Vérifiez votre adresse email pour continuer', 'Verify your email address to continue');
+    $('previewTerms').textContent = liveMode ? '' : 'Aperçu de test. Utilisez uniquement une carte de test Stripe.';
+    $('checkout').textContent = 'Vérifiez votre adresse email pour continuer';
     $('checkoutStatus').textContent = liveMode
-      ? L('Paiement sécurisé par Stripe. Le bon cadeau en PDF est envoyé à votre adresse e-mail (pas directement au destinataire) dès la confirmation du paiement.', 'Secure payment by Stripe. Your gift voucher is emailed to you (not directly to the recipient) as a PDF as soon as the payment is confirmed.')
-      : L('Le PDF est envoyé après confirmation du paiement simulé.', 'The PDF is sent after the simulated payment is confirmed.');
+      ? 'Paiement sécurisé par Stripe. Le bon cadeau en PDF est envoyé à votre adresse e-mail (pas directement au destinataire) dès la confirmation du paiement.'
+      : 'Le PDF est envoyé après confirmation du paiement simulé.';
   }
   const requested = new URLSearchParams(window.location.search).get('offre');
   const requestedInput = requested && document.querySelector('input[name="offer"][value="' + CSS.escape(requested) + '"]');
-  if (requestedInput && !requestedInput.closest('label').hidden) requestedInput.checked = true;
+  if (requestedInput && !requestedInput.closest('label').hidden) { requestedInput.checked = true; occasionChosen = true; }
+  // Choix faits sur l'accueil (?service=…&duree=…&pour=offrir) : valeurs du catalogue seulement, modifiables ici.
+  const link = new URLSearchParams(window.location.search);
+  const linkedService = services.find(item => item.id === link.get('service'));
+  if (linkedService) $('service').value = linkedService.id;
+  if (link.get('pour') === 'offrir') $('recipientMode').value = 'gift';
   syncOffer(true);
+  if (linkedService && linkedService.prices[link.get('duree')]) { $('duration').value = link.get('duree'); updateSummary(); }
   void loadCatalogWhenConfigured();
 })();

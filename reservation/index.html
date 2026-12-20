@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="../site-menu.css?v=4"><script src="../site-menu.js?v=1" defer></script>
 <link rel="stylesheet" href="../site-header.css?v=10">
 <link rel="stylesheet" href="../site-typo.css?v=1">
-<link rel="stylesheet" href="../reservation-ql.css?v=4">
+<link rel="stylesheet" href="../reservation-ql.css?v=5">
 <link rel="preload" href="../fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
@@ -38,14 +38,28 @@
       <div class="ql-head">
         <div>
           <h1 data-i18n="title">Réserver votre séance</h1>
-          <p class="sub" data-i18n="subtitle">Cabinet à Cointrin, près de l’aéroport de Genève · 7 jours sur 7 · sur rendez-vous</p>
+          <p class="sub" data-i18n="subtitle">Cabinet à Cointrin, près de l’aéroport de Genève · 7 jours sur 7, de 9h30 à 22h30, sur rendez-vous et selon disponibilités</p>
         </div>
-        <nav class="langline" aria-label="Langues">
-          <a href="./?lang=fr" data-lang="fr">FR</a><a href="./?lang=en" data-lang="en">EN</a>
-        </nav>
       </div>
 
       <div class="ql-joao"><img src="../images/accueil/joao-portrait-160.webp" width="64" height="64" alt=""><div><strong>João, massothérapeute</strong><div class="score"><b>5,0</b><div><span class="stars">★★★★★</span><small>17 avis sur Google</small></div></div></div></div>
+
+      <section class="ql-gift" aria-labelledby="giftOpen">
+        <button type="button" class="ql-gift-open" id="giftOpen" aria-expanded="false" aria-controls="giftPanel"><span><strong>J’ai un bon cadeau</strong><small>Réservez la séance reçue en cadeau</small></span><span class="ql-gift-arrow" aria-hidden="true">⌄</span></button>
+        <div id="giftPanel" hidden>
+          <p>Le plus simple : ouvrez le lien de réservation personnel reçu avec votre bon. Sinon, saisissez le numéro et le code de réservation indiqués sur le bon.</p>
+          <div id="giftFields">
+          <div class="grid2">
+            <div><label for="giftNumber">Numéro du bon</label><input id="giftNumber" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="8 chiffres"></div>
+            <div id="giftKeyBlock"><label for="giftKey">Code de réservation du bon</label><input id="giftKey" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXXX"></div>
+          </div>
+          <button type="button" class="ql-cta" id="giftUse">Utiliser mon bon</button>
+          </div>
+          <div class="msg" id="giftPanelMsg" role="status" aria-live="polite"></div>
+          <button type="button" class="ql-change" id="giftRemove" hidden>Réserver sans bon</button>
+          <p class="ql-gift-note">Un code promo se saisit plus bas, à l’étape « Jour et heure ». Il ne se cumule pas avec un bon cadeau.</p>
+        </div>
+      </section>
 
       <ol class="ql-steps" id="qlSteps">
         <li class="current"><span class="dot">1</span><span data-ql="p1">Massage</span></li>
@@ -85,10 +99,9 @@
           <span class="lbl" data-i18n="time">Heure</span>
           <div class="slots" id="slots"></div>
         </div>
-        <label for="codeGift" data-i18n="codeLabel">Code promo, n° de bon cadeau ou recommandation (facultatif)</label>
+        <label for="codeGift" data-i18n="codeLabel">Code promo ou recommandation (facultatif)</label>
         <input id="codeGift" maxlength="150" autocomplete="off">
         <p id="codeMsg" role="status" aria-live="polite"></p>
-        <div id="giftKeyBlock" hidden><label for="giftKey" data-i18n="giftKeyLabel">Code de réservation du bon (facultatif)</label><input id="giftKey" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXXX"></div>
         <input type="hidden" id="code"><input type="hidden" id="giftVoucher">
         <div class="offer" id="offerBox" hidden></div>
         <div class="summary" id="summary" hidden></div>
@@ -154,7 +167,7 @@
         <h2 id="qlAsideTitle" data-ql="aside">Votre rendez-vous</h2>
         <dl id="qlRows"></dl>
         <button type="button" class="ql-cta" id="qlAsideGo" hidden></button>
-        <p class="ql-fine" data-ql="fine">Confirmation par e-mail. 7 jours sur 7, sur rendez-vous, selon disponibilités.</p>
+        <p class="ql-fine" data-ql="fine">Confirmation par e-mail. 7 jours sur 7, de 9h30 à 22h30, sur rendez-vous et selon disponibilités.</p>
       </aside>
       </div>
     </main>
@@ -172,13 +185,13 @@
 
   <div class="cookie-bar" id="cookieBar" hidden role="dialog" aria-label="Cookies"></div>
   <p class="cookie-settings"><a href="../conditions.html" data-i18n="footTerms">Conditions générales et confidentialité</a> · <a href="../conditions-bons-cadeaux.html" data-i18n="footGifts">Conditions des bons cadeaux</a> · <a href="#" data-cookies data-i18n="footCookies">Gérer les cookies</a></p>
-  <script src="../consent.js?v=1" defer></script>
-  <script src="../app.js?v=15" defer></script>
+  <script src="../consent.js?v=2" defer></script>
+  <script src="../app.js?v=16" defer></script>
   <script src="../reveil.js?v=1" data-reveil="availability,book" defer></script>
   <script src="../reservation-v2/firebase-transport.js" defer></script>
   <script src="../reservation-phone.js?v=2" defer></script>
-  <script src="../reservation-ui.js?v=3" defer onerror="document.documentElement.classList.add('ql-off')"></script>
-  <script src="../reservation.js?v=50" defer></script>
+  <script src="../reservation-ui.js?v=5" defer onerror="document.documentElement.classList.add('ql-off')"></script>
+  <script src="../reservation.js?v=52" defer></script>
 <script>document.addEventListener("input",function(e){var t=e.target;if(t.tagName==="TEXTAREA"&&t.id!=="transportPayload"){t.style.height="auto";t.style.height=t.scrollHeight+"px";}});</script>
 </body>
 </html>

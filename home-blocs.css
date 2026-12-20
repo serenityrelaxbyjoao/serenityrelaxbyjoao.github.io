@@ -1,0 +1,59 @@
+/* Accueil : « Réservez votre séance » et « Offrez un moment de bien-être » (home-booking.js, home-gift.js). */
+.hb{background:linear-gradient(180deg,var(--sand),var(--ivory))}
+.hb-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px;align-items:start}
+.hb-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px}
+.hb label,.hb legend,.hb-label,.hg label.hg-label,.hg legend{display:block;padding:0;margin:0 0 8px;font-weight:500;color:var(--taupe)}
+.hb fieldset,.hg fieldset{border:0;padding:0;margin:0;min-width:0}
+.hb .hb-field,.hg .hb-field{margin-bottom:24px}
+.hb select,.hg select{width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--taupe);border-radius:10px;background:#fff;color:var(--ink);font:400 1.06rem var(--sans)}
+.hb-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hb-chip{min-height:50px;padding:8px 18px;border:1px solid var(--taupe);border-radius:10px;background:#fff;color:var(--ink);font:500 1.03rem/1.2 var(--sans);cursor:pointer}
+.hb-chip small{display:block;font:400 .95rem/1.3 var(--sans);color:var(--muted)}
+.hb-chip[aria-pressed=true],.hb-day[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fffdf7}
+.hb-chip[aria-pressed=true] small{color:#fffdf7}
+.hb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.hb-head .hb-label{margin:0}
+.hb-head div{display:flex;gap:8px}
+.hb-nav{width:46px;height:46px;border:1px solid var(--taupe);border-radius:50%;background:#fff;color:var(--deep);font:400 1.5rem/1 var(--sans);cursor:pointer}
+.hb-nav:disabled{opacity:.35;cursor:default}
+.hb-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;min-height:80px}
+.hb-day{display:grid;justify-items:center;align-content:center;min-height:80px;padding:6px 0;border:1px solid var(--taupe);border-radius:10px;background:#fff;color:var(--ink);font:400 .95rem/1.2 var(--sans);cursor:pointer}
+.hb-day b{font:500 1.6rem/1.1 var(--serif)}
+.hb-day:disabled{opacity:.4;cursor:default}
+.hb-note{margin:14px 0 10px;color:var(--sage-dark);min-height:1.65em}
+.hb-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;min-height:50px}
+.hb-slots .hb-chip{padding:8px 4px}
+.hb-sum{position:sticky;top:96px;border-radius:16px;padding:26px 24px;background:linear-gradient(165deg,#3d6478,var(--deep) 80%);color:var(--ivory)}
+.hb-sum h3{color:var(--ivory);font-size:1.8rem;margin-bottom:8px}
+.hb-sum dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(250,245,236,.22)}
+.hb-sum dd{text-align:right;font-weight:500}
+.hb-sum .hb-total{border:0;align-items:baseline}
+.hb-sum .hb-total dd{font-size:1.4rem;color:#ecd3a0}
+.hb-sum .btn,.hg-buy .btn{width:100%}
+.hb-sum p{margin:12px 0 0;font-size:1rem;line-height:1.45}
+
+.hg{background:var(--sage-light)}
+.hg-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hg-occ{display:flex;flex-wrap:wrap;gap:8px}
+.hg-occ label{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border:1px solid var(--taupe);border-radius:99px;background:var(--paper);color:var(--deep);font-weight:500;cursor:pointer}
+.hg-occ input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.hg-occ label:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fffdf7}
+.hg-occ label:has(input:focus-visible){outline:3px solid #9b7a3e;outline-offset:3px}
+.hg-price{margin:0 0 16px}
+.hg-price b{font:500 2rem/1.1 var(--serif);color:var(--deep);margin-right:10px}
+.hg .gift-preview-frame{margin:0;border-radius:8px;box-shadow:0 24px 50px -18px rgba(44,72,89,.5);background:#fff8e9}
+.hg figcaption{margin-top:12px;color:var(--muted)}
+.hg .gift-certificate h2,.hg .gift-certificate h3{text-wrap:wrap}
+@media(max-width:980px){
+.hb-grid,.hg-grid{grid-template-columns:minmax(0,1fr)}
+.hb-sum{position:static}
+.hg-grid figure{order:-1}
+}
+@media(max-width:350px){.sig-prices{grid-template-columns:1fr}}
+@media(max-width:560px){
+.hb-card{padding:20px 14px}
+.hb-days{gap:4px}
+.hb-day{font-size:.875rem}
+.hb-chips .hb-chip{flex:1 1 120px}
+.hg-occ label{padding:8px 15px}
+}

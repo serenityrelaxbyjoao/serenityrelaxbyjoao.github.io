@@ -6,9 +6,6 @@
 <title>Offres &amp; bons cadeaux | Serenity &amp; Relax by João</title>
 <meta name="description" content="Offrez un massage à Cointrin, près de Genève. Choisissez votre bon cadeau, à utiliser de préférence dans les 12 mois, et recevez-le par e-mail au format PDF.">
 <link rel="canonical" href="https://serenityrelaxbyjoao.ch/bons-cadeaux/">
-<link rel="alternate" hreflang="fr" href="https://serenityrelaxbyjoao.ch/bons-cadeaux/">
-<link rel="alternate" hreflang="en" href="https://serenityrelaxbyjoao.ch/en/gift-vouchers/">
-<link rel="alternate" hreflang="x-default" href="https://serenityrelaxbyjoao.ch/bons-cadeaux/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CH">
 <meta property="og:site_name" content="Serenity &amp; Relax by João">
@@ -71,7 +68,7 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="../site-navigation.css?v=1">
-<link rel="stylesheet" href="gift-certificate.css?v=6">
+<link rel="stylesheet" href="gift-certificate.css?v=7">
 <link rel="stylesheet" href="../site-menu.css?v=4"><script src="../site-menu.js?v=1" defer></script>
 <link rel="stylesheet" href="../site-header.css?v=10">
 <link rel="stylesheet" href="../site-typo.css?v=1">
@@ -125,7 +122,7 @@ body .site-menu-toggle span{background:#34586b!important}
     <a href="../qui-suis-je.html">Qui suis-je ?</a>
     <a href="../contact.html">Le cabinet</a>
 <a class="nav-gift" href="../bons-cadeaux/" aria-current="page">Offres &amp; bons cadeaux</a>
-    <a class="nav-book" href="../reservation/?lang=fr">Réserver</a><a class="nav-lang" href="/en/gift-vouchers/" hreflang="en" lang="en">EN</a>
+    <a class="nav-book" href="../reservation/?lang=fr">Réserver</a>
   </nav>
 </div></header>
 <main>
@@ -149,7 +146,10 @@ body .site-menu-toggle span{background:#34586b!important}
 </article>
 <article class="offer-card" id="offerNoel30" hidden>
 <a class="offer-img" href="/reservation/?lang=fr&amp;code=NOEL30" tabindex="-1" aria-hidden="true"><img src="/images/noel30-bandeau.webp?v=4" srcset="/images/noel30-bandeau-600.webp?v=1 600w, /images/noel30-bandeau-800.webp?v=1 800w, /images/noel30-bandeau.webp?v=4 1600w" sizes="(max-width:700px) 92vw, 380px" width="1600" height="534" loading="lazy" alt=""></a>
-<div class="offer-text"><span class="offer-tag">Offre du mois · décembre 2026</span><h3>30 minutes de massage offertes</h3><p>30 minutes offertes dès 60 minutes, appliquées automatiquement à la réservation (code <b class="offer-code">NOEL30</b>), pour une séance réalisée jusqu’au 31 décembre 2026. Non cumulable. Cabinet ouvert pendant les fêtes de fin d’année, sur rendez-vous, selon disponibilités.</p><a class="offer-btn" href="/reservation/?lang=fr&amp;code=NOEL30">Réserver avec l’offre</a></div>
+<div class="offer-text"><span class="offer-tag">Offre du mois · décembre 2026</span><h3>30 minutes de massage offertes</h3><p>30 minutes offertes dès 60 minutes, appliquées automatiquement à la réservation (code <b class="offer-code">NOEL30</b>), pour une séance réalisée jusqu’au 31 décembre 2026. Non cumulable. Pendant les fêtes de fin d’année, les séances sont proposées sur rendez-vous, selon les disponibilités indiquées dans le calendrier.</p><a class="offer-btn" href="/reservation/?lang=fr&amp;code=NOEL30">Réserver avec l’offre</a></div>
+</article>
+<article class="offer-card" id="offerGoogle30" hidden>
+<div class="offer-text"><span class="offer-tag">Nouveaux patients</span><h3>GOOGLE30 – 30 minutes offertes</h3><p>30 minutes offertes pour votre première séance de 60 minutes ou plus. Offre réservée aux nouveaux patients, non cumulable avec d’autres offres, bons cadeaux ou forfaits.</p><p data-offer-end></p><a class="offer-btn" href="/reservation/?lang=fr&amp;code=GOOGLE30">Réserver avec GOOGLE30</a></div>
 </article>
 </div>
 </section>
@@ -296,8 +296,8 @@ body .site-menu-toggle span{background:#34586b!important}
 </main>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.0/bundle/libphonenumber-js.min.js" defer></script>
 <script src="./test-config.js?v=2026-12-20" defer></script>
-<script src="./bons-cadeaux.js?v=20261220-2" defer></script>
-<script src="../consent.js?v=1" defer></script>
+<script src="./bons-cadeaux.js?v=20261220-3" defer></script>
+<script src="../consent.js?v=2" defer></script>
 <script src="./meta-pixel.js?v=4" defer></script>
 <script>
 (function(){
@@ -309,6 +309,14 @@ body .site-menu-toggle span{background:#34586b!important}
   window.addEventListener('load',function(){updateOffset();if(location.hash==='#acheter')document.getElementById('acheter').scrollIntoView({block:'start',behavior:'instant'});},{once:true});
   var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
   if(d>='2026-12-07'&&d<='2026-12-31'){document.getElementById('offerNoel30').hidden=false;}
+  // GOOGLE30 : affichée seulement tant que l'offre est active dans la Gestion, avec sa vraie date de fin.
+  var live=/^(www\.)?serenityrelaxbyjoao\.ch$/.test(location.hostname);
+  fetch((live?'https://europe-west6-serenity-relax-gestion.cloudfunctions.net/':'http://127.0.0.1:5001/demo-serenity-bookings/europe-west6/')+'getBookingConfig',{credentials:'omit'}).then(function(r){return r.json();}).then(function(c){
+    var o=(c.offers||[]).filter(function(x){return x.code==='GOOGLE30';})[0],g=document.getElementById('offerGoogle30');
+    if(!o||!g||o.extraMinutes!==30||o.minMinutes!==60||o.firstSessionOnly!==true||(o.end&&o.end<d))return;
+    if(o.end)g.querySelector('[data-offer-end]').textContent='Séance à réaliser jusqu’au '+new Intl.DateTimeFormat('fr-CH',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(o.end+'T12:00:00Z'))+'.';
+    g.hidden=false;
+  }).catch(function(){});
   // Cyber Week : visible comme le choix correspondant du formulaire (mêmes dates), puis disparaît toute seule.
   if(d>='2026-11-25'&&d<='2026-12-06'){var c=document.getElementById('offerCyber');if(c)c.hidden=false;}
   document.addEventListener('click',function(e){

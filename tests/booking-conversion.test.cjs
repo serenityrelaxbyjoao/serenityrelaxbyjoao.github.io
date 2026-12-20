@@ -18,7 +18,7 @@ test('conversion : mesure soumise au consentement, identifiant aléatoire, sans 
   const fn = app.slice(app.indexOf('SR.trackBooking'), app.indexOf('function bookingUrl'));
   assert.match(fn, /\^booking-\[a-z0-9-\]\+\$/i, 'identifiant restreint');
   assert.doesNotMatch(fn, /email|phone|name/i, 'aucune donnée personnelle');
-  assert.match(read('reservation/index.html'), /reservation\.js\?v=50/);
+  assert.match(read('reservation/index.html'), /reservation\.js\?v=52/);
 });
 
 test('mesure : événements consentis, sans donnée personnelle ; achat de bon seulement si le serveur confirme le paiement', () => {
