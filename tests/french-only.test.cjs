@@ -55,3 +55,18 @@ test('page fusionnée : trois offres, Cyber Week masquée après le 6 décembre,
     assert.ok(h.includes('name="offer" value="black-friday"'), f);
   }
 });
+test('corrections du 20.12.2026 : pas de lien Gestion, horaires, annulation 24 h, fêtes, GOOGLE30', () => {
+  for (const f of published) {
+    const h = read(f);
+    assert.doesNotMatch(h, /Espace praticien|gestion\.serenityrelaxbyjoao/i, f);
+    assert.doesNotMatch(h, /7 jours sur 7(?!, de 9h30 à 22h30|, réservation en ligne)|7 j\/7|ouvert pendant les fêtes|48 ?(h|heures)/, f);
+  }
+  const bons = read('bons-cadeaux/index.html');
+  assert.ok(bons.includes('30 minutes offertes pour votre première séance de 60 minutes ou plus. Offre réservée aux nouveaux patients, non cumulable avec d’autres offres, bons cadeaux ou forfaits.'));
+  assert.ok(bons.includes('Pendant les fêtes de fin d’année, les séances sont proposées sur rendez-vous, selon les disponibilités indiquées dans le calendrier.'));
+  assert.match(bons, /id="offerGoogle30" hidden/);
+  assert.match(read('index.html'), /"opens": "09:30", "closes": "22:30"/);
+});
+test('cookies : première visite, mesure d’audience et publicité décochées', () => {
+  assert.doesNotMatch(read('consent.js'), /\.checked = true|setAttribute\('checked'/);
+});
