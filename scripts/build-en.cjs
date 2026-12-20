@@ -216,7 +216,7 @@ write('contact.html', page(head({ title: 'The practice: contact and directions |
 ${finalCta}\n</main>\n${footer}`));
 const faq = [
   ['What happens at a first session?', 'We take a few minutes to talk about your needs and your tension. Please fill in the health questionnaire before you come: that way you make the most of your treatment time.'],
-  ['How do I cancel or move an appointment?', 'At least 24 hours in advance, by email or WhatsApp. A later cancellation is charged at 50% of the session price; a no-show is charged in full.'],
+  ['How do I cancel or move an appointment?', 'At least 24 hours in advance, by email or WhatsApp. A late cancellation or a no-show is charged in full.'],
   ['I have a health condition. Can I come?', 'Mention it in the health questionnaire or write to me before the session. The massage is adapted, or postponed if a contraindication requires it. It does not replace medical advice.'],
   ['Do you offer foot reflexology?', 'Foot reflexology is included in the massage; it is not offered as a separate session.'],
   ['Do you travel to people’s homes?', 'Yes, in the Geneva area, with a travel supplement on top of the session price. Write to me before booking so I can confirm availability and the supplement.'],
