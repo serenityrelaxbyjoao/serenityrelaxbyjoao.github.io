@@ -379,7 +379,7 @@
       emailProof = confirmation.emailProof;
       $('emailVerifyStatus').textContent = L('Adresse email vérifiée.', 'Email address verified.');
       $('checkout').disabled = !catalogReady;
-      $('checkout').textContent = liveMode ? L('Payer', 'Pay') : L('Payer avec Stripe (test)', 'Pay with Stripe (test)');
+      $('checkout').textContent = liveMode ? L('Procéder au paiement', 'Proceed to payment') : L('Payer avec Stripe (test)', 'Pay with Stripe (test)');
     } catch (error) {
       verifiedEmail = '';
       emailProof = '';
@@ -399,6 +399,15 @@
   async function startCheckoutTest() {
     if (!CHECKOUT_TEST.enabled || !CHECKOUT_TEST.endpoint || !catalogReady || !emailProof) return;
     const q = quote();
+    // Réponse obligatoire, accord libre ; elle ne concerne que l'acheteur.
+    const newsletterChoice = document.querySelector('input[name="newsletterChoice"]:checked')?.value || '';
+    $('newsletterError').textContent = newsletterChoice ? '' : L('Merci de sélectionner « Oui » ou « Non » pour continuer.', 'Please select “Yes” or “No” to continue.');
+    const firstMissing = $('giftForm').querySelector('input:invalid,select:invalid,textarea:invalid');
+    if (firstMissing && firstMissing.name === 'newsletterChoice') {
+      // Message du site, sous la question : la bulle du navigateur cacherait la réponse « Non ».
+      firstMissing.focus();
+      return;
+    }
     if (!q || !checkEmails() || !$('giftForm').reportValidity() || !$('acceptTerms').checked ||
         verifiedEmail !== $('email').value.trim().toLowerCase()) return;
     const phoneE164 = validatedPhoneE164();
@@ -438,6 +447,7 @@
           design: model === 'novembre-bleu' ? 'anniversaire' : model,
           dedication,
           acceptedTerms: true,
+          newsletterChoice,
           acceptedTermsVersion: TERMS_VERSION,
           lang: EN ? 'en' : 'fr',
         }),
@@ -454,6 +464,7 @@
       $('checkout').disabled = false;
     }
   }
+  document.querySelectorAll('input[name="newsletterChoice"]').forEach(radio => radio.addEventListener('change', () => { $('newsletterError').textContent = ''; }));
   $('checkout').addEventListener('click', () => { void startCheckoutTest(); });
   $('giftForm').addEventListener('submit', event => event.preventDefault());
   async function loadCatalogWhenConfigured() {

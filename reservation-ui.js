@@ -10,14 +10,14 @@
       first:'Première date avec des horaires libres : ',noSlots:'Choisissez un autre jour.',pickFirst:'Choisissez d’abord votre massage ci-dessus.',
       parts:['Matin','Après-midi','Soir'],rows:['Massage','Durée','Jour','Heure','Lieu','Total'],todo:'À choisir',free:'dont {n} offertes',
       goTime:'Choisir l’heure',goInfo:'Mes coordonnées',goEnd:'Vérifier',goBook:'Confirmer',
-      offerTitle:'{n} minutes offertes',offer:'Ajoutées automatiquement dès {m} minutes, au même prix, pour une séance réalisée jusqu’au {d}.',required:'À compléter',badMail:'Vérifiez votre adresse e-mail.'},
+      offerTitle:'{n} minutes offertes',offer:'Ajoutées automatiquement dès {m} minutes, au même prix, pour une séance réalisée jusqu’au {d}. Pour tous les patients, non cumulable.',required:'À compléter',badMail:'Vérifiez votre adresse e-mail.'},
     en: {p1:'Massage',p2:'Day and time',p3:'Your details',p4:'Confirm',s1:'Your massage',s2:'Day and time',s3:'Your details',s4:'Confirm',
       otherDate:'Another date',aside:'Your appointment',fine:'Confirmation by email. 7 days a week, by appointment, subject to availability.',
       change:'Change massage',prev:'Previous days',next:'Next days',days:'Choose a day',
       first:'First date with available times: ',noSlots:'Please choose another day.',pickFirst:'Choose your massage above first.',
       parts:['Morning','Afternoon','Evening'],rows:['Massage','Duration','Day','Time','Location','Total'],todo:'To choose',free:'incl. {n} free',
       goTime:'Choose a time',goInfo:'My details',goEnd:'Review',goBook:'Confirm',
-      offerTitle:'{n} minutes free',offer:'Added automatically from {m} minutes, at the same price, for a session taking place by {d}.',required:'Please complete',badMail:'Please check your email address.'}
+      offerTitle:'{n} minutes free',offer:'Added automatically from {m} minutes, at the same price, for a session taking place by {d}. For all patients, cannot be combined.',required:'Please complete',badMail:'Please check your email address.'}
   }[lang];
   // Textes déjà publiés sur les pages Massages (FR et EN).
   var GROUPS = [
@@ -214,10 +214,18 @@
     });
     progress();
   }
+  // Accords et question newsletter encore sans réponse, dans l’ordre de la page.
+  function openConsents() {
+    var open = [];
+    if (!$('accepted').checked) open.push('accepted');
+    if (!$('healthOk').checked) open.push('healthOk');
+    if (!document.querySelector('input[name="newsletterChoice"]:checked')) open.push('newsletterChoice');
+    return open;
+  }
   function progress() {
     if (!view) return;
     var v = view, f = facts();
-    var done = [!!(v.serviceId && v.minutes), !!(v.date && v.time), !missing().length, $('accepted').checked];
+    var done = [!!(v.serviceId && v.minutes), !!(v.date && v.time), !missing().length, !openConsents().length];
     var current = done.indexOf(false);
     if (current < 0) current = 3;
     Array.from($('qlSteps').children).forEach(function (li, i) {
@@ -239,7 +247,9 @@
     if (!(v.date && v.time)) return goTo($('step2'));
     if (m.length) return goTo($('step3'));
     goTo($('step4'));
-    if ($('accepted').checked) $('submit').click();
+    var open = openConsents();
+    if (!open.length) return $('submit').click();
+    if (view.date && $('accepted').checked) $('submit').click(); // montre la question restée sans réponse
   }
 
   // Après un refus du formulaire : le premier champ à corriger est montré et signalé, pas seulement le message du bas.
@@ -262,7 +272,12 @@
     var m = missing();
     m.forEach(function (id) { if (id !== 'phoneNumber') flag(id, T.required); });
     if (!m.length && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())) { flag('email', T.badMail); m = ['email']; }
-    if (m.length) { $(m[0]).focus({ preventScroll: true }); goTo($(m[0]), 'center'); }
+    if (m.length) { $(m[0]).focus({ preventScroll: true }); return goTo($(m[0]), 'center'); }
+    var open = openConsents()[0];
+    if (!open) return;
+    var target = open === 'newsletterChoice' ? document.querySelector('input[name="newsletterChoice"]') : $(open);
+    $('newsletterChoice').classList.toggle('missing', open === 'newsletterChoice');
+    target.focus({ preventScroll: true }); goTo(open === 'newsletterChoice' ? $(open) : target, 'center');
   }
 
   window.SRBookingUI = {
@@ -284,13 +299,13 @@
   $('qlBarGo').onclick = $('qlAsideGo').onclick = next;
   $('date').addEventListener('change', function () { auto.touched = true; });
   ['input', 'change'].forEach(function (type) {
-    $('bookingCard').addEventListener(type, function (e) { unflag(e.target); progress(); });
+    $('bookingCard').addEventListener(type, function (e) { unflag(e.target); if (e.target.name === 'newsletterChoice') $('newsletterChoice').classList.remove('missing'); progress(); });
   });
   // La case des conditions est cochée par la fenêtre des conditions, sans événement « change ».
   document.addEventListener('click', function (e) { if (e.target.classList && e.target.classList.contains('cg-ok')) setTimeout(progress, 0); });
   $('submit').addEventListener('click', function () { setTimeout(showProblems, 0); });
   // Barre du bas : masquée quand « Confirmer » est à l'écran et pendant la saisie au clavier.
   if ('IntersectionObserver' in window) new IntersectionObserver(function (x) { root.classList.toggle('ql-end', x[0].isIntersecting); }).observe($('submit'));
-  document.addEventListener('focusin', function (e) { root.classList.toggle('ql-typing', e.target.matches('input:not([type=checkbox]),textarea,select')); });
+  document.addEventListener('focusin', function (e) { root.classList.toggle('ql-typing', e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea,select')); });
   document.addEventListener('focusout', function () { root.classList.remove('ql-typing'); });
 }());

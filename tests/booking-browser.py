@@ -90,6 +90,12 @@ def booking(page):
     page.locator("#accepted").click()
     page.locator(".cg-ok").click()
     assert page.is_checked("#accepted")
+    # Question newsletter : sans réponse, aucun envoi.
+    page.check("#healthOk")
+    assert page.locator("input[name=newsletterChoice]:checked").count() == 0
+    page.click("#submit")
+    assert "« Oui » ou « Non »" in page.inner_text("#msg") and not orders
+    page.check("input[name=newsletterChoice][value=no]")
     for field, bad in [("phoneNumber", "------"), ("phoneNumber", "abc123456def"),
                        ("birthDate", "2027-01-01"), ("birthDate", "1800-01-01")]:
         page.fill("#" + field, bad)
@@ -128,6 +134,8 @@ def recover(page, lang):
     page.locator("#accepted").click()
     page.locator(".cg-ok").click()
     assert page.is_checked("#accepted")
+    page.check("#healthOk")
+    page.check("input[name=newsletterChoice][value=yes]")
     page.click("#submit")
     page.wait_for_function("document.querySelector('#msg').textContent.includes('GOOGLE30')")
     assert ("removed" if lang == "en" else "retiré") in page.inner_text("#msg")
