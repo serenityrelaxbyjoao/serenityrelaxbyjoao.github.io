@@ -310,7 +310,8 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
     var auto=(c.offers||[]).some(function(x){return x.automatic&&x.code!=='GOOGLE30'&&x.extraMinutes>=30&&(x.minMinutes||0)<=60&&(!x.end||x.end>=d);});
     if(auto)return;
     if(!o||!g||o.extraMinutes!==30||o.minMinutes!==60||o.firstSessionOnly!==true||(o.end&&o.end<d))return;
-    if(o.end)g.querySelector('[data-offer-end]').textContent='Séance à réaliser jusqu’au '+new Intl.DateTimeFormat('fr-CH',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(o.end+'T12:00:00Z'))+'.';
+    // GOOGLE30 permanent (fin 2099-12-31) : aucune date affichée.
+    if(o.end&&o.end<'2099-01-01')g.querySelector('[data-offer-end]').textContent='Séance à réaliser jusqu’au '+new Intl.DateTimeFormat('fr-CH',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(o.end+'T12:00:00Z'))+'.';
     g.hidden=false;
   }).catch(function(){});
   // Cyber Week : visible comme le choix correspondant du formulaire (mêmes dates), puis disparaît toute seule.
