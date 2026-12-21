@@ -16,11 +16,11 @@
   <link rel="stylesheet" href="../site-navigation.css?v=3">
 <link rel="stylesheet" href="../site-header.css?v=13">
 <link rel="stylesheet" href="../site-typo.css?v=1">
-<link rel="stylesheet" href="../reservation-ql.css?v=8">
+<link rel="stylesheet" href="../reservation-ql.css?v=9">
 <link rel="preload" href="../fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=2"><script src="/site-menu.js?v=3" defer></script><!-- /commun:tete -->
-<link rel="stylesheet" href="/serenity-2027.css?v=1">
+<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=3"><script src="/site-menu.js?v=3" defer></script><!-- /commun:tete -->
+<link rel="stylesheet" href="/serenity-2027.css?v=12">
 </head>
 <body>
 <!-- commun:en-tete --><header class="sh"><div class="sh-in">
@@ -113,7 +113,7 @@
         <input id="email" type="email" autocomplete="email" maxlength="180">
         <label for="phoneNumber" data-i18n="phone">Numéro de téléphone</label>
         <div class="phone"><select id="phoneDial" aria-label="Indicatif du pays"></select><input id="phoneNumber" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="079 123 45 67"></div>
-        <div id="phoneOther" hidden><input id="phoneDialOther" maxlength="5" placeholder="+971" style="margin-top:8px"></div>
+        <div id="phoneOther" hidden><input id="phoneDialOther" aria-label="Indicatif du pays" maxlength="5" placeholder="+971" style="margin-top:8px"></div>
         <label for="birthDate" data-i18n="birthDate">Date de naissance</label>
         <input type="date" id="birthDate" min="1900-01-01" autocomplete="bday">
 
@@ -169,7 +169,7 @@
     </main>
 
     <main class="card done" id="doneCard" hidden tabindex="-1">
-      <h1 data-i18n="doneTitle">Votre séance est réservée</h1>
+      <h2 data-i18n="doneTitle">Votre séance est réservée</h2>
       <div class="done-box" id="doneBox"></div>
       <p data-i18n="doneMail">La confirmation par e-mail peut prendre quelques minutes. Si elle n’arrive pas, vérifiez vos courriers indésirables ou contactez-moi sur WhatsApp.</p>
       <p><a id="anamLink" class="back" href="#" target="_blank" rel="noopener" data-i18n="anam">Remplir la fiche d’anamnèse</a></p>
@@ -181,8 +181,8 @@
 
   <div class="cookie-bar" id="cookieBar" hidden role="dialog" aria-label="Cookies"></div>
 <!-- commun:pied --><footer class="sf sf-bar"><div class="sf-in">
-  <div class="sf-top"><p class="sf-brand">Serenity &amp; Relax <small>by João · Genève</small></p><p><a href="tel:+41783336823">Téléphone +41 78 333 68 23</a><br><a href="/contact.html">Contact</a><br><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a> · <a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
-  <div class="sf-legal"><span>© 2026 Serenity &amp; Relax by João</span><span><a href="/conditions.html">Conditions générales</a> · <a href="/conditions.html#confidentialite">Politique de confidentialité</a> · <a href="#" data-cookies>Gérer les cookies</a></span>
+  <div class="sf-top"><p class="sf-brand">Serenity &amp; Relax <small>by João · Genève</small></p><p class="sf-links"><a href="tel:+41783336823" aria-label="Téléphone +41 78 333 68 23">+41 78 333 68 23</a><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a><a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
+  <div class="sf-legal"><span>© 2026 Serenity &amp; Relax by João</span><span><a href="/conditions.html">Conditions générales et confidentialité</a><a href="#" data-cookies>Gérer les cookies</a></span>
     <details><summary>Mentions légales</summary><p>Praticien et responsable du site : João Alberto de Jesus da Costa, Serenity &amp; Relax by João, Alpha Business Center, 4e étage, chemin de Joinville 26, 1216 Cointrin, Genève, Suisse. Données personnelles : utilisées uniquement pour organiser vos soins et, si nécessaire, la facturation ; jamais vendues. Détails dans les <a href="/conditions.html#confidentialite">conditions générales</a>.</p></details></div>
 </div></footer><!-- /commun:pied -->
   <script src="../consent.js?v=3" defer></script>
