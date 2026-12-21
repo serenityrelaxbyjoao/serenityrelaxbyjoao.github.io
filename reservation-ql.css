@@ -197,3 +197,13 @@ html.ql-paged:not([data-ql-page="1"]) .ql-gift,html.ql-paged:not([data-ql-page="
 .ql-promo summary{cursor:pointer;color:#34586b;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:8px 0}
 .ql-hint{margin:12px 0 0}
 @media(max-width:560px){.ql-stepnav .ql-next{min-width:0;flex:1}}
+
+/* Audit 21.12.2026 (P1) : sur téléphone, les massages doivent apparaître dès le premier écran. */
+@media(max-width:619px){
+  .ql .ql-gift{margin-bottom:12px}
+  .ql-gift-open{min-height:54px;padding:8px 14px}
+  .ql-gift-open strong{font-size:1.3rem}
+  .ql-gift-open small{font-size:14px}
+  .ql-offer{min-height:92px;margin-bottom:14px;padding:10px 14px;font-size:15px;line-height:1.35}
+  .ql-offer strong{font-size:1.35rem;margin-bottom:2px}
+}

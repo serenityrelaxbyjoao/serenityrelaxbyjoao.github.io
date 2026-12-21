@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr-CH">
 <head>
   <meta name="google-site-verification" content="MAOm2gsuz1FblieT5wLsd6l-mS-c_3uUrR_eGygsQ4I" />
   <meta charset="utf-8">
@@ -36,8 +36,8 @@
   <script src="reveil.js?v=1" data-reveil="config,availability" defer></script>
   <script src="/home-christmas.js?v=2" defer></script>
   <script defer src="/avis-carousel.js?v=4"></script>
-<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=2"><script src="/site-menu.js?v=3" defer></script><!-- /commun:tete -->
-<link rel="stylesheet" href="/serenity-2027.css?v=7">
+<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=3"><script src="/site-menu.js?v=3" defer></script><!-- /commun:tete -->
+<link rel="stylesheet" href="/serenity-2027.css?v=12">
 </head>
 <body>
   <a class="skip" href="#top">Aller au contenu</a>
@@ -54,7 +54,7 @@
   <div class="wrap hero-in">
     <p class="eyebrow">Massothérapie à Cointrin, Genève</p>
     <h1>Un moment <em>pour vous.</em></h1>
-    <p class="intro">Des massages sur mesure, à deux pas de l’aéroport, adaptés à ce dont vous avez besoin le jour même.</p>
+    <p class="intro">Des massages sur mesure, à deux pas de l’aéroport, adaptés à ce dont vous avez besoin ce jour-là.</p>
     <div class="ctas"><a class="btn gold" href="reservation/?lang=fr" data-book="">Réserver mon massage</a><a class="btn line" href="#offrir">Offrir un bon cadeau</a></div>
     <a class="hero-score" href="#avis"><span class="stars" aria-hidden="true">★★★★★</span> 5,0 · 17 avis Google</a>
   </div>
@@ -63,7 +63,10 @@
 <aside class="noel home-christmas" aria-label="Offre de décembre" hidden>
   <div class="wrap noel-in"><p><b>Offre de décembre</b> 60 minutes réservées, 90 minutes de massage : les 30 minutes s’ajoutent seules, sans code, jusqu’au 31 décembre 2026. Aussi sur les bons cadeaux dès 60 minutes. Non cumulable. Le cabinet vous accueille pendant les fêtes, sur rendez-vous.</p><a class="noel-link" href="reservation/?lang=fr" data-book="">Choisir mon horaire</a></div>
 </aside>
-<script>(function(){var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),c=document.querySelector('.home-christmas');if(c&&d>='2026-12-07'&&d<='2026-12-31')c.hidden=false;})();</script>
+<aside class="noel home-welcome" aria-label="Première séance" hidden>
+  <div class="wrap noel-in"><p><b>Votre première séance</b> Dès 60 minutes réservées, 30 minutes de massage vous sont offertes : elles s’ajoutent seules, sans code, au même prix. Réservé aux nouveaux patients. Non cumulable.</p><a class="noel-link" href="reservation/?lang=fr" data-book="">Choisir mon horaire</a></div>
+</aside>
+<script>(function(){var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),c=document.querySelector('.home-christmas'),w=document.querySelector('.home-welcome');if(c&&d>='2026-12-07'&&d<='2026-12-31')c.hidden=false;if(w&&d>='2027-01-01')w.hidden=false;})();</script>
 
 <section class="about" id="apropos"><div class="wrap two">
   <figure class="frame"><img src="images/accueil/joao-900.webp" srcset="images/accueil/joao-560.webp 560w, images/accueil/joao-900.webp 900w" sizes="(max-width:860px) 92vw, 460px" width="900" height="1200" loading="lazy" decoding="async" alt="João, massothérapeute, assis sur la table de massage de son cabinet à Cointrin"></figure>
@@ -212,8 +215,8 @@
 </main>
 
 <!-- commun:pied --><footer class="sf sf-bar"><div class="sf-in">
-  <div class="sf-top"><p class="sf-brand">Serenity &amp; Relax <small>by João · Genève</small></p><p><a href="tel:+41783336823">Téléphone +41 78 333 68 23</a><br><a href="/contact.html">Contact</a><br><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a> · <a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
-  <div class="sf-legal"><span>© 2026 Serenity &amp; Relax by João</span><span><a href="/conditions.html">Conditions générales</a> · <a href="/conditions.html#confidentialite">Politique de confidentialité</a> · <a href="#" data-cookies>Gérer les cookies</a></span>
+  <div class="sf-top"><p class="sf-brand">Serenity &amp; Relax <small>by João · Genève</small></p><p class="sf-links"><a href="tel:+41783336823" aria-label="Téléphone +41 78 333 68 23">+41 78 333 68 23</a><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a><a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
+  <div class="sf-legal"><span>© 2026 Serenity &amp; Relax by João</span><span><a href="/conditions.html">Conditions générales et confidentialité</a><a href="#" data-cookies>Gérer les cookies</a></span>
     <details><summary>Mentions légales</summary><p>Praticien et responsable du site : João Alberto de Jesus da Costa, Serenity &amp; Relax by João, Alpha Business Center, 4e étage, chemin de Joinville 26, 1216 Cointrin, Genève, Suisse. Données personnelles : utilisées uniquement pour organiser vos soins et, si nécessaire, la facturation ; jamais vendues. Détails dans les <a href="/conditions.html#confidentialite">conditions générales</a>.</p></details></div>
 </div></footer><!-- /commun:pied -->
 

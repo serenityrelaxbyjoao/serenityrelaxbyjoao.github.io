@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
-const V = 2;
+const V = 3;
 
 const MENU = [
   ['/massages.html', 'Massages &amp; tarifs'], ['/quel-massage.html', 'Quel massage ?'], ['/qui-suis-je.html', 'Qui suis-je ?'],
@@ -28,10 +28,10 @@ const header = p => `<header class="sh${p.home ? ' sh-home' : ''}"><div class="s
   <a class="sh-book" href="/reservation/?lang=fr"${p.track ? ' data-book=""' : ''}${cur(p, '/reservation/')}>Réserver</a>
   <button class="sh-burger" type="button" aria-label="Menu" aria-controls="shMenu" aria-expanded="false"><span></span><span></span></button>
 </div></header>`;
-const LEGAL = [['/conditions.html', 'Conditions générales'], ['/conditions.html#confidentialite', 'Politique de confidentialité']];
+const LEGAL = [['/conditions.html', 'Conditions générales et confidentialité']];
 const footer = p => `<footer class="sf${p.bar ? ' sf-bar' : ''}"><div class="sf-in">
-  <div class="sf-top"><p class="sf-brand">Serenity &amp; Relax <small>by João · Genève</small></p><p><a href="tel:+41783336823">Téléphone +41 78 333 68 23</a><br><a href="/contact.html">Contact</a><br><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a> · <a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
-  <div class="sf-legal"><span>© 2026 Serenity &amp; Relax by João</span><span>${LEGAL.map(([h, t]) => `<a href="${h}"${cur(p, h)}>${t}</a>`).join(' · ')} · <a href="#" data-cookies>Gérer les cookies</a></span>
+  <div class="sf-top"><p class="sf-brand">Serenity &amp; Relax <small>by João · Genève</small></p><p class="sf-links"><a href="tel:+41783336823" aria-label="Téléphone +41 78 333 68 23">+41 78 333 68 23</a><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a><a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
+  <div class="sf-legal"><span>© 2026 Serenity &amp; Relax by João</span><span>${LEGAL.map(([h, t]) => `<a href="${h}"${cur(p, h)}>${t}</a>`).join(' ')}<a href="#" data-cookies>Gérer les cookies</a></span>
     <details><summary>Mentions légales</summary><p>Praticien et responsable du site : João Alberto de Jesus da Costa, Serenity &amp; Relax by João, Alpha Business Center, 4e étage, chemin de Joinville 26, 1216 Cointrin, Genève, Suisse. Données personnelles : utilisées uniquement pour organiser vos soins et, si nécessaire, la facturation ; jamais vendues. Détails dans les <a href="/conditions.html#confidentialite">conditions générales</a>.</p></details></div>
 </div></footer>`;
 const BLOCKS = { tete: () => HEAD, 'en-tete': header, pied: footer };
