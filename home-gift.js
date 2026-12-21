@@ -10,7 +10,7 @@
   var HEADINGS = { anniversaire: 'Joyeux anniversaire', 'saint-valentin': 'Joyeuse Saint-Valentin', 'fete-meres': 'Bonne fête Maman', 'fete-peres': 'Bonne fête Papa', mariage: 'Félicitations', remerciement: 'Pour dire merci' };
   // Titre repris au-dessus de la dédicace, comme sur la page d'achat avant personnalisation.
   var TITLES = { anniversaire: 'Joyeux anniversaire', 'saint-valentin': 'Joyeuse Saint-Valentin', 'fete-meres': 'Joyeuse fête des Mères', 'fete-peres': 'Joyeuse fête des Pères', mariage: 'Félicitations pour votre mariage', remerciement: 'Pour dire merci' };
-  var DEDICATION = 'Parce que tu mérites aussi de prendre soin de toi.\nUn moment de détente, rien que pour toi.';
+  var DEDICATION = 'Parce que vous méritez, vous aussi, de prendre soin de vous.\nUn moment de détente, rien que pour vous.';
   var ART = { anniversaire: 'anniversaire', remerciement: 'anniversaire', noel: 'noel', 'saint-valentin': 'saint-valentin', 'fete-meres': 'fete-des-meres', 'fete-peres': 'fete-des-peres', mariage: 'mariage', 'toute-occasion': 'black-friday' };
   // Modèles à titre fixe : Noël, et « Toute occasion » (visuel de la Cyber Week, au tarif habituel).
   var SPECIAL_FIT = { noel: { Message: [38, 22], Service: [60, 32], Duration: [46, 28] }, 'toute-occasion': { Message: [40, 22], Service: [64, 32], Duration: [52, 30] } };

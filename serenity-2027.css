@@ -101,3 +101,7 @@ footer.sf,footer.sf.sf-bar{background:#0c242b;color:#b9c8c2}
 
 /* Aucun code d'offre visible : l'ancienne bannière NOEL30 (code inscrit dans l'image) est masquée, le texte de l'offre reste */
 #offerNoel30 .offer-img{display:none}
+
+/* Contact en blocs */
+.contact .addr{font-size:1.1rem;line-height:1.65;color:var(--ink);margin-bottom:.6rem}
+.contact .rows>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}

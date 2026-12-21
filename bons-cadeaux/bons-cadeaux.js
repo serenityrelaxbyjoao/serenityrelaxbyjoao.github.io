@@ -29,8 +29,8 @@
     mariage: 'Félicitations',
   };
   const DEFAULT_DEDICATIONS = {
-    gift: 'Parce que tu mérites aussi de prendre soin de toi.\nUn moment de détente, rien que pour toi.',
-    self: 'Parce que je mérite aussi de prendre soin de moi.\nUn moment de détente, rien que pour moi.',
+    gift: 'Parce que vous méritez, vous aussi, de prendre soin de vous.\nUn moment de détente, rien que pour vous.',
+    self: 'Parce que vous méritez, vous aussi, de prendre soin de vous.\nUn moment de détente, rien que pour vous.',
   };
   const $ = id => document.getElementById(id);
   // Étape 1 : offres promotionnelles (prix fixe pour 90 min) ou occasions au tarif habituel.
