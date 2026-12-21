@@ -206,6 +206,16 @@
       }
     });
   }
+  // Aperçu : dates réelles (émission aujourd'hui, usage recommandé 12 mois) au lieu du gabarit JJ.MM.AAAA.
+  (function previewDates() {
+    const [y, m, day] = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' }).split('-');
+    const issued = day + '.' + m + '.' + y, until = day + '.' + m + '.' + (Number(y) + 1);
+    certificate.querySelectorAll('.gift-meta b, .gift-meta-value').forEach(n => {
+      if (n.textContent !== 'JJ.MM.AAAA') return;
+      const before = n.parentElement.textContent.indexOf('avant le') >= 0;
+      n.textContent = before ? until : issued;
+    });
+  })();
   void document.fonts.ready.then(fitCertificateText);
 
   function certificateDedication(design) {

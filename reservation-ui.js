@@ -251,7 +251,9 @@
   function renderSummary() {
     var v = view, f = facts(), rows = $('qlRows');
     rows.textContent = '';
-    [f.name, f.min + f.free, v.date ? longDate(v.date) : '', v.time || '', v.location, f.total].forEach(function (x, i) {
+    // Jour sans horaire libre : pas encore un choix valable, il reste « À choisir ».
+    var day = v.date && v.slotsState !== 'empty' ? longDate(v.date) : '';
+    [f.name, f.min + f.free, day, v.time || '', v.location, f.total].forEach(function (x, i) {
       var d = el('div', i === 5 ? 'total' : '');
       d.appendChild(el('dt', '', T.rows[i]));
       d.appendChild(el('dd', x ? '' : 'todo', x || T.todo));
