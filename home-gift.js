@@ -7,9 +7,9 @@
   if (!root) return;
   var $ = function (id) { return document.getElementById(id); };
   var LABELS = { anniversaire: 'BON CADEAU · MASSAGE & BIEN-ÊTRE', remerciement: 'BON CADEAU · MASSAGE & BIEN-ÊTRE', 'saint-valentin': 'BON CADEAU · SAINT-VALENTIN', 'fete-meres': 'BON CADEAU · FÊTE DES MÈRES', 'fete-peres': 'BON CADEAU · FÊTE DES PÈRES', mariage: 'BON CADEAU · MARIAGE' };
-  var HEADINGS = { anniversaire: 'Joyeux anniversaire', 'saint-valentin': 'Joyeuse Saint-Valentin', 'fete-meres': 'Bonne fête Maman', 'fete-peres': 'Bonne fête Papa', mariage: 'Félicitations', remerciement: 'Juste un remerciement' };
+  var HEADINGS = { anniversaire: 'Joyeux anniversaire', 'saint-valentin': 'Joyeuse Saint-Valentin', 'fete-meres': 'Bonne fête Maman', 'fete-peres': 'Bonne fête Papa', mariage: 'Félicitations', remerciement: 'Pour dire merci' };
   // Titre repris au-dessus de la dédicace, comme sur la page d'achat avant personnalisation.
-  var TITLES = { anniversaire: 'Joyeux anniversaire', 'saint-valentin': 'Joyeuse Saint-Valentin', 'fete-meres': 'Joyeuse fête des Mères', 'fete-peres': 'Joyeuse fête des Pères', mariage: 'Félicitations pour votre mariage', remerciement: 'Juste un remerciement' };
+  var TITLES = { anniversaire: 'Joyeux anniversaire', 'saint-valentin': 'Joyeuse Saint-Valentin', 'fete-meres': 'Joyeuse fête des Mères', 'fete-peres': 'Joyeuse fête des Pères', mariage: 'Félicitations pour votre mariage', remerciement: 'Pour dire merci' };
   var DEDICATION = 'Parce que tu mérites aussi de prendre soin de toi.\nUn moment de détente, rien que pour toi.';
   var ART = { anniversaire: 'anniversaire', remerciement: 'anniversaire', noel: 'noel', 'saint-valentin': 'saint-valentin', 'fete-meres': 'fete-des-meres', 'fete-peres': 'fete-des-peres', mariage: 'mariage', 'toute-occasion': 'black-friday' };
   // Modèles à titre fixe : Noël, et « Toute occasion » (visuel de la Cyber Week, au tarif habituel).

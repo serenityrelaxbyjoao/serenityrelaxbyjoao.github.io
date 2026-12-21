@@ -78,7 +78,7 @@
           <div class="chips" id="durations"></div>
         </div>
         <div class="msg" id="giftMsg" role="status" aria-live="polite"></div>
-        <p class="ql-home"><span data-i18n="homeVisit">Massage à domicile (+20 CHF, à confirmer) ?</span> <a href="https://wa.me/41783336823?text=Bonjour%20Jo%C3%A3o%2C%20je%20souhaite%20un%20massage%20%C3%A0%20domicile." data-i18n="homeVisitLink">Écrivez-moi sur WhatsApp</a></p>
+        <p class="ql-home"><span data-i18n="homeVisit">Massage à domicile (+20 CHF, à confirmer)</span> <a href="https://wa.me/41783336823?text=Bonjour%20Jo%C3%A3o%2C%20je%20souhaite%20un%20massage%20%C3%A0%20domicile." data-i18n="homeVisitLink">Écrivez-moi sur WhatsApp</a></p>
       </section>
 
       <section class="step" id="step2">
@@ -88,7 +88,7 @@
           <button type="button" class="ql-nav" id="qlNext">›</button>
           <div class="ql-days" id="qlDays" role="group"></div>
         </div>
-        <div class="ql-date"><label for="date" data-ql="otherDate">Autre date</label><input type="date" id="date"></div>
+        <div class="ql-date"><label for="date" data-ql="otherDate">Choisir une autre date</label><input type="date" id="date"></div>
         <p class="ql-note" id="qlAuto" role="status">Choisissez d’abord votre massage ci-dessus.</p>
         <div id="slotsBlock" hidden>
           <span class="lbl" data-i18n="time">Heure</span>
@@ -136,13 +136,13 @@
 
       <section class="step" id="step4">
         <h2 class="ql-title" data-ql="s4">Confirmer</h2>
-        <p class="notice" data-i18n="cancel">Annulation gratuite jusqu’à 24 heures avant. Moins de 24 heures avant : 50 % de la séance, sauf force majeure. Changement de date ou d’horaire gratuit, selon disponibilités.</p>
+        <p class="notice" data-i18n="cancel">Annulation gratuite jusqu’à 24 heures avant. Moins de 24 heures avant, 50 % du montant de la séance est facturé, sauf cas de force majeure. Changement de date ou d’horaire gratuit, selon disponibilités.</p>
         <h3 class="ql-sub" data-i18n="consentTitle">Conditions et consentements</h3>
         <div class="check"><input type="checkbox" id="accepted"><label for="accepted"><span data-i18n="termsStart">J’accepte les</span> <a href="../conditions.html" target="_blank" rel="noopener" data-i18n="terms">conditions générales</a> <span data-i18n="termsAnd">et j’ai pris connaissance de la</span> <a href="../conditions.html#confidentialite" target="_blank" rel="noopener" data-i18n="termsPrivacy">politique de confidentialité</a>.</label></div>
         <div class="check"><input type="checkbox" id="healthOk"><label for="healthOk" data-i18n="healthOk">Je consens au traitement de mes données de santé afin d’adapter mes séances.</label></div>
         <fieldset class="choice" id="newsletterChoice" aria-describedby="newsletterNote">
           <legend data-i18n="newsTitle">Newsletter et offres exclusives</legend>
-          <p data-i18n="newsAsk">Souhaitez-vous recevoir par e-mail nos actualités, nos offres exclusives et nos conseils bien-être ?</p>
+          <p data-i18n="newsAsk">Souhaitez-vous recevoir par e-mail mes actualités, mes offres exclusives et nos conseils bien-être ?</p>
           <div class="choice-row">
             <label><input type="radio" name="newsletterChoice" value="yes"><span data-i18n="newsYes">Oui, avec plaisir.</span></label>
             <label><input type="radio" name="newsletterChoice" value="no"><span data-i18n="newsNo">Non, merci.</span></label>
@@ -190,7 +190,7 @@
   <script src="../reservation-v2/firebase-transport.js?v=2" defer></script>
   <script src="../reservation-phone.js?v=2" defer></script>
   <script src="../reservation-ui.js?v=7" defer onerror="document.documentElement.classList.add('ql-off')"></script>
-  <script src="../reservation.js?v=54" defer></script>
+  <script src="../reservation.js?v=55" defer></script>
 <script>document.addEventListener("input",function(e){var t=e.target;if(t.tagName==="TEXTAREA"&&t.id!=="transportPayload"){t.style.height="auto";t.style.height=t.scrollHeight+"px";}});</script>
 </body>
 </html>

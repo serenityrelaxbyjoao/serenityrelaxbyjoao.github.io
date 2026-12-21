@@ -159,7 +159,7 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
 <label><input type="radio" name="offer" value="fete-meres"> Fête des Mères</label>
 <label><input type="radio" name="offer" value="fete-peres"> Fête des Pères</label>
 <label><input type="radio" name="offer" value="mariage"> Mariage</label>
-<label><input type="radio" name="offer" value="remerciement"> Juste un remerciement</label>
+<label><input type="radio" name="offer" value="remerciement"> Pour dire merci</label>
 <label><input type="radio" name="offer" value="toute-occasion"> Toute occasion</label>
 </div>
 </section>
@@ -181,11 +181,11 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
 <h2><span id="contactStep">4</span>. Vos coordonnées</h2>
 <div class="field"><label for="fullName">Prénom et nom *</label><input id="fullName" autocomplete="name" maxlength="120" required></div>
 <div class="columns">
-<div class="field"><label for="email">Adresse email *</label><input type="email" id="email" autocomplete="email" required></div>
+<div class="field"><label for="email">Adresse e-mail *</label><input type="email" id="email" autocomplete="email" required></div>
 </div>
 <p class="error" id="emailError" role="status" aria-live="polite"></p>
 <div class="field">
-  <label for="emailCode">Vérification de votre adresse email *</label>
+  <label for="emailCode">Vérification de votre adresse e-mail *</label>
   <div class="columns">
     <button type="button" id="sendEmailCode" disabled>Recevoir mon code</button>
     <input id="emailCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Code à 6 chiffres">
@@ -202,11 +202,11 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
 </section>
 <section class="panel">
 <h2><span id="termsStep">5</span>. Conditions de vente</h2>
-<p class="note">Le bon cadeau est délivré après confirmation du paiement, envoyé par email et utilisable une seule fois. À utiliser de préférence dans les 12 mois suivant l’émission. Bon non remboursable.</p>
+<p class="note">Le bon cadeau est délivré après confirmation du paiement, envoyé par e-mail et utilisable une seule fois. À utiliser de préférence dans les 12 mois suivant l’émission. Bon non remboursable.</p>
 <div class="options terms-check"><label><input type="checkbox" id="acceptTerms" required> <span>J’accepte les <a href="/conditions-bons-cadeaux.html" target="_blank" rel="noopener">conditions de vente des bons cadeaux</a> et j’ai pris connaissance de la <a href="/conditions.html#confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label></div>
 <fieldset class="news" id="newsletterChoice" aria-describedby="newsletterNote newsletterError">
 <legend>Newsletter et offres exclusives</legend>
-<p>Souhaitez-vous recevoir par e-mail nos actualités, nos offres exclusives et nos conseils bien-être ?</p>
+<p>Souhaitez-vous recevoir par e-mail mes actualités, mes offres exclusives et nos conseils bien-être ?</p>
 <div class="news-row"><label><input type="radio" name="newsletterChoice" value="yes" required> Oui, avec plaisir.</label><label><input type="radio" name="newsletterChoice" value="no" required> Non, merci.</label></div>
 <p class="note" id="newsletterNote">Ce choix concerne uniquement votre adresse e-mail, jamais celle du bénéficiaire. Désinscription possible à tout moment.</p>
 <p class="error" id="newsletterError" role="alert"></p>
@@ -289,7 +289,7 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
 </div></footer><!-- /commun:pied -->
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.0/bundle/libphonenumber-js.min.js" defer></script>
 <script src="./test-config.js?v=2026-12-20" defer></script>
-<script src="./bons-cadeaux.js?v=20261221-2" defer></script>
+<script src="./bons-cadeaux.js?v=20261221-3" defer></script>
 <script src="../consent.js?v=3" defer></script>
 <script src="./meta-pixel.js?v=5" defer></script>
 <script>

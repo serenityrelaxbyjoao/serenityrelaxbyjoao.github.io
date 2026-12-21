@@ -40,7 +40,7 @@
     anniversaire: 'Joyeux anniversaire', noel: '',
     'saint-valentin': 'Joyeuse Saint-Valentin', 'fete-meres': 'Joyeuse fête des Mères',
     'fete-peres': 'Joyeuse fête des Pères', mariage: 'Félicitations pour votre mariage',
-    remerciement: 'Juste un remerciement', 'novembre-bleu': 'Novembre Bleu', 'black-friday': 'Cyber Week', 'toute-occasion': '',
+    remerciement: 'Pour dire merci', 'novembre-bleu': 'Novembre Bleu', 'black-friday': 'Cyber Week', 'toute-occasion': '',
   };
   const chosenChoice = () => document.querySelector('input[name="offer"]:checked')?.value || 'anniversaire';
   const chosenOffer = () => PROMOS[chosenChoice()] ? chosenChoice() : 'standard';
@@ -122,7 +122,7 @@
       return false;
     }
     if (!$('email').checkValidity()) {
-      $('emailError').textContent = 'Veuillez saisir une adresse email valide.';
+      $('emailError').textContent = 'Veuillez saisir une adresse e-mail valide.';
       return false;
     }
     $('emailError').textContent = '';
@@ -386,7 +386,7 @@
       if ($('email').value.trim() !== email) return;
       verifiedEmail = email.toLowerCase();
       emailProof = confirmation.emailProof;
-      $('emailVerifyStatus').textContent = 'Adresse email vérifiée.';
+      $('emailVerifyStatus').textContent = 'Adresse e-mail vérifiée.';
       $('checkout').disabled = !catalogReady;
       $('checkout').textContent = liveMode ? 'Procéder au paiement' : 'Payer avec Stripe (test)';
     } catch (error) {
@@ -402,8 +402,8 @@
     verifiedEmail = '';
     emailProof = '';
     $('checkout').disabled = true;
-    $('checkout').textContent = 'Vérifiez votre adresse email pour continuer';
-    $('emailVerifyStatus').textContent = 'Adresse email à vérifier.';
+    $('checkout').textContent = 'Vérifiez votre adresse e-mail pour continuer';
+    $('emailVerifyStatus').textContent = 'Adresse e-mail à vérifier.';
   }));
   async function startCheckoutTest() {
     if (!CHECKOUT_TEST.enabled || !CHECKOUT_TEST.endpoint || !catalogReady || !emailProof) return;
@@ -520,7 +520,7 @@
   $('sendEmailCode').disabled = !CHECKOUT_TEST.enabled;
   if (CHECKOUT_TEST.enabled) {
     $('previewTerms').textContent = liveMode ? '' : 'Aperçu de test. Utilisez uniquement une carte de test Stripe.';
-    $('checkout').textContent = 'Vérifiez votre adresse email pour continuer';
+    $('checkout').textContent = 'Vérifiez votre adresse e-mail pour continuer';
     $('checkoutStatus').textContent = liveMode
       ? 'Paiement sécurisé par Stripe. Le bon cadeau en PDF est envoyé à votre adresse e-mail (pas directement au destinataire) dès la confirmation du paiement.'
       : 'Le PDF est envoyé après confirmation du paiement simulé.';
