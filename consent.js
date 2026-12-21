@@ -48,7 +48,7 @@
       ok: 'Accepter', no: 'Refuser', more: 'En savoir plus', save: 'Enregistrer mes choix', manage: 'Gérer les cookies',
       audience: 'Mesure d’audience', audienceText: 'Google Analytics compte les visites et les réservations.',
       ads: 'Publicité', adsText: 'Google Ads et Meta (Facebook, Instagram) mesurent si une annonce mène à une réservation ou à l’achat d’un bon cadeau.',
-      note: 'En cas de refus, Google ne reçoit que des signaux techniques limités, sans cookies publicitaires. Aucune donnée de santé n’est transmise.', policy: 'Politique de confidentialité' },
+      note: 'Sans votre accord, aucun outil de mesure ni de publicité n’est chargé. Aucune donnée de santé n’est transmise.', policy: 'Politique de confidentialité' },
     en: { text: 'With your consent, we use cookies to measure visits to the site and how well our advertising works. You can change your mind at any time.',
       ok: 'Accept', no: 'Decline', more: 'Learn more', save: 'Save my choices', manage: 'Cookie settings',
       audience: 'Audience measurement', audienceText: 'Google Analytics counts visits and bookings.',

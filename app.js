@@ -44,11 +44,18 @@
     if (document.readyState === 'complete') setTimeout(inject, 3000);
     else window.addEventListener('load', function () { setTimeout(inject, 3000); });
     gtag('js', new Date());
+    configAds();
+  }
+  // Google Ads : configuré seulement avec l'accord « publicité » (aucun signal publicitaire sans accord).
+  var adsConfigured = false;
+  function configAds() {
+    if (adsConfigured || getC('ads') !== 'yes') return;
+    adsConfigured = true;
     gtag('config', ADS, { page_location: location.origin + location.pathname, page_referrer: document.referrer ? document.referrer.split('?')[0].split('#')[0] : '' });
   }
 
   function conv(label, extra) {
-    if (!loaded) return;
+    if (!loaded || getC('ads') !== 'yes') return;
     var p = { send_to: ADS + '/' + label, transport_type: 'beacon' };
     for (var k in (extra || {})) p[k] = extra[k];
     gtag('event', 'conversion', p);
@@ -79,7 +86,9 @@
     });
   }
 
-  loadAds();
+  // Consentement de base : la bibliothèque Google n'est chargée qu'après un accord (mesure ou publicité), jamais avant.
+  function consentGiven() { return getC('audience') === 'yes' || getC('ads') === 'yes'; }
+  if (consentGiven()) loadAds();
   if (getC('audience') === 'yes') startAnalytics();
 
   // Only called after the booking API confirms success. Never pass patient data.
@@ -96,7 +105,7 @@
     var ads = { page_location: safePage, page_title: 'Réservation confirmée' };
     for (var m in money) ads[m] = money[m];
     if (!consent && !adsConsent) {
-      // Refus ou pas de réponse : seul le signal anonyme du mode de consentement (sans cookie ni identifiant), comme annoncé dans les conditions.
+      // Refus ou pas de réponse : rien n’est envoyé (conv ne part qu’avec l’accord « publicité »).
       conv('JmD-CMfCmKYdEIivtfBD', ads);
       return true;
     }
@@ -206,6 +215,7 @@
     document.addEventListener('sr-consent-bar', syncBar);
     document.addEventListener('sr-consent', function () {
       gtag('consent', 'update', consentState());
+      if (consentGiven()) { loadAds(); configAds(); }
       if (getC('audience') === 'yes') startAnalytics(); else window['ga-disable-' + GA4] = true;
     });
     syncBar();
