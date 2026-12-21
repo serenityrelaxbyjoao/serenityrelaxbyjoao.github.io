@@ -1,0 +1,103 @@
+/* Serenity & Relax by João — identité visuelle 2027 (couche finale, chargée en dernier sur toutes les pages).
+   Pétrole, beige chaud, blanc doux, or discret. Boutons à 6 px. Polices locales inchangées (Cormorant + Jost). */
+:root{
+  /* jeu de variables de style.css / reservation.css */
+  --ink:#22303a;--muted:#55656d;--green:#12333c;--deep:#12333c;--deepest:#0c242b;
+  --gold:#b9975f;--gold-dark:#7d6330;--gold-light:#d8c093;--cream:#fbf8f1;--paper:#fff;
+  --sage:#efe8da;--line:#e3d9c5;--radius:8px;--shadow:0 14px 36px -22px rgba(12,36,43,.35);
+  /* jeu de variables de home.css / reservation-ql.css */
+  --ivory:#fbf8f1;--sand:#efe8da;--sage-dark:#12333c;--sage-light:#efe8da;--blue:#12333c;--blue-deep:#0c242b;
+  --taupe:#7d6a52;--card:#fff;--edge:rgba(125,106,82,.55);
+}
+body{background:var(--cream)}
+html,body{color:var(--ink)}
+
+/* Boutons : coins peu arrondis, un seul appel dominant par écran */
+.btn,.s-btn,button.btn,a.btn{border-radius:6px}
+.btn{min-height:48px;font-weight:600;letter-spacing:.01em}
+.btn.gold,.btn-gold,.hero .btn:not(.ghost){background:var(--gold);color:#1d1503;border-color:var(--gold)}
+.btn.gold:hover{background:#c8a76e}
+.btn.ghost,.btn-ghost{border-radius:6px}
+a[class*="btn"],button[class*="btn"]{border-radius:6px}
+[class*="chip"],[class*="slot"],[class*="pill"]{border-radius:6px}
+
+/* Titres et rythme : section plus compacte, lecture confortable */
+h1,h2,h3{font-weight:600;letter-spacing:-.005em;color:#12333c}
+h2{font-size:clamp(28px,3.1vw,40px)}
+h3{font-size:clamp(20px,2vw,24px)}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4rem)}
+.eyebrow,.kick{color:var(--gold-dark);letter-spacing:.16em}
+.section,section.about,section.signature,section.soins,section.cabinet,section.hb,section.hg,section.avis,section.home-visit,section.faq,section.contact{padding-block:clamp(32px,4.2vw,60px)}
+.section-head{margin-bottom:28px}
+p,li{max-width:none}
+.lead{font-size:clamp(16px,1.4vw,18px)}
+
+/* Cartes, champs : rayons réduits, bordures douces */
+input,select,textarea{border-radius:8px}
+.card,[class*="card"],.panel,details,figure img{border-radius:var(--radius)}
+img{border-radius:0}
+.about img,.signature img,.cabinet img,figure img,.photo{border-radius:10px}
+
+/* Bandes de section : beige chaud et blanc doux, plus de vert */
+.soins,.hb,.home-visit,.hg{background:var(--sand)}
+.avis{background:#fff}
+.cabinet{background:var(--cream)}
+.signature{background:#12333c;color:#edf1ec}
+.signature h2,.signature h3,.signature .eyebrow{color:#f5efe2}
+.signature p,.signature .lead{color:#c3d2cc}
+.signature .eyebrow{color:var(--gold-light)}
+.signature .btn.ghost{color:#f7f3eb;border-color:rgba(247,243,235,.7)}
+
+/* Offre / bandeau */
+.offer-bar,.hero-offer,.bf-topbar,.home-christmas{background:#12333c;color:#e8e2d2}
+
+/* Pied de page */
+.sf,.sf-bar{background:#0c242b;color:#b9c8c2}
+.sf a{color:var(--gold-light)}
+
+/* Mobile d'abord : espacements resserrés */
+@media(max-width:700px){
+  .section,section.about,section.signature,section.soins,section.cabinet,section.hb,section.hg,section.avis,section.home-visit,section.faq,section.contact{padding-block:28px}
+  h2{font-size:28px}
+  .hero h1{font-size:2.3rem}
+  .section-head{gap:10px;margin-bottom:18px}
+  .btn{min-height:48px}
+}
+
+/* Hero : geste professionnel (photo réelle) ; sur ordinateur, texte à gauche sur pétrole, photo à droite */
+.hero-bg{object-position:center 30%}
+@media(min-width:861px){
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:560px;max-height:680px;background:#12333c;color:#f7f3eb}
+  .hero::after{display:none}
+  .hero-bg{grid-column:2;grid-row:1;position:relative;inset:auto;width:100%;height:100%;min-height:560px;max-height:680px;object-fit:cover;object-position:center 30%;transform:none;animation:none}
+  .hero-in{grid-column:1;grid-row:1;align-self:center;width:auto;margin:0;padding:56px 48px 56px max(24px,calc((100vw - 1180px)/2))}
+  .hero h1,.hero h1 em{color:#f7f3eb}
+  .hero h1 em{color:var(--gold-light)}
+  .hero .eyebrow{color:var(--gold-light)}
+  .hero .intro{color:#dce5e0}
+  .hero .btn.line,.hero .btn.ghost{color:#f7f3eb;border-color:rgba(247,243,235,.7);background:transparent}
+  .hero-score{color:#dce5e0}
+  .hero .stars{color:var(--gold-light)}
+}
+@media(max-width:860px){.hero-bg{height:min(52svh,420px);object-position:center 25%}}
+
+/* Pied de page */
+footer.sf,footer.sf.sf-bar{background:#0c242b;color:#b9c8c2}
+
+/* Signature (fond pétrole) : textes lisibles */
+.signature p:not(.eyebrow),.signature .lead,.signature li{color:#d3dfda}
+.signature h2 em,.signature h2 i{color:var(--gold-light)}
+.signature .btn.line,.signature .btn.ghost{background:transparent;color:#f7f3eb;border-color:rgba(247,243,235,.7)}
+.signature li{border-color:rgba(247,243,235,.2)}
+
+/* Un seul appel dominant : le second bouton du hero reste secondaire */
+.hero .btn.line{background:transparent;border:1px solid currentColor}
+@media(max-width:860px){.hero .btn.line{color:#12333c;border-color:#12333c}.hero-bg{object-position:center 8%}}
+.signature [class*="price"] small,.signature [class*="price"] span,.signature .picks span,.signature .picks small{color:#5a6a72}
+
+/* Éléments restés en forme de pilule */
+.sh .sh-book,.need,.hg-occ label,.ql-back,.gift-bf,.news button,.news .btn,.hero-score{border-radius:6px}
+.sh .sh-book{background:var(--gold);background-image:none;color:#1d1503;border:1px solid var(--gold)}
+
+/* Aucun code d'offre visible : l'ancienne bannière NOEL30 (code inscrit dans l'image) est masquée, le texte de l'offre reste */
+#offerNoel30 .offer-img{display:none}

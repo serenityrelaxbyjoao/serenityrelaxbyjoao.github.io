@@ -26,6 +26,15 @@
   ];
   var christmas = null, minutes = 60, chosen = false, shown = false;
   var certificate = $('giftCertificate'), frame = certificate.parentElement;
+  // Aperçu : dates réelles (émission aujourd’hui, usage recommandé 12 mois) au lieu du gabarit JJ.MM.AAAA.
+  (function () {
+    var d = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' }).split('-');
+    var issued = d[2] + '.' + d[1] + '.' + d[0], until = d[2] + '.' + d[1] + '.' + (Number(d[0]) + 1);
+    certificate.querySelectorAll('.gift-meta b, .gift-meta-value').forEach(function (n) {
+      if (n.textContent !== 'JJ.MM.AAAA') return;
+      n.textContent = n.parentElement.textContent.indexOf('avant le') >= 0 ? until : issued;
+    });
+  })();
 
   function current() { return services.filter(function (s) { return s.id === $('hgService').value; })[0] || services[0]; }
   function occasion() { return $('hgOccasion').value; }

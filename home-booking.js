@@ -5,7 +5,7 @@
   var root = document.getElementById('reserver'), api = window.serenityBookingV2;
   if (!root || !api) return;
   var $ = function (id) { return document.getElementById(id); };
-  var cfg = null, service = null, minutes = 0, date = '', time = '', week = '', quote = null;
+  var cfg = null, service = null, minutes = 0, date = '', time = '', week = '', quote = null, noSlots = false;
   var seq = 0, tries = 0, touched = false, started = false;
   var LOST = 'Horaires momentanément indisponibles. Continuez vers la page de réservation ou réessayez.';
 
@@ -64,17 +64,18 @@
     var o = option();
     $('hbSumService').textContent = service.name;
     $('hbSumDuration').textContent = (quote ? quote.totalMinutes : minutes) + ' min' + (quote && quote.extraMinutes ? ' (dont ' + quote.extraMinutes + ' offertes)' : '');
-    $('hbSumDate').textContent = date ? longDate(date) : 'À choisir';
+    // Un jour sans horaire libre n’est pas un choix valable : il reste « À choisir ».
+    $('hbSumDate').textContent = date && !noSlots ? longDate(date) : 'À choisir';
     $('hbSumTime').textContent = time || 'À choisir';
     $('hbSumTotal').textContent = (quote && quote.price != null ? quote.price : o.price) + ' CHF';
     var q = new URLSearchParams({ lang: 'fr', service: service.id, minutes: String(minutes) });
-    if (date) q.set('date', date);
+    if (date && !noSlots) q.set('date', date);
     if (date && time) q.set('heure', time);
     $('hbGo').href = '/reservation/?' + q;
   }
   async function load() {
     var mine = ++seq, wanted = time;
-    time = ''; quote = null; summary();
+    time = ''; quote = null; noSlots = false; summary();
     $('hbSlots').textContent = '';
     $('hbNote').textContent = 'Recherche des horaires…';
     var res = null;
@@ -84,7 +85,7 @@
     var slots = res.slots || [];
     quote = res.quote || null;
     if (!slots.length) {
-      summary();
+      noSlots = true; summary();
       // Premier jour libre proposé d'office, tant que la personne n'a pas choisi de jour.
       if (!touched && tries < 5 && (!cfg.lastDate || addDays(date, 1) <= cfg.lastDate)) {
         tries++; date = addDays(date, 1);
