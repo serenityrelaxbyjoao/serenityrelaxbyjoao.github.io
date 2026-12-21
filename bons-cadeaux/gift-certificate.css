@@ -287,3 +287,17 @@
 .gift-design-noel .gift-contact { top: 850px; color: #fff6e6; }
 /* Titre du bon : même écriture que sur le PDF (site-typo.css impose sinon la police des titres du site). */
 .gift-certificate .gift-occasion { font-family: "Great Vibes", cursive !important; }
+
+/* Visuel toute occasion : tons plus neutres, dorure réservée aux accents. */
+.gift-certificate .gift-artwork { filter: saturate(.66); }
+.gift-certificate .gift-brand { filter: saturate(.66); }
+.gift-design-noel .gift-artwork { filter: saturate(.76); }
+.gift-design-black-friday .gift-artwork { filter: saturate(.50); }
+.gift-design-black-friday .gift-brand { filter: saturate(.48); }
+.gift-design-black-friday .gift-black-friday-message,
+.gift-design-black-friday .gift-black-friday-service,
+.gift-design-black-friday .gift-black-friday-name,
+.gift-design-black-friday .gift-black-friday-sender,
+.gift-design-black-friday .gift-meta { color: #f4f2ed !important; }
+.gift-design-black-friday .gift-black-friday-duration,
+.gift-design-black-friday .gift-small-title { color: #d8c9b2 !important; }

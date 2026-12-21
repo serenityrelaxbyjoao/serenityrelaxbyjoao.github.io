@@ -68,7 +68,7 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="../site-navigation.css?v=3">
-<link rel="stylesheet" href="gift-certificate.css?v=7">
+<link rel="stylesheet" href="gift-certificate.css?v=8">
 <link rel="stylesheet" href="../site-header.css?v=13">
 <link rel="stylesheet" href="../site-typo.css?v=1">
 <style>
@@ -179,12 +179,18 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
 <div class="field" id="dedicationField" hidden><label for="dedication">Votre message</label><textarea id="dedication" rows="3" maxlength="300" placeholder="Votre petit mot..."></textarea></div>
 </section>
 <section class="panel">
-<h2><span id="contactStep">4</span>. Vos coordonnées</h2>
-<div class="field"><label for="fullName">Prénom et nom *</label><input id="fullName" autocomplete="name" maxlength="120" required></div>
+<h2><span id="contactStep">4</span>. Coordonnées de l’acheteur</h2>
+<div class="field"><label for="fullName">Prénom et nom de l’acheteur *</label><input id="fullName" autocomplete="name" maxlength="120" required></div>
 <div class="columns">
-<div class="field"><label for="email">Adresse e-mail *</label><input type="email" id="email" autocomplete="email" required></div>
+<div class="field"><label for="email">E-mail pour recevoir le bon cadeau *</label><input type="email" id="email" autocomplete="email" required></div>
 </div>
 <p class="error" id="emailError" role="status" aria-live="polite"></p>
+<div class="columns">
+<div class="field"><label for="countryCode">Indicatif</label><select id="countryCode"><option value="+41">Suisse (+41)</option><option value="+33">France (+33)</option><option value="+351">Portugal (+351)</option><option value="+34">Espagne (+34)</option><option value="+39">Italie (+39)</option><option value="+49">Allemagne (+49)</option><option value="+44">Royaume-Uni (+44)</option><option value="+1">États-Unis / Canada (+1)</option><option value="+55">Brésil (+55)</option><option value="+32">Belgique (+32)</option><option value="+31">Pays-Bas (+31)</option><option value="+352">Luxembourg (+352)</option></select></div>
+<div class="field"><label for="phone">Téléphone de l’acheteur *</label><input type="tel" id="phone" autocomplete="tel-national" required placeholder="79 123 45 67"></div>
+</div>
+<p class="note">Utilisé uniquement pour vous joindre au sujet de votre bon, si nécessaire.</p>
+<p class="error" id="phoneError" role="status" aria-live="polite"></p>
 <div class="field">
   <label for="emailCode">Vérification de votre adresse e-mail *</label>
   <div class="columns">
@@ -194,12 +200,6 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
   <button type="button" id="confirmEmailCode" disabled>Vérifier le code</button>
   <p class="note" id="emailVerifyStatus" aria-live="polite">Vous recevrez un code à 6 chiffres par e-mail pour confirmer votre adresse.</p>
 </div>
-<div class="columns">
-<div class="field"><label for="countryCode">Indicatif</label><select id="countryCode"><option value="+41">Suisse (+41)</option><option value="+33">France (+33)</option><option value="+351">Portugal (+351)</option><option value="+34">Espagne (+34)</option><option value="+39">Italie (+39)</option><option value="+49">Allemagne (+49)</option><option value="+44">Royaume-Uni (+44)</option><option value="+1">États-Unis / Canada (+1)</option><option value="+55">Brésil (+55)</option><option value="+32">Belgique (+32)</option><option value="+31">Pays-Bas (+31)</option><option value="+352">Luxembourg (+352)</option></select></div>
-<div class="field"><label for="phone">Téléphone *</label><input type="tel" id="phone" autocomplete="tel-national" required placeholder="79 123 45 67"></div>
-</div>
-<p class="note">Utilisé uniquement pour vous joindre au sujet de votre bon, si nécessaire.</p>
-<p class="error" id="phoneError" role="status" aria-live="polite"></p>
 </section>
 <section class="panel">
 <h2><span id="termsStep">5</span>. Conditions de vente</h2>
