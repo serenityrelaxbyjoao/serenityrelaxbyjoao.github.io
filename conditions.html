@@ -27,16 +27,17 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offs
 @media(max-width:600px){.card{padding:24px 18px}.cg h1,.cg h2{font-size:30px}}
 .foot{margin:24px 0 0;text-align:center;font-size:15px;color:var(--muted)}.foot a{color:var(--blue)}
 </style>
-<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=3"><script src="/site-menu.js?v=3" defer></script><!-- /commun:tete -->
+<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=3"><script src="/site-menu.js?v=4" defer></script><!-- /commun:tete -->
 <link rel="stylesheet" href="/serenity-2027.css?v=12">
 </head>
 <body>
 <!-- commun:en-tete --><header class="sh"><div class="sh-in">
-  <a class="sh-brand" href="/" aria-label="Serenity &amp; Relax by João · Genève, accueil"><b>Serenity &amp; Relax</b><small>by João · Genève</small></a>
-  <nav class="sh-menu" id="shMenu" aria-label="Menu principal"><a href="/massages.html">Massages &amp; tarifs</a><a href="/quel-massage.html">Quel massage ?</a><a href="/qui-suis-je.html">Qui suis-je ?</a><a href="/contact.html">Contact</a><a href="/bons-cadeaux/">Offres &amp; bons cadeaux</a></nav>
-  <a class="sh-book" href="/reservation/?lang=fr">Réserver</a>
-  <button class="sh-burger" type="button" aria-label="Menu" aria-controls="shMenu" aria-expanded="false"><span></span><span></span></button>
-</div></header><!-- /commun:en-tete -->
+  <div class="sh-left"><button class="sh-burger" type="button" aria-label="Menu" aria-controls="shMenu" aria-expanded="false"><i></i><span>Menu</span></button><a class="sh-book" href="/reservation/?lang=fr">Réserver</a></div>
+  <a class="sh-brand" href="/" aria-label="Serenity &amp; Relax by João, accueil"><b>Serenity &amp; Relax</b><small>by João</small></a>
+</div>
+  <nav class="sh-menu" id="shMenu" aria-label="Menu principal"><a href="/massages.html">Massages &amp; tarifs</a><a href="/bons-cadeaux/">Bons cadeaux</a><a href="/qui-suis-je.html">João</a><a href="/contact.html">Contact</a></nav>
+<aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
+<script>(function(){var O=[{"du":"2026-12-07","au":"2026-12-31","titre":"Offre de décembre","court":"Jusqu’au 31 décembre : +30 min dès 60 min, sans code.","texte":"Réservez 60 minutes, profitez de 90 : les 30 minutes s’ajoutent seules, sans code, jusqu’au 31 décembre. Non cumulable."},{"du":"2027-01-01","au":"2099-12-31","titre":"","court":"Votre première séance : 30 minutes offertes.","texte":"Dès 60 minutes réservées, 30 minutes vous sont offertes, sans code. Pour les nouveaux clients, non cumulable."}],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;document.getElementById('offerBar').hidden=false})();</script></header><!-- /commun:en-tete -->
 <div class="wrap">
 <nav class="docs" aria-label="Conditions"><a href="/conditions.html" aria-current="page">Conditions et confidentialité</a><a href="/conditions-bons-cadeaux.html">Bons cadeaux</a></nav>
 <main class="card cg">
@@ -47,7 +48,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offs
 <p>Toute réservation implique l’acceptation des présentes conditions, dans leur version en vigueur au moment de la réservation.</p>
 
 <h3>2. Massages et santé</h3>
-<p>Les massages sont destinés au bien-être et à la détente. Ils ne remplacent pas un avis ou un traitement médical et ne sont actuellement pas remboursés par les assurances complémentaires.</p>
+<p>Les massages sont destinés au bien-être et à la détente. Ils ne remplacent pas un avis ou un traitement médical et ne sont pas remboursés par les assurances maladie, y compris les assurances complémentaires.</p>
 <p>Vous informez le thérapeute, avant chaque séance, de tout élément de santé important. Le thérapeute peut adapter, reporter, refuser ou interrompre une séance.</p>
 <p>Tout comportement déplacé met fin à la séance, qui reste due.</p>
 
@@ -81,10 +82,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offs
 <p>Droit suisse. For à Genève, sous réserve des fors impératifs prévus par la loi.</p>
 </main>
 </div>
-<!-- commun:pied --><footer class="sf"><div class="sf-in">
-  <div class="sf-top"><p class="sf-brand">Serenity &amp; Relax <small>by João · Genève</small></p><p class="sf-links"><a href="tel:+41783336823" aria-label="Téléphone +41 78 333 68 23">+41 78 333 68 23</a><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a><a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
-  <div class="sf-legal"><span>© 2026 Serenity &amp; Relax by João</span><span><a href="/conditions.html" aria-current="page">Conditions générales et confidentialité</a><a href="#" data-cookies>Gérer les cookies</a></span>
-    <details><summary>Mentions légales</summary><p>Praticien et responsable du site : João Alberto de Jesus da Costa, Serenity &amp; Relax by João, Alpha Business Center, 4e étage, chemin de Joinville 26, 1216 Cointrin, Genève, Suisse. Données personnelles : utilisées uniquement pour organiser vos soins et, si nécessaire, la facturation ; jamais vendues. Détails dans les <a href="/conditions.html#confidentialite">conditions générales</a>.</p></details></div>
+<!-- commun:pied --><footer class="sf"><div class="sf-in sf-line">
+  <div class="sf-legal"><span>© 2026 Serenity &amp; Relax by João</span><a href="/conditions.html" aria-current="page">Conditions générales</a><a href="#" data-cookies>Gérer les cookies</a><details><summary>Mentions légales</summary><p>Praticien et responsable du site : João Alberto de Jesus da Costa, Serenity &amp; Relax by João, Alpha Business Center, 4e étage, chemin de Joinville 26, 1216 Cointrin, Genève, Suisse. Données personnelles : utilisées uniquement pour organiser vos soins et, si nécessaire, la facturation ; jamais vendues. Détails dans les <a href="/conditions.html#confidentialite">conditions générales</a>.</p></details></div>
+  <p class="sf-icons"><a href="tel:+41783336823" aria-label="Téléphone +41 78 333 68 23"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.6 4-2 1.3a11 11 0 0 0 5.6 5.6l1.3-2 4 1.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><a href="https://www.instagram.com/serenity.relax.by.joao/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a><a href="https://www.facebook.com/serenityrelaxbyjoao" aria-label="Facebook"><svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.4H7.8V13h2.7v8z"/></svg></a></p>
 </div></footer><!-- /commun:pied -->
 <script src="/consent.js?v=3" data-quiet defer></script>
 <script>(function(){function o(){if(/^#(cookies|meta)$/.test(location.hash)){var d=document.getElementById('cookies');if(d){d.open=true;d.scrollIntoView();}}}addEventListener('hashchange',o);o();})();</script>

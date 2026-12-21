@@ -30,7 +30,7 @@
     redraw($('hbDurations'), function () {
       service.options.forEach(function (o) {
         var b = chip(o.minutes + ' min', Number(o.minutes) === minutes, function () { minutes = Number(o.minutes); renderDurations(); load(); });
-        b.appendChild(el('small', '', o.price + ' CHF'));
+        b.appendChild(el('small', '', o.price + '.–'));
         $('hbDurations').appendChild(b);
       });
     });
@@ -67,7 +67,7 @@
     // Un jour sans horaire libre n’est pas un choix valable : il reste « À choisir ».
     $('hbSumDate').textContent = date && !noSlots ? longDate(date) : 'À choisir';
     $('hbSumTime').textContent = time || 'À choisir';
-    $('hbSumTotal').textContent = (quote && quote.price != null ? quote.price : o.price) + ' CHF';
+    $('hbSumTotal').textContent = (quote && quote.price != null ? quote.price : o.price) + '.–';
     var q = new URLSearchParams({ lang: 'fr', service: service.id, minutes: String(minutes) });
     if (date && !noSlots) q.set('date', date);
     if (date && time) q.set('heure', time);

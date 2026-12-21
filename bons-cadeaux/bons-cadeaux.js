@@ -105,7 +105,7 @@
     $('summaryDuration').textContent = q.bonus ? q.duration + ' min + ' + q.bonus + ' min offertes · ' + (q.duration + q.bonus) + ' minutes au total' : q.duration + ' min';
     $('summaryOffer').textContent = isPromo(q.offer) ? PROMOS[q.offer].label
       : q.bonus ? 'Offre de décembre : +30 minutes' : 'Tarif habituel';
-    $('summaryTotal').textContent = q.amount + ' CHF';
+    $('summaryTotal').textContent = q.amount + '.–';
     renderCertificate({ ...q, duration: q.duration + q.bonus });
   }
   function updatePersonalization() {

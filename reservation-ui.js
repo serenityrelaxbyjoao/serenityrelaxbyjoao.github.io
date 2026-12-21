@@ -141,7 +141,7 @@
     if (!pills) return c;
     var row = el('div', 'ql-pills');
     s.options.forEach(function (o) {
-      var price = o.price != null ? o.price + ' CHF' : '', b = el('button', 'ql-pill');
+      var price = o.price != null ? o.price + '.–' : '', b = el('button', 'ql-pill');
       b.type = 'button';
       b.appendChild(el('span', '', o.shown + ' min'));
       if (price) b.appendChild(el('b', '', price));
@@ -244,7 +244,7 @@
       name: s ? s.name : '',
       min: q ? q.totalMinutes + ' min' : o ? o.shown + ' min' : '',
       free: q && q.extraMinutes ? ' (' + T.free.replace('{n}', q.extraMinutes) + ')' : '',
-      total: !o ? '' : v.voucherLabel || (q && q.price != null ? q.price : o.price) + ' CHF'
+      total: !o ? '' : v.voucherLabel || (q && q.price != null ? q.price : o.price) + '.–'
     };
   }
   function missing() {

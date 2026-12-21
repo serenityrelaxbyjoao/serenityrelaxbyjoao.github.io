@@ -1,0 +1,185 @@
+/* Réservation et bons cadeaux : habillage du nouveau Serenity (crème, texte sombre, terracotta). Aucune logique modifiée. */
+:root,.ql{--ink:#2B1F1C;--muted:#6E5A54;--green:#2B1F1C;--deep:#2B1F1C;--deepest:#2B1F1C;--gold:#3F5B4D;--gold-dark:#2B4036;--gold-light:#D9E4DC;--cream:#FAF3EC;--paper:#fff;--sage:#F3E4D9;--sage-light:#F3E4D9;--sage-dark:#2B1F1C;--sand:#F3E4D9;--ivory:#FAF3EC;--line:#E8D6CA;--edge:#E0C9BA;--card:#fff;--blue:#3F5B4D;--blue-deep:#2B4036;--taupe:#6E5A54;--radius:14px;--shadow:0 10px 30px -22px rgba(43,31,28,.35);--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{background:#FAF3EC!important;color:#2B1F1C;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{font-size:16px;font-weight:300}
+.ql h1,.ql h2,.ql h3,.ql .ql-title,.ql .ql-name,.ql .ql-group,.ql-aside h2,.cg h1,.cg h2,.cg h3,h1,h2{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-weight:300;letter-spacing:-.01em;color:#2B1F1C}
+.ql .ql-head h1{font-size:clamp(24px,3vw,30px);margin:0;color:#2B1F1C!important}
+.ql h2.ql-title{font-size:22px;margin:0 0 12px}
+.ql .card,.card{background:#fff;border:1px solid #E8D6CA;border-radius:20px;box-shadow:none}
+.ql .sub,.ql .ql-fine,.ql-note{color:#6E5A54}
+/* boutons : une seule couleur d'accent */
+.ql-cta,.ql button.main,.ql .main,.sh .sh-book,button.cg-btn,.cg-btn{background:#3F5B4D!important;background-image:none!important;color:#fff!important;border:1px solid #3F5B4D!important;border-radius:999px!important;font-weight:400;letter-spacing:.04em;box-shadow:none}
+.ql-cta:hover,.ql .main:hover,.sh .sh-book:hover{background:#2B4036!important;border-color:#2B4036!important}
+.ql-cta[disabled],.ql .main[disabled]{background:#E8D6CA!important;border-color:#E8D6CA!important;color:#8a746d!important}
+/* cartes massage */
+.ql-card{background:#FAF3EC;border:1px solid #E8D6CA;border-radius:14px;box-shadow:none}
+.ql-card.star{background:#F3E4D9;border-color:#E0C9BA;color:#2B1F1C}
+.ql-card.star .ql-name,.ql-card.star .ql-desc{color:#2B1F1C}
+.ql-name{color:#2B1F1C;font-size:17px}
+.ql-desc{color:#6E5A54}
+.ql-pill{background:#fff;border:1px solid #E0C9BA;color:#2B1F1C;border-radius:10px}
+.ql-pill:hover{border-color:#3F5B4D}
+.ql-pill[aria-pressed=true]{background:#2B1F1C;border-color:#2B1F1C;color:#fff}
+.ql-pill b{color:inherit;font-weight:400}
+.ql-card.star .ql-pill{background:#fff;color:#2B1F1C}
+.ql-card.star .ql-pill[aria-pressed=true]{background:#2B1F1C;color:#fff}
+/* bon cadeau, étapes, résumé : clair */
+.ql-gift,.ql-gift-open{background:#F3E4D9!important;background-image:none!important;border-color:#E0C9BA!important;border-radius:14px;color:#2B1F1C;box-shadow:none}
+.ql-gift-open strong{font-family:inherit!important;font-weight:400;color:#2B1F1C}
+.ql-steps li .dot{border-color:#E0C9BA;color:#6E5A54;background:#fff}
+.ql-steps li.current .dot,.ql-steps li.done .dot{background:#3F5B4D;border-color:#3F5B4D;color:#fff}
+.ql-steps li.current{color:#2B1F1C}
+.ql-aside{background:#FAF3EC!important;background-image:none!important;border:1px solid #E8D6CA;color:#2B1F1C!important}
+.ql-aside h2,.ql-aside dt,.ql-aside dd,.ql-aside dd.todo,.ql-aside .ql-fine{color:#2B1F1C!important}
+.ql-aside dt,.ql-aside dd.todo{color:#6E5A54!important}
+.ql-aside dl div{border-bottom-color:#E8D6CA!important}
+.ql-aside .total dd:not(.todo){color:#3F5B4D!important}
+.ql-bar{background:#fff;border-top:1px solid #E8D6CA;box-shadow:0 -10px 30px -24px rgba(43,31,28,.3)}
+.ql-bar strong{color:#2B1F1C}
+/* un seul « Continuer » par étape */
+#qlAsideGo{display:none!important}
+/* champs */
+.ql input,.ql select,.ql textarea{border:1px solid #E0C9BA;border-radius:10px;background:#fff;color:#2B1F1C;font-family:inherit}
+.ql input:focus,.ql select:focus,.ql textarea:focus{border-color:#3F5B4D;outline:3px solid rgba(63,91,77,.25)}
+.ql a{color:#3F5B4D}
+.ql-day,.slots button,.chips button{border-radius:10px}
+.slots button[aria-pressed=true],.chips button[aria-pressed=true],.ql-day[aria-pressed=true],.ql-day.on{background:#2B1F1C!important;color:#fff!important;border-color:#2B1F1C!important}
+/* en-tête et pied de page clairs */
+.sh .sh-book{border-radius:999px;color:#fff}
+body footer.sf,body footer.sf.sf-bar{background:#EADFC2;color:#5a4640}
+body .sf a{color:#2B1F1C}
+body .sf-brand{color:#2B1F1C}
+body .sf-brand small{color:#8B6B57}
+body .sf summary,body .sf-legal details p{color:#6E5A54}
+/* bandeau cookies */
+body #cookieBar{background:#fff;color:#2B1F1C;border-color:#E8D6CA;font-family:system-ui,sans-serif}
+body #cookieBar button{font-family:system-ui,sans-serif;font-weight:400;border-color:#2B1F1C;background:transparent;color:#2B1F1C}
+body #cookieBar button.ck-ok,body #cookieBar button.ck-no{background:#3F5B4D;border-color:#3F5B4D;color:#fff}
+body #cookieBar button.ck-more{border:0;background:none;color:#3F5B4D}
+
+/* Ordinateur : chaque étape tient sur un écran, sans défilement ; le résumé reste fixe à côté */
+@media(min-width:1000px){
+ .ql.wrap,.wrap.ql{width:min(1180px,100% - 48px);padding-top:10px;padding-bottom:0}
+ .ql .card{padding:12px 22px 12px}
+ .ql-head{margin:0}
+ .ql-head .sub{display:none}
+ .ql-joao{margin:-34px 0 8px auto;justify-content:flex-end;width:max-content;max-width:100%}
+ .ql-joao img{width:34px;height:34px}
+ .ql-gift{margin:0 0 10px}
+ .ql-gift-open{padding:4px 14px}
+ .ql-gift{margin:0 0 6px}
+ .ql:has(#step3.ql-here) .ql-gift,.ql:has(#step4.ql-here) .ql-gift{display:none}
+ .ql-gift-open small{display:none}
+ .ql-steps{margin:6px 0 10px;padding:0}
+ .ql-steps li{font-size:14px;padding:2px 0}
+ .ql-steps{margin:4px 0 8px!important}
+ .ql-layout{gap:24px;grid-template-columns:minmax(0,1fr) 280px}
+ .ql-aside{top:80px;margin-top:0;padding:18px 20px;border-radius:14px}
+ .ql-aside h2{font-size:18px}
+ .ql-aside dl div{padding:6px 0;font-size:15px}
+ .ql-services:not(.one){grid-template-columns:repeat(3,1fr);gap:8px}
+ .ql-group{display:none}
+ .ql-card,.ql-card.star{grid-column:auto;padding:10px 12px}
+ .ql-card .ql-desc{display:none}
+ .ql-name{font-size:15px;margin-bottom:6px;display:block}
+ .ql-pills{gap:4px}
+ .ql .ql-pills .ql-pill span,.ql .ql-pills .ql-pill b{display:inline;white-space:nowrap;line-height:1.2}
+ .ql-card,.ql-card.star{padding:8px 10px}
+ .ql-name{margin-bottom:4px}
+ .ql .ql-pills .ql-pill{min-height:32px;padding:2px 4px;font-size:12.5px;display:flex;flex-direction:row;gap:6px;align-items:center;justify-content:center;white-space:nowrap}
+ .ql-card:has(.ql-pill:nth-child(3)){grid-column:span 2}
+ .ql-card.star .ql-name{font-size:15px!important}
+ .ql-gift-open strong{font-size:16px!important}
+ .ql-gift-open{min-height:0;padding:6px 14px}
+ .ql-offer{min-height:0}
+ .ql-services:has(.ql-skel){min-height:0}
+ .ql-stepnav{margin:10px 0 0}
+ #step1 .ql-home{float:left;margin:18px 0 0;font-size:14px;max-width:60%}
+ #step1 .ql-stepnav{float:right;margin:6px 0 0}
+ #step1::after{content:"";display:block;clear:both}
+ .ql-native{display:none}
+}
+
+@media(min-width:1000px){
+ .ql .ql-title{display:none}
+ .ql .ql-head h1{font-size:22px;line-height:1.2}
+ .ql-head{padding-top:2px}
+ .ql-steps{justify-content:space-between!important;gap:8px}
+ .ql-steps li{flex:1;justify-content:center}
+ .ql-joao{margin-top:-26px}
+ .ql-gift-open{min-height:0!important}
+ .ql .slots{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+ .ql .slot-part{margin:0 4px 0 14px;flex:none;width:auto;font-size:13px}
+ .ql .slot-part:first-child{margin-left:0}
+ .ql .slots .chip{min-height:38px;padding:4px 12px}
+ .ql-day{min-height:62px}
+ .ql-date{margin:8px 0}
+ .ql .step label{margin-top:6px;font-size:13px;margin-bottom:2px;display:block}
+ .ql .step .check{margin:2px 0}
+ .ql .check label{margin:0;font-size:14px}
+ .ql .check input{width:20px;height:20px;margin:2px 10px 0 0}
+ .ql .notice{padding:8px 12px;margin:0 0 6px;font-size:13px;line-height:1.4}
+ .ql .ql-sub{margin:8px 0 2px;font-size:14px}
+ .ql #newsletterChoice{padding:8px 12px;margin:6px 0}
+ .ql #newsletterChoice p{margin:2px 0;font-size:13px}
+ .ql #newsletterChoice .choice-row label{padding:6px 10px;min-height:0}
+ .ql .choice-more{margin:6px 0 2px;font-size:13px}
+ .ql button.main{margin-top:8px;min-height:44px}
+ .ql .fallback{margin:6px 0 0;font-size:13px}
+ .ql #step4 .ql-stepnav{margin:0 0 6px}
+ .ql .grid2{gap:10px}
+ .ql .address-row{gap:10px}
+ .ql .step input:not([type=checkbox]):not([type=radio]),.ql .step select{min-height:38px!important;height:38px;padding:4px 10px!important;font-size:15px!important}
+ .ql .step textarea{min-height:38px!important;height:38px;padding:6px 10px!important}
+}
+@media(min-width:1000px) and (min-height:640px){
+ body.ql-flow footer.sf,body:has(.ql.wrap) footer.sf{display:none}
+}
+
+/* Téléphone : une étape par écran, listes compactes, un seul « Continuer » */
+@media(max-width:999px){
+ .ql .card{padding:16px 14px 18px;border-radius:16px}
+ .ql .ql-head h1{font-size:24px}
+ .ql .ql-title{font-size:20px;margin:6px 0 10px}
+ .ql-desc,.ql-group{display:none}
+ .ql-card,.ql-card.star{padding:10px 12px}
+ .ql .ql-pills .ql-pill{min-height:40px;display:flex;flex-direction:row;gap:6px;justify-content:center;align-items:center;white-space:nowrap}
+ .ql-gift-open small{display:none}
+ .ql-joao{margin:6px 0}
+ .ql-services{display:grid;gap:8px}
+ body:has(.ql-bar:not([hidden])) .ql-stepnav .ql-next{display:none}
+}
+@media(min-width:1000px){
+ #summary{display:none!important}
+ .ql-days{margin-right:96px}
+}
+.ql-change,.ql-picked .ql-change{color:#3F5B4D!important;text-decoration:underline;background:none;border:0}
+
+/* Bons cadeaux : mêmes couleurs que le reste du site */
+.intro h1,.columns h2,main h2,.panel h2,.panel h3,.offer-card h3,.offer-card h2{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-weight:300;color:#2B1F1C!important;letter-spacing:-.01em}
+.intro h1{font-size:clamp(28px,3.6vw,42px)}
+.intro h1 em,main h1 em{font-family:"Instrument Serif",Georgia,serif!important;font-style:italic;font-weight:400;color:#3F5B4D!important}
+.gift-start,.offer-btn,button.primary,.summary button,#payBtn,.panel .btn,main .btn{background:#3F5B4D!important;background-image:none!important;color:#fff!important;border:1px solid #3F5B4D!important;border-radius:999px!important;box-shadow:none!important;font-weight:400}
+.gift-start:hover,.offer-btn:hover{background:#2B4036!important}
+.panel,.offer-card,.summary{background:#fff!important;border:1px solid #E8D6CA!important;border-radius:16px!important;box-shadow:none!important}
+.offer-tag,.eyebrow,.gift-meta-label{color:#3F5B4D!important}
+.sum-line.total,.sum-line.total *{color:#3F5B4D!important}
+.options label{border-color:#E0C9BA;border-radius:999px}
+.options input:checked+span,.options label:has(input:checked){background:#F3E4D9!important;border-color:#3F5B4D!important;color:#2B1F1C!important}
+main a:not(.btn):not(.gift-start):not(.offer-btn){color:#3F5B4D}
+.intro h1,.intro h1 *:not(em){color:#2B1F1C!important;font-weight:300!important}
+.intro .eyebrow,.intro p:first-child{color:#3F5B4D}
+.layout h2,.layout h3,.panel h2{color:#2B1F1C!important}
+select,.layout select{border-color:#E0C9BA}
+body main h1,body .intro h1{color:#2B1F1C!important}
+body main h1 em,body .intro h1 em{color:#3F5B4D!important}
+.intro h1 em,body main h1 em,body .intro h1 em,.ql h1 em{color:#2F5D6B!important}
+.ql-aside .total dd:not(.todo),.sum-line.total,.sum-line.total *{color:#3F5B4D!important}
+.ql-gift,.ql-gift-open{background:#E3ECE6!important;border-color:#BFD0C6!important}
+/* Palette B : forêt dominant, pétrole en touches, brun et or doux */
+.ql-gift,.ql-gift-open,.gift-start+*{border-color:#C8A96A!important}
+.ql-card.star,.ql-pill[aria-pressed=true]{border-color:#3F5B4D}
+.ql-card.star{background:#E3ECE6}
+.ql-steps li.current,.ql a{color:#3F5B4D}
+.ql-desc,.sub,.ql-fine,.offer-tag,.eyebrow{color:#8B6B57!important}
+.ql-aside{background:#FAF3EC!important;border-color:#C8A96A!important}
