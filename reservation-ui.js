@@ -10,14 +10,14 @@
       first:'Première date avec des horaires libres : ',noSlots:'Choisissez un autre jour.',pickFirst:'Choisissez d’abord votre massage ci-dessus.',
       parts:['Matin','Après-midi','Soir'],rows:['Massage','Durée','Jour','Heure','Lieu','Total'],todo:'À choisir',free:'dont {n} offertes',
       goTime:'Choisir l’heure',goInfo:'Mes coordonnées',goEnd:'Vérifier',goBook:'Confirmer',cont:'Continuer',back:'Retour',needPick:'Choisissez un massage et sa durée.',needTime:'Choisissez un jour et une heure.',promo:'J’ai un code promo ou de recommandation',stepOf:'Étape {i} sur 4',
-      offerTitle:'{n} minutes offertes',offer:'Ajoutées automatiquement dès {m} minutes, au même prix, pour une séance réalisée jusqu’au {d}. Pour tous les patients, non cumulable.',required:'À compléter',badMail:'Vérifiez votre adresse e-mail.'},
+      offerTitle:'{n} minutes offertes',offer:'Ajoutées automatiquement dès {m} minutes, au même prix, pour une séance réalisée jusqu’au {d}. Pour tous les patients, non cumulable.',offerOpen:'Pour votre première séance, ajoutées automatiquement dès {m} minutes, au même prix. Non cumulable.',required:'À compléter',badMail:'Vérifiez votre adresse e-mail.'},
     en: {p1:'Massage',p2:'Day and time',p3:'Your details',p4:'Confirm',s1:'Your massage',s2:'Day and time',s3:'Your details',s4:'Confirm',
       otherDate:'Another date',aside:'Your appointment',fine:'Confirmation by email. 7 days a week, by appointment, subject to availability.',
       change:'Change massage',prev:'Previous days',next:'Next days',days:'Choose a day',
       first:'First date with available times: ',noSlots:'Please choose another day.',pickFirst:'Choose your massage above first.',
       parts:['Morning','Afternoon','Evening'],rows:['Massage','Duration','Day','Time','Location','Total'],todo:'To choose',free:'incl. {n} free',
       goTime:'Choose a time',goInfo:'My details',goEnd:'Review',goBook:'Confirm',cont:'Continue',back:'Back',needPick:'Choose a massage and its duration.',needTime:'Choose a day and a time.',promo:'I have a promo or referral code',stepOf:'Step {i} of 4',
-      offerTitle:'{n} minutes free',offer:'Added automatically from {m} minutes, at the same price, for a session taking place by {d}. For all patients, cannot be combined.',required:'Please complete',badMail:'Please check your email address.'}
+      offerTitle:'{n} minutes free',offer:'Added automatically from {m} minutes, at the same price, for a session taking place by {d}. For all patients, cannot be combined.',offerOpen:'For your first session, added automatically from {m} minutes, at the same price. Cannot be combined.',required:'Please complete',badMail:'Please check your email address.'}
   }[lang];
   // Textes déjà publiés sur les pages Massages (FR et EN).
   var GROUPS = [
@@ -160,7 +160,9 @@
     if (!o) return;
     p.textContent = '';
     p.appendChild(el('strong', '', T.offerTitle.replace('{n}', o.extraMinutes)));
-    p.appendChild(el('span', '', T.offer.replace('{m}', o.minMinutes).replace('{d}', fmt(o.end, { day: 'numeric', month: 'long' }))));
+    // Offre sans date de fin (première séance) : pas de « jusqu'au ».
+    var open = o.end >= '2099';
+    p.appendChild(el('span', '', (open ? T.offerOpen : T.offer).replace('{m}', o.minMinutes).replace('{d}', open ? '' : fmt(o.end, { day: 'numeric', month: 'long' }))));
   }
 
   // 2. Jour et heure.

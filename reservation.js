@@ -259,7 +259,7 @@
       serviceId:state.service?state.service.id:'', minutes:state.minutes, time:state.time,
       date:$('date').value, min:$('date').min, max:$('date').max, shared:!!state.share, location:'Cointrin, Genève',
       voucherPending:!!($('giftVoucher').value.trim() && !v), voucherLabel:v?voucherPaymentLabel():'', slotsState:slotsState,
-      offer:v?null:((cfg.offers||[]).filter(function(o){ return o.automatic && o.end && o.end>=(cfg.today||''); })[0]||null),
+      offer:v?null:((cfg.offers||[]).filter(function(o){ return o.automatic && o.end && o.end>=(cfg.today||'') && (!o.start || o.start<=(cfg.today||'')); })[0]||null),
       quote:q?{totalMinutes:q.totalMinutes, extraMinutes:q.extraMinutes||0, price:v?null:q.price}:null
     };
   }
@@ -439,9 +439,13 @@
     out.textContent=text;
   }
   function autoOfferText(q){
+    // Jamais de code affiché : l'offre est automatique. BIENVENUE30 = première séance ; sinon offre de Noël.
+    if(q.promo==='BIENVENUE30') return lang==='en'
+      ? 'Your first session: '+q.extraMinutes+' minutes free.'
+      : 'Votre première séance : '+q.extraMinutes+' minutes offertes.';
     return lang==='en'
-      ? 'Christmas offer '+q.promo+' applied automatically: '+q.extraMinutes+' extra minutes, same price.'
-      : 'Offre de Noël '+q.promo+' appliquée automatiquement : '+q.extraMinutes+' minutes offertes, même prix.';
+      ? 'Christmas offer applied automatically: '+q.extraMinutes+' extra minutes, same price.'
+      : 'Offre de Noël appliquée automatiquement : '+q.extraMinutes+' minutes offertes, même prix.';
   }
   // Texte saisi qui n'est ni une offre ni un numéro de bon cadeau : gardé comme recommandation, tarif habituel.
   function unknownCode(q,typed){ return !!(typed && q && !state.voucher && !(q.promoNotice&&q.promoNotice.code) && typeof q.promo==='string' && !q.promo && !/^\d{8}$/.test(typed.replace(/\s+/g,''))); }
