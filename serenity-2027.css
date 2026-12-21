@@ -99,8 +99,6 @@ footer.sf,footer.sf.sf-bar{background:#0c242b;color:#b9c8c2}
 .sh .sh-book,.need,.hg-occ label,.ql-back,.gift-bf,.news button,.news .btn,.hero-score{border-radius:6px}
 .sh .sh-book{background:var(--gold);background-image:none;color:#1d1503;border:1px solid var(--gold)}
 
-/* Aucun code d'offre visible : l'ancienne bannière NOEL30 (code inscrit dans l'image) est masquée, le texte de l'offre reste */
-#offerNoel30 .offer-img{display:none}
 
 /* Contact en blocs */
 .contact .addr{font-size:1.1rem;line-height:1.65;color:var(--ink);margin-bottom:.6rem}
