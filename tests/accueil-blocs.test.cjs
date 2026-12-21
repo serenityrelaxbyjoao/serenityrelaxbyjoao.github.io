@@ -29,6 +29,7 @@ test('« J’ai un bon cadeau » : avant les étapes, numéro et code exigés, s
   assert.match(h, /id="giftKey"[^>]*autocomplete="off"/); assert.match(page, /\$\('codeGift'\)\.value=''; syncCodeGift\(\);\n\s*\$\('giftVoucher'\)\.value=number/);
 });
 test('« Toute occasion » : visuel Cyber Week, mais jamais son prix ni son offre', () => {
-  for (const [f, n] of [['index.html', 'hgOccasion'], ['bons-cadeaux/index.html', 'offer']]) assert.match(read(f), new RegExp(`name="${n}" value="toute-occasion"`), f);
+  assert.match(read('index.html'), /<select id="hgOccasion"[^>]*>.*<option value="toute-occasion">/s);
+  assert.match(read('bons-cadeaux/index.html'), /name="offer" value="toute-occasion"/);
   assert.ok(!Object.hasOwn(table(shop, 'PROMOS'), 'toute-occasion'));
 });

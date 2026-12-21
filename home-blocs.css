@@ -57,3 +57,20 @@
 .hb-chips .hb-chip{flex:1 1 120px}
 .hg-occ label{padding:8px 15px}
 }
+/* Sobriété (21.12.2026) */
+.hb-card{padding:20px}
+.hb .hb-field,.hg .hb-field{margin-bottom:16px}
+.hb-day{min-height:64px}.hb-days{min-height:64px}
+.hb-day b{font-size:1.35rem}
+.hb-chip{min-height:44px;padding:6px 14px}
+.hb-sum{padding:20px}
+.hb-sum h3{font-size:1.5rem}
+.hb-sum dl div{padding:6px 0}
+.hg-price{margin:0 0 12px}
+.hg-price b{font-size:1.6rem}
+.hg-price span{display:block;color:var(--muted);font-size:.97rem}
+.hg-grid{align-items:start}
+@media(max-width:980px){.hg-grid figure{order:0;max-width:520px}}
+.hg figure{max-width:500px;justify-self:end;width:100%}
+@media(max-width:980px){.hg figure{justify-self:start}}
+@media(max-width:560px){.hb-sum h3,.hb-sum dl,.hb-sum p{display:none}.hb-sum{padding:12px;background:none}.hb-card{padding:16px 12px}}

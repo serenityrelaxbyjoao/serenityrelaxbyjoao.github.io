@@ -28,7 +28,7 @@
   var certificate = $('giftCertificate'), frame = certificate.parentElement;
 
   function current() { return services.filter(function (s) { return s.id === $('hgService').value; })[0] || services[0]; }
-  function occasion() { return root.querySelector('input[name=hgOccasion]:checked').value; }
+  function occasion() { return $('hgOccasion').value; }
   function bonus() {
     var today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' });
     return christmas && today <= christmas.endsOn && minutes >= christmas.minMinutes ? christmas.bonusMinutes : 0;
@@ -80,7 +80,7 @@
       if (had && d === minutes) b.focus({ preventScroll: true });
     });
     $('hgPrice').textContent = service.prices[minutes] + ' CHF';
-    $('hgBonus').textContent = extra ? (minutes + extra) + ' min, dont ' + extra + ' offertes' : minutes + ' min';
+    $('hgBonus').textContent = extra ? minutes + ' min + ' + extra + ' min offertes · ' + (minutes + extra) + ' minutes au total' : minutes + ' minutes';
     $('hgGo').href = '/bons-cadeaux/?' + new URLSearchParams({ offre: occasion(), service: service.id, duree: String(minutes), pour: 'offrir' }) + '#acheter';
     certificateText(service, minutes + extra);
   }
@@ -99,7 +99,7 @@
       christmas = campaign && campaign.enabled === true && campaign.bonusMinutes === 30 ? campaign : null;
       fillServices();
       // Pendant l'offre de Noël, « Noël » est proposé d'office, comme sur la page d'achat ; un choix déjà fait est gardé.
-      if (!chosen && bonus()) root.querySelector('input[name=hgOccasion][value=noel]').checked = true;
+      if (!chosen && bonus()) $('hgOccasion').value = 'noel';
       render();
     } catch (e) { /* les tarifs publiés restent affichés ; la page d'achat relit ceux du serveur */ }
   }

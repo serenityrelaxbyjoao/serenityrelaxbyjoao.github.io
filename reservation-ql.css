@@ -180,3 +180,20 @@ html[lang^="en"] .ql-joao{display:none}
 #giftPanel label{margin:14px 0 6px}
 #giftPanel .ql-cta{margin-top:14px}
 #giftPanel .ql-gift-note{margin-top:14px;color:var(--muted)}
+
+/* Créneau retenu 5 minutes (discret, sous les horaires) */
+.hold-note{margin:10px 0 0;font-size:14px;line-height:1.4;color:#5f544a}
+.hold-note .hold-left{font-variant-numeric:tabular-nums;color:#34586b;font-weight:500}
+/* Une étape à la fois (21.12.2026) */
+.ql-paged .step:not(.ql-here){display:none!important}
+html.ql-paged:not([data-ql-page="1"]) .ql-gift,html.ql-paged:not([data-ql-page="1"]) .ql-joao{display:none}
+.ql-stepnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 4px}
+.ql-stepnav .ql-next{margin-left:auto;min-width:180px}
+.ql-back{min-height:46px;padding:10px 22px;border:1px solid #6f5942;border-radius:999px;background:#fffdf7;color:#2c4859;font:500 16px/1.2 Jost,system-ui,sans-serif;cursor:pointer}
+#step4 .ql-stepnav{margin:0 0 14px}
+.ql-steps li.reach{cursor:pointer}
+.ql-steps li.reach:hover span:last-child{text-decoration:underline}
+.ql-promo{margin:18px 0 4px}
+.ql-promo summary{cursor:pointer;color:#34586b;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:8px 0}
+.ql-hint{margin:12px 0 0}
+@media(max-width:560px){.ql-stepnav .ql-next{min-width:0;flex:1}}

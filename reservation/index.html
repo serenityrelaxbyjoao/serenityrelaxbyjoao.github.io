@@ -16,10 +16,10 @@
   <link rel="stylesheet" href="../site-navigation.css?v=3">
 <link rel="stylesheet" href="../site-header.css?v=13">
 <link rel="stylesheet" href="../site-typo.css?v=1">
-<link rel="stylesheet" href="../reservation-ql.css?v=6">
+<link rel="stylesheet" href="../reservation-ql.css?v=8">
 <link rel="preload" href="../fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=1"><script src="/site-menu.js?v=3" defer></script><!-- /commun:tete -->
+<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=2"><script src="/site-menu.js?v=3" defer></script><!-- /commun:tete -->
 </head>
 <body>
 <!-- commun:en-tete --><header class="sh"><div class="sh-in">
@@ -136,7 +136,7 @@
 
       <section class="step" id="step4">
         <h2 class="ql-title" data-ql="s4">Confirmer</h2>
-        <p class="notice" data-i18n="cancel">Important : toute annulation à moins de 24 heures ou absence est facturée en totalité, sauf cas de force majeure.</p>
+        <p class="notice" data-i18n="cancel">Annulation gratuite jusqu’à 24 heures avant. Moins de 24 heures avant : 50 % de la séance, sauf force majeure. Changement de date ou d’horaire gratuit, selon disponibilités.</p>
         <h3 class="ql-sub" data-i18n="consentTitle">Conditions et consentements</h3>
         <div class="check"><input type="checkbox" id="accepted"><label for="accepted"><span data-i18n="termsStart">J’accepte les</span> <a href="../conditions.html" target="_blank" rel="noopener" data-i18n="terms">conditions générales</a> <span data-i18n="termsAnd">et j’ai pris connaissance de la</span> <a href="../conditions.html#confidentialite" target="_blank" rel="noopener" data-i18n="termsPrivacy">politique de confidentialité</a>.</label></div>
         <div class="check"><input type="checkbox" id="healthOk"><label for="healthOk" data-i18n="healthOk">Je consens au traitement de mes données de santé afin d’adapter mes séances.</label></div>
@@ -180,17 +180,17 @@
 
   <div class="cookie-bar" id="cookieBar" hidden role="dialog" aria-label="Cookies"></div>
 <!-- commun:pied --><footer class="sf sf-bar"><div class="sf-in">
-  <div class="sf-top"><p class="sf-brand">Serenity &amp; Relax <small>by João · Genève</small></p><p>Alpha Business Center, chemin de Joinville 26, 1216 Cointrin, Genève<br>7 jours sur 7, de 9h30 à 22h30, sur rendez-vous et selon disponibilités</p><p><a href="https://wa.me/41783336823">WhatsApp +41 78 333 68 23</a><br><a href="mailto:contact@serenityrelaxbyjoao.ch">contact@serenityrelaxbyjoao.ch</a><br><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a> · <a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
+  <div class="sf-top"><p class="sf-brand">Serenity &amp; Relax <small>by João · Genève</small></p><p>Chemin de Joinville 26, 1216 Cointrin, Genève<br>7 jours sur 7, de 9h30 à 22h30, sur rendez-vous</p><p><a href="https://wa.me/41783336823">WhatsApp +41 78 333 68 23</a><br><a href="mailto:contact@serenityrelaxbyjoao.ch">contact@serenityrelaxbyjoao.ch</a><br><a href="https://www.instagram.com/serenity.relax.by.joao/">Instagram</a> · <a href="https://www.facebook.com/serenityrelaxbyjoao">Facebook</a></p></div>
   <div class="sf-legal"><span>© Serenity &amp; Relax by João</span><span><a href="/avis.html">Avis</a> · <a href="/faq.html">FAQ</a> · <a href="/conditions.html">Conditions générales et confidentialité</a> · <a href="/conditions-bons-cadeaux.html">Conditions des bons cadeaux</a> · <a href="#" data-cookies>Gérer les cookies</a></span>
     <details><summary>Mentions légales</summary><p>Praticien et responsable du site : João Alberto de Jesus da Costa, Serenity &amp; Relax by João, Alpha Business Center, 4e étage, chemin de Joinville 26, 1216 Cointrin, Genève, Suisse. Données personnelles : utilisées uniquement pour organiser vos soins et, si nécessaire, la facturation ; jamais vendues. Détails dans les <a href="/conditions.html#confidentialite">conditions générales</a>.</p></details></div>
 </div></footer><!-- /commun:pied -->
   <script src="../consent.js?v=2" defer></script>
   <script src="../app.js?v=17" defer></script>
   <script src="../reveil.js?v=1" data-reveil="availability,book" defer></script>
-  <script src="../reservation-v2/firebase-transport.js" defer></script>
+  <script src="../reservation-v2/firebase-transport.js?v=2" defer></script>
   <script src="../reservation-phone.js?v=2" defer></script>
-  <script src="../reservation-ui.js?v=5" defer onerror="document.documentElement.classList.add('ql-off')"></script>
-  <script src="../reservation.js?v=52" defer></script>
+  <script src="../reservation-ui.js?v=6" defer onerror="document.documentElement.classList.add('ql-off')"></script>
+  <script src="../reservation.js?v=54" defer></script>
 <script>document.addEventListener("input",function(e){var t=e.target;if(t.tagName==="TEXTAREA"&&t.id!=="transportPayload"){t.style.height="auto";t.style.height=t.scrollHeight+"px";}});</script>
 </body>
 </html>
