@@ -317,7 +317,7 @@
       $('certificateSender').textContent = sender ? 'De la part de : ' + sender : '';
       $('certificateSender').hidden = !sender;
       $('certificateDedication').textContent = message;
-      $('certificateService').textContent = 'Massage au choix · ' + duration + ' minutes' + (bonus ? ' + ' + bonus + ' min offertes' : '');
+      $('certificateService').textContent = 'Massage au choix · ' + duration + ' minutes';
     }
     fitCertificateText();
   }

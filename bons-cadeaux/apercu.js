@@ -109,7 +109,7 @@
     $('certificateSender').textContent = sender ? 'De la part de : ' + sender : '';
     $('certificateSender').hidden = !sender;
     $('certificateDedication').textContent = message;
-    $('certificateService').textContent = service + ' · ' + duration + ' minutes' + (bonus ? ' + ' + bonus + ' min offertes' : '');
+    $('certificateService').textContent = service + ' · ' + duration + ' minutes';
   }
   // Numéro et dates réels du bon (sinon gabarit de la page d'achat).
   const number = q.get('number'), issued = q.get('issued'), until = q.get('until');
