@@ -29,6 +29,13 @@
     self: 'Parce que vous méritez, vous aussi, de prendre soin de vous.\nUn moment de détente, rien que pour vous.',
   };
   const $ = id => document.getElementById(id);
+  // Modèles acceptés par le serveur de production actuel. Passer BACKEND_MODELES_V2 à true APRÈS le déploiement de la Gestion (nouveaux modèles, titre, PDF).
+  const BACKEND_MODELES_V2 = false;
+  const MODELES_SERVEUR_ACTUEL = ['anniversaire', 'saint-valentin', 'fete-meres', 'fete-peres', 'mariage', 'remerciement', 'toute-occasion'];
+  if (!BACKEND_MODELES_V2) document.querySelectorAll('.model-tile').forEach(tile => {
+    const input = tile.querySelector('input[name="offer"]');
+    if (input && !MODELES_SERVEUR_ACTUEL.includes(input.value)) { tile.hidden = true; tile.style.display = 'none'; input.disabled = true; }
+  });
   // Étape 1 : offres promotionnelles (prix fixe pour 90 min) ou occasions au tarif habituel.
   const PROMOS = { 'novembre-bleu': { price: 110, label: 'Novembre Bleu' } };
   const directBlackFriday = false;
@@ -319,7 +326,7 @@
     const blackFriday = choice === 'black-friday';
     const direct = directBlackFriday && blackFriday;
     $('offerPanel').hidden = direct;
-    $('titleField').hidden = blackFriday;
+    $('titleField').hidden = blackFriday || !BACKEND_MODELES_V2;
     $('giftTitle').disabled = blackFriday;
     if (resetTitle) { $('titlePreset').value = '__custom'; $('giftTitle').hidden = false; }
     if (resetTitle) $('giftTitle').value = PDF_OCCASIONS[lookOf(choice)] || titles[lookOf(choice)] || titles[choice] || '';
@@ -560,7 +567,7 @@
       syncOffer(previousChoice !== chosenChoice());
       // En décembre, « Noël » est proposé d'office ; un choix déjà fait par la personne n'est jamais remplacé.
       const noel = document.querySelector('input[name="offer"][value="noel-or"]');
-      if (christmas && noel && !occasionChosen && !directBlackFriday && chosenChoice() === 'anniversaire'
+      if (christmas && noel && !noel.disabled && !occasionChosen && !directBlackFriday && chosenChoice() === 'anniversaire'
         && new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' }) <= christmas.endsOn) {
         noel.checked = true;
         noel.dispatchEvent(new Event('change', { bubbles: true }));
