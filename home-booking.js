@@ -69,7 +69,7 @@
     $('hbSumTime').textContent = time || 'À choisir';
     $('hbSumTotal').textContent = (quote && quote.price != null ? quote.price : o.price) + '.–';
     var q = new URLSearchParams({ lang: 'fr', service: service.id, minutes: String(minutes) });
-    if (date && !noSlots) q.set('date', date);
+    if (date && (!noSlots || touched)) q.set('date', date); // jour choisi à la main : conservé, même sans horaire libre (la réservation l'indique)
     if (date && time) q.set('heure', time);
     $('hbGo').href = '/reservation/?' + q;
   }

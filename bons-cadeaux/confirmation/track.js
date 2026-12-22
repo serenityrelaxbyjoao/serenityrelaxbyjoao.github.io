@@ -3,6 +3,8 @@
    uniquement un identifiant opaque de commande et le montant en CHF. Un clic vers la page de paiement n'est jamais un achat. */
 (function () {
   'use strict';
+  // Mesure réelle : uniquement sur le domaine de production (jamais depuis un aperçu, GitHub Pages ou un poste local).
+  if (!/^(www\.)?serenityrelaxbyjoao\.ch$/.test(location.hostname)) return;
   var GA4 = 'G-CCB168JXJR';
   var API = 'https://europe-west6-serenity-relax-gestion.cloudfunctions.net/getGiftPurchaseStatusTest';
   var params = new URLSearchParams(location.search);

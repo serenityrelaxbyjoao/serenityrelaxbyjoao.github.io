@@ -9,3 +9,6 @@ intro/*.bak
 bons-cadeaux/fonds/originaux/
 bons-cadeaux/fonds/avant-v3/
 bons-cadeaux/fonds/alternatives/
+
+# Anciennes conditions : conservées hors du site (Serenity-DEV/archives-conditions)
+archives/

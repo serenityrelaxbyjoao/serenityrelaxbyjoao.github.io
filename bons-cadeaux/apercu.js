@@ -77,7 +77,7 @@
 
   const recipient = (q.get('recipient') || '').trim(), sender = (q.get('sender') || '').trim();
   const message = (q.get('message') || '').trim(), service = q.get('service') || 'Massage au choix';
-  const duration = q.get('duration') || '60';
+  const duration = q.get('duration') || '60', bonus = Number(q.get('bonus')) || 0;
   certificate.className = 'gift-certificate gift-design-' + design + (isBlackFriday ? '' : ' gift-new');
   certificate.classList.toggle('gift-certificate--has-sender', Boolean(special && sender));
   $('certificateArtwork').src = ART_BASE + ART[design] + '.webp?v=7';
@@ -109,7 +109,7 @@
     $('certificateSender').textContent = sender ? 'De la part de : ' + sender : '';
     $('certificateSender').hidden = !sender;
     $('certificateDedication').textContent = message;
-    $('certificateService').textContent = service + ' · ' + duration + ' minutes';
+    $('certificateService').textContent = service + ' · ' + duration + ' minutes' + (bonus ? ' + ' + bonus + ' min offertes' : '');
   }
   // Numéro et dates réels du bon (sinon gabarit de la page d'achat).
   const number = q.get('number'), issued = q.get('issued'), until = q.get('until');

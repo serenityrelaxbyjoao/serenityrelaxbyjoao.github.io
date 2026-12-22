@@ -263,7 +263,7 @@
     return message || '';
   }
 
-  function renderCertificate({service, duration}) {
+  function renderCertificate({service, duration, bonus = 0}) {
     const choice = chosenChoice();
     const design = lookOf(choice);
     const isBlackFriday = design === 'black-friday';
@@ -317,7 +317,7 @@
       $('certificateSender').textContent = sender ? 'De la part de : ' + sender : '';
       $('certificateSender').hidden = !sender;
       $('certificateDedication').textContent = message;
-      $('certificateService').textContent = 'Massage au choix · ' + duration + ' minutes';
+      $('certificateService').textContent = 'Massage au choix · ' + duration + ' minutes' + (bonus ? ' + ' + bonus + ' min offertes' : '');
     }
     fitCertificateText();
   }

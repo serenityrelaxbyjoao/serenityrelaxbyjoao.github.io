@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=8"><script src="/site-menu.js?v=4" defer></script><!-- /commun:tete -->
+<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=10"><script src="/site-menu.js?v=4" defer></script><!-- /commun:tete -->
 <link rel="stylesheet" href="/nouveau.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Serenity & Relax by João","url":"https://serenityrelaxbyjoao.ch/","telephone":"+41783336823","email":"contact@serenityrelaxbyjoao.ch","image":"https://serenityrelaxbyjoao.ch/images/partage.jpg","priceRange":"CHF 110–220","address":{"@type":"PostalAddress","streetAddress":"Chemin de Joinville 26, Alpha Business Center, 4e étage","postalCode":"1216","addressLocality":"Cointrin","addressRegion":"GE","addressCountry":"CH"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:30","closes":"22:30"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"17"},"sameAs":["https://www.instagram.com/serenity.relax.by.joao/","https://www.facebook.com/serenityrelaxbyjoao"]}</script>
 <script src="/consent.js?v=3" defer></script>
@@ -22,7 +22,7 @@
 <style id="intro-css">#introOv{position:fixed;inset:0;z-index:99999;background:#0b0a09;display:flex;align-items:center;justify-content:center;transition:opacity .8s ease}#introOv.out{opacity:0;pointer-events:none}#introOv video{width:100%;height:100%;object-fit:contain;background:#0b0a09}#introOv button{position:absolute;right:20px;bottom:20px;background:rgba(255,255,255,.12);color:#f2d28a;border:1px solid rgba(242,210,138,.5);border-radius:30px;padding:9px 20px;font:500 14px/1.2 system-ui,sans-serif;cursor:pointer;letter-spacing:.04em}</style>
 <script id="intro-js">(function(){try{if(sessionStorage.getItem('introVue')||matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||'')))||location.hash||/[?&]sans-intro/.test(location.search))return;sessionStorage.setItem('introVue','1');}catch(e){return}
 /* Non bloquant : la page reste lisible et utilisable ; la vidéo n'apparaît que si elle démarre vite, et le moindre geste la ferme. */
-var o=document.createElement('div');o.id='introOv';o.setAttribute('role','presentation');o.style.opacity='0';o.style.pointerEvents='none';o.innerHTML='<video muted playsinline autoplay preload="auto"><source src="/intro/ouverture.mp4" type="video/mp4"></video><button type="button">Passer</button>';
+var o=document.createElement('div');o.id='introOv';o.setAttribute('role','dialog');o.setAttribute('aria-label','Vidéo d\u2019ouverture (décorative)');o.style.opacity='0';o.style.pointerEvents='none';o.innerHTML='<video muted playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"><source src="/intro/ouverture.mp4" type="video/mp4"></video><button type="button" aria-label="Passer la vidéo d\u2019ouverture (Échap)">Passer</button>';
 document.body.appendChild(o);
 var done=false;function end(){if(done)return;done=true;clearTimeout(w);['pointerdown','keydown','wheel','touchstart','scroll'].forEach(function(t){removeEventListener(t,end,true)});o.style.opacity='';o.classList.add('out');setTimeout(function(){o.remove()},900)}
 var v=o.querySelector('video');v.addEventListener('ended',end);v.addEventListener('error',end);o.querySelector('button').onclick=end;
@@ -72,10 +72,15 @@ var w=setTimeout(end,1200);var pr=v.play();if(pr&&pr.catch)pr.catch(end);setTime
   <figure class="q"><span class="stars" aria-hidden="true">★★★★★</span><p>« João est très professionnel, il prend le temps d’expliquer les choses et ses conseils sont précieux. »</p><cite>Avis Google</cite></figure>
   <figure class="q"><span class="stars" aria-hidden="true">★★★★★</span><p>« Un professionnel merveilleux ! Très attentionné, dévoué et avec une très belle énergie. Un lieu très chaleureux. »</p><cite>Avis Google</cite></figure>
  </div></div></section>
-<script src="/reservation-v2/firebase-transport.js"></script><script src="/home-booking.js?v=2"></script>
+<script src="/reservation-v2/firebase-transport.js"></script><script src="/home-booking.js?v=3"></script>
 </main>
-<!-- commun:pied --><footer class="sf sf-bar"><div class="sf-in sf-line">
-  <div class="sf-legal"><span>© 2026 Serenity &amp; Relax by João</span><a href="/conditions.html">Conditions générales</a><a href="#" data-cookies>Gérer les cookies</a><details><summary>Mentions légales</summary><p>Praticien et responsable du site : João Alberto de Jesus da Costa, Serenity &amp; Relax by João, Alpha Business Center, 4e étage, chemin de Joinville 26, 1216 Cointrin, Genève, Suisse. Données personnelles : utilisées uniquement pour organiser vos soins et, si nécessaire, la facturation ; jamais vendues. Détails dans les <a href="/conditions.html#confidentialite">conditions générales</a>.</p></details></div>
+<!-- commun:pied --><footer class="sf sf-bar"><div class="sf-in sf-info">
+  <p><b>Serenity &amp; Relax by João</b><br>Alpha Business Center, chemin de Joinville 26<br>1216 Cointrin, Genève</p>
+  <p><b>Horaires</b><br>Tous les jours, 9h30–22h30<br>Sur rendez-vous</p>
+  <p><b>Contact</b><br><a href="mailto:contact@serenityrelaxbyjoao.ch">contact@serenityrelaxbyjoao.ch</a><br><a href="tel:+41783336823">+41 78 333 68 23</a></p>
+  <p><b>Liens utiles</b><br><a href="/infos-pratiques.html">Infos pratiques</a> · <a href="/faq.html">Questions fréquentes</a> · <a href="/avis.html">Avis</a></p>
+</div><div class="sf-in sf-line">
+  <div class="sf-legal"><span>© 2026 Serenity &amp; Relax by João</span><a href="/conditions.html">Conditions générales</a><a href="/conditions-bons-cadeaux.html">Conditions bons cadeaux</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="#" data-cookies>Gérer les cookies</a></div>
   <p class="sf-icons"><a href="tel:+41783336823" aria-label="Téléphone +41 78 333 68 23"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.6 4-2 1.3a11 11 0 0 0 5.6 5.6l1.3-2 4 1.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><a href="https://www.instagram.com/serenity.relax.by.joao/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a><a href="https://www.facebook.com/serenityrelaxbyjoao" aria-label="Facebook"><svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.4H7.8V13h2.7v8z"/></svg></a></p>
 </div></footer><!-- /commun:pied -->
 </body>

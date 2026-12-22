@@ -16,7 +16,7 @@ test('en-tête, menu et pied de page identiques partout (node scripts/commun.cjs
 });
 
 test('toute page publique visible utilise les blocs communs', () => {
-  const solo = ['fiche/index.html', 'suivi/index.html', 'bons-cadeaux/apercu.html', 'offres/novembre-bleu-2026.html', 'archives/conditions-2026-12-20.html', 'archives/conditions-bons-cadeaux-2026-12-20.html'];
+  const solo = ['fiche/index.html', 'suivi/index.html', 'bons-cadeaux/apercu.html', 'offres/novembre-bleu-2026.html'];
   const walk = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap(e => /^[._]|node_modules/.test(e.name) ? [] : e.isDirectory() ? walk(path.posix.join(d, e.name)) : e.name.endsWith('.html') ? [path.posix.join(d, e.name)] : []);
   const missing = walk('').filter(f => !PAGES[f] && !solo.includes(f) && !/http-equiv="refresh"/.test(read(f)));
   assert.deepEqual(missing, []);
@@ -37,7 +37,7 @@ test('publicité : le massage, la date et l’heure choisis ne partent jamais av
 test('dossiers internes (esquisses, archives, validations) : jamais suivis par git, donc jamais publiés', () => {
   const { execSync } = require('node:child_process');
   const tracked = execSync('git ls-files', { cwd: path.join(__dirname, '..'), encoding: 'utf8' }).split(/\r?\n/);
-  const interdits = tracked.filter(f => /^(esbocos|_archive-promos|_validacao)\//.test(f) || /\.bak(-|$)/.test(f));
+  const interdits = tracked.filter(f => /^(esbocos|_archive-promos|_validacao|archives)\//.test(f) || /\.bak(-|$)/.test(f));
   assert.deepEqual(interdits, []);
   assert.ok(fs.readFileSync(path.join(__dirname, '..', '.gitignore'), 'utf8').includes('esbocos/'), '.gitignore protège esbocos/');
 });
