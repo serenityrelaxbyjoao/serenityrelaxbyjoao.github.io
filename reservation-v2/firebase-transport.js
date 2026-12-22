@@ -39,11 +39,21 @@
     })),
     call: async function (action, payload, timeoutMs) {
       var base = apiBase(location.hostname);
-      if (!base || !Object.hasOwn(endpoints, action)) {
+      if (!base || !Object.prototype.hasOwnProperty.call(endpoints, action)) {
         throw new Error('Booking API unavailable');
       }
+      // AbortSignal.timeout absent des navigateurs avant 2022 : repli par AbortController.
+      var signal;
+      if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+        signal = AbortSignal.timeout(timeoutMs || 12000);
+      } else if (typeof AbortController !== 'undefined') {
+        var controller = new AbortController();
+        setTimeout(function () { controller.abort(); }, timeoutMs || 12000);
+        signal = controller.signal;
+      }
       var options = { method: action === 'config' ? 'GET' : 'POST', credentials: 'omit', cache: 'no-store',
-        referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(timeoutMs || 12000) };
+        referrerPolicy: 'no-referrer' };
+      if (signal) options.signal = signal;
       if (options.method === 'POST') {
         options.headers = { 'Content-Type': 'application/json' };
         options.body = JSON.stringify(payload || {});
