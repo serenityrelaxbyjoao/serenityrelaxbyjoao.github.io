@@ -30,7 +30,7 @@
   };
   const $ = id => document.getElementById(id);
   // Modèles acceptés par le serveur de production actuel. Passer BACKEND_MODELES_V2 à true APRÈS le déploiement de la Gestion (nouveaux modèles, titre, PDF).
-  const BACKEND_MODELES_V2 = false;
+  const BACKEND_MODELES_V2 = true;
   const MODELES_SERVEUR_ACTUEL = ['anniversaire', 'saint-valentin', 'fete-meres', 'fete-peres', 'mariage', 'remerciement', 'toute-occasion'];
   if (!BACKEND_MODELES_V2) document.querySelectorAll('.model-tile').forEach(tile => {
     const input = tile.querySelector('input[name="offer"]');
