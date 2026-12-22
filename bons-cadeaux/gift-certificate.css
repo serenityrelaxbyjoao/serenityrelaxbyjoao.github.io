@@ -1,3 +1,4 @@
+.gift-code{display:none}
 /* Les positions suivent le canevas 1536 × 1024 de la Gestion et de giftPdf.ts. */
 .summary { min-width: 0; }
 .gift-preview-frame {
@@ -287,3 +288,111 @@
 .gift-design-noel .gift-contact { top: 850px; color: #fff6e6; }
 /* Titre du bon : même écriture que sur le PDF (site-typo.css impose sinon la police des titres du site). */
 .gift-certificate .gift-occasion { font-family: "Great Vibes", cursive !important; }
+
+/* === Fonds v2 (15 modèles, 21.12.2026) : logo en haut à droite, QR en bas à droite, motif à gauche, texte au centre-droit === */
+.gift-certificate.gift-new { color: var(--gift-ink); }
+.gift-new { --gift-ink: #f8ecd0; --gift-soft: #e8d6ac; --gift-accent: #f2d28a; --gift-shadow: 0 2px 8px rgba(0,0,0,.45); }
+.gift-new:is(.gift-design-fete-meres, .gift-design-mariage, .gift-design-paques, .gift-design-saint-valentin) {
+  --gift-ink: #3a2418; --gift-soft: #5b4030; --gift-accent: #8a5a10; --gift-shadow: none;
+}
+.gift-certificate.gift-new .gift-brand { left: 1310px; top: 14px; width: 190px; height: 140px; }
+.gift-certificate.gift-new .gift-small-title { display: none; }
+.gift-certificate.gift-new .gift-occasion {
+  left: 614px; top: 158px; width: 740px; height: 94px; font-size: 90px; line-height: 1.05;
+  color: var(--gift-accent) !important; text-shadow: var(--gift-shadow);
+}
+.gift-certificate.gift-new .gift-recipient { left: 614px; top: 278px; width: 740px; height: 70px; color: var(--gift-ink) !important; text-shadow: var(--gift-shadow); }
+.gift-certificate.gift-new .gift-dedication { left: 614px; top: 372px; width: 740px; height: 160px; color: var(--gift-ink); text-shadow: var(--gift-shadow); }
+.gift-certificate.gift-new .gift-service { left: 614px; top: 640px; width: 740px; height: 64px; color: var(--gift-ink); text-shadow: var(--gift-shadow); }
+.gift-certificate.gift-new .gift-meta {
+  left: 614px; top: 738px; width: 740px; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.gift-new .gift-meta-label { color: var(--gift-soft); text-shadow: var(--gift-shadow); }
+.gift-new .gift-meta-value { color: var(--gift-ink); text-shadow: var(--gift-shadow); font-size: 19px; }
+.gift-certificate.gift-new .gift-contact {
+  left: 330px; top: 884px; width: 930px; gap: 10px; font-size: 15px; font-weight: 600; color: var(--gift-soft); text-shadow: var(--gift-shadow);
+}
+.gift-new .gift-contact svg { color: var(--gift-accent); width: 22px; height: 22px; }
+.gift-qr { display: none; }
+.gift-new .gift-qr {
+  display: grid; place-items: center; position: absolute; z-index: 1; left: 1330px; top: 812px; width: 156px; height: 156px;
+  background: #fff; border-radius: 10px; color: #6b6b6b; font: 600 20px/1.1 Arial, sans-serif; text-align: center;
+}
+.gift-new.gift-design-mariage { --gift-ink: #f6e2a8; --gift-soft: #ecd496; --gift-accent: #f2d28a; --gift-shadow: 0 2px 8px rgba(40,22,8,.6); }
+.gift-certificate.gift-new.gift-design-mariage .gift-contact, .gift-certificate.gift-new.gift-design-mariage .gift-contact * { color: #1a0f08 !important; text-shadow: none !important; }
+.gift-certificate.gift-new.gift-design-mariage .gift-contact svg { color: #3a2410 !important; }
+.gift-new.gift-design-mariage .gift-meta-label, .gift-new.gift-design-mariage .gift-contact { font-weight: 700; }
+
+/* Ligne « De la part de » (aperçu = PDF) */
+.gift-certificate.gift-new .gift-sender{position:absolute;left:614px;top:560px;width:740px;height:50px;text-align:center;font-family:"Times New Roman",Times,serif;font-style:italic;font-size:34px;line-height:50px;white-space:nowrap;color:var(--gift-soft) !important;text-shadow:var(--gift-shadow,none)}
+
+/* Placa du fond plus basse (Elle, Lui, Réveillon feux d'artifice) : titre et nom descendus */
+.gift-certificate.gift-new:is(.gift-design-elle,.gift-design-lui,.gift-design-reveillon-fogos) .gift-occasion{top:198px}
+.gift-certificate.gift-new:is(.gift-design-elle,.gift-design-lui,.gift-design-reveillon-fogos) .gift-recipient{top:322px}
+/* Pied de page : s'arrête avant les motifs de gauche et le QR */
+.gift-certificate.gift-new .gift-contact{left:420px;width:880px}
+.gift-certificate.gift-new:is(.gift-design-anniversaire,.gift-design-toute-occasion) .gift-contact{left:60px;width:1250px}
+
+/* L'aperçu doit ressembler au PDF : police à empattements (la feuille de la page impose sinon une police sans empattement aux h3) */
+.gift-certificate.gift-new .gift-recipient{font-family:"Times New Roman",Times,serif !important;font-weight:400 !important}
+
+/* Logo en haut à droite, plus grand et un peu plus bas (tous les modèles) */
+.gift-certificate.gift-new .gift-brand{left:1296px;top:30px;width:212px;height:126px}
+/* Fonds sans placa : titre remonté */
+.gift-certificate.gift-new:is(.gift-design-anniversaire,.gift-design-toute-occasion,.gift-design-remerciement,.gift-design-paques,.gift-design-saint-valentin,.gift-design-carnaval) .gift-occasion{top:126px}
+/* Anniversaire et Toute occasion : tout le texte est centré sur l'axe du titre, au milieu du bon */
+.gift-certificate.gift-new:is(.gift-design-anniversaire,.gift-design-toute-occasion) :is(.gift-occasion,.gift-recipient,.gift-dedication,.gift-sender,.gift-service,.gift-meta){left:438px;width:660px}
+/* « Pour : » petit, nom en grand */
+.gift-certificate.gift-new .gift-recipient-label{font-size:.5em;font-style:italic;color:var(--gift-soft);margin-right:.5em;vertical-align:.1em;letter-spacing:.02em}
+
+/* Teinte automatique du texte selon la luminosité du fond (calculée par le script) */
+.gift-new.gift-tone-dark:not(.gift-design-mariage){--gift-ink:#f8ecd0;--gift-soft:#e8d6ac;--gift-accent:#f2d28a;--gift-shadow:0 2px 8px rgba(0,0,0,.45)}
+.gift-new.gift-tone-light:not(.gift-design-mariage){--gift-ink:#3a2418;--gift-soft:#5b4030;--gift-accent:#8a5a10;--gift-shadow:none}
+/* Rythme vertical plus aéré : date, numéro et validité bien lisibles */
+.gift-certificate.gift-new .gift-sender{top:580px}
+.gift-certificate.gift-new .gift-service{top:652px}
+.gift-certificate.gift-new .gift-meta{top:756px}
+.gift-certificate.gift-new .gift-meta-label{font-size:17px;letter-spacing:.04em;font-weight:600;opacity:1;text-transform:none}
+.gift-certificate.gift-new .gift-meta-value{font-size:25px;font-weight:700}
+
+/* Titre : s'arrête avant le logo (modèles dont le texte est dans la colonne de droite) */
+.gift-certificate.gift-new:not(.gift-design-anniversaire):not(.gift-design-toute-occasion) .gift-occasion{width:630px}
+/* Pied de page : teinte propre à la zone du bas du fond */
+.gift-certificate.gift-new .gift-contact{color:var(--gift-foot,var(--gift-soft))!important;text-shadow:none}
+.gift-certificate.gift-new .gift-contact svg{color:var(--gift-foot-accent,var(--gift-accent))}
+.gift-certificate.gift-new .gift-recipient{white-space:nowrap}
+.gift-certificate.gift-new .gift-meta{grid-template-columns:1fr 1fr 1.7fr}
+.gift-certificate.gift-new .gift-meta-label{color:var(--gift-soft)!important;white-space:nowrap;text-shadow:var(--gift-shadow)}
+.gift-certificate.gift-new .gift-meta-value{color:var(--gift-ink)!important;white-space:nowrap}
+
+/* Pied de page en 6 parties : adresse, Instagram, réservation, téléphone, code de validation, QR */
+.gift-contact .gift-address{order:1}.gift-contact .gift-instagram{order:2}.gift-contact .gift-phone{order:3}.gift-contact .gift-website{order:4}
+.gift-certificate.gift-new .gift-code{display:grid;gap:2px;position:absolute;z-index:1;left:1316px;top:758px;width:184px;text-align:center;color:var(--gift-foot,var(--gift-ink));text-shadow:none}
+.gift-certificate.gift-new .gift-code small{font:italic 16px/1.2 "Times New Roman",Times,serif}
+.gift-certificate.gift-new .gift-code strong{font:700 28px/1.1 "Courier New",Courier,monospace;letter-spacing:.04em}
+.gift-certificate.gift-new:not(.gift-design-anniversaire):not(.gift-design-toute-occasion) .gift-meta{width:690px}
+/* Les capitales manuscrites (S, V, J) débordent : ne pas les couper */
+.gift-certificate.gift-new .gift-occasion{overflow:visible!important;padding:0 24px;box-sizing:border-box}
+
+/* Base commune à tous les modèles : même colonne, même hauteur de titre, même logo */
+.gift-certificate.gift-new .gift-brand{left:1290px;top:84px;width:224px;height:132px}
+.gift-certificate.gift-new .gift-occasion{left:614px!important;width:676px!important;top:126px!important}
+.gift-certificate.gift-new :is(.gift-recipient,.gift-dedication,.gift-sender,.gift-service){left:614px!important;width:740px!important}
+.gift-certificate.gift-new .gift-recipient{top:278px!important}
+.gift-certificate.gift-new .gift-meta{left:614px!important;width:690px!important}
+.gift-certificate.gift-new .gift-contact{font-size:18px;font-weight:700}
+.gift-certificate.gift-new .gift-contact{left:420px!important;width:880px!important}
+/* Pied de page : 6 cases égales sur toute la largeur, depuis le coin inférieur gauche */
+.gift-certificate.gift-new .gift-contact{left:60px!important;width:944px!important;top:868px!important;gap:0!important;justify-content:flex-start}
+.gift-certificate.gift-new .gift-contact .gift-socials{display:contents}
+.gift-certificate.gift-new .gift-contact>*,.gift-certificate.gift-new .gift-contact .gift-socials>*{flex:0 0 236px;width:236px;box-sizing:border-box;text-align:center;justify-content:center}
+.gift-certificate.gift-new .gift-code{left:1004px!important;top:900px!important;width:236px!important}
+.gift-certificate.gift-new .gift-qr{left:1292px!important;top:856px!important;width:132px!important;height:132px!important}
+
+/* Réglages de lisibilité (21/12) : logo, dates, pied de page un peu plus grands, communs aux 15 modèles. */
+.gift-certificate.gift-new .gift-brand{left:1256px!important;top:84px!important;width:258px!important;height:152px!important}
+.gift-certificate.gift-new .gift-meta-label{font-size:19px!important}
+.gift-certificate.gift-new .gift-meta-value{font-size:26px!important}
+.gift-certificate.gift-new .gift-sender{font-size:38px}
+
+.gift-certificate.gift-new .gift-service{font-family:"Times New Roman",Times,serif!important;font-weight:400!important;height:70px;top:632px;white-space:nowrap}

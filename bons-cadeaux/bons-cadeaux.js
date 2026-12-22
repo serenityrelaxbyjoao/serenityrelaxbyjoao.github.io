@@ -23,25 +23,16 @@
     'fete-peres': 'BON CADEAU · FÊTE DES PÈRES',
     mariage: 'BON CADEAU · MARIAGE',
   };
-  const PDF_OCCASIONS = {
-    'fete-meres': 'Bonne fête Maman',
-    'fete-peres': 'Bonne fête Papa',
-    mariage: 'Félicitations',
-  };
+  const PDF_OCCASIONS = {};
   const DEFAULT_DEDICATIONS = {
     gift: 'Parce que vous méritez, vous aussi, de prendre soin de vous.\nUn moment de détente, rien que pour vous.',
     self: 'Parce que vous méritez, vous aussi, de prendre soin de vous.\nUn moment de détente, rien que pour vous.',
   };
   const $ = id => document.getElementById(id);
   // Étape 1 : offres promotionnelles (prix fixe pour 90 min) ou occasions au tarif habituel.
-  const PROMOS = { 'black-friday': { price: 90, label: 'Cyber Week' }, 'novembre-bleu': { price: 110, label: 'Novembre Bleu' } };
-  const directBlackFriday = new URLSearchParams(location.search).get('offre') === 'black-friday';
-  const titles = {
-    anniversaire: 'Joyeux anniversaire', noel: '',
-    'saint-valentin': 'Joyeuse Saint-Valentin', 'fete-meres': 'Joyeuse fête des Mères',
-    'fete-peres': 'Joyeuse fête des Pères', mariage: 'Félicitations pour votre mariage',
-    remerciement: 'Pour dire merci', 'novembre-bleu': 'Novembre Bleu', 'black-friday': 'Cyber Week', 'toute-occasion': '',
-  };
+  const PROMOS = { 'novembre-bleu': { price: 110, label: 'Novembre Bleu' } };
+  const directBlackFriday = false;
+  const titles = new Proxy({ 'novembre-bleu': 'Novembre Bleu' }, { get: (o, k) => o[k] || 'Bon cadeau' });
   const chosenChoice = () => document.querySelector('input[name="offer"]:checked')?.value || 'anniversaire';
   const chosenOffer = () => PROMOS[chosenChoice()] ? chosenChoice() : 'standard';
   const isPromo = offer => Boolean(PROMOS[offer]);
@@ -101,15 +92,17 @@
   function updateSummary() {
     const q = quote();
     if (!q) return;
-    $('summaryService').textContent = serviceName(q.service);
+    $('summaryService').textContent = 'Massage au choix';
     $('summaryDuration').textContent = q.bonus ? q.duration + ' min + ' + q.bonus + ' min offertes · ' + (q.duration + q.bonus) + ' minutes au total' : q.duration + ' min';
     $('summaryOffer').textContent = isPromo(q.offer) ? PROMOS[q.offer].label
       : q.bonus ? 'Offre de décembre : +30 minutes' : 'Tarif habituel';
     $('summaryTotal').textContent = q.amount + '.–';
-    renderCertificate({ ...q, duration: q.duration + q.bonus });
+    renderCertificate({ ...q });
   }
   function updatePersonalization() {
     $('recipientField').hidden = $('recipientMode').value !== 'gift';
+    $('senderField').hidden = $('recipientMode').value !== 'gift';
+    $('senderName').placeholder = $('fullName').value.trim() || 'Votre nom';
     $('dedicationField').hidden = $('dedicationMode').value !== 'custom';
     $('dedication').setCustomValidity('');
     updateSummary();
@@ -141,7 +134,7 @@
       callingCode: lib.getCountryCallingCode(code),
     })).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
     $('countryCode').replaceChildren(...options.map(item =>
-      option(item.code, item.name + ' (+' + item.callingCode + ')')
+      Object.assign(option(item.code, '+' + item.callingCode), { title: item.name })
     ));
     $('countryCode').value = 'CH';
     return true;
@@ -163,11 +156,10 @@
     return Boolean(formatted);
   }
   // Choisir une occasion règle aussi le modèle du bon (modifiable à l'étape 3).
-  const ART = {anniversaire:'anniversaire',remerciement:'anniversaire',noel:'noel','saint-valentin':'saint-valentin','fete-meres':'fete-des-meres','fete-peres':'fete-des-peres',mariage:'mariage','black-friday':'black-friday'};
+  const ART = {'saint-valentin-rose':'../fonds/saint-valentin-rose','reveillon-or':'../fonds/reveillon-or','noel-bleu':'../fonds/noel-bleu','noel-or':'../fonds/noel-or','fete-meres-2':'../fonds/fete-meres-2','fete-peres-2':'../fonds/fete-peres-2',printemps:'../fonds/printemps',anniversaire:'../fonds/anniversaire',remerciement:'../fonds/remerciement',noel:'../fonds/noel','saint-valentin':'../fonds/saint-valentin','fete-meres':'../fonds/fete-des-meres','fete-peres':'../fonds/fete-des-peres',mariage:'../fonds/mariage','black-friday':'black-friday',paques:'../fonds/paques',ete:'../fonds/ete',elle:'../fonds/elle',lui:'../fonds/lui',carnaval:'../fonds/carnaval','reveillon-champagne':'../fonds/reveillon-champagne','reveillon-fogos':'../fonds/reveillon-fogos','toute-occasion':'../fonds/toute-occasion'};
   // « Toute occasion » : même visuel que la Cyber Week, au tarif habituel et avec les offres ordinaires.
-  const lookOf = choice => choice === 'novembre-bleu' ? 'anniversaire' : choice === 'toute-occasion' ? 'black-friday' : choice;
+  const lookOf = choice => choice === 'novembre-bleu' ? 'anniversaire' : choice;
   const SPECIAL_FIT = {
-    noel: { Message: [38, 22], Service: [60, 32], Duration: [46, 28], Recipient: [48, 26], Sender: [34, 20] },
     'black-friday': { Message: [40, 22], Service: [64, 32], Duration: [52, 30], Recipient: [58, 30], Sender: [56, 30] },
   };
   const certificate = $('giftCertificate');
@@ -218,13 +210,50 @@
   })();
   void document.fonts.ready.then(fitCertificateText);
 
+  // Teinte du texte automatique : fond clair -> texte foncé, fond sombre -> texte clair (zone où le texte est posé).
+  function applyTone() {
+    // luminance relative (linéaire) ; seuil 0,20 = point où le texte foncé et le texte clair ont le même contraste
+    const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    const img = $('certificateArtwork');
+    const paint = () => {
+      try {
+        const w = img.naturalWidth, h = img.naturalHeight;
+        if (!w || !h) return;
+        const canvas = document.createElement('canvas');
+        canvas.width = 24; canvas.height = 24;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, w * 0.39, h * 0.14, w * 0.5, h * 0.64, 0, 0, 24, 24);
+        const data = ctx.getImageData(0, 0, 24, 24).data;
+        let sum = 0;
+        for (let i = 0; i < data.length; i += 4) sum += lum(data[i], data[i + 1], data[i + 2]);
+        const light = sum / (data.length / 4) > 0.3;
+        const foot = document.createElement('canvas');
+        foot.width = 24; foot.height = 4;
+        const wide = certificate.classList.contains('gift-design-anniversaire') || certificate.classList.contains('gift-design-toute-occasion');
+        const fx = wide ? 0.04 : 0.27, fw = wide ? 0.8 : 0.58;
+        const fctx = foot.getContext('2d', { willReadFrequently: true });
+        fctx.drawImage(img, w * fx, h * 0.86, w * fw, h * 0.1, 0, 0, 24, 4);
+        const fdata = fctx.getImageData(0, 0, 24, 4).data;
+        let fsum = 0;
+        for (let i = 0; i < fdata.length; i += 4) fsum += lum(fdata[i], fdata[i + 1], fdata[i + 2]);
+        const footLight = fsum / (fdata.length / 4) > 0.3;
+        certificate.style.setProperty('--gift-foot', footLight ? '#3a2418' : '#f1e3c0');
+        certificate.style.setProperty('--gift-foot-accent', footLight ? '#8a5a10' : '#f2d28a');
+        certificate.classList.toggle('gift-tone-light', light);
+        certificate.classList.toggle('gift-tone-dark', !light);
+      } catch (error) { /* lecture impossible : la teinte prévue pour le modèle reste appliquée */ }
+    };
+    if (img.complete) paint(); else img.addEventListener('load', paint, { once: true });
+  }
+  $('certificateArtwork').addEventListener('load', applyTone);
+
   function certificateDedication(design) {
     const message = $('dedicationMode').value === 'custom'
       ? $('dedication').value.trim()
       : DEFAULT_DEDICATIONS[$('recipientMode').value];
-    // Les modèles à titre fixe n'impriment que la dédicace sous le titre.
-    const title = SPECIAL_FIT[lookOf(design)] ? '' : $('giftTitle').value.trim();
-    return [title, message].filter(Boolean).join('\n');
+    // Le titre (« Joyeuse Saint-Valentin ») est déjà en haut du bon : la dédicace ne le répète plus.
+    return message || '';
   }
 
   function renderCertificate({service, duration}) {
@@ -236,18 +265,18 @@
     const isGift = $('recipientMode').value === 'gift';
     const buyerName = $('fullName').value.trim();
     const recipient = isGift ? $('recipient').value.trim() : buyerName;
-    const sender = isGift ? buyerName : '';
+    const sender = isGift ? ($('senderName').value.trim() || buyerName) : '';
     const message = certificateDedication(choice);
     const version = isNoel ? '3' : '2';
-    const artwork = ART_BASE + (ART[design] || 'anniversaire') + '.webp?v=' + version;
+    const artwork = ART_BASE + (ART[design] || ART.anniversaire) + '.webp?v=7';
 
-    certificate.className = 'gift-certificate gift-design-' + design;
+    certificate.className = 'gift-certificate gift-design-' + design + (isBlackFriday ? '' : ' gift-new');
     certificate.classList.toggle('gift-certificate--has-sender', Boolean(special && sender));
     if ($('certificateArtwork').getAttribute('src') !== artwork) $('certificateArtwork').src = artwork;
+    applyTone();
     $('certificateTitle').hidden = isNoel;
-    $('certificateNoelTitle').hidden = !isNoel;
+    $('certificateNoelTitle').hidden = true;
     $('certificateTitle').textContent = isBlackFriday ? 'BON CADEAU' : (STANDARD_LABELS[design] || STANDARD_LABELS.anniversaire);
-    $('certificateBlackFriday').hidden = !isBlackFriday;
     $('certificateStandard').hidden = Boolean(special);
     $('certificateStandardMeta').hidden = Boolean(special);
     $('certificateSpecial').hidden = !special;
@@ -269,10 +298,19 @@
       $('certificatePromoSenderName').textContent = sender;
       $('certificatePromoSender').hidden = !sender;
     } else {
-      $('certificateOccasion').textContent = PDF_OCCASIONS[design] || titles[design];
-      $('certificateRecipient').textContent = recipient;
+      $('certificateOccasion').textContent = $('giftTitle').value.trim() || PDF_OCCASIONS[design] || titles[design];
+      const recipientNode = $('certificateRecipient');
+      recipientNode.replaceChildren();
+      if (recipient) {
+        const label = document.createElement('span');
+        label.className = 'gift-recipient-label';
+        label.textContent = 'Pour :';
+        recipientNode.append(label, document.createTextNode(recipient));
+      }
+      $('certificateSender').textContent = sender ? 'De la part de : ' + sender : '';
+      $('certificateSender').hidden = !sender;
       $('certificateDedication').textContent = message;
-      $('certificateService').textContent = 'Soin offert · ' + serviceName(service) + ' · ' + duration + ' minutes';
+      $('certificateService').textContent = 'Massage au choix · ' + duration + ' minutes';
     }
     fitCertificateText();
   }
@@ -281,11 +319,10 @@
     const blackFriday = choice === 'black-friday';
     const direct = directBlackFriday && blackFriday;
     $('offerPanel').hidden = direct;
-    $('directOffer').hidden = !direct;
-    $('offerUnavailable').hidden = !directBlackFriday || blackFriday;
-    $('titleField').hidden = Boolean(SPECIAL_FIT[lookOf(choice)]);
-    $('giftTitle').disabled = Boolean(SPECIAL_FIT[lookOf(choice)]);
-    if (resetTitle) $('giftTitle').value = titles[choice];
+    $('titleField').hidden = blackFriday;
+    $('giftTitle').disabled = blackFriday;
+    if (resetTitle) { $('titlePreset').value = '__custom'; $('giftTitle').hidden = false; }
+    if (resetTitle) $('giftTitle').value = PDF_OCCASIONS[lookOf(choice)] || titles[lookOf(choice)] || titles[choice] || '';
     ['serviceStep', 'personalizationStep', 'contactStep', 'termsStep'].forEach((id, index) => {
       $(id).textContent = index + (direct ? 1 : 2);
     });
@@ -304,12 +341,32 @@
   }
   const swissToday = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' });
   const promoPreview = /[?&]bf=apercu(&|$)/.test(location.search);
-  showPromo('black-friday', promoPreview || (swissToday >= '2026-11-25' && swissToday <= '2026-12-06'));
   showPromo('novembre-bleu', false);
+  // Grille de modèles : 3 miniatures puis « Voir tous les modèles » ; le modèle choisi reste repéré.
+  const modelGrid = $('modelGrid');
+  const modelTiles = [...modelGrid.querySelectorAll('.model-tile')].filter(tile => !tile.hidden);
+  modelTiles.forEach((tile, index) => tile.classList.toggle('is-extra', index >= 3));
+  function markSelectedModel() {
+    modelGrid.querySelectorAll('.model-tile').forEach(tile => tile.classList.toggle('is-selected', tile.querySelector('input').checked));
+  }
+  document.querySelectorAll('input[name="offer"]').forEach(radio => radio.addEventListener('change', markSelectedModel));
+  $('modelsToggle').addEventListener('click', () => {
+    const open = modelGrid.classList.toggle('expanded');
+    $('modelsToggle').setAttribute('aria-expanded', String(open));
+    $('modelsToggle').textContent = open ? 'Voir moins de modèles' : 'Voir tous les modèles';
+  });
+  markSelectedModel();
   $('service').addEventListener('change', synchronizeDurations);
   $('duration').addEventListener('change', updateSummary);
   ['recipientMode', 'dedicationMode'].forEach(id => $(id).addEventListener('change', updatePersonalization));
-  ['giftTitle', 'recipient', 'dedication', 'fullName'].forEach(id => $(id).addEventListener('input', updatePersonalization));
+  $('titlePreset').addEventListener('change', () => {
+    const custom = $('titlePreset').value === '__custom';
+    if (!custom) $('giftTitle').value = $('titlePreset').value;
+    $('giftTitle').hidden = !custom;
+    if (custom) $('giftTitle').focus();
+    updatePersonalization();
+  });
+  ['giftTitle', 'recipient', 'senderName', 'dedication', 'fullName'].forEach(id => $(id).addEventListener('input', updatePersonalization));
   $('email').addEventListener('input', checkEmails);
   $('phone').addEventListener('input', checkPhonePreview);
   $('countryCode').addEventListener('change', checkPhonePreview);
@@ -433,7 +490,7 @@
     const model = chosenChoice();
     const dedication = certificateDedication(model);
     if (dedication.length > 300) {
-      $('dedication').setCustomValidity('Le titre et le message doivent totaliser 300 caractères maximum.');
+      $('dedication').setCustomValidity('Le message doit comporter 300 caractères maximum.');
       $('dedication').reportValidity();
       return;
     }
@@ -454,8 +511,10 @@
           emailProof,
           recipientMode,
           recipient: $('recipient').value.trim(),
+          senderName: recipientMode === 'gift' ? $('senderName').value.trim() : '',
           design: model === 'novembre-bleu' ? 'anniversaire' : model,
           dedication,
+          title: $('giftTitle').value.trim().slice(0, 40),
           acceptedTerms: true,
           newsletterChoice,
           acceptedTermsVersion: TERMS_VERSION,
@@ -497,11 +556,10 @@
       fillServices();
       if (Array.isArray(catalogue.offers?.blackFriday?.serviceIds)) blackFridayIds = catalogue.offers.blackFriday.serviceIds;
       const previousChoice = chosenChoice();
-      showPromo('black-friday', catalogue.offers?.blackFriday?.enabled === true);
       showPromo('novembre-bleu', catalogue.offers?.novembreBleu?.enabled === true);
       syncOffer(previousChoice !== chosenChoice());
       // En décembre, « Noël » est proposé d'office ; un choix déjà fait par la personne n'est jamais remplacé.
-      const noel = document.querySelector('input[name="offer"][value="noel"]');
+      const noel = document.querySelector('input[name="offer"][value="noel-or"]');
       if (christmas && noel && !occasionChosen && !directBlackFriday && chosenChoice() === 'anniversaire'
         && new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' }) <= christmas.endsOn) {
         noel.checked = true;

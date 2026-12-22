@@ -46,7 +46,7 @@
   try { delete window.__srVoucherLink; } catch (e) {}
   function normalizeVoucherKey(v) {
     var k = String(v || '').toUpperCase().replace(/[\s-]+/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
-    return /^[0-9A-HJKMNP-TV-Z]{26}$/.test(k) ? k : '';
+    return /^[0-9A-HJKMNP-TV-Z]{8}([0-9A-HJKMNP-TV-Z]{18})?$/.test(k) ? k : '';
   }
 
   // Le serveur répond en français : sur la page anglaise, le message est traduit d’après le code d’erreur.
@@ -495,7 +495,7 @@
       var number=$('giftNumber').value.replace(/\s+/g,''), out=$('giftPanelMsg');
       var say=function(text,type){ out.className='msg '+type; out.textContent=text; };
       if(!/^\d{8}$/.test(number)) return say(t.giftErr,'error');
-      if(!normalizeVoucherKey($('giftKey').value)) return say('Saisissez le code de réservation complet indiqué sur votre bon (26 caractères). Sans ce code, écrivez-moi sur WhatsApp.','error');
+      if(!normalizeVoucherKey($('giftKey').value)) return say('Saisissez le code de réservation complet indiqué sur votre bon (8 caractères). Sans ce code, écrivez-moi sur WhatsApp.','error');
       // Un bon ne se cumule pas avec un code promo.
       $('codeGift').value=''; syncCodeGift();
       $('giftVoucher').value=number;
@@ -518,7 +518,7 @@
     var keyTimer;
     $('giftKey').addEventListener('input',function(){
       var raw=$('giftKey').value.replace(/[\s-]+/g,'');
-      if(raw && !normalizeVoucherKey(raw)) return; // attendre les 26 caractères
+      if(raw && !normalizeVoucherKey(raw)) return; // attendre les 8 caractères
       if(!$('giftVoucher').value) return; // saisie dans le panneau : vérifiée par « Utiliser mon bon »
       clearTimeout(keyTimer);
       keyTimer=setTimeout(validateFirebaseVoucher,260);
@@ -671,6 +671,8 @@
       if(voucherLink) bon=voucherLink.number;
       if(firebaseTransport && /^\d{8}$/.test(bon)){ $('giftVoucher').value=bon; validateFirebaseVoucher(); }
       if(!firebaseTransport && /^\d{8}$/.test(bon)){ $('codeGift').value=bon; syncCodeGift(); checkVoucher(bon); }
+      // Lien du bon (QR ou e-mail) : le panneau « J’ai un bon cadeau » s’ouvre seul, numéro rempli.
+      if(bon && $('giftPanel') && $('giftPanel').hidden){ $('giftPanel').hidden=false; $('giftOpen').setAttribute('aria-expanded','true'); if($('giftNumber') && !$('giftNumber').value) $('giftNumber').value=bon; }
       // Lien des offres : ?code=GOOGLE30 remplit le code promotionnel.
       var codeParam=(params.get('code')||'').trim().toUpperCase();
       if((firebaseTransport || !bon) && /^[A-Z][A-Z0-9]{2,19}$/.test(codeParam)){ $('codeGift').value=codeParam; syncCodeGift(); }

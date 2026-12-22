@@ -3,28 +3,35 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
-const V = 3;
+const V = 8;
 
 const MENU = [
-  ['/massages.html', 'Massages &amp; tarifs'], ['/bons-cadeaux/', 'Bons cadeaux'], ['/qui-suis-je.html', 'João'], ['/contact.html', 'Contact'],
+  ['/', 'Accueil'],
+  { t: 'Massages', sub: [['/massages.html', 'Massages &amp; tarifs'], ['/quel-massage.html', 'Quel massage choisir ?']] },
+  ['/signature.html', 'La Signature'],
+  ['/bons-cadeaux/', 'Bons cadeaux'],
+  { t: 'Le cabinet', sub: [['/qui-suis-je.html', 'Qui est João ?'], ['/notre-espace.html', 'Notre espace'], ['/premiere-visite.html', 'Votre première visite'], ['/avis.html', 'Avis patients'], ['/infos-pratiques.html', 'Infos pratiques &amp; accès'], ['/faq.html', 'FAQ'], ['/contact.html', 'Contact']] },
 ];
+const menuHtml = p => MENU.map(m => Array.isArray(m)
+  ? `<a href="${m[0]}"${cur(p, m[0])}>${m[1]}</a>`
+  : `<details class="sh-sub"${m.sub.some(([h]) => cur(p, h)) ? ' open' : ''}><summary>${m.t}</summary>${m.sub.map(([h, t]) => `<a href="${h}"${cur(p, h)}>${t}</a>`).join('')}</details>`).join('');
 /* home : en-tête posé sur la photo. bar : barre fixe en bas sur téléphone. track : app.js suit le clic « Réserver ». */
 const PAGES = {
   'index.html': { bar: true, track: true },
   'massages.html': { here: '/massages.html', track: true },
-  'qui-suis-je.html': { here: '/qui-suis-je.html', track: true }, 'contact.html': { here: '/contact.html', track: true },
-  'avis.html': { here: '/avis.html', track: true }, 'faq.html': { here: '/faq.html', track: true },
+  'qui-suis-je.html': { here: '/qui-suis-je.html', track: true }, 'contact.html': { here: '/contact.html', track: true }, 'infos-pratiques.html': { here: '/infos-pratiques.html', track: true },
+  'avis.html': { here: '/avis.html', track: true }, 'signature.html': { here: '/signature.html', track: true }, 'premiere-visite.html': { here: '/premiere-visite.html', track: true }, 'notre-espace.html': { here: '/notre-espace.html', track: true }, 'faq.html': { here: '/faq.html', track: true },
   'conditions.html': { here: '/conditions.html' }, 'conditions-bons-cadeaux.html': { here: '/conditions-bons-cadeaux.html' },
   'bons-cadeaux/index.html': { here: '/bons-cadeaux/' }, 'bons-cadeaux/confirmation/index.html': {},
   'reservation/index.html': { here: '/reservation/', bar: true }, 'reservation-v2/index.html': { here: '/reservation/', bar: true },
-  'newsletter/index.html': {}, '404.html': {}, 'offres/black-friday-2026.html': {},
+  'newsletter/index.html': {}, '404.html': {},
 };
 const cur = (p, href) => p.here === href ? ' aria-current="page"' : '';
 const HEAD = `<link rel="stylesheet" href="/commun.css?v=${V}"><script src="/site-menu.js?v=4" defer></script>`;
 /* BARRE D'OFFRE FIXE : modifier les textes et les dates ICI, puis lancer node scripts/commun.cjs */
 const OFFRES = [
   { du: '2026-12-07', au: '2026-12-31', titre: 'Offre de décembre', court: 'Jusqu’au 31 décembre : +30 min dès 60 min, sans code.', texte: 'Réservez 60 minutes, profitez de 90 : les 30 minutes s’ajoutent seules, sans code, jusqu’au 31 décembre. Non cumulable.' },
-  { du: '2027-01-01', au: '2099-12-31', titre: '', court: 'Votre première séance : 30 minutes offertes.', texte: 'Dès 60 minutes réservées, 30 minutes vous sont offertes, sans code. Pour les nouveaux clients, non cumulable.' },
+  { du: '2027-01-01', au: '2099-12-31', titre: '', court: 'Votre première séance : 30 minutes offertes.', texte: 'Dès 60 minutes réservées, 30 minutes vous sont offertes, sans code. Pour les nouveaux patients, non cumulable.' },
 ];
 const offre = () => `<aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
 <script>(function(){var O=${JSON.stringify(OFFRES)},d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;document.getElementById('offerBar').hidden=false})();</script>`;
@@ -32,7 +39,7 @@ const header = p => `<header class="sh"><div class="sh-in">
   <div class="sh-left"><button class="sh-burger" type="button" aria-label="Menu" aria-controls="shMenu" aria-expanded="false"><i></i><span>Menu</span></button><a class="sh-book" href="/reservation/?lang=fr"${p.track ? ' data-book=""' : ''}${cur(p, '/reservation/')}>Réserver</a></div>
   <a class="sh-brand" href="/" aria-label="Serenity &amp; Relax by João, accueil"><b>Serenity &amp; Relax</b><small>by João</small></a>
 </div>
-  <nav class="sh-menu" id="shMenu" aria-label="Menu principal">${MENU.map(([h, t]) => `<a href="${h}"${cur(p, h)}>${t}</a>`).join('')}</nav>
+  <nav class="sh-menu" id="shMenu" aria-label="Menu principal">${menuHtml(p)}</nav>
 ${offre()}</header>`;
 const LEGAL = [['/conditions.html', 'Conditions générales']];
 const ICO = {

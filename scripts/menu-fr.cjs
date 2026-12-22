@@ -1,5 +1,5 @@
 const fs=require('fs');
-const files=['index.html','massages.html','quel-massage.html','qui-suis-je.html','contact.html','avis.html','faq.html','conditions.html','conditions-bons-cadeaux.html','confidentialite-bons-cadeaux.html','offres/index.html','offres/black-friday-2026.html','bons-cadeaux/index.html','bons-cadeaux/confirmation/index.html','reservation/index.html'];
+const files=['index.html','massages.html','quel-massage.html','qui-suis-je.html','contact.html','avis.html','faq.html','conditions.html','conditions-bons-cadeaux.html','confidentialite-bons-cadeaux.html','offres/index.html','bons-cadeaux/index.html','bons-cadeaux/confirmation/index.html','reservation/index.html'];
 let n=0;
 for(const f of files){
  if(!fs.existsSync(f))continue;

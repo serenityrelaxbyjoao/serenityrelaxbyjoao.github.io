@@ -49,7 +49,7 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 .offer-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
 .offer-card[hidden]{display:none}
 .offer-img{display:block;aspect-ratio:8/3;overflow:hidden;background:#efe7d6}.offer-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-#offerCyber .offer-img{background:#0f2f2b}#offerNoel30 .offer-img{background:#1a120c}#offerCyber .offer-img img,#offerNoel30 .offer-img img{object-fit:contain}
+#offerNoel30 .offer-img{background:#1a120c}#offerNoel30 .offer-img img{object-fit:contain}
 .offer-text{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
 .offer-tag{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#8a6a3a;font-weight:700}
 .offer-text h3{font-family:Georgia,serif;font-weight:500;font-size:21px;line-height:1.25;margin:0}
@@ -68,7 +68,7 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--gift-header-offset,100px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="../site-navigation.css?v=3">
-<link rel="stylesheet" href="gift-certificate.css?v=7">
+<link rel="stylesheet" href="gift-certificate.css?v=form49">
 <link rel="stylesheet" href="../site-header.css?v=13">
 <link rel="stylesheet" href="../site-typo.css?v=1">
 <style>
@@ -105,18 +105,96 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
 .summary .total{color:#2c4859}
 @media(max-width:760px){.offer-cards{grid-template-columns:1fr}.gift-lead .intro{font-size:16px}.offer-text .offer-btn{align-self:stretch;text-align:center}.layout{grid-template-columns:minmax(0,1fr)}#giftForm>.panel,.layout>.panel{padding:17px}.gift-lead h1{font-size:clamp(33px,9.5vw,44px)}}
 </style>
-<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=3"><script src="/site-menu.js?v=4" defer></script><!-- /commun:tete -->
+<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=8"><script src="/site-menu.js?v=4" defer></script><!-- /commun:tete -->
 <link rel="stylesheet" href="/serenity-2027.css?v=12">
 <link rel="stylesheet" href="/reservation-nouveau.css?v=1">
+<style>
+.model-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.model-grid{grid-template-columns:repeat(3,1fr)}}
+.model-grid .model-tile{display:block!important;min-height:0;margin:0;position:relative;border:2px solid #d9cfc0;border-radius:10px!important;overflow:hidden;cursor:pointer;background:#fff;padding:0!important}
+.model-grid .model-tile[hidden],.model-grid:not(.expanded) .model-tile.is-extra:not(.is-selected){display:none!important}
+.model-tile input{position:absolute;opacity:0;pointer-events:none}
+.model-tile img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.model-tile span{display:block;padding:6px 8px;font-size:.9rem;text-align:center}
+.model-tile.is-selected{border-color:#b8923a;box-shadow:0 0 0 3px rgba(184,146,58,.35)}
+.model-tile.is-selected span{font-weight:700}
+.model-tile:has(input:focus-visible){outline:3px solid #7a5a1a;outline-offset:2px}
+.models-toggle{margin-top:12px;padding:12px 16px;border:1px solid #b8923a;border-radius:8px;background:#fff;color:#2c3e35;cursor:pointer;font:inherit;font-weight:700;width:100%}
+</style>
+<style>
+/* Formulaire plus compact et harmonieux (21.12) */
+.panel .field{margin-bottom:10px}
+.panel .field label{font-size:.82rem;margin-bottom:3px}
+.panel .field input,.panel .field select,.panel .field textarea{padding:8px 12px;min-height:0;font-size:.95rem;border-radius:10px}
+.panel .columns{gap:10px}
+/* indicatif + numéro sur la même ligne */
+#countryCode{width:86px;flex:0 0 86px}
+.panel .columns:has(#countryCode){display:flex;gap:10px;align-items:flex-end}
+.panel .columns:has(#countryCode) .field:last-child{flex:1}
+.panel .columns:has(#email){display:block}
+#phone{max-width:none}
+#contactStep ~ *{}
+.panel .note,.panel .error{font-size:.78rem;margin:4px 0}
+.panel button#sendEmailCode,.panel button#confirmEmailCode{padding:8px 14px;font-size:.88rem}
+</style>
+<style id="compact-form">
+#giftForm .field{margin:0 0 8px!important}
+#giftForm .field label,#giftForm .options label{font-size:14px!important;margin-bottom:2px!important}
+#giftForm input:not([type=radio]):not([type=checkbox]),#giftForm select,#giftForm textarea{padding:6px 10px!important;min-height:0!important;height:auto!important;font-size:15px!important;border-radius:8px!important;line-height:1.3!important}
+#giftForm textarea{min-height:60px!important}
+#giftForm button:not(.offer-btn){padding:9px 14px!important;min-height:0!important;font-size:15px!important}
+#giftForm .columns,#giftForm .row{gap:10px!important}
+#giftForm fieldset,#giftForm .panel,.panel{padding-top:14px!important;padding-bottom:14px!important}
+#giftForm h2,.panel h2{margin:0 0 10px!important}
+#giftForm p,#giftForm .hint,#giftForm small{margin:4px 0!important;font-size:13px!important}
+#giftForm input:not([type=radio]):not([type=checkbox]):not([type=hidden]),#giftForm textarea{field-sizing:content;width:auto!important;min-width:min(14rem,100%)!important;max-width:100%!important;display:block}
+#giftForm textarea{min-width:min(16rem,100%)!important;min-height:2.6em!important}
+#giftForm select{width:auto!important;min-width:7rem!important;max-width:100%!important}
+#giftForm #countryCode{min-width:5.5rem!important}
+</style>
+<script>
+if(!CSS.supports('field-sizing','content')){document.addEventListener('input',function(e){var t=e.target;if(t.closest&&t.closest('#giftForm')&&(t.tagName==='INPUT'&&t.type==='text'||t.type==='email'||t.type==='tel')){t.size=Math.max(16,Math.min(48,t.value.length+2));}});}
+</script>
+<style id="tiles-sans-nom">.model-tile>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.model-tile{padding-bottom:0!important}.model-tile img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}</style><style id="compact-2">
+#giftForm #confirmEmailCode{margin-top:12px!important}
+#giftForm #sendEmailCode,#giftForm #emailCode{margin:0!important}
+#giftForm .columns:has(#sendEmailCode){gap:12px!important}
+#giftForm .terms-check label,#giftForm .terms-check span{font-size:13px!important;line-height:1.35!important}
+#giftForm .news{padding:8px 12px!important;margin-top:10px!important}
+#giftForm .news legend{font-size:13px!important;padding:0 4px!important}
+#giftForm .news p,#giftForm .news label,#giftForm .news .note{font-size:12.5px!important;line-height:1.35!important;margin:3px 0!important}
+#giftForm .news-row{gap:14px!important}
+#giftForm .news input[type=radio]{width:15px!important;height:15px!important}
+#giftForm .panel{margin-bottom:12px!important}
+#giftForm .panel>p.note{font-size:13px!important;margin:4px 0 8px!important}
+#giftForm p.error:empty,#giftForm .error:empty{display:none!important;min-height:0!important;margin:0!important}
+#giftForm .news label{min-height:0!important;padding:2px 0!important}
+#giftForm .terms-check label{min-height:0!important}
+#giftForm .panel{padding-bottom:12px!important}
+#giftForm .note{margin-bottom:4px!important}
+</style>
+<style id="offers-compact">
+.offer-strip{margin-bottom:18px!important}
+.offer-cards{gap:14px!important;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))!important}
+@media(min-width:700px){.offer-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.offer-card .offer-img img{width:100%!important;height:120px!important;object-fit:cover!important;display:block;max-height:none!important}
+.offer-card{grid-column:auto!important;width:auto!important;max-width:none!important}
+.offer-card .offer-img{max-height:none!important;height:120px!important;aspect-ratio:auto!important;display:block;overflow:hidden}
+.offer-text{padding:12px 14px 14px!important;gap:4px!important}
+.offer-text h3{font-size:18px!important}
+.offer-text p,.offer-text p[data-christmas-gift]{font-size:12.5px!important;line-height:1.4!important;padding-bottom:4px!important}
+.offer-text .offer-btn{padding:8px 16px!important;font-size:14px!important;align-self:flex-start}
+.offer-strip>h2{margin-bottom:8px!important}
+</style>
 </head>
 <body>
 <!-- commun:en-tete --><header class="sh"><div class="sh-in">
   <div class="sh-left"><button class="sh-burger" type="button" aria-label="Menu" aria-controls="shMenu" aria-expanded="false"><i></i><span>Menu</span></button><a class="sh-book" href="/reservation/?lang=fr">Réserver</a></div>
   <a class="sh-brand" href="/" aria-label="Serenity &amp; Relax by João, accueil"><b>Serenity &amp; Relax</b><small>by João</small></a>
 </div>
-  <nav class="sh-menu" id="shMenu" aria-label="Menu principal"><a href="/massages.html">Massages &amp; tarifs</a><a href="/bons-cadeaux/" aria-current="page">Bons cadeaux</a><a href="/qui-suis-je.html">João</a><a href="/contact.html">Contact</a></nav>
+  <nav class="sh-menu" id="shMenu" aria-label="Menu principal"><a href="/">Accueil</a><details class="sh-sub"><summary>Massages</summary><a href="/massages.html">Massages &amp; tarifs</a><a href="/quel-massage.html">Quel massage choisir ?</a></details><a href="/signature.html">La Signature</a><a href="/bons-cadeaux/" aria-current="page">Bons cadeaux</a><details class="sh-sub"><summary>Le cabinet</summary><a href="/qui-suis-je.html">Qui est João ?</a><a href="/notre-espace.html">Notre espace</a><a href="/premiere-visite.html">Votre première visite</a><a href="/avis.html">Avis patients</a><a href="/infos-pratiques.html">Infos pratiques &amp; accès</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a></details></nav>
 <aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
-<script>(function(){var O=[{"du":"2026-12-07","au":"2026-12-31","titre":"Offre de décembre","court":"Jusqu’au 31 décembre : +30 min dès 60 min, sans code.","texte":"Réservez 60 minutes, profitez de 90 : les 30 minutes s’ajoutent seules, sans code, jusqu’au 31 décembre. Non cumulable."},{"du":"2027-01-01","au":"2099-12-31","titre":"","court":"Votre première séance : 30 minutes offertes.","texte":"Dès 60 minutes réservées, 30 minutes vous sont offertes, sans code. Pour les nouveaux clients, non cumulable."}],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;document.getElementById('offerBar').hidden=false})();</script></header><!-- /commun:en-tete -->
+<script>(function(){var O=[{"du":"2026-12-07","au":"2026-12-31","titre":"Offre de décembre","court":"Jusqu’au 31 décembre : +30 min dès 60 min, sans code.","texte":"Réservez 60 minutes, profitez de 90 : les 30 minutes s’ajoutent seules, sans code, jusqu’au 31 décembre. Non cumulable."},{"du":"2027-01-01","au":"2099-12-31","titre":"","court":"Votre première séance : 30 minutes offertes.","texte":"Dès 60 minutes réservées, 30 minutes vous sont offertes, sans code. Pour les nouveaux patients, non cumulable."}],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;document.getElementById('offerBar').hidden=false})();</script></header><!-- /commun:en-tete -->
 <main>
 <div class="gift-lead">
 <p class="gift-kicker">Bons cadeaux &nbsp; · &nbsp; Cointrin, Genève</p>
@@ -128,10 +206,6 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
 <section class="offer-strip" id="offres" aria-label="Offres du moment">
 <h2>Offres du moment</h2>
 <div class="offer-cards">
-<article class="offer-card" id="offerCyber" hidden>
-<a class="offer-img" href="#acheter" data-pick="black-friday" tabindex="-1" aria-hidden="true"><img src="/images/cyber-week-2026-bandeau.webp?v=2" width="1600" height="500" loading="lazy" alt=""></a>
-<div class="offer-text"><span class="offer-tag">Cyber Week · jusqu’au 6 décembre</span><h3>Bon cadeau 90 min · 90 CHF</h3><p>Un massage de 90 minutes au choix, à offrir ou à s’offrir.</p><a class="offer-btn" href="#acheter" data-pick="black-friday">J’en profite</a></div>
-</article>
 <article class="offer-card" id="offerNoel">
 <a class="offer-img" href="#acheter" data-pick="noel" tabindex="-1" aria-hidden="true"><img src="/images/noel-2026-banner-horizontal.webp" srcset="/images/noel-2026-banner-horizontal-600.webp 600w, /images/noel-2026-banner-horizontal-800.webp 800w, /images/noel-2026-banner-horizontal.webp 1600w" sizes="(max-width:700px) 92vw, 380px" width="1600" height="533" loading="lazy" alt=""></a>
 <div class="offer-text"><span class="offer-tag">Bons cadeaux de Noël</span><h3>À offrir ou à se faire plaisir</h3><p data-christmas-gift hidden>30 minutes offertes sur les bons cadeaux de 60 minutes ou plus achetés jusqu’au 31 décembre 2026 inclus, heure de Genève. Par exemple, un bon de 60 minutes donne droit à un seul massage de 90 minutes, au prix de 60 minutes. Le bon est à utiliser de préférence dans les 12 mois suivant son émission. Offre non cumulable avec une autre offre.</p><script>(function(){var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});if(d>='2026-12-01'&&d<='2026-12-31'){var p=document.querySelector('[data-christmas-gift]');if(p)p.hidden=false;}})();</script><p>Choisissez votre massage et recevez le bon cadeau par e-mail au format PDF.</p><a class="offer-btn" href="#acheter" data-pick="noel">Offrir un bon de Noël</a></div>
@@ -152,37 +226,56 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
 <section class="panel" id="offerPanel">
 <h2>1. Choisissez votre offre</h2>
 <p class="note" data-christmas-gift hidden>Décembre : +30 minutes offertes pour toute occasion choisie, sur les bons de 60 minutes ou plus achetés jusqu’au 31 décembre 2026.</p>
-<p id="offerUnavailable" hidden role="status">L’offre Cyber Week est indisponible. Vous pouvez choisir un autre bon cadeau.</p>
-<div class="options">
-<label data-promo="black-friday" hidden><input type="radio" name="offer" value="black-friday"> Cyber Week · 90 min · 90 CHF</label>
+<div class="options model-grid" id="modelGrid">
 <label data-promo="novembre-bleu" hidden><input type="radio" name="offer" value="novembre-bleu"> Novembre Bleu · 90 min · 110 CHF</label>
-<label><input type="radio" name="offer" value="anniversaire" checked> Anniversaire</label>
-<label><input type="radio" name="offer" value="noel"> Noël</label>
-<label><input type="radio" name="offer" value="saint-valentin"> Saint-Valentin</label>
-<label><input type="radio" name="offer" value="fete-meres"> Fête des Mères</label>
-<label><input type="radio" name="offer" value="fete-peres"> Fête des Pères</label>
-<label><input type="radio" name="offer" value="mariage"> Mariage</label>
-<label><input type="radio" name="offer" value="remerciement"> Pour dire merci</label>
-<label><input type="radio" name="offer" value="toute-occasion"> Toute occasion</label>
+<label class="model-tile" data-model="toute-occasion"><input type="radio" name="offer" value="toute-occasion"><img src="/bons-cadeaux/fonds/vignettes/toute-occasion.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Toute occasion</span></label>
+<label class="model-tile" data-model="anniversaire"><input type="radio" name="offer" value="anniversaire" checked><img src="/bons-cadeaux/fonds/vignettes/anniversaire.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Anniversaire</span></label>
+<label class="model-tile" data-model="noel-or"><input type="radio" name="offer" value="noel-or"><img src="/bons-cadeaux/fonds/vignettes/noel-or.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Noël or</span></label>
+<label class="model-tile" data-model="noel-bleu"><input type="radio" name="offer" value="noel-bleu"><img src="/bons-cadeaux/fonds/vignettes/noel-bleu.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Noël bleu</span></label>
+<label class="model-tile" data-model="fete-peres"><input type="radio" name="offer" value="fete-peres"><img src="/bons-cadeaux/fonds/vignettes/fete-des-peres.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Fête des Pères</span></label>
+<label class="model-tile" data-model="saint-valentin"><input type="radio" name="offer" value="saint-valentin"><img src="/bons-cadeaux/fonds/vignettes/saint-valentin.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Saint-Valentin</span></label>
+<label class="model-tile" data-model="paques"><input type="radio" name="offer" value="paques"><img src="/bons-cadeaux/fonds/vignettes/paques.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Pâques</span></label>
+<label class="model-tile" data-model="mariage"><input type="radio" name="offer" value="mariage"><img src="/bons-cadeaux/fonds/vignettes/mariage.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Mariage</span></label>
+<label class="model-tile" data-model="ete"><input type="radio" name="offer" value="ete"><img src="/bons-cadeaux/fonds/vignettes/ete.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Été</span></label>
+<label class="model-tile" data-model="fete-meres"><input type="radio" name="offer" value="fete-meres"><img src="/bons-cadeaux/fonds/vignettes/fete-des-meres.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Fête des Mères</span></label>
+<label class="model-tile" data-model="remerciement"><input type="radio" name="offer" value="remerciement"><img src="/bons-cadeaux/fonds/vignettes/remerciement.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Pour dire merci</span></label>
+<label class="model-tile" data-model="reveillon-or"><input type="radio" name="offer" value="reveillon-or"><img src="/bons-cadeaux/fonds/vignettes/reveillon-or.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Réveillon or</span></label>
+<label class="model-tile" data-model="printemps"><input type="radio" name="offer" value="printemps"><img src="/bons-cadeaux/fonds/vignettes/printemps.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Printemps</span></label>
+<label class="model-tile" data-model="lui"><input type="radio" name="offer" value="lui"><img src="/bons-cadeaux/fonds/vignettes/lui.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Bleu</span></label>
+<label class="model-tile" data-model="carnaval"><input type="radio" name="offer" value="carnaval"><img src="/bons-cadeaux/fonds/vignettes/carnaval.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Carnaval</span></label>
+<label class="model-tile" data-model="saint-valentin-rose"><input type="radio" name="offer" value="saint-valentin-rose"><img src="/bons-cadeaux/fonds/vignettes/saint-valentin-rose.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Saint-Valentin rose</span></label>
+<label class="model-tile" data-model="elle"><input type="radio" name="offer" value="elle"><img src="/bons-cadeaux/fonds/vignettes/elle.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Rose</span></label>
+<label class="model-tile" data-model="fete-meres-2"><input type="radio" name="offer" value="fete-meres-2"><img src="/bons-cadeaux/fonds/vignettes/fete-meres-2.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Fête des Mères corail</span></label>
+<label class="model-tile" data-model="fete-peres-2"><input type="radio" name="offer" value="fete-peres-2"><img src="/bons-cadeaux/fonds/vignettes/fete-peres-2.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Fête des Pères olive</span></label>
+<label class="model-tile" hidden style="display:none" data-model="noel"><input type="radio" name="offer" value="noel"><img src="/bons-cadeaux/fonds/vignettes/noel.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Noël</span></label>
+<label class="model-tile" data-model="reveillon-champagne" hidden style="display:none"><input type="radio" name="offer" value="reveillon-champagne"><img src="/bons-cadeaux/fonds/vignettes/reveillon-champagne.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Réveillon · champagne</span></label>
+<label class="model-tile" data-model="reveillon-fogos" hidden style="display:none"><input type="radio" name="offer" value="reveillon-fogos"><img src="/bons-cadeaux/fonds/vignettes/reveillon-fogos.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Réveillon · feux d’artifice</span></label>
 </div>
+<button type="button" class="models-toggle" id="modelsToggle" aria-expanded="false">Voir tous les modèles</button>
 </section>
 <section class="panel">
-<h2><span id="serviceStep">2</span>. Choisissez votre massage</h2>
-<p class="promo" id="directOffer" hidden><strong>Cyber Week · 90 min · 90 CHF</strong><br><a href="./">Voir les autres bons cadeaux</a></p>
-<div class="field"><label for="service">Massage</label><select id="service"></select></div>
+<h2><span id="serviceStep">2</span>. Choisissez la durée</h2>
+<div class="field" hidden><select id="service" tabindex="-1"></select></div>
 <div class="field"><label for="duration">Durée</label><select id="duration"></select></div>
 </section>
 <section class="panel">
 <h2><span id="personalizationStep">3</span>. Personnalisez votre bon cadeau</h2>
-<div class="field" id="titleField"><label for="giftTitle">Titre du bon cadeau</label><input id="giftTitle" maxlength="70" autocomplete="off" required></div>
-<div class="field"><label for="recipientMode">Pour qui ?</label><select id="recipientMode"><option value="self">Pour moi</option><option value="gift">À offrir</option></select></div>
-<div class="field" id="recipientField" hidden><label for="recipient">Nom du destinataire</label><input id="recipient" maxlength="100" autocomplete="off"></div>
-<div class="field"><label for="dedicationMode">Dédicace</label><select id="dedicationMode"><option value="default">Utiliser le message proposé</option><option value="custom">Écrire mon propre message</option></select></div>
+<div class="field" id="titleField" hidden><label for="titlePreset">Titre du bon cadeau</label><select id="titlePreset"><option value="__custom">Écrire mon propre titre</option><option>Bon cadeau</option><option>Joyeux anniversaire</option><option>Juste un remerciement</option><option>Belle fête des mères</option><option>Bonne fête des pères</option><option>Meilleurs vœux</option><option>Joyeuses Pâques</option><option>Joyeux Noël</option><option>Bonne année</option></select><input id="giftTitle" maxlength="40" autocomplete="off" aria-label="Titre du bon cadeau" style="margin-top:8px"></div>
+<div class="field"><label for="recipientMode">Pour qui est ce bon ?</label><select id="recipientMode"><option value="self">Pour moi</option><option value="gift">À offrir à quelqu’un</option></select></div>
+<div class="field" id="recipientField" hidden><label for="recipient">Pour : nom du destinataire *</label><input id="recipient" maxlength="100" autocomplete="off"></div>
+<div class="field" id="senderField" hidden><label for="senderName">De la part de : votre nom</label><input id="senderName" maxlength="80" autocomplete="off"></div>
+<div class="field"><label for="dedicationMode">Dédicace</label><select id="dedicationMode"><option value="custom">Écrire mon propre message</option><option value="default">Utiliser le message proposé</option></select></div>
 <div class="field" id="dedicationField" hidden><label for="dedication">Votre message</label><textarea id="dedication" rows="3" maxlength="300" placeholder="Votre petit mot..."></textarea></div>
 </section>
 <section class="panel">
 <h2><span id="contactStep">4</span>. Vos coordonnées</h2>
 <div class="field"><label for="fullName">Prénom et nom *</label><input id="fullName" autocomplete="name" maxlength="120" required></div>
+<div class="columns">
+<div class="field"><label for="countryCode">Tél.</label><select id="countryCode"><option value="+41">+41</option><option value="+33">+33</option><option value="+351">+351</option><option value="+34">+34</option><option value="+39">+39</option><option value="+49">+49</option><option value="+44">+44</option><option value="+1">+1</option><option value="+55">+55</option><option value="+32">+32</option><option value="+31">+31</option><option value="+352">+352</option></select></div>
+<div class="field"><label for="phone">Numéro de téléphone *</label><input type="tel" id="phone" autocomplete="tel-national" required placeholder="79 123 45 67"></div>
+</div>
+<p class="note">Utilisé uniquement pour vous joindre au sujet de votre bon, si nécessaire.</p>
+<p class="error" id="phoneError" role="status" aria-live="polite"></p>
 <div class="columns">
 <div class="field"><label for="email">Adresse e-mail *</label><input type="email" id="email" autocomplete="email" required></div>
 </div>
@@ -190,18 +283,12 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
 <div class="field">
   <label for="emailCode">Vérification de votre adresse e-mail *</label>
   <div class="columns">
-    <button type="button" id="sendEmailCode" disabled>Recevoir mon code</button>
+    <button type="button" id="sendEmailCode" disabled>Valider mon e-mail</button>
     <input id="emailCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Code à 6 chiffres">
   </div>
   <button type="button" id="confirmEmailCode" disabled>Vérifier le code</button>
   <p class="note" id="emailVerifyStatus" aria-live="polite">Vous recevrez un code à 6 chiffres par e-mail pour confirmer votre adresse.</p>
 </div>
-<div class="columns">
-<div class="field"><label for="countryCode">Indicatif</label><select id="countryCode"><option value="+41">Suisse (+41)</option><option value="+33">France (+33)</option><option value="+351">Portugal (+351)</option><option value="+34">Espagne (+34)</option><option value="+39">Italie (+39)</option><option value="+49">Allemagne (+49)</option><option value="+44">Royaume-Uni (+44)</option><option value="+1">États-Unis / Canada (+1)</option><option value="+55">Brésil (+55)</option><option value="+32">Belgique (+32)</option><option value="+31">Pays-Bas (+31)</option><option value="+352">Luxembourg (+352)</option></select></div>
-<div class="field"><label for="phone">Téléphone *</label><input type="tel" id="phone" autocomplete="tel-national" required placeholder="79 123 45 67"></div>
-</div>
-<p class="note">Utilisé uniquement pour vous joindre au sujet de votre bon, si nécessaire.</p>
-<p class="error" id="phoneError" role="status" aria-live="polite"></p>
 </section>
 <section class="panel">
 <h2><span id="termsStep">5</span>. Conditions de vente</h2>
@@ -229,25 +316,9 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
     <div id="certificateStandard">
       <h2 class="gift-occasion" id="certificateOccasion" data-fit="104" data-min="40"></h2>
       <h3 class="gift-recipient" id="certificateRecipient" data-fit="72" data-min="30"></h3>
-      <div class="gift-dedication" id="certificateDedication" data-fit="34" data-min="16"></div>
-      <div class="gift-service" id="certificateService" data-fit="30" data-min="19"></div>
-    </div>
-    <div id="certificateBlackFriday" hidden>
-      <div class="gift-black-friday-art-cleanup" aria-hidden="true">
-        <span class="gift-art-cleanup-title-left"></span>
-        <span class="gift-art-cleanup-title-right"></span>
-        <span class="gift-art-cleanup-duration-left"></span>
-        <span class="gift-art-cleanup-duration-right"></span>
-        <span class="gift-art-cleanup-rule-one"></span>
-        <span class="gift-art-cleanup-rule-two"></span>
-        <span class="gift-art-cleanup-rule-three"></span>
-        <span class="gift-art-cleanup-rule-four"></span>
-        <span class="gift-art-cleanup-flower"></span>
-        <span class="gift-art-cleanup-pill-old"></span>
-        <span class="gift-art-cleanup-pill-new"></span>
-      </div>
-      <div class="gift-bf-rule gift-bf-rule--message" id="certificatePromoRule" aria-hidden="true"></div>
-      <div class="gift-bf-rule gift-bf-rule--meta" aria-hidden="true"></div>
+      <div class="gift-dedication" id="certificateDedication" data-fit="38" data-min="16"></div>
+      <div class="gift-sender" id="certificateSender" data-fit="38" data-min="20"></div>
+      <div class="gift-service" id="certificateService" data-fit="72" data-min="30"></div>
     </div>
     <div id="certificateSpecial" hidden>
       <div class="gift-special-message" id="certificatePromoMessage" data-fit><span></span></div>
@@ -265,6 +336,8 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
       <div><span class="gift-meta-label">Émis le</span><span class="gift-meta-value">JJ.MM.AAAA</span></div>
       <div><span class="gift-meta-label">À utiliser de préférence</span><span class="gift-meta-value">Dans les 12 mois</span></div>
     </div>
+    <div class="gift-code" aria-hidden="true"><small>Code de validation</small><strong>XXXX-XXXX</strong></div>
+      <div class="gift-qr" aria-hidden="true">QR<br>Code</div>
     <footer class="gift-contact">
       <span class="gift-address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Alpha Business Center<br>Chemin de Joinville 26<br>1216 Cointrin, Genève</span></span>
       <span class="gift-phone"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 1.8 17.7L.2 23.5l6-1.6A11.9 11.9 0 0 0 20.5 3.5ZM12 21.4a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.6.9 1-3.5-.3-.4A9.9 9.9 0 1 1 12 21.4Zm5.5-7.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.3.2-.6.1a8.1 8.1 0 0 1-3.9-3.4c-.3-.5.3-.5.9-1.7.1-.2 0-.4 0-.6L9.5 6.7c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.7.4-.7.7-1 1.4-1 2.3 0 1.4 1 2.8 1.2 3 .1.2 2.1 3.3 5.1 4.6 1.9.8 2.7.9 3.6.8.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.3Z"/></svg><span>+41 78 333 68 23</span></span>
@@ -291,7 +364,7 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
 </div></footer><!-- /commun:pied -->
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.12.0/bundle/libphonenumber-js.min.js" defer></script>
 <script src="./test-config.js?v=2026-12-20" defer></script>
-<script src="./bons-cadeaux.js?v=20261221-4" defer></script>
+<script src="./bons-cadeaux.js?v=form49" defer></script>
 <script src="../consent.js?v=3" defer></script>
 <script src="./meta-pixel.js?v=5" defer></script>
 <script>
@@ -316,8 +389,6 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
     if(o.end&&o.end<'2099-01-01')g.querySelector('[data-offer-end]').textContent='Séance à réaliser jusqu’au '+new Intl.DateTimeFormat('fr-CH',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(o.end+'T12:00:00Z'))+'.';
     g.hidden=false;
   }).catch(function(){});
-  // Cyber Week : visible comme le choix correspondant du formulaire (mêmes dates), puis disparaît toute seule.
-  if(d>='2026-11-25'&&d<='2026-12-06'){var c=document.getElementById('offerCyber');if(c)c.hidden=false;}
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('[data-pick]');if(!a)return;
     var r=document.querySelector('input[name="offer"][value="'+a.getAttribute('data-pick')+'"]');
