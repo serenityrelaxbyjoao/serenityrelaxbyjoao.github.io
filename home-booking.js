@@ -63,7 +63,7 @@
   function summary() {
     var o = option();
     $('hbSumService').textContent = service.name;
-    $('hbSumDuration').textContent = (quote ? quote.totalMinutes : minutes) + ' min' + (quote && quote.extraMinutes ? ' (dont ' + quote.extraMinutes + ' offertes)' : '');
+    $('hbSumDuration').textContent = (quote && quote.extraMinutes ? (quote.totalMinutes - quote.extraMinutes) + ' min + ' + quote.extraMinutes + ' min offertes = ' + quote.totalMinutes + ' min' : (quote ? quote.totalMinutes : minutes) + ' min');
     // Un jour sans horaire libre n’est pas un choix valable : il reste « À choisir ».
     $('hbSumDate').textContent = date && !noSlots ? longDate(date) : 'À choisir';
     $('hbSumTime').textContent = time || 'À choisir';
