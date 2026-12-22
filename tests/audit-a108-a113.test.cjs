@@ -13,11 +13,13 @@ test('A108 : l’ancienne adresse /bon-cadeau renvoie vers /bons-cadeaux/ (redir
 });
 
 test('A110 : page des avis lisible (note foncée, textes entiers, sans défilement horizontal)', () => {
-  const css = read('site-header.css');
-  assert.match(css, /\.avis \.score b,\.site-content-page \.avis \.score \.stars\{color:#7a5c2c\}/);
-  assert.match(css, /\.site-content-page \.avis \.review blockquote\{display:block;-webkit-line-clamp:unset;overflow:visible\}/);
-  assert.match(css, /\.site-content-page \.avis \.reviews\{display:grid;grid-auto-flow:row/);
-  assert.match(read('avis.html'), /site-header\.css\?v=(1[1-9]|[2-9]\d)/);
+  const css = read('nouveau.css') + read('commun.css');
+  assert.match(css, /\.score b\{[^}]*color:var\(--ink\)/, 'note en couleur foncée');
+  assert.doesNotMatch(css, /line-clamp/, 'aucun avis n’est coupé');
+  assert.match(css, /\.info-grid,\.qgrid,[^{]*\{grid-template-columns:1fr\}/, 'une colonne sur mobile : pas de défilement horizontal');
+  const html = read('avis.html');
+  assert.match(html, /nouveau\.css\?v=\d+/); assert.match(html, /commun\.css\?v=\d+/);
+  assert.doesNotMatch(html, /white-space:\s*nowrap/);
 });
 
 test('A113 : le résumé (massage, durée, date, prix) précède les coordonnées', () => {

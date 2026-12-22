@@ -22,13 +22,22 @@ test('toute page publique visible utilise les blocs communs', () => {
   assert.deepEqual(missing, []);
 });
 
-test('newsletter ouverte sur l’accueil', () => {
+test('newsletter ouverte, sur sa page dédiée (retirée de l’accueil raccourci)', () => {
   assert.match(read('newsletter.js'), /var OUVERTE = true;/);
-  assert.match(read('index.html'), /Recevez mes conseils bien-être, les nouveautés du cabinet et mes offres exclusives\./);
+  assert.match(read('newsletter/index.html'), /conseils bien-être, les nouveautés du cabinet et mes offres exclusives\./);
+  assert.match(read('newsletter/index.html'), /newsletter\.js/);
 });
 
 test('publicité : le massage, la date et l’heure choisis ne partent jamais avec l’adresse', () => {
   assert.match(read('app.js'), /gtag\('set', \{ page_location: location\.origin \+ location\.pathname/);
   const meta = read('bons-cadeaux/meta-pixel.js');
   assert.ok(meta.indexOf('history.replaceState') > 0 && meta.indexOf('history.replaceState') < meta.indexOf("window.fbq('init'"));
+});
+
+test('dossiers internes (esquisses, archives, validations) : jamais suivis par git, donc jamais publiés', () => {
+  const { execSync } = require('node:child_process');
+  const tracked = execSync('git ls-files', { cwd: path.join(__dirname, '..'), encoding: 'utf8' }).split(/\r?\n/);
+  const interdits = tracked.filter(f => /^(esbocos|_archive-promos|_validacao)\//.test(f) || /\.bak(-|$)/.test(f));
+  assert.deepEqual(interdits, []);
+  assert.ok(fs.readFileSync(path.join(__dirname, '..', '.gitignore'), 'utf8').includes('esbocos/'), '.gitignore protège esbocos/');
 });

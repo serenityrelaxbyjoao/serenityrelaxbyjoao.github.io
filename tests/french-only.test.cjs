@@ -31,41 +31,39 @@ test('la langue ne dépend ni du navigateur, ni du lien, ni du serveur, ni d’u
     assert.doesNotMatch(read(f), /navigator\.language|params\.get\('lang'\)|\blang ?= ?'en'|\blang ?= ?[a-z.]*(language|formLanguage)/i, f);
   assert.match(read('bons-cadeaux/bons-cadeaux.js'), /lang: 'fr',/);
 });
-test('menu: plus d’« Accueil », ni Avis ni FAQ dans la barre du haut', () => {
-  for (const f of ['index.html', 'massages.html', 'contact.html', 'faq.html', 'bons-cadeaux/index.html']) {
-    const navs = read(f).match(/<nav\b[^]*?<\/nav>/g).join('');
-    assert.doesNotMatch(navs, /data-home-link|>Accueil<|>Avis<|>FAQ<|>Home<\//, f);
+test('menu : français seulement, mêmes entrées partout, Bons cadeaux sans doublon ni « Offres du moment »', () => {
+  const navOf = f => read(f).match(/<nav class="sh-menu"[^]*?<\/nav>/)[0].replace(/ open(?=>)/g, '').replace(/ aria-current="[a-z]+"/g, '');
+  const ref = navOf('index.html');
+  for (const f of ['index.html', 'massages.html', 'contact.html', 'faq.html', 'bons-cadeaux/index.html', 'avis.html']) {
+    const nav = navOf(f);
+    assert.equal(nav, ref, f + ' : menu identique');
+    assert.doesNotMatch(nav, />Home<|data-home-link|Offres du moment/, f);
+    for (const entree of ['>Accueil<', '>Massages<', '>Bons cadeaux<', '>Le cabinet<', '>Contact<']) assert.ok(nav.includes(entree), f + ' ' + entree);
+    assert.equal((nav.match(/>Bons cadeaux</g) || []).length, 1, f + ' : un seul bouton Bons cadeaux');
   }
 });
-test('offres et bons cadeaux fusionnés : /offres/ redirige, un seul bouton de menu', () => {
+test('offres et bons cadeaux fusionnés : /offres/ redirige et n’est plus au plan du site', () => {
   assert.ok(read('offres/index.html').includes("location.replace('/bons-cadeaux/'"));
-  for (const f of ['index.html', 'massages.html', 'contact.html', 'faq.html', 'bons-cadeaux/index.html']) {
-    const navs = read(f).match(/<nav\b[\s\S]*?<\/nav>/g).join('');
-    assert.ok(navs.includes('Offres &amp; bons cadeaux'), f);
-    assert.ok(!navs.includes('Offres du moment'), f);
-  }
   assert.ok(!read('sitemap.xml').includes('/offres/</loc>'));
 });
-test('page fusionnée : trois offres, Cyber Week masquée après le 6 décembre, achat intact', () => {
-  for (const f of ['bons-cadeaux/index.html']) {
-    const h = read(f);
-    for (const id of ['offerCyber', 'offerNoel', 'offerNoel30', 'acheter']) assert.ok(h.includes('id="' + id + '"'), f + ' ' + id);
-    assert.ok(h.includes("d<='2026-12-06'"), f);
-    assert.ok(h.includes('id="checkout"'), f);
-    assert.ok(h.includes('name="offer" value="black-friday"'), f);
-  }
+test('page des bons : offres de Noël et Google30 présentes, Cyber Week retirée, achat intact', () => {
+  const h = read('bons-cadeaux/index.html');
+  for (const id of ['offerNoel', 'offerNoel30', 'offerGoogle30', 'acheter', 'checkout']) assert.ok(h.includes('id="' + id + '"'), id);
+  for (const retire of ['offerCyber', 'value="black-friday"', 'offerUnavailable']) assert.ok(!h.includes(retire), retire + ' retiré');
 });
-test('corrections du 20.12.2026 : pas de lien Gestion, horaires, annulation 24 h, fêtes, GOOGLE30', () => {
+test('corrections du 20.12.2026 : pas de lien Gestion, horaires précis, fêtes, GOOGLE30', () => {
   for (const f of published) {
     const h = read(f);
     assert.doesNotMatch(h, /Espace praticien|gestion\.serenityrelaxbyjoao/i, f);
-    assert.doesNotMatch(h, /7 jours sur 7(?!, de 9h30 à 22h30|, réservation en ligne)|7 j\/7|ouvert pendant les fêtes|48 ?(h|heures)/, f);
+    assert.doesNotMatch(h, /7 jours sur 7(?!,? (de )?9h30|,? réservation en ligne| jusqu’à 22h30)|7 j\/7|ouvert pendant les fêtes|48 ?(h|heures)/, f);
   }
+  const home = read('index.html');
+  assert.doesNotMatch(home, /7 jours sur 7(?!,? (de )?9h30| jusqu’à 22h30)/, 'accueil : toujours les horaires avec « 7 jours sur 7 »');
   const bons = read('bons-cadeaux/index.html');
   assert.ok(bons.includes('30 minutes offertes pour votre première séance de 60 minutes ou plus. Offre réservée aux nouveaux patients, non cumulable avec d’autres offres, bons cadeaux ou forfaits.'));
   assert.ok(bons.includes('Pendant les fêtes de fin d’année, les séances sont proposées sur rendez-vous, selon les disponibilités indiquées dans le calendrier.'));
   assert.match(bons, /id="offerGoogle30" hidden/);
-  assert.match(read('index.html'), /"opens": "09:30", "closes": "22:30"/);
+  assert.match(home, /"opens":\s*"09:30",\s*"closes":\s*"22:30"/);
 });
 test('cookies : première visite, mesure d’audience et publicité décochées', () => {
   assert.doesNotMatch(read('consent.js'), /\.checked = true|setAttribute\('checked'/);

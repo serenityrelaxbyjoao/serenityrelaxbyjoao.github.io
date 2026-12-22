@@ -1,0 +1,11 @@
+
+# Jamais publié
+esbocos/
+_archive-promos/
+_validacao/
+*.bak
+*.bak-*
+intro/*.bak
+bons-cadeaux/fonds/originaux/
+bons-cadeaux/fonds/avant-v3/
+bons-cadeaux/fonds/alternatives/

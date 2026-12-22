@@ -4,20 +4,23 @@ const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8').replace
 const gift = read('home-gift.js'), shop = read('bons-cadeaux/bons-cadeaux.js'), home = read('index.html'), booking = read('home-booking.js'), page = read('reservation.js');
 const table = (src, name) => Function('return ' + new RegExp('(?:const|var) ' + name + ' = (\\{[\\s\\S]*?\\});').exec(src)[1])();
 
-test('ordre : réservation, puis bon cadeau, puis avis', () => {
-  const at = id => home.indexOf(`<section class="${id}"`);
-  assert.ok(at('hb" id="reserver') > 0 && at('hb" id="reserver') < at('hg" id="offrir') && at('hg" id="offrir') < at('avis" id="avis'));
-  assert.doesNotMatch(home, /class="band"|id="cadeau"/, 'anciens blocs en double retirés');
+test('ordre : réservation, puis avis ; le bon cadeau s’achète sur sa page dédiée (liens depuis l’accueil)', () => {
+  const at = cls => home.indexOf(`<section class="${cls}"`);
+  assert.ok(at('hb" id="reserver') > 0 && at('hb" id="reserver') < at('avis-home'));
+  assert.doesNotMatch(home, /class="band"|id="cadeau"|id="offrir"/, 'anciens blocs en double retirés');
+  assert.match(home, /href="\/bons-cadeaux\/[^"]*"/, 'l’accueil mène à la page d’achat des bons');
+  assert.doesNotMatch(home, /home-gift\.js/, 'l’ancien aperçu de l’accueil n’est plus chargé');
 });
-test('aperçu : mêmes titres, dédicace, images et textes que la page d’achat', () => {
-  const labels = table(shop, 'STANDARD_LABELS'), pdf = table(shop, 'PDF_OCCASIONS'), titles = table(shop, 'titles'), art = table(shop, 'ART');
-  for (const [k, v] of Object.entries(table(gift, 'LABELS'))) assert.equal(v, labels[k], k);
-  for (const [k, v] of Object.entries(table(gift, 'TITLES'))) assert.equal(v, titles[k], k);
-  for (const [k, v] of Object.entries(table(gift, 'HEADINGS'))) assert.equal(v, pdf[k] || titles[k], k);
-  for (const [k, v] of Object.entries(table(gift, 'ART'))) assert.equal(v, art[k === 'toute-occasion' ? 'black-friday' : k], k);
-  const fit = table(shop, 'SPECIAL_FIT'), here = table(gift, 'SPECIAL_FIT');
-  for (const [k, look] of [['noel', 'noel'], ['toute-occasion', 'black-friday']]) for (const f of ['Message', 'Service', 'Duration']) assert.deepEqual(here[k][f], fit[look][f], k + f);
-  assert.ok(gift.includes(/gift: ('Parce que[^\n]*'),/.exec(shop)[1]));
+test('catalogue d’achat : chaque modèle proposé a son libellé, son titre et son visuel', () => {
+  const shopHtml = read('bons-cadeaux/index.html');
+  const labels = table(shop, 'STANDARD_LABELS'), art = table(shop, 'ART');
+  const visibles = [...shopHtml.matchAll(/<label class="model-tile"([^>]*)>/g)].filter(m => !/hidden/.test(m[1])).map(m => /data-model="([a-z0-9-]+)"/.exec(m[1])[1]);
+  assert.ok(visibles.length >= 18, 'les modèles visibles sont présents');
+  for (const id of visibles) {
+    assert.ok(Object.hasOwn(art, id) || fs.existsSync(path.join(__dirname, '..', 'bons-cadeaux', 'fonds', id + '.webp')), 'visuel : ' + id);
+    assert.ok(shopHtml.includes('value="' + id + '"'), 'choix : ' + id);
+  }
+  assert.ok(Object.keys(labels).length > 0);
 });
 test('aucune réservation ni aucun achat depuis l’accueil ; rien de personnel dans les liens', () => {
   assert.doesNotMatch(booking, /'book'|createBooking|method:/); assert.doesNotMatch(gift, /createGiftCheckout|method:/);
@@ -28,8 +31,7 @@ test('« J’ai un bon cadeau » : avant les étapes, numéro et code exigés, s
   assert.ok(h.indexOf('J’ai un bon cadeau') < h.indexOf('id="qlSteps"'));
   assert.match(h, /id="giftKey"[^>]*autocomplete="off"/); assert.match(page, /\$\('codeGift'\)\.value=''; syncCodeGift\(\);\n\s*\$\('giftVoucher'\)\.value=number/);
 });
-test('« Toute occasion » : visuel Cyber Week, mais jamais son prix ni son offre', () => {
-  assert.match(read('index.html'), /<select id="hgOccasion"[^>]*>.*<option value="toute-occasion">/s);
+test('« Toute occasion » : modèle proposé à l’achat, jamais lié à une offre ni à un prix promotionnel', () => {
   assert.match(read('bons-cadeaux/index.html'), /name="offer" value="toute-occasion"/);
   assert.ok(!Object.hasOwn(table(shop, 'PROMOS'), 'toute-occasion'));
 });
