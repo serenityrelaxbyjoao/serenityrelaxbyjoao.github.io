@@ -386,7 +386,8 @@
     testProjectId !== 'serenity-relax-gestion';
   const hostname = window.location.hostname;
   const localPreview = hostname === 'localhost' || hostname === '127.0.0.1';
-  const liveSite = /^(?:[a-z0-9-]+\.)*(?:serenityrelaxbyjoao\.ch|serenityrelaxbyjoao\.github\.io)$/.test(hostname);
+  // Seules origines acceptées par le serveur (CORS) : le domaine du site et son www. GitHub Pages redirige vers le domaine, sans paiement possible.
+  const liveSite = /^(?:www\.)?serenityrelaxbyjoao\.ch$/.test(hostname);
   const localEmulator = localPreview && testConfig.localEmulator === true &&
     testProjectId.startsWith('demo-') && validStagingProject;
   // Production : seulement sur le site publié, avec le projet de la gestion et mode: 'live' explicite.

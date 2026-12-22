@@ -20,12 +20,14 @@
 </head>
 <body>
 <style id="intro-css">#introOv{position:fixed;inset:0;z-index:99999;background:#0b0a09;display:flex;align-items:center;justify-content:center;transition:opacity .8s ease}#introOv.out{opacity:0;pointer-events:none}#introOv video{width:100%;height:100%;object-fit:contain;background:#0b0a09}#introOv button{position:absolute;right:20px;bottom:20px;background:rgba(255,255,255,.12);color:#f2d28a;border:1px solid rgba(242,210,138,.5);border-radius:30px;padding:9px 20px;font:500 14px/1.2 system-ui,sans-serif;cursor:pointer;letter-spacing:.04em}</style>
-<script id="intro-js">(function(){try{if(sessionStorage.getItem('introVue')||matchMedia('(prefers-reduced-motion:reduce)').matches||location.hash||/[?&]sans-intro/.test(location.search))return;sessionStorage.setItem('introVue','1');}catch(e){return}
-var o=document.createElement('div');o.id='introOv';o.setAttribute('role','presentation');o.innerHTML='<video muted playsinline autoplay preload="auto" poster="/intro/ouverture-poster.jpg"><source src="/intro/ouverture.mp4" type="video/mp4"></video><button type="button">Passer</button>';
-document.body.appendChild(o);document.documentElement.style.overflow='hidden';
-var done=false;function end(){if(done)return;done=true;o.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){o.remove()},900)}
+<script id="intro-js">(function(){try{if(sessionStorage.getItem('introVue')||matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||'')))||location.hash||/[?&]sans-intro/.test(location.search))return;sessionStorage.setItem('introVue','1');}catch(e){return}
+/* Non bloquant : la page reste lisible et utilisable ; la vidéo n'apparaît que si elle démarre vite, et le moindre geste la ferme. */
+var o=document.createElement('div');o.id='introOv';o.setAttribute('role','presentation');o.style.opacity='0';o.style.pointerEvents='none';o.innerHTML='<video muted playsinline autoplay preload="auto"><source src="/intro/ouverture.mp4" type="video/mp4"></video><button type="button">Passer</button>';
+document.body.appendChild(o);
+var done=false;function end(){if(done)return;done=true;clearTimeout(w);['pointerdown','keydown','wheel','touchstart','scroll'].forEach(function(t){removeEventListener(t,end,true)});o.style.opacity='';o.classList.add('out');setTimeout(function(){o.remove()},900)}
 var v=o.querySelector('video');v.addEventListener('ended',end);v.addEventListener('error',end);o.querySelector('button').onclick=end;
-var pr=v.play();if(pr&&pr.catch)pr.catch(end);setTimeout(end,6500);})();</script>
+v.addEventListener('playing',function(){if(!done){clearTimeout(w);o.style.opacity='1';o.style.pointerEvents='';setTimeout(function(){['pointerdown','keydown','wheel','touchstart','scroll'].forEach(function(t){addEventListener(t,end,{capture:true,passive:true})})},400)}},{once:true});
+var w=setTimeout(end,1200);var pr=v.play();if(pr&&pr.catch)pr.catch(end);setTimeout(end,5600);})();</script>
 
 <a class="skip" href="#top">Aller au contenu</a>
 <!-- commun:en-tete --><header class="sh"><div class="sh-in">
