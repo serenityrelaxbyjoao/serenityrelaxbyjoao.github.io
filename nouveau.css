@@ -203,10 +203,11 @@ section{padding:clamp(20px,3vw,34px) 0}
 .sig h2{font-size:32px}
 .sig-prices b,.prices b{font-family:var(--serif);font-weight:500}
 .sig-prices b{font-size:26px}
-.sig a.lnk{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.sig{--muted:#6F5A55}/* texte gris sur fond rosé : 4,4:1 -> 5,2:1 */
+.sig a.lnk{display:inline-block;margin:0 0 -12px;padding:12px 0;font-size:12px;letter-spacing:.1em;text-transform:uppercase}/* même position, zone de toucher de 43 px */
 .dish{padding:12px 0;gap:4px 20px}
 .dish h3{font-size:23px}.dish p{font-size:14px;margin-top:0}
-.prices{gap:16px}.prices span{font-size:11.5px;min-width:56px}
+.prices{gap:16px}.prices span{font-size:12px;min-width:56px}
 .prices b{font-size:24px;line-height:1.1}
 .band{background:transparent}
 .steps li{padding:10px 0 10px 42px}.steps li::before{top:10px}

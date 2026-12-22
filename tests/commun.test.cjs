@@ -41,3 +41,10 @@ test('dossiers internes (esquisses, archives, validations) : jamais suivis par g
   assert.deepEqual(interdits, []);
   assert.ok(fs.readFileSync(path.join(__dirname, '..', '.gitignore'), 'utf8').includes('esbocos/'), '.gitignore protège esbocos/');
 });
+
+test('accueil : plus de vidéo d’introduction (retirée le 22.12.2026)', () => {
+  const fs = require('node:fs'), path = require('node:path'), root = path.join(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.doesNotMatch(html, /introOv|intro-js|intro-css|ouverture\.mp4|<video|\/intro\//);
+  assert.equal(fs.existsSync(path.join(root, 'intro')), false);
+});
