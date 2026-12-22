@@ -153,6 +153,28 @@ body #cookieBar button.ck-more{border:0;background:none;color:#3F5B4D}
  #summary{display:none!important}
  .ql-days{margin-right:96px}
 }
+
+/* Noms des massages : hierarchie éditoriale, sans modifier prix ni durées. */
+.ql-name,
+.ql-card.star .ql-name{
+  color:#2B4036;
+  font-family:"Cormorant",Georgia,"Times New Roman",serif;
+  font-size:23px;
+  font-weight:600;
+  line-height:1.12;
+  letter-spacing:0;
+}
+.ql-name em{
+  font-family:"Cormorant",Georgia,"Times New Roman",serif;
+  font-style:italic;
+  font-weight:600;
+}
+@media(max-width:999px){
+  .ql-name,
+  .ql-card.star .ql-name{
+    font-size:21px;
+  }
+}
 .ql-change,.ql-picked .ql-change{color:#3F5B4D!important;text-decoration:underline;background:none;border:0}
 
 /* Bons cadeaux : mêmes couleurs que le reste du site */

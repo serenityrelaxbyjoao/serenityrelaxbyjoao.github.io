@@ -112,7 +112,10 @@
     $('certificateService').textContent = service + ' · ' + duration + ' minutes';
   }
   // Numéro et dates réels du bon (sinon gabarit de la page d'achat).
-  const number = q.get('number'), issued = q.get('issued'), until = q.get('until');
+  const today = new Date().toLocaleDateString('fr-CH', { timeZone: 'Europe/Zurich', day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '.');
+  const number = q.get('number') || 'À l’achat', issued = q.get('issued') || today, until = q.get('until');
+  const codeEl = certificate.querySelector('.gift-code strong');
+  if (codeEl && !q.get('number')) codeEl.textContent = 'À l’achat';
   certificate.querySelectorAll('.gift-meta b, .gift-meta-value').forEach(n => {
     const t = n.textContent;
     const before = n.parentElement.textContent.indexOf('avant le') >= 0;

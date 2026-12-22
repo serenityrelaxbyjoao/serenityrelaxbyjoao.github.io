@@ -396,3 +396,128 @@
 .gift-certificate.gift-new .gift-sender{font-size:38px}
 
 .gift-certificate.gift-new .gift-service{font-family:"Times New Roman",Times,serif!important;font-weight:400!important;height:70px;top:632px;white-space:nowrap}
+
+/* Réveillon : feux d'artifice — logo sous la photographie Geneva. */
+.gift-certificate.gift-new.gift-design-reveillon-fogos .gift-brand{
+  left:72px!important;
+  top:650px!important;
+  width:270px!important;
+  height:202.5px!important;
+}
+
+/* Black Friday — gabarit spécial centré, sans chevauchement. */
+.gift-certificate.gift-design-black-friday .gift-brand{
+  left:60px!important;
+  top:72px!important;
+  width:420px!important;
+  height:252px!important;
+}
+.gift-certificate.gift-design-black-friday .gift-small-title{
+  left:614px!important;
+  top:116px!important;
+  width:740px!important;
+  height:70px!important;
+  text-align:center;
+}
+.gift-certificate.gift-design-black-friday .gift-special-sender{
+  left:614px!important;
+  top:220px!important;
+  width:740px!important;
+  height:64px!important;
+  text-align:center;
+}
+.gift-certificate.gift-design-black-friday .gift-special-message{
+  left:614px!important;
+  top:300px!important;
+  width:740px!important;
+  height:82px!important;
+  text-align:center;
+}
+.gift-certificate.gift-design-black-friday .gift-special-service{
+  left:614px!important;
+  top:398px!important;
+  width:740px!important;
+  height:76px!important;
+  text-align:center;
+}
+.gift-certificate.gift-design-black-friday .gift-special-duration{
+  left:614px!important;
+  top:486px!important;
+  width:740px!important;
+  height:58px!important;
+  text-align:center;
+}
+.gift-certificate.gift-design-black-friday .gift-special-recipient{
+  left:614px!important;
+  top:558px!important;
+  width:740px!important;
+  height:70px!important;
+  text-align:center;
+}
+.gift-certificate.gift-design-black-friday .gift-meta--inline{
+  left:614px!important;
+  top:704px!important;
+  width:740px!important;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px 24px;
+  font-size:20px;
+  line-height:1.25;
+  text-align:center;
+}
+.gift-certificate.gift-design-black-friday .gift-meta--inline p{
+  margin:0;
+  white-space:normal;
+}
+.gift-certificate.gift-design-black-friday .gift-meta--inline p:last-child{
+  grid-column:1 / -1;
+}
+.gift-certificate.gift-design-black-friday .gift-code{
+  display:grid!important;
+  position:absolute!important;
+  z-index:2;
+  left:1292px!important;
+  top:746px!important;
+  width:132px!important;
+  height:82px!important;
+  text-align:center;
+}
+.gift-certificate.gift-design-black-friday .gift-qr{
+  display:grid!important;
+  position:absolute!important;
+  z-index:2;
+  left:1292px!important;
+  top:840px!important;
+  width:132px!important;
+  height:132px!important;
+}
+.gift-certificate.gift-design-black-friday .gift-contact{
+  left:300px!important;
+  width:820px!important;
+  top:884px!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:10px!important;
+  border-top:0;
+  padding-top:0;
+  font-size:14px!important;
+  line-height:1.12!important;
+}
+
+/* Mariage — pied de page harmonisé dans la zone centrale, hors des copas et des alliances. */
+.gift-certificate.gift-new.gift-design-mariage .gift-contact{
+  left:420px!important;
+  width:560px!important;
+  top:884px!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:10px!important;
+  font-size:13px!important;
+  line-height:1.12!important;
+  align-items:start!important;
+}
+.gift-certificate.gift-new.gift-design-mariage .gift-contact>*,
+.gift-certificate.gift-new.gift-design-mariage .gift-contact .gift-socials>*{
+  flex:none!important;
+  width:auto!important;
+  min-width:0!important;
+}
+

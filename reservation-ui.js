@@ -136,7 +136,16 @@
   }
   function card(s, pills) {
     var c = el('div', 'ql-card' + (s.id === 'signature' ? ' star' : '') + (s.id === view.serviceId ? ' on' : ''));
-    c.appendChild(el('strong', 'ql-name', s.name));
+    var name = el('strong', 'ql-name');
+    if (s.id === 'signature') {
+      name.appendChild(document.createTextNode('Serenity '));
+      var signature = document.createElement('em');
+      signature.textContent = 'Signature';
+      name.appendChild(signature);
+    } else {
+      name.textContent = s.name;
+    }
+    c.appendChild(name);
     if (describe(s.id)) c.appendChild(el('span', 'ql-desc', describe(s.id)));
     if (!pills) return c;
     var row = el('div', 'ql-pills');
