@@ -10,8 +10,8 @@ if (!Number.isInteger(count) || count < 1 || !(rating >= 1 && rating <= 5)) thro
 const fr = rating.toFixed(1).replace('.', ',');
 const en = rating.toFixed(1);
 const RULES = [
-  [/(<b>)[0-9][,.][0-9](<\/b><div><span class="stars">★★★★★<\/span><small>)\d+( avis sur Google<\/small>)/, (m, a, b, c) => `${a}${fr}${b}${count}${c}`, ['avis.html', 'index.html', 'reservation/index.html']],
-  [/(★★★★★ )[0-9][,.][0-9]( · )\d+( avis Google<\/a>)/, (m, a, b, c) => `${a}${fr}${b}${count}${c}`, ['contact.html']],
+  [/(<b>)[0-9][,.][0-9](<\/b><div><span class="stars">★★★★★<\/span><small>)\d+( avis sur Google<\/small>)/, (m, a, b, c) => `${a}${fr}${b}${count}${c}`, ['reservation/index.html']],
+  [/(<div class="score"><b>)[0-9][,.][0-9](<\/b><span>.*?<br>)\d+( avis sur Google<\/span>)/, (m, a, b, c) => `${a}${fr}${b}${count}${c}`, ['avis.html']],
 ];
 const check = process.argv.includes('--check');
 let bad = 0;
