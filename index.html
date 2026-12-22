@@ -25,7 +25,7 @@ var o=document.createElement('div');o.id='introOv';o.setAttribute('role','presen
 document.body.appendChild(o);document.documentElement.style.overflow='hidden';
 var done=false;function end(){if(done)return;done=true;o.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){o.remove()},900)}
 var v=o.querySelector('video');v.addEventListener('ended',end);v.addEventListener('error',end);o.querySelector('button').onclick=end;
-var pr=v.play();if(pr&&pr.catch)pr.catch(end);setTimeout(end,11000);})();</script>
+var pr=v.play();if(pr&&pr.catch)pr.catch(end);setTimeout(end,6500);})();</script>
 
 <a class="skip" href="#top">Aller au contenu</a>
 <!-- commun:en-tete --><header class="sh"><div class="sh-in">
