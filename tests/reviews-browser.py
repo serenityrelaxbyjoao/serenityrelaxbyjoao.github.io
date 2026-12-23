@@ -22,25 +22,23 @@ def serve(route):
     return route.fulfill(path=f)
 
 with sync_playwright() as pw:
+    # Accueil 2027 : section statique « Avis Google » (3 citations, lien vers /avis.html), sans carrousel ni API Google.
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
-    for path, width, columns in [('',1440,3), ('en/',390,1), ('',390,1), ('en/',1440,3)]:
+    for width in (1440, 390):
         calls.clear()
         p = browser.new_page(viewport=dict(width=width,height=900),reduced_motion='reduce')
         p.set_default_timeout(3000)
         p.on('pageerror',lambda e:errors.append(str(e)))
         p.route('**/*',serve)
-        p.goto('http://localhost/'+path)
-        p.locator('#avis').scroll_into_view_if_needed()
+        p.goto('http://localhost/')
+        p.locator('.avis-home').scroll_into_view_if_needed()
         p.wait_for_timeout(450)
         assert not calls,calls
-        assert p.locator('#avis figure').count()==6
-        size=p.eval_on_selector('.reviews','e=>e.clientWidth/e.firstElementChild.offsetWidth')
-        assert round(size)==columns,size
-        p.locator('.rail button').last.click()
-        p.wait_for_function("document.querySelector('.reviews').scrollLeft>10")
-        p.locator('.review button:visible').first.click()
-        assert p.locator('.review.open').count()==1
-        print(path or 'fr',width,'OK')
+        assert p.locator('.avis-home figure.q').count()==3
+        assert p.locator('.avis-home a[href="/avis.html"]').count()==1
+        for t in p.locator('.avis-home figure.q p').all_inner_texts():
+            assert len(t.strip())>20,t
+        assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),'débordement horizontal'
+        print('fr',width,'OK')
         p.close()
     assert not errors,errors
-    browser.close()
