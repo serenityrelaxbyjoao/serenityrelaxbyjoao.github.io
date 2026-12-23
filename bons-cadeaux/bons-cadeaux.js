@@ -184,7 +184,11 @@
       const minimum = Number(node.dataset.min);
       let size = Number(node.dataset.fit);
       node.style.fontSize = size + 'px';
-      const content = node.firstElementChild || node;
+      const content = node.id === 'certificateRecipient' ? node : (node.firstElementChild || node);
+      if (node.id === 'certificateRecipient') {
+        node.classList.remove('gift-recipient--wrap');
+        node.style.whiteSpace = 'nowrap';
+      }
       const isSpecialMessage = node.id === 'certificatePromoMessage';
       const isSpecialName = node.classList.contains('gift-special-name');
       if (isSpecialName) node.classList.remove('gift-special-name--wide');
@@ -202,6 +206,17 @@
       if (isSpecialName && overflows()) {
         // Le PDF aligne les noms très longs à gauche une fois la taille minimale atteinte.
         node.classList.add('gift-special-name--wide');
+      }
+      if (node.id === 'certificateRecipient' && overflows()) {
+        node.classList.add('gift-recipient--wrap');
+        node.style.whiteSpace = 'normal';
+        node.style.textAlign = 'left';
+        node.style.overflowWrap = 'anywhere';
+        node.style.lineHeight = '1.05';
+        while (size > 16 && overflows()) {
+          size -= 1;
+          node.style.fontSize = size + 'px';
+        }
       }
     });
   }
