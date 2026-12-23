@@ -397,6 +397,84 @@
 
 .gift-certificate.gift-new .gift-service{font-family:"Times New Roman",Times,serif!important;font-weight:400!important;height:70px;top:632px;white-space:nowrap}
 
+/* Lisibilité commune des noms, titres et contacts. */
+.gift-certificate.gift-new .gift-recipient{overflow:hidden}
+.gift-certificate.gift-new .gift-recipient--wrap{align-content:center;white-space:normal!important;text-align:left!important;overflow-wrap:anywhere}
+.gift-certificate.gift-new:not(.gift-design-anniversaire):not(.gift-design-toute-occasion) .gift-occasion{width:630px!important}
+.gift-certificate.gift-new .gift-contact{font-size:15px;line-height:1.12}
+.gift-certificate.gift-new .gift-contact :is(.gift-address,.gift-instagram,.gift-phone,.gift-website){min-width:0}
+.gift-certificate.gift-new .gift-address{font-size:14px}
+
+/* Fonds clairs : contacts sombres pour préserver la lisibilité locale. */
+.gift-certificate.gift-new:is(.gift-design-elle,.gift-design-remerciement) .gift-contact,
+.gift-certificate.gift-new:is(.gift-design-elle,.gift-design-remerciement) .gift-contact *{
+  color:#3a2418!important;
+  text-shadow:none!important;
+}
+.gift-certificate.gift-new:is(.gift-design-elle,.gift-design-remerciement) .gift-contact svg{
+  color:#6b4510!important;
+}
+
+/* Mariage : texte lisible sur un fond rose clair, titre doré conservé. */
+.gift-certificate.gift-new.gift-design-mariage :is(.gift-recipient,.gift-dedication,.gift-sender,.gift-service){
+  color:#3a2418!important;
+  text-shadow:none!important;
+}
+.gift-certificate.gift-new.gift-design-mariage .gift-occasion{
+  color:#24170e!important;
+  text-shadow:none!important;
+}
+.gift-certificate.gift-new.gift-design-mariage .gift-contact{
+  left:404px!important;
+  width:600px!important;
+  height:132px!important;
+  font-size:11px!important;
+  line-height:1.02!important;
+  align-items:start!important;
+  overflow:visible;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:0!important;
+}
+.gift-certificate.gift-new.gift-design-mariage .gift-contact>*,
+.gift-certificate.gift-new.gift-design-mariage .gift-contact .gift-socials>*{
+  flex:1 1 0!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  box-sizing:border-box;
+}
+.gift-certificate.gift-new.gift-design-mariage .gift-address{font-size:12px!important}
+
+/* Remerciement et Elle : encre sombre sur photographie claire. */
+.gift-certificate.gift-new.gift-design-remerciement :is(.gift-occasion,.gift-sender,.gift-contact,.gift-contact *),
+.gift-certificate.gift-new.gift-design-elle :is(.gift-sender,.gift-contact,.gift-contact *){
+  color:#170b06!important;
+  text-shadow:none!important;
+}
+.gift-certificate.gift-new.gift-design-remerciement .gift-occasion{color:#170b06!important}
+.gift-certificate.gift-new.gift-design-remerciement .gift-contact,
+.gift-certificate.gift-new.gift-design-remerciement .gift-contact *{
+  color:#fffdf3!important;
+  text-shadow:0 1px 3px rgba(32,10,8,.95)!important;
+}
+.gift-certificate.gift-new.gift-design-remerciement .gift-contact svg,
+.gift-certificate.gift-new.gift-design-elle .gift-contact svg{color:#6b4510!important}
+
+/* Lui : contraste renforcé sur la photographie bleue. */
+.gift-certificate.gift-new.gift-design-lui .gift-contact,
+.gift-certificate.gift-new.gift-design-lui .gift-contact *{
+  color:#ffffff!important;
+  text-shadow:0 1px 3px rgba(20,30,35,.9)!important;
+}
+.gift-certificate.gift-new.gift-design-lui .gift-contact svg{color:#f2d28a!important}
+.gift-certificate.gift-new.gift-design-lui .gift-contact{
+  padding:10px 12px!important;
+  box-sizing:border-box;
+  background:rgba(18,38,52,.82)!important;
+  border-radius:10px;
+  min-height:84px;
+}
+
 /* Réveillon : feux d'artifice — logo sous la photographie Geneva. */
 .gift-certificate.gift-new.gift-design-reveillon-fogos .gift-brand{
   left:72px!important;
@@ -501,23 +579,5 @@
   padding-top:0;
   font-size:14px!important;
   line-height:1.12!important;
-}
-
-/* Mariage — pied de page harmonisé dans la zone centrale, hors des copas et des alliances. */
-.gift-certificate.gift-new.gift-design-mariage .gift-contact{
-  left:420px!important;
-  width:560px!important;
-  top:884px!important;
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  gap:10px!important;
-  font-size:13px!important;
-  line-height:1.12!important;
-  align-items:start!important;
-}
-.gift-certificate.gift-new.gift-design-mariage .gift-contact>*,
-.gift-certificate.gift-new.gift-design-mariage .gift-contact .gift-socials>*{
-  flex:none!important;
-  width:auto!important;
-  min-width:0!important;
 }
 

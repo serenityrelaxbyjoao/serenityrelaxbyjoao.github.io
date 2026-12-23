@@ -1,0 +1,22 @@
+{
+  "name": "Serenity Skills",
+  "version": "1.0.0",
+  "copilot": ".github/skills",
+  "claude": ".claude/skills",
+  "codex": ".agents/skills",
+  "skills": [
+    "serenity-bons-audit",
+    "serenity-gift-art-direction",
+    "serenity-design-audit",
+    "serenity-reservation-audit",
+    "serenity-admin-finance-audit",
+    "serenity-coherence-audit",
+    "serenity-publish-security",
+    "serenity-responsive-accessibility",
+    "serenity-performance-audit",
+    "serenity-french-audit",
+    "serenity-agent-coordination"
+  ],
+  "publish": false,
+  "productionData": false
+}
