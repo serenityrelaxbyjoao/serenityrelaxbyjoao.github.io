@@ -40,9 +40,9 @@ test('campagnes : passage à minuit Genève, liens, code manuel, aucune annonce 
   verify('fin-annee','fin-annee-2026','/bons-cadeaux/#acheter','31 décembre 2026');
   assert.ok(hosts.every(h=>!h.textContent.includes('WELCOME2027')));
   go('2026-12-31T23:00:00Z');
-  verify('welcome-2027','welcome-2027','/reservation/?lang=fr&code=WELCOME2027','Code promo à saisir : WELCOME2027');
+  verify('welcome-2027','welcome-2027','/reservation/?lang=fr','Code promo à saisir : WELCOME2027');
   go('2027-03-01T22:59:59Z');
-  verify('welcome-2027','welcome-2027','/reservation/?lang=fr&code=WELCOME2027','1er mars 2027');
+  verify('welcome-2027','welcome-2027','/reservation/?lang=fr','1er mars 2027');
   go('2027-03-01T23:00:00Z');
   assert.ok(hosts.every(h=>h.hidden&&h.children.length===0));
   assert.equal(els.offerBar.hidden,true);

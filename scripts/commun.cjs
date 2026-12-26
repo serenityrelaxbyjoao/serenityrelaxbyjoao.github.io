@@ -44,7 +44,7 @@ const OFFRES = [
     court: '30 minutes offertes pour votre première séance. Code promo : WELCOME2027.',
     texte: 'Commencez l’année en prenant soin de vous. 30 minutes offertes pour votre première séance. Code promo : WELCOME2027.',
     ban: 'Commencez l’année en prenant soin de vous.', sous: '30 minutes offertes pour votre première séance.', code: 'WELCOME2027',
-    cta: 'Réserver ma séance', href: '/reservation/?lang=fr&code=WELCOME2027',
+    cta: 'Réserver ma séance', href: '/reservation/?lang=fr',
     fine: 'Nouveaux clients, première séance de 60 minutes ou plus, du 1er janvier au 1er mars 2027 inclus. Non cumulable avec une autre offre, un bon cadeau ou un forfait.' },
 ];
 const offre = () => `<aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a id="offerLink" href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
