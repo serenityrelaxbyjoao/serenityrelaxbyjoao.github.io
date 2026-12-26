@@ -40,7 +40,7 @@
   const PROMOS = { 'novembre-bleu': { price: 110, label: 'Novembre Bleu' } };
   const directBlackFriday = false;
   const titles = new Proxy({ 'novembre-bleu': 'Novembre Bleu' }, { get: (o, k) => o[k] || 'Bon cadeau' });
-  const chosenChoice = () => document.querySelector('input[name="offer"]:checked')?.value || 'anniversaire';
+  const chosenChoice = () => document.querySelector('input[name="offer"]:checked')?.value || 'toute-occasion';
   const chosenOffer = () => PROMOS[chosenChoice()] ? chosenChoice() : 'standard';
   const isPromo = offer => Boolean(PROMOS[offer]);
   const chosenService = () => services.find(service => service.id === $('service').value);
@@ -359,7 +359,7 @@
     const label = document.querySelector('[data-promo="' + id + '"]');
     if (!label) return;
     label.hidden = !visible;
-    if (!visible && label.querySelector('input').checked) document.querySelector('input[name="offer"][value="anniversaire"]').checked = true;
+    if (!visible && label.querySelector('input').checked) document.querySelector('input[name="offer"][value="toute-occasion"]').checked = true;
   }
   const swissToday = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' });
   const promoPreview = /[?&]bf=apercu(&|$)/.test(location.search);
