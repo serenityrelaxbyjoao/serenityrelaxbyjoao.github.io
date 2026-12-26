@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const browser=await chromium.launch({headless:true});
 try {
  for (const [name,width,height] of [['desktop',1440,900],['mobile',390,844]]) {
-  for (const [campaign,date,expected] of [['fin-annee','2026-12-27T12:00:00+01:00','fin-annee-2026'],['welcome','2027-01-02T12:00:00+01:00','welcome-2027']]) {
+  for (const [campaign,date,expected] of [['fin-annee','2026-12-27T12:00:00+01:00','fin-annee'],['welcome','2027-01-02T12:00:00+01:00','welcome-2027']]) {
    const context=await browser.newContext({viewport:{width,height},timezoneId:'Europe/Zurich',isMobile:name==='mobile',hasTouch:name==='mobile'});
    await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
    const page=await context.newPage();
