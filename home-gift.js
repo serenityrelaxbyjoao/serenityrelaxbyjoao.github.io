@@ -107,8 +107,6 @@
       var campaign = c.offers && c.offers.christmas;
       christmas = campaign && campaign.enabled === true && campaign.bonusMinutes === 30 ? campaign : null;
       fillServices();
-      // Pendant l'offre de Noël, « Noël » est proposé d'office, comme sur la page d'achat ; un choix déjà fait est gardé.
-      if (!chosen && bonus()) $('hgOccasion').value = 'noel';
       render();
     } catch (e) { /* les tarifs publiés restent affichés ; la page d'achat relit ceux du serveur */ }
   }

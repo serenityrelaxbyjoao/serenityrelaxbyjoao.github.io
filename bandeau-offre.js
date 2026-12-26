@@ -13,7 +13,7 @@
     s.setAttribute('aria-label', o.titre);
     var f = el('div', 'pb-frame');
     f.appendChild(el('p', 'pb-kicker', o.kicker));
-    f.appendChild(el('h2', 'pb-title', o.ban));
+    var t = el('div', 'pb-title', o.ban); t.setAttribute('role', 'heading'); t.setAttribute('aria-level', '2'); f.appendChild(t);
     f.appendChild(el('p', 'pb-sub', o.sous));
     if (o.code) f.appendChild(el('p', 'pb-code', 'Code : ' + o.code));
     var a = el('a', 'pb-btn', o.cta); a.href = o.href; f.appendChild(a);
@@ -33,6 +33,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-offer-id]'), function (e) {
       e.hidden = e.getAttribute('data-offer-id') !== id;
     });
+    document.dispatchEvent(new Event('promo-banner-change'));
   }
   run();
   setInterval(run, 60000);

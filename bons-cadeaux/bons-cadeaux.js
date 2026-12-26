@@ -581,13 +581,9 @@
       const previousChoice = chosenChoice();
       showPromo('novembre-bleu', catalogue.offers?.novembreBleu?.enabled === true);
       syncOffer(previousChoice !== chosenChoice());
-      // En décembre, « Noël » est proposé d'office ; un choix déjà fait par la personne n'est jamais remplacé.
-      const noel = document.querySelector('input[name="offer"][value="noel-or"]');
-      if (christmas && noel && !noel.disabled && !occasionChosen && !directBlackFriday && chosenChoice() === 'anniversaire'
-        && new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' }) <= christmas.endsOn) {
-        noel.checked = true;
-        noel.dispatchEvent(new Event('change', { bubbles: true }));
-      }
+      // Plus de modèle de Noël présélectionné (26.12.2026) : l'offre de fin d'année vaut pour tous les modèles ;
+      // les modèles restent disponibles. La synthèse est recalculée explicitement une fois le catalogue chargé.
+      updateSummary();
       catalogReady = true;
       $('checkout').disabled = !emailProof;
     } catch (error) {

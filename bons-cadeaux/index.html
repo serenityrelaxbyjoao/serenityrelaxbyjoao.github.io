@@ -202,7 +202,7 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
 <a class="gift-start" href="#acheter">Créer mon bon cadeau &nbsp; ↓</a>
 </div>
 <!--strip-->
-<section class="offer-strip" id="offres" aria-label="Offres du moment">
+<section class="offer-strip" id="offres" aria-label="Offres du moment" hidden>
 <h2>Offres du moment</h2>
 <div data-promo-banner hidden></div>
 <div class="offer-cards">
@@ -362,7 +362,7 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
 </div></footer><!-- /commun:pied -->
 <script src="../vendor/libphonenumber-js.min.js?v=1.12.0" defer></script>
 <script src="./test-config.js?v=2026-12-20" defer></script>
-<script src="./bons-cadeaux.js?v=form55" defer></script>
+<script src="./bons-cadeaux.js?v=form56" defer></script>
 <script src="../consent.js?v=3" defer></script>
 <script src="./meta-pixel.js?v=5" defer></script>
 <script>
@@ -375,16 +375,22 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
   window.addEventListener('load',function(){updateOffset();if(location.hash==='#acheter')document.getElementById('acheter').scrollIntoView({block:'start',behavior:'instant'});},{once:true});
   var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
   // GOOGLE30 : affichée seulement tant que l'offre est active dans la Gestion, avec sa vraie date de fin.
+  // « Offres du moment » : section affichée seulement s'il y a une bannière ou la carte GOOGLE30 (jamais un titre vide).
+  function strip(){var s=document.getElementById('offres'),g=document.getElementById('offerGoogle30');s.hidden=!(document.querySelector('[data-promo-banner] .promo-banner')||(g&&!g.hidden));}
+  document.addEventListener('promo-banner-change',strip);strip();
   var live=/^(www\.)?serenityrelaxbyjoao\.ch$/.test(location.hostname);
   fetch((live?'https://europe-west6-serenity-relax-gestion.cloudfunctions.net/':'http://127.0.0.1:5001/demo-serenity-bookings/europe-west6/')+'getBookingConfig',{credentials:'omit'}).then(function(r){return r.json();}).then(function(c){
     var o=(c.offers||[]).filter(function(x){return x.code==='GOOGLE30';})[0],g=document.getElementById('offerGoogle30');
     // Tant qu'une offre automatique donne le même avantage à tous (NOEL30), GOOGLE30 n'est pas présentée ; elle revient seule après.
     var auto=(c.offers||[]).some(function(x){return x.automatic&&x.code!=='GOOGLE30'&&x.extraMinutes>=30&&(x.minMinutes||0)<=60&&(!x.end||x.end>=d);});
     if(auto)return;
+    // GOOGLE30 : seulement pour les personnes arrivées depuis Google (provenance, gclid, utm_source=google) ou avec ?code=GOOGLE30.
+    var qs=new URLSearchParams(location.search),fromGoogle=/(^|\.)google\./i.test((document.referrer||'').split('/')[2]||'')||qs.has('gclid')||/^google/i.test(qs.get('utm_source')||'')||/^google30$/i.test(qs.get('code')||'');
+    if(!fromGoogle)return;
     if(!o||!g||o.extraMinutes!==30||o.minMinutes!==60||o.firstSessionOnly!==true||(o.end&&o.end<d))return;
     // GOOGLE30 permanent (fin 2099-12-31) : aucune date affichée.
     if(o.end&&o.end<'2099-01-01')g.querySelector('[data-offer-end]').textContent='Séance à réaliser jusqu’au '+new Intl.DateTimeFormat('fr-CH',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(o.end+'T12:00:00Z'))+'.';
-    g.hidden=false;
+    g.hidden=false;strip();
   }).catch(function(){});
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('[data-pick]');if(!a)return;

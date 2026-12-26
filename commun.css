@@ -102,7 +102,7 @@ html{scroll-padding-top:116px}
   box-shadow:0 1px 0 #fff inset,0 18px 40px -26px #7a5a2255}
 .pb-frame::before{content:"";position:absolute;inset:7px;border:1px solid #cfae6e66;border-radius:2px;pointer-events:none}
 .pb-kicker{margin:0 0 10px;font:500 .8rem/1.2 "Jost",sans-serif;letter-spacing:.28em;color:#6f5120}
-.pb-title{margin:0 0 8px;font:500 clamp(1.7rem,4.6vw,2.7rem)/1.15 "Cormorant Garamond",Georgia,serif;color:#2A1A24}
+.promo-banner .pb-title{margin:0 0 8px;font:500 clamp(1.7rem,4.6vw,2.7rem)/1.15 "Cormorant Garamond",Georgia,serif;color:#2A1A24;letter-spacing:0;font-variant-numeric:lining-nums}
 .pb-sub{margin:0 0 6px;font:400 clamp(1rem,2.4vw,1.15rem)/1.5 "Jost",sans-serif;color:#4a3a2a}
 .pb-code{margin:6px 0 0;font:500 .95rem/1.4 "Jost",sans-serif;letter-spacing:.14em;color:#6f5120}
 .pb-btn{display:inline-block;margin:18px 0 4px;padding:13px 28px;background:#1F4350;color:#fff;border:1px solid #b88a3e;border-radius:2px;font:500 .95rem/1 "Jost",sans-serif;letter-spacing:.04em;text-decoration:none}
