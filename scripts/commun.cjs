@@ -27,7 +27,7 @@ const PAGES = {
   'newsletter/index.html': {}, '404.html': {},
 };
 const cur = (p, href) => p.here === href ? ' aria-current="page"' : '';
-const HEAD = `<link rel="stylesheet" href="/commun.css?v=${V}"><script src="/offres.js?v=1"></script><script src="/site-menu.js?v=4" defer></script><link rel="stylesheet" href="/campagnes.css?v=1"><script src="/bandeau-offre.js?v=4" defer></script>`;
+const HEAD = `<link rel="stylesheet" href="/commun.css?v=${V}"><script src="/offres.js?v=1"></script><script src="/site-menu.js?v=4" defer></script><link rel="stylesheet" href="/campagnes.css?v=2"><script src="/bandeau-offre.js?v=4" defer></script>`;
 /* BARRE D'OFFRE FIXE : modifier les textes et les dates ICI, puis lancer node scripts/commun.cjs */
 /* Calendrier des offres (heure de Genève, changement automatique à minuit) :
    26.12.2026 → 31.12.2026 : OFFRE DE FIN D’ANNÉE (bons cadeaux seulement) ; 01.01.2027 → 01.03.2027 : WELCOME 2027 ;

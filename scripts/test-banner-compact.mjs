@@ -9,6 +9,8 @@ try {
    const page=await context.newPage();
    await page.clock.setFixedTime(new Date(date));
    await page.goto('http://127.0.0.1:8090/');
+   const refuse=page.getByRole('button',{name:'Refuser',exact:true});
+   if(await refuse.isVisible())await refuse.click();
    const banner=page.locator('.promo-'+expected+'.pb-creative');
    await banner.waitFor({timeout:10000});
    await banner.locator('img.pb-photo').evaluate(img=>img.decode());
