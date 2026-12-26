@@ -49,7 +49,6 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 .offer-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
 .offer-card[hidden]{display:none}
 .offer-img{display:block;aspect-ratio:8/3;overflow:hidden;background:#efe7d6}.offer-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-#offerNoel30 .offer-img{background:#1a120c}#offerNoel30 .offer-img img{object-fit:contain}
 .offer-text{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
 .offer-tag{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#8a6a3a;font-weight:700}
 .offer-text h3{font-family:Georgia,serif;font-weight:500;font-size:21px;line-height:1.25;margin:0}
@@ -105,7 +104,7 @@ main a:not(.gift-start,.offer-btn){color:#34586b}
 .summary .total{color:#2c4859}
 @media(max-width:760px){.offer-cards{grid-template-columns:1fr}.gift-lead .intro{font-size:16px}.offer-text .offer-btn{align-self:stretch;text-align:center}.layout{grid-template-columns:minmax(0,1fr)}#giftForm>.panel,.layout>.panel{padding:17px}.gift-lead h1{font-size:clamp(33px,9.5vw,44px)}}
 </style>
-<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=11"><script src="/site-menu.js?v=4" defer></script><!-- /commun:tete -->
+<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=12"><script src="/offres.js?v=1"></script><script src="/site-menu.js?v=4" defer></script><script src="/bandeau-offre.js?v=1" defer></script><!-- /commun:tete -->
 <link rel="stylesheet" href="/serenity-2027.css?v=12">
 <link rel="stylesheet" href="/reservation-nouveau.css?v=2">
 <style>
@@ -193,8 +192,8 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
   <a class="sh-brand" href="/" aria-label="Serenity &amp; Relax by João, accueil"><b>Serenity &amp; Relax</b><small>by João</small></a>
 </div>
   <nav class="sh-menu" id="shMenu" aria-label="Menu principal"><a href="/">Accueil</a><details class="sh-sub"><summary>Massages</summary><a href="/massages.html">Massages &amp; tarifs</a><a href="/quel-massage.html">Quel massage choisir ?</a></details><a href="/signature.html">La Signature</a><a href="/bons-cadeaux/" aria-current="page">Bons cadeaux</a><details class="sh-sub"><summary>Le cabinet</summary><a href="/qui-suis-je.html">Qui est João ?</a><a href="/notre-espace.html">Notre espace</a><a href="/premiere-visite.html">Votre première visite</a><a href="/avis.html">Avis patients</a><a href="/infos-pratiques.html">Infos pratiques &amp; accès</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a></details></nav>
-<aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
-<script>(function(){var O=[{"du":"2026-12-07","au":"2026-12-31","titre":"Offre de décembre","court":"Jusqu’au 31 décembre : +30 min dès 60 min, sans code.","texte":"Réservez 60 minutes, profitez de 90 : les 30 minutes s’ajoutent seules, sans code, jusqu’au 31 décembre. Non cumulable."},{"du":"2027-01-01","au":"2099-12-31","titre":"","court":"Votre première séance : 30 minutes offertes.","texte":"Dès 60 minutes réservées, 30 minutes vous sont offertes, sans code. Pour les nouveaux patients, non cumulable."}],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;document.getElementById('offerBar').hidden=false})();</script></header><!-- /commun:en-tete -->
+<aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a id="offerLink" href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
+<script>document.addEventListener('DOMContentLoaded',function(){var O=window.SR_OFFERS||[],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;var l=document.getElementById('offerLink');l.textContent=o.cta;l.href=o.href;document.getElementById('offerBar').hidden=false});</script></header><!-- /commun:en-tete -->
 <main>
 <div class="gift-lead">
 <p class="gift-kicker">Bons cadeaux &nbsp; · &nbsp; Cointrin, Genève</p>
@@ -203,21 +202,15 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
 <a class="gift-start" href="#acheter">Créer mon bon cadeau &nbsp; ↓</a>
 </div>
 <!--strip-->
-<section class="offer-strip" id="offres" aria-label="Offres du moment">
+<section class="offer-strip" id="offres" aria-label="Offres du moment" hidden>
 <h2>Offres du moment</h2>
+<div data-promo-banner hidden></div>
 <div class="offer-cards">
-<article class="offer-card" id="offerNoel">
-<a class="offer-img" href="#acheter" data-pick="noel" tabindex="-1" aria-hidden="true"><img src="/images/noel-2026-banner-horizontal.webp" srcset="/images/noel-2026-banner-horizontal-600.webp 600w, /images/noel-2026-banner-horizontal-800.webp 800w, /images/noel-2026-banner-horizontal.webp 1600w" sizes="(max-width:700px) 92vw, 380px" width="1600" height="533" loading="lazy" alt=""></a>
-<div class="offer-text"><span class="offer-tag">Bons cadeaux de Noël</span><h3>À offrir ou à se faire plaisir</h3><p data-christmas-gift hidden>30 minutes offertes sur les bons cadeaux de 60 minutes ou plus achetés jusqu’au 31 décembre 2026 inclus, heure de Genève. Par exemple, un bon de 60 minutes donne droit à un seul massage de 90 minutes, au prix de 60 minutes. Le bon est à utiliser de préférence dans les 12 mois suivant son émission. Offre non cumulable avec une autre offre.</p><script>(function(){var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});if(d>='2026-12-01'&&d<='2026-12-31'){var p=document.querySelector('[data-christmas-gift]');if(p)p.hidden=false;}})();</script><p>Choisissez votre massage et recevez le bon cadeau par e-mail au format PDF.</p><a class="offer-btn" href="#acheter" data-pick="noel">Offrir un bon de Noël</a></div>
-</article>
-<article class="offer-card" id="offerNoel30" hidden>
-<a class="offer-img" href="/reservation/?lang=fr" tabindex="-1" aria-hidden="true"><img src="/images/noel30-automatique.webp?v=1" srcset="/images/noel30-automatique-600.webp?v=1 600w, /images/noel30-automatique-800.webp?v=1 800w, /images/noel30-automatique.webp?v=1 1600w" sizes="(max-width:700px) 92vw, 380px" width="1600" height="534" loading="lazy" alt="30 minutes de massage offertes dès 60 minutes, offre automatique jusqu’au 31 décembre"></a>
-<div class="offer-text"><span class="offer-tag">Offre du mois · décembre 2026</span><h3>30 minutes de massage offertes</h3><p>30 minutes offertes dès 60 minutes, appliquées automatiquement à la réservation, sans code, pour une séance réalisée jusqu’au 31 décembre 2026. Non cumulable. Pendant les fêtes de fin d’année, les séances sont proposées sur rendez-vous, selon les disponibilités indiquées dans le calendrier.</p><a class="offer-btn" href="/reservation/?lang=fr">Réserver avec l’offre</a></div>
-</article>
 <article class="offer-card" id="offerGoogle30" hidden>
 <div class="offer-text"><span class="offer-tag">Nouveaux patients</span><h3>GOOGLE30 – 30 minutes offertes</h3><p>30 minutes offertes pour votre première séance de 60 minutes ou plus. Offre réservée aux nouveaux patients, non cumulable avec d’autres offres, bons cadeaux ou forfaits.</p><p data-offer-end></p><a class="offer-btn" href="/reservation/?lang=fr&amp;code=GOOGLE30">Réserver avec GOOGLE30</a></div>
 </article>
 </div>
+<p class="note" data-offer-id="fin-annee" hidden>Pendant les fêtes de fin d’année, les séances sont proposées sur rendez-vous, selon les disponibilités indiquées dans le calendrier.</p>
 </section>
 <!--/strip-->
 <h2 class="buy-title" id="acheter">Acheter un bon cadeau</h2>
@@ -225,7 +218,7 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
 <form id="giftForm" novalidate>
 <section class="panel" id="offerPanel">
 <h2>1. Choisissez votre offre</h2>
-<p class="note" data-christmas-gift hidden>Décembre : +30 minutes offertes pour toute occasion choisie, sur les bons de 60 minutes ou plus achetés jusqu’au 31 décembre 2026.</p>
+<p class="note" data-christmas-gift hidden>Offre de fin d’année : +30 minutes offertes sur les bons de 60 minutes ou plus, pour tous les modèles, achetés jusqu’au 31 décembre 2026 inclus (heure de Genève).</p>
 <div class="options model-grid" id="modelGrid">
 <label data-promo="novembre-bleu" hidden><input type="radio" name="offer" value="novembre-bleu"> Novembre Bleu · 90 min · 110 CHF</label>
 <label class="model-tile" data-model="toute-occasion"><input type="radio" name="offer" value="toute-occasion"><img src="/bons-cadeaux/fonds/vignettes/toute-occasion.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Toute occasion</span></label>
@@ -369,7 +362,7 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
 </div></footer><!-- /commun:pied -->
 <script src="../vendor/libphonenumber-js.min.js?v=1.12.0" defer></script>
 <script src="./test-config.js?v=2026-12-20" defer></script>
-<script src="./bons-cadeaux.js?v=form55" defer></script>
+<script src="./bons-cadeaux.js?v=form56" defer></script>
 <script src="../consent.js?v=3" defer></script>
 <script src="./meta-pixel.js?v=5" defer></script>
 <script>
@@ -381,18 +374,23 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
   window.addEventListener('resize',updateOffset);
   window.addEventListener('load',function(){updateOffset();if(location.hash==='#acheter')document.getElementById('acheter').scrollIntoView({block:'start',behavior:'instant'});},{once:true});
   var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
-  if(d>='2026-12-07'&&d<='2026-12-31'){document.getElementById('offerNoel30').hidden=false;}
   // GOOGLE30 : affichée seulement tant que l'offre est active dans la Gestion, avec sa vraie date de fin.
+  // « Offres du moment » : section affichée seulement s'il y a une bannière ou la carte GOOGLE30 (jamais un titre vide).
+  function strip(){var s=document.getElementById('offres'),g=document.getElementById('offerGoogle30');s.hidden=!(document.querySelector('[data-promo-banner] .promo-banner')||(g&&!g.hidden));}
+  document.addEventListener('promo-banner-change',strip);strip();
   var live=/^(www\.)?serenityrelaxbyjoao\.ch$/.test(location.hostname);
   fetch((live?'https://europe-west6-serenity-relax-gestion.cloudfunctions.net/':'http://127.0.0.1:5001/demo-serenity-bookings/europe-west6/')+'getBookingConfig',{credentials:'omit'}).then(function(r){return r.json();}).then(function(c){
     var o=(c.offers||[]).filter(function(x){return x.code==='GOOGLE30';})[0],g=document.getElementById('offerGoogle30');
     // Tant qu'une offre automatique donne le même avantage à tous (NOEL30), GOOGLE30 n'est pas présentée ; elle revient seule après.
     var auto=(c.offers||[]).some(function(x){return x.automatic&&x.code!=='GOOGLE30'&&x.extraMinutes>=30&&(x.minMinutes||0)<=60&&(!x.end||x.end>=d);});
     if(auto)return;
+    // GOOGLE30 : seulement pour les personnes arrivées depuis Google (provenance, gclid, utm_source=google) ou avec ?code=GOOGLE30.
+    var qs=new URLSearchParams(location.search),fromGoogle=/(^|\.)google\./i.test((document.referrer||'').split('/')[2]||'')||qs.has('gclid')||/^google/i.test(qs.get('utm_source')||'')||/^google30$/i.test(qs.get('code')||'');
+    if(!fromGoogle)return;
     if(!o||!g||o.extraMinutes!==30||o.minMinutes!==60||o.firstSessionOnly!==true||(o.end&&o.end<d))return;
     // GOOGLE30 permanent (fin 2099-12-31) : aucune date affichée.
     if(o.end&&o.end<'2099-01-01')g.querySelector('[data-offer-end]').textContent='Séance à réaliser jusqu’au '+new Intl.DateTimeFormat('fr-CH',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(o.end+'T12:00:00Z'))+'.';
-    g.hidden=false;
+    g.hidden=false;strip();
   }).catch(function(){});
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('[data-pick]');if(!a)return;

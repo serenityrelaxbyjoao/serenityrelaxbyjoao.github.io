@@ -46,9 +46,11 @@ test('offres et bons cadeaux fusionnés : /offres/ redirige et n’est plus au p
   assert.ok(read('offres/index.html').includes("location.replace('/bons-cadeaux/'"));
   assert.ok(!read('sitemap.xml').includes('/offres/</loc>'));
 });
-test('page des bons : offres de Noël et Google30 présentes, Cyber Week retirée, achat intact', () => {
+test('page des bons : bannière d’offre automatique et Google30 présentes, cartes de Noël retirées, Cyber Week retirée, achat intact', () => {
   const h = read('bons-cadeaux/index.html');
-  for (const id of ['offerNoel', 'offerNoel30', 'offerGoogle30', 'acheter', 'checkout']) assert.ok(h.includes('id="' + id + '"'), id);
+  for (const id of ['offerGoogle30', 'acheter', 'checkout']) assert.ok(h.includes('id="' + id + '"'), id);
+  assert.ok(h.includes('data-promo-banner'), 'bannière automatique');
+  for (const id of ['offerNoel', 'offerNoel30']) assert.ok(!h.includes('id="' + id + '"'), id + ' retiré');
   for (const retire of ['offerCyber', 'value="black-friday"', 'offerUnavailable']) assert.ok(!h.includes(retire), retire + ' retiré');
 });
 test('corrections du 20.12.2026 : pas de lien Gestion, horaires précis, fêtes, GOOGLE30', () => {

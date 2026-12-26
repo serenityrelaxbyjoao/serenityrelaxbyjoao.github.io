@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="../site-navigation.css?v=3">
 <link rel="stylesheet" href="../site-header.css?v=13">
 <link rel="stylesheet" href="../site-typo.css?v=1">
-<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=11"><script src="/site-menu.js?v=4" defer></script><!-- /commun:tete -->
+<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=12"><script src="/offres.js?v=1"></script><script src="/site-menu.js?v=4" defer></script><script src="/bandeau-offre.js?v=1" defer></script><!-- /commun:tete -->
 <link rel="stylesheet" href="/serenity-2027.css?v=12">
 </head>
 <body>
@@ -26,8 +26,8 @@
   <a class="sh-brand" href="/" aria-label="Serenity &amp; Relax by João, accueil"><b>Serenity &amp; Relax</b><small>by João</small></a>
 </div>
   <nav class="sh-menu" id="shMenu" aria-label="Menu principal"><a href="/">Accueil</a><details class="sh-sub"><summary>Massages</summary><a href="/massages.html">Massages &amp; tarifs</a><a href="/quel-massage.html">Quel massage choisir ?</a></details><a href="/signature.html">La Signature</a><a href="/bons-cadeaux/">Bons cadeaux</a><details class="sh-sub"><summary>Le cabinet</summary><a href="/qui-suis-je.html">Qui est João ?</a><a href="/notre-espace.html">Notre espace</a><a href="/premiere-visite.html">Votre première visite</a><a href="/avis.html">Avis patients</a><a href="/infos-pratiques.html">Infos pratiques &amp; accès</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a></details></nav>
-<aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
-<script>(function(){var O=[{"du":"2026-12-07","au":"2026-12-31","titre":"Offre de décembre","court":"Jusqu’au 31 décembre : +30 min dès 60 min, sans code.","texte":"Réservez 60 minutes, profitez de 90 : les 30 minutes s’ajoutent seules, sans code, jusqu’au 31 décembre. Non cumulable."},{"du":"2027-01-01","au":"2099-12-31","titre":"","court":"Votre première séance : 30 minutes offertes.","texte":"Dès 60 minutes réservées, 30 minutes vous sont offertes, sans code. Pour les nouveaux patients, non cumulable."}],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;document.getElementById('offerBar').hidden=false})();</script></header><!-- /commun:en-tete -->
+<aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a id="offerLink" href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
+<script>document.addEventListener('DOMContentLoaded',function(){var O=window.SR_OFFERS||[],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;var l=document.getElementById('offerLink');l.textContent=o.cta;l.href=o.href;document.getElementById('offerBar').hidden=false});</script></header><!-- /commun:en-tete -->
   <div class="wrap">
     <div class="top">
     </div>
@@ -126,7 +126,7 @@
 </div></footer><!-- /commun:pied -->
   <script src="./firebase-transport.js" defer></script>
   <script src="../reservation-phone.js?v=2" defer></script>
-  <script src="../reservation.js?v=59" defer></script>
+  <script src="../reservation.js?v=60" defer></script>
 <script>document.addEventListener("input",function(e){var t=e.target;if(t.tagName==="TEXTAREA"&&t.id!=="transportPayload"){t.style.height="auto";t.style.height=t.scrollHeight+"px";}});</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
-const V = 11;
+const V = 12;
 
 const MENU = [
   ['/', 'Accueil'],
@@ -27,14 +27,28 @@ const PAGES = {
   'newsletter/index.html': {}, '404.html': {},
 };
 const cur = (p, href) => p.here === href ? ' aria-current="page"' : '';
-const HEAD = `<link rel="stylesheet" href="/commun.css?v=${V}"><script src="/site-menu.js?v=4" defer></script>`;
+const HEAD = `<link rel="stylesheet" href="/commun.css?v=${V}"><script src="/offres.js?v=1"></script><script src="/site-menu.js?v=4" defer></script><script src="/bandeau-offre.js?v=1" defer></script>`;
 /* BARRE D'OFFRE FIXE : modifier les textes et les dates ICI, puis lancer node scripts/commun.cjs */
+/* Calendrier des offres (heure de Genève, changement automatique à minuit) :
+   26.12.2026 → 31.12.2026 : OFFRE DE FIN D’ANNÉE (bons cadeaux seulement) ; 01.01.2027 → 01.03.2027 : WELCOME 2027 ;
+   à partir du 02.03.2027 : aucune offre. Une seule source : ce tableau alimente la barre fixe (ci-dessous), les bannières
+   (bandeau-offre.js) et le fichier offres.js généré par ce script. Rien n'est annoncé avant la date de début. */
 const OFFRES = [
-  { du: '2026-12-07', au: '2026-12-31', titre: 'Offre de décembre', court: 'Jusqu’au 31 décembre : +30 min dès 60 min, sans code.', texte: 'Réservez 60 minutes, profitez de 90 : les 30 minutes s’ajoutent seules, sans code, jusqu’au 31 décembre. Non cumulable.' },
-  { du: '2027-01-01', au: '2099-12-31', titre: '', court: 'Votre première séance : 30 minutes offertes.', texte: 'Dès 60 minutes réservées, 30 minutes vous sont offertes, sans code. Pour les nouveaux patients, non cumulable.' },
+  { id: 'fin-annee', du: '2026-12-26', au: '2026-12-31', kicker: 'OFFRE DE FIN D’ANNÉE', titre: 'Offre de fin d’année',
+    court: '30 minutes offertes sur vos bons cadeaux, jusqu’au 31 décembre.',
+    texte: '30 minutes offertes sur vos bons cadeaux. À offrir ou à s’offrir, jusqu’au 31 décembre.',
+    ban: '30 minutes offertes sur vos bons cadeaux.', sous: 'À offrir ou à s’offrir, jusqu’au 31 décembre.',
+    cta: 'Choisir mon bon cadeau', href: '/bons-cadeaux/#acheter',
+    fine: 'Bons cadeaux de 60 minutes ou plus achetés jusqu’au 31 décembre 2026 inclus (heure de Genève), tous modèles, pour soi ou à offrir. Non cumulable avec une autre offre. Bon à utiliser de préférence dans les 12 mois suivant son émission.' },
+  { id: 'welcome-2027', du: '2027-01-01', au: '2027-03-01', kicker: 'WELCOME 2027', titre: 'WELCOME 2027',
+    court: '30 minutes offertes pour votre première séance. Code : WELCOME2027.',
+    texte: 'Commencez l’année en prenant soin de vous. 30 minutes offertes pour votre première séance. Code : WELCOME2027.',
+    ban: 'Commencez l’année en prenant soin de vous.', sous: '30 minutes offertes pour votre première séance.', code: 'WELCOME2027',
+    cta: 'Réserver ma séance', href: '/reservation/?lang=fr&code=WELCOME2027',
+    fine: 'Nouveaux clients, première séance de 60 minutes ou plus, du 1er janvier au 1er mars 2027 inclus. Non cumulable avec une autre offre, un bon cadeau ou un forfait.' },
 ];
-const offre = () => `<aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
-<script>(function(){var O=${JSON.stringify(OFFRES)},d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;document.getElementById('offerBar').hidden=false})();</script>`;
+const offre = () => `<aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a id="offerLink" href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
+<script>document.addEventListener('DOMContentLoaded',function(){var O=window.SR_OFFERS||[],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;var l=document.getElementById('offerLink');l.textContent=o.cta;l.href=o.href;document.getElementById('offerBar').hidden=false});</script>`;
 const header = p => `<header class="sh"><div class="sh-in">
   <div class="sh-left"><button class="sh-burger" type="button" aria-label="Menu" aria-controls="shMenu" aria-expanded="false"><i></i><span>Menu</span></button><a class="sh-book" href="/reservation/?lang=fr"${p.track ? ' data-book=""' : ''}${cur(p, '/reservation/')}>Réserver</a></div>
   <a class="sh-brand" href="/" aria-label="Serenity &amp; Relax by João, accueil"><b>Serenity &amp; Relax</b><small>by João</small></a>
@@ -67,7 +81,8 @@ function render(file, html) {
   }
   return html;
 }
-module.exports = { PAGES, render, mark, ROOT };
+module.exports = { PAGES, render, mark, ROOT, OFFRES, OFFRES_JS: `/* Généré par scripts/commun.cjs : ne pas modifier à la main. */\nwindow.SR_OFFERS=${JSON.stringify(OFFRES)};\n` };
+if (require.main === module) { const oj = path.join(ROOT, 'offres.js'); if (!fs.existsSync(oj) || fs.readFileSync(oj, 'utf8') !== module.exports.OFFRES_JS) { fs.writeFileSync(oj, module.exports.OFFRES_JS); console.log('mis à jour : offres.js'); } }
 if (require.main === module) for (const f of Object.keys(PAGES)) {
   const p = path.join(ROOT, f), old = fs.readFileSync(p, 'utf8'), out = render(f, old.replace(/\r\n/g, '\n'));
   if (out !== old.replace(/\r\n/g, '\n')) { fs.writeFileSync(p, out); console.log('mis à jour :', f); }
