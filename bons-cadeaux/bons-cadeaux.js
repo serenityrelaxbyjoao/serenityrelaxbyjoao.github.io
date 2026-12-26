@@ -99,7 +99,7 @@
   function updateSummary() {
     const q = quote();
     if (!q) return;
-    $('summaryService').textContent = 'Massage au choix';
+    $('summaryService').textContent = serviceName(q.service);
     $('summaryDuration').textContent = q.bonus ? q.duration + ' min + ' + q.bonus + ' min offertes · ' + (q.duration + q.bonus) + ' minutes au total' : q.duration + ' min';
     $('summaryOffer').textContent = isPromo(q.offer) ? PROMOS[q.offer].label
       : q.bonus ? 'Offre de fin d’année : +30 minutes' : 'Tarif habituel';
@@ -332,7 +332,7 @@
       $('certificateSender').textContent = sender ? 'De la part de : ' + sender : '';
       $('certificateSender').hidden = !sender;
       $('certificateDedication').textContent = message;
-      $('certificateService').textContent = 'Massage au choix · ' + duration + ' minutes';
+      $('certificateService').textContent = serviceName(service) + ' · ' + duration + ' minutes';
     }
     fitCertificateText();
   }

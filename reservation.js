@@ -323,7 +323,7 @@
     uiChanged();
   }
 
-  function quoteInput(){ return Object.assign(firebaseTransport && state.voucher ? {giftVoucherNumber:state.voucher.number} : {}, {serviceId:state.service?state.service.id:'',minutes:state.minutes,code:$('code').value.trim(),date:$('date').value,lang:lang}, state.share ? {shareToken:shareToken} : {}, hold.token ? {holdToken:hold.token} : {}); }
+  function quoteInput(){ return Object.assign(firebaseTransport && state.voucher ? {giftVoucherNumber:state.voucher.number} : {}, {serviceId:state.service?state.service.id:'',minutes:state.minutes,code:$('code').value.trim(),date:$('date').value,lang:lang,origin:(function(){try{return sessionStorage.getItem('sr-origin')||'';}catch(e){return '';}})()}, state.share ? {shareToken:shareToken} : {}, hold.token ? {holdToken:hold.token} : {}); }
 
   // Message affiché quand l'horaire choisi n'est plus proposé (délai minimum, réservation par quelqu'un d'autre…).
   var slotGoneMsg = lang === 'en'
@@ -428,7 +428,7 @@
   }
   // #135 : un code reconnu mais non applicable ne bloque jamais la réservation (tarif habituel) ; on explique pourquoi.
   var PROMO_NOTICE = {
-    fr:{'offer-min-duration':'s’applique dès 60 minutes','offer-ended':'n’est plus valable à cette date','offer-not-started':'n’est pas encore valable','offer-first-session-only':'est réservé à une première séance','promo-voucher':'ne se cumule pas avec un bon cadeau',lead:'Code',tail:'réservation au tarif habituel.'},
+    fr:{'offer-min-duration':'s’applique dès 60 minutes','offer-ended':'n’est plus valable à cette date','offer-not-started':'n’est pas encore valable','offer-first-session-only':'est réservé à une première séance','offer-origin':'est réservé aux visiteurs venus de Google','promo-voucher':'ne se cumule pas avec un bon cadeau',lead:'Code',tail:'réservation au tarif habituel.'},
     en:{'offer-min-duration':'applies from 60 minutes','offer-ended':'is no longer valid on this date','offer-not-started':'is not valid yet','offer-first-session-only':'is for a first session only','promo-voucher':'cannot be combined with a gift voucher',lead:'Code',tail:'booking at the usual price.'}
   };
   function promoNoticeHtml(n){
