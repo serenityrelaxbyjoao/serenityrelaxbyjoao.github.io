@@ -14,7 +14,7 @@
   // rien n'est affiché et la réservation fonctionne comme avant. Le jeton (aléatoire, sans donnée personnelle) reste en mémoire.
   var hold = { token: '', until: 0, time: '', timer: 0, seq: 0, off: false, note: null };
   // Page rechargée pendant les 5 minutes : le patient garde son propre créneau (jeton de cet onglet seulement, jamais envoyé ailleurs).
-  try { var savedHold = JSON.parse(sessionStorage.getItem('sr-hold') || 'null'); if (savedHold && savedHold.u > Date.now() && /^[A-Za-z0-9_-]{22}$/.test(savedHold.t)) hold.token = savedHold.t; else sessionStorage.removeItem('sr-hold'); } catch (e) {}
+  try { var savedHold = JSON.parse(localStorage.getItem('sr-hold') || 'null'); if (savedHold && savedHold.u > Date.now() && /^[A-Za-z0-9_-]{22}$/.test(savedHold.t)) hold.token = savedHold.t; else localStorage.removeItem('sr-hold'); } catch (e) {}
   // Dernier jour de l'offre Novembre Bleu : à partir du lendemain, elle n'est plus proposée.
   var OFFER_LAST_DAY = '2026-11-24';
   document.documentElement.lang = lang;
@@ -409,7 +409,7 @@
       if(seq!==hold.seq || state.time!==time) return;
       if(r && r.ok && /^[A-Za-z0-9_-]{22}$/.test(r.holdToken||'') && Date.parse(r.expiresAt)>Date.now()){
         hold.token=r.holdToken; hold.until=Date.parse(r.expiresAt); hold.time=time; tickHold(); hold.timer=setInterval(tickHold,1000);
-        try{ sessionStorage.setItem('sr-hold', JSON.stringify({t:hold.token,u:hold.until})); }catch(e){}
+        try{ localStorage.setItem('sr-hold', JSON.stringify({t:hold.token,u:hold.until})); }catch(e){}
         return;
       }
       if(r && r.code==='slot-unavailable'){ loadSlots({preserveTime:true}); return; }
@@ -488,7 +488,7 @@
   document.addEventListener('sr-consent',function(){ setTimeout(measureStart,0); });
   $('service').onchange=function(){ measureStart(); state.service=(state.cfg.services||[]).find(function(s){return s.id===$('service').value;})||null; state.minutes=null; renderDurations(); loadSlots({preserveTime:false}); };
   $('email').addEventListener('input',renderSummary);
-  $('date').onchange=function(){ if(firebaseTransport && $('giftVoucher').value.trim()) validateFirebaseVoucher(); else loadSlots({preserveTime:false}); };
+  $('date').onchange=function(){ state.resumed=null; if(!state.share && $('shareBanner')) $('shareBanner').hidden=true; if(firebaseTransport && $('giftVoucher').value.trim()) validateFirebaseVoucher(); else loadSlots({preserveTime:false}); };
   if(firebaseTransport) {
     var voucherTimer;
     $('giftVoucher').addEventListener('input',function(){
@@ -615,7 +615,7 @@
       var amount=r.price == null ? submittedQuote.price : r.price;
       $('doneBox').innerHTML='<strong>'+esc(nameFor(r.serviceId||submittedQuote.serviceId, r.service||submittedQuote.service))+'</strong><br>'+esc(r.totalMinutes||submittedQuote.totalMinutes)+' min · '+(giftLabel?esc(giftLabel):esc(amount)+' CHF')+'<br>'+esc(fmtDate(r.date||data.date))+' · '+esc(r.time||data.time)+'<br>'+esc(r.location||'Cointrin, Genève')+(giftLabel?'':promoNoticeHtml(r.promoNotice));
       if(!firebaseTransport && r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(!firebaseTransport && state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
-      booked=true; hideHold(); hold.token=''; try{ sessionStorage.removeItem('sr-hold'); sessionStorage.removeItem(SAVE_KEY); }catch(e){}
+      booked=true; hideHold(); hold.token=''; try{ localStorage.removeItem('sr-hold'); sessionStorage.removeItem(SAVE_KEY); }catch(e){}
       $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0); if(UI) UI.done();
       try{
         // Une demande encore à confirmer par le cabinet n’est pas une réservation confirmée : pas de conversion.
