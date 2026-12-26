@@ -3,7 +3,7 @@
    - [data-offer-id="…"] : visible seulement tant que cette offre est en cours. */
 (function () {
   'use strict';
-  // Provenance Google (gclid, utm_source=google, ?code=GOOGLE30 ou page de référence Google) : mémorisée pour la session, envoyée à la réservation (le serveur réserve GOOGLE30 à ces visiteurs).
+  // Provenance Google (gclid, utm_source=google, ?code=GOOGLE30 ou page de référence Google) : mémorisée pour la session, envoyée à la réservation (information de campagne uniquement ; le code ne dépend plus de la provenance).
   try {
     var qs = new URLSearchParams(location.search);
     var refHost = ((document.referrer || '').split('/')[2] || '');
@@ -22,7 +22,7 @@
     f.appendChild(el('p', 'pb-kicker', o.kicker));
     var t = el('div', 'pb-title', o.ban); t.setAttribute('role', 'heading'); t.setAttribute('aria-level', '2'); f.appendChild(t);
     f.appendChild(el('p', 'pb-sub', o.sous));
-    if (o.code) f.appendChild(el('p', 'pb-code', 'Code : ' + o.code));
+    if (o.code) f.appendChild(el('p', 'pb-code', 'Code promo : ' + o.code));
     var a = el('a', 'pb-btn', o.cta); a.href = o.href; f.appendChild(a);
     f.appendChild(el('p', 'pb-fine', o.fine));
     s.appendChild(f);
@@ -33,6 +33,19 @@
     var o = current(), id = o ? o.id : '';
     if (id === shown) return;
     shown = id;
+    // Synchroniser aussi la barre du haut lorsqu'une page reste ouverte au changement d'offre.
+    var bar = document.getElementById('offerBar');
+    if (bar) {
+      bar.hidden = !o;
+      if (o) {
+        var title = document.getElementById('offerTitle'), long = document.getElementById('offerText'),
+            short = document.getElementById('offerShort'), link = document.getElementById('offerLink');
+        if (title) title.textContent = o.titre;
+        if (long) long.textContent = o.texte;
+        if (short) short.textContent = o.court;
+        if (link) { link.textContent = o.cta; link.href = o.href; }
+      }
+    }
     Array.prototype.forEach.call(document.querySelectorAll('[data-promo-banner]'), function (h) {
       h.textContent = '';
       if (o) { h.appendChild(banner(o)); h.hidden = false; } else { h.hidden = true; }
