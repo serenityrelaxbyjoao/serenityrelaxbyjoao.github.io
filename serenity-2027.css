@@ -3,10 +3,10 @@
 :root{
   /* jeu de variables de style.css / reservation.css */
   --ink:#22303a;--muted:#55656d;--green:#12333c;--deep:#12333c;--deepest:#0c242b;
-  --gold:#b9975f;--gold-dark:#7d6330;--gold-light:#d8c093;--cream:#fbf8f1;--paper:#fff;
+  --gold:#b9975f;--gold-dark:#7d6330;--gold-light:#d8c093;--cream:#f9faf9;--paper:#fff;
   --sage:#efe8da;--line:#e3d9c5;--radius:8px;--shadow:0 14px 36px -22px rgba(12,36,43,.35);
   /* jeu de variables de home.css / reservation-ql.css */
-  --ivory:#fbf8f1;--sand:#efe8da;--sage-dark:#12333c;--sage-light:#efe8da;--blue:#12333c;--blue-deep:#0c242b;
+  --ivory:#f9faf9;--sand:#efe8da;--sage-dark:#12333c;--sage-light:#efe8da;--blue:#12333c;--blue-deep:#0c242b;
   --taupe:#7d6a52;--card:#fff;--edge:rgba(125,106,82,.55);
 }
 body{background:var(--cream)}
@@ -46,7 +46,7 @@ img{border-radius:0}
 .signature h2,.signature h3,.signature .eyebrow{color:#f5efe2}
 .signature p,.signature .lead{color:#c3d2cc}
 .signature .eyebrow{color:var(--gold-light)}
-.signature .btn.ghost{color:#f7f3eb;border-color:rgba(247,243,235,.7)}
+.signature .btn.ghost{color:#f4f6f5;border-color:rgba(247,243,235,.7)}
 
 /* Offre / bandeau */
 .offer-bar,.hero-offer,.bf-topbar,.home-christmas{background:#12333c;color:#e8e2d2}
@@ -67,15 +67,15 @@ img{border-radius:0}
 /* Hero : geste professionnel (photo réelle) ; sur ordinateur, texte à gauche sur pétrole, photo à droite */
 .hero-bg{object-position:center 30%}
 @media(min-width:861px){
-  .hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:560px;max-height:680px;background:#12333c;color:#f7f3eb}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:560px;max-height:680px;background:#12333c;color:#f4f6f5}
   .hero::after{display:none}
   .hero-bg{grid-column:2;grid-row:1;position:relative;inset:auto;width:100%;height:100%;min-height:560px;max-height:680px;object-fit:cover;object-position:center 30%;transform:none;animation:none}
   .hero-in{grid-column:1;grid-row:1;align-self:center;width:auto;margin:0;padding:56px 48px 56px max(24px,calc((100vw - 1180px)/2))}
-  .hero h1,.hero h1 em{color:#f7f3eb}
+  .hero h1,.hero h1 em{color:#f4f6f5}
   .hero h1 em{color:var(--gold-light)}
   .hero .eyebrow{color:var(--gold-light)}
   .hero .intro{color:#dce5e0}
-  .hero .btn.line,.hero .btn.ghost{color:#f7f3eb;border-color:rgba(247,243,235,.7);background:transparent}
+  .hero .btn.line,.hero .btn.ghost{color:#f4f6f5;border-color:rgba(247,243,235,.7);background:transparent}
   .hero-score{color:#dce5e0}
   .hero .stars{color:var(--gold-light)}
 }
@@ -87,7 +87,7 @@ footer.sf,footer.sf.sf-bar{background:#0c242b;color:#b9c8c2}
 /* Signature (fond pétrole) : textes lisibles */
 .signature p:not(.eyebrow),.signature .lead,.signature li{color:#d3dfda}
 .signature h2 em,.signature h2 i{color:var(--gold-light)}
-.signature .btn.line,.signature .btn.ghost{background:transparent;color:#f7f3eb;border-color:rgba(247,243,235,.7)}
+.signature .btn.line,.signature .btn.ghost{background:transparent;color:#f4f6f5;border-color:rgba(247,243,235,.7)}
 .signature li{border-color:rgba(247,243,235,.2)}
 
 /* Un seul appel dominant : le second bouton du hero reste secondaire */

@@ -1,61 +1,57 @@
 /* Réservation et bons cadeaux : habillage du nouveau Serenity (crème, texte sombre, terracotta). Aucune logique modifiée. */
-:root,.ql{--ink:#2B1F1C;--muted:#6E5A54;--green:#2B1F1C;--deep:#2B1F1C;--deepest:#2B1F1C;--gold:#3F5B4D;--gold-dark:#2B4036;--gold-light:#D9E4DC;--cream:#FAF3EC;--paper:#fff;--sage:#F3E4D9;--sage-light:#F3E4D9;--sage-dark:#2B1F1C;--sand:#F3E4D9;--ivory:#FAF3EC;--line:#E8D6CA;--edge:#E0C9BA;--card:#fff;--blue:#3F5B4D;--blue-deep:#2B4036;--taupe:#6E5A54;--radius:14px;--shadow:0 10px 30px -22px rgba(43,31,28,.35);--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-html,body{background:#FAF3EC!important;color:#2B1F1C;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+:root,.ql{--ink:#2B1F1C;--muted:#6E5A54;--green:#2B1F1C;--deep:#2B1F1C;--deepest:#2B1F1C;--gold:#1f4350;--gold-dark:#17323d;--gold-light:#D9E4DC;--cream:#f7f8f7;--paper:#fff;--sage:#e9eff0;--sage-light:#e9eff0;--sage-dark:#2B1F1C;--sand:#e9eff0;--ivory:#f7f8f7;--line:#dde5e6;--edge:#d6dfe0;--card:#fff;--blue:#1f4350;--blue-deep:#17323d;--taupe:#6E5A54;--radius:14px;--shadow:0 10px 30px -22px rgba(43,31,28,.35);--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{background:#f7f8f7!important;color:#2B1F1C;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 body{font-size:16px;font-weight:300}
 .ql h1,.ql h2,.ql h3,.ql .ql-title,.ql .ql-name,.ql .ql-group,.ql-aside h2,.cg h1,.cg h2,.cg h3,h1,h2{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-weight:300;letter-spacing:-.01em;color:#2B1F1C}
 .ql .ql-head h1{font-size:clamp(24px,3vw,30px);margin:0;color:#2B1F1C!important}
 .ql h2.ql-title{font-size:22px;margin:0 0 12px}
-.ql .card,.card{background:#fff;border:1px solid #E8D6CA;border-radius:20px;box-shadow:none}
+.ql .card,.card{background:#fff;border:1px solid #dde5e6;border-radius:20px;box-shadow:none}
 .ql .sub,.ql .ql-fine,.ql-note{color:#6E5A54}
 /* boutons : une seule couleur d'accent */
-.ql-cta,.ql button.main,.ql .main,.sh .sh-book,button.cg-btn,.cg-btn{background:#3F5B4D!important;background-image:none!important;color:#fff!important;border:1px solid #3F5B4D!important;border-radius:999px!important;font-weight:400;letter-spacing:.04em;box-shadow:none}
-.ql-cta:hover,.ql .main:hover,.sh .sh-book:hover{background:#2B4036!important;border-color:#2B4036!important}
-.ql-cta[disabled],.ql .main[disabled]{background:#E8D6CA!important;border-color:#E8D6CA!important;color:#8a746d!important}
+.ql-cta,.ql button.main,.ql .main,.sh .sh-book,button.cg-btn,.cg-btn{background:#1f4350!important;background-image:none!important;color:#fff!important;border:1px solid #1f4350!important;border-radius:999px!important;font-weight:400;letter-spacing:.04em;box-shadow:none}
+.ql-cta:hover,.ql .main:hover,.sh .sh-book:hover{background:#17323d!important;border-color:#17323d!important}
+.ql-cta[disabled],.ql .main[disabled]{background:#dde5e6!important;border-color:#dde5e6!important;color:#8a746d!important}
 /* cartes massage */
-.ql-card{background:#FAF3EC;border:1px solid #E8D6CA;border-radius:14px;box-shadow:none}
-.ql-card.star{background:#F3E4D9;border-color:#E0C9BA;color:#2B1F1C}
+.ql-card{background:#f7f8f7;border:1px solid #dde5e6;border-radius:14px;box-shadow:none}
+.ql-card.star{background:#e9eff0;border-color:#d6dfe0;color:#2B1F1C}
 .ql-card.star .ql-name,.ql-card.star .ql-desc{color:#2B1F1C}
 .ql-name{color:#2B1F1C;font-size:17px}
 .ql-desc{color:#6E5A54}
-.ql-pill{background:#fff;border:1px solid #E0C9BA;color:#2B1F1C;border-radius:10px}
-.ql-pill:hover{border-color:#3F5B4D}
+.ql-pill{background:#fff;border:1px solid #d6dfe0;color:#2B1F1C;border-radius:10px}
+.ql-pill:hover{border-color:#1f4350}
 .ql-pill[aria-pressed=true]{background:#2B1F1C;border-color:#2B1F1C;color:#fff}
 .ql-pill b{color:inherit;font-weight:400}
 .ql-card.star .ql-pill{background:#fff;color:#2B1F1C}
 .ql-card.star .ql-pill[aria-pressed=true]{background:#2B1F1C;color:#fff}
 /* bon cadeau, étapes, résumé : clair */
-.ql-gift,.ql-gift-open{background:#F3E4D9!important;background-image:none!important;border-color:#E0C9BA!important;border-radius:14px;color:#2B1F1C;box-shadow:none}
+.ql-gift,.ql-gift-open{background:#e9eff0!important;background-image:none!important;border-color:#d6dfe0!important;border-radius:14px;color:#2B1F1C;box-shadow:none}
 .ql-gift-open strong{font-family:inherit!important;font-weight:400;color:#2B1F1C}
-.ql-steps li .dot{border-color:#E0C9BA;color:#6E5A54;background:#fff}
-.ql-steps li.current .dot,.ql-steps li.done .dot{background:#3F5B4D;border-color:#3F5B4D;color:#fff}
+.ql-steps li .dot{border-color:#d6dfe0;color:#6E5A54;background:#fff}
+.ql-steps li.current .dot,.ql-steps li.done .dot{background:#1f4350;border-color:#1f4350;color:#fff}
 .ql-steps li.current{color:#2B1F1C}
-.ql-aside{background:#FAF3EC!important;background-image:none!important;border:1px solid #E8D6CA;color:#2B1F1C!important}
+.ql-aside{background:#f7f8f7!important;background-image:none!important;border:1px solid #dde5e6;color:#2B1F1C!important}
 .ql-aside h2,.ql-aside dt,.ql-aside dd,.ql-aside dd.todo,.ql-aside .ql-fine{color:#2B1F1C!important}
 .ql-aside dt,.ql-aside dd.todo{color:#6E5A54!important}
-.ql-aside dl div{border-bottom-color:#E8D6CA!important}
-.ql-aside .total dd:not(.todo){color:#3F5B4D!important}
-.ql-bar{background:#fff;border-top:1px solid #E8D6CA;box-shadow:0 -10px 30px -24px rgba(43,31,28,.3)}
+.ql-aside dl div{border-bottom-color:#dde5e6!important}
+.ql-aside .total dd:not(.todo){color:#1f4350!important}
+.ql-bar{background:#fff;border-top:1px solid #dde5e6;box-shadow:0 -10px 30px -24px rgba(43,31,28,.3)}
 .ql-bar strong{color:#2B1F1C}
 /* un seul « Continuer » par étape */
 #qlAsideGo{display:none!important}
 /* champs */
-.ql input,.ql select,.ql textarea{border:1px solid #E0C9BA;border-radius:10px;background:#fff;color:#2B1F1C;font-family:inherit}
-.ql input:focus,.ql select:focus,.ql textarea:focus{border-color:#3F5B4D;outline:3px solid rgba(63,91,77,.25)}
-.ql a{color:#3F5B4D}
+.ql input,.ql select,.ql textarea{border:1px solid #d6dfe0;border-radius:10px;background:#fff;color:#2B1F1C;font-family:inherit}
+.ql input:focus,.ql select:focus,.ql textarea:focus{border-color:#1f4350;outline:3px solid rgba(63,91,77,.25)}
+.ql a{color:#1f4350}
 .ql-day,.slots button,.chips button{border-radius:10px}
 .slots button[aria-pressed=true],.chips button[aria-pressed=true],.ql-day[aria-pressed=true],.ql-day.on{background:#2B1F1C!important;color:#fff!important;border-color:#2B1F1C!important}
 /* en-tête et pied de page clairs */
 .sh .sh-book{border-radius:999px;color:#fff}
-body footer.sf,body footer.sf.sf-bar{background:#EADFC2;color:#5a4640}
-body .sf a{color:#2B1F1C}
-body .sf-brand{color:#2B1F1C}
-body .sf-brand small{color:#8B6B57}
-body .sf summary,body .sf-legal details p{color:#6E5A54}
+body .sf-legal details p{color:#3c4a50}
 /* bandeau cookies */
-body #cookieBar{background:#fff;color:#2B1F1C;border-color:#E8D6CA;font-family:system-ui,sans-serif}
+body #cookieBar{background:#fff;color:#2B1F1C;border-color:#dde5e6;font-family:system-ui,sans-serif}
 body #cookieBar button{font-family:system-ui,sans-serif;font-weight:400;border-color:#2B1F1C;background:transparent;color:#2B1F1C}
-body #cookieBar button.ck-ok,body #cookieBar button.ck-no{background:#3F5B4D;border-color:#3F5B4D;color:#fff}
-body #cookieBar button.ck-more{border:0;background:none;color:#3F5B4D}
+body #cookieBar button.ck-ok,body #cookieBar button.ck-no{background:#1f4350;border-color:#1f4350;color:#fff}
+body #cookieBar button.ck-more{border:0;background:none;color:#1f4350}
 
 /* Ordinateur : chaque étape tient sur un écran, sans défilement ; le résumé reste fixe à côté */
 @media(min-width:1000px){
@@ -157,7 +153,7 @@ body #cookieBar button.ck-more{border:0;background:none;color:#3F5B4D}
 /* Noms des massages : hierarchie éditoriale, sans modifier prix ni durées. */
 .ql-name,
 .ql-card.star .ql-name{
-  color:#2B4036;
+  color:#17323d;
   font-family:"Cormorant",Georgia,"Times New Roman",serif;
   font-size:23px;
   font-weight:600;
@@ -175,33 +171,33 @@ body #cookieBar button.ck-more{border:0;background:none;color:#3F5B4D}
     font-size:21px;
   }
 }
-.ql-change,.ql-picked .ql-change{color:#3F5B4D!important;text-decoration:underline;background:none;border:0}
+.ql-change,.ql-picked .ql-change{color:#1f4350!important;text-decoration:underline;background:none;border:0}
 
 /* Bons cadeaux : mêmes couleurs que le reste du site */
 .intro h1,.columns h2,main h2,.panel h2,.panel h3,.offer-card h3,.offer-card h2{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-weight:300;color:#2B1F1C!important;letter-spacing:-.01em}
 .intro h1{font-size:clamp(28px,3.6vw,42px)}
-.intro h1 em,main h1 em{font-family:"Instrument Serif",Georgia,serif!important;font-style:italic;font-weight:400;color:#3F5B4D!important}
-.gift-start,.offer-btn,button.primary,.summary button,#payBtn,.panel .btn,main .btn{background:#3F5B4D!important;background-image:none!important;color:#fff!important;border:1px solid #3F5B4D!important;border-radius:999px!important;box-shadow:none!important;font-weight:400}
-.gift-start:hover,.offer-btn:hover{background:#2B4036!important}
-.panel,.offer-card,.summary{background:#fff!important;border:1px solid #E8D6CA!important;border-radius:16px!important;box-shadow:none!important}
-.offer-tag,.eyebrow,.gift-meta-label{color:#3F5B4D!important}
-.sum-line.total,.sum-line.total *{color:#3F5B4D!important}
-.options label{border-color:#E0C9BA;border-radius:999px}
-.options input:checked+span,.options label:has(input:checked){background:#F3E4D9!important;border-color:#3F5B4D!important;color:#2B1F1C!important}
-main a:not(.btn):not(.gift-start):not(.offer-btn){color:#3F5B4D}
+.intro h1 em,main h1 em{font-family:"Instrument Serif",Georgia,serif!important;font-style:italic;font-weight:400;color:#1f4350!important}
+.gift-start,.offer-btn,button.primary,.summary button,#payBtn,.panel .btn,main .btn{background:#1f4350!important;background-image:none!important;color:#fff!important;border:1px solid #1f4350!important;border-radius:999px!important;box-shadow:none!important;font-weight:400}
+.gift-start:hover,.offer-btn:hover{background:#17323d!important}
+.panel,.offer-card,.summary{background:#fff!important;border:1px solid #dde5e6!important;border-radius:16px!important;box-shadow:none!important}
+.offer-tag,.eyebrow,.gift-meta-label{color:#1f4350!important}
+.sum-line.total,.sum-line.total *{color:#1f4350!important}
+.options label{border-color:#d6dfe0;border-radius:999px}
+.options input:checked+span,.options label:has(input:checked){background:#e9eff0!important;border-color:#1f4350!important;color:#2B1F1C!important}
+main a:not(.btn):not(.gift-start):not(.offer-btn){color:#1f4350}
 .intro h1,.intro h1 *:not(em){color:#2B1F1C!important;font-weight:300!important}
-.intro .eyebrow,.intro p:first-child{color:#3F5B4D}
+.intro .eyebrow,.intro p:first-child{color:#1f4350}
 .layout h2,.layout h3,.panel h2{color:#2B1F1C!important}
-select,.layout select{border-color:#E0C9BA}
+select,.layout select{border-color:#d6dfe0}
 body main h1,body .intro h1{color:#2B1F1C!important}
-body main h1 em,body .intro h1 em{color:#3F5B4D!important}
+body main h1 em,body .intro h1 em{color:#1f4350!important}
 .intro h1 em,body main h1 em,body .intro h1 em,.ql h1 em{color:#2F5D6B!important}
-.ql-aside .total dd:not(.todo),.sum-line.total,.sum-line.total *{color:#3F5B4D!important}
+.ql-aside .total dd:not(.todo),.sum-line.total,.sum-line.total *{color:#1f4350!important}
 .ql-gift,.ql-gift-open{background:#E3ECE6!important;border-color:#BFD0C6!important}
 /* Palette B : forêt dominant, pétrole en touches, brun et or doux */
 .ql-gift,.ql-gift-open,.gift-start+*{border-color:#C8A96A!important}
-.ql-card.star,.ql-pill[aria-pressed=true]{border-color:#3F5B4D}
+.ql-card.star,.ql-pill[aria-pressed=true]{border-color:#1f4350}
 .ql-card.star{background:#E3ECE6}
-.ql-steps li.current,.ql a{color:#3F5B4D}
+.ql-steps li.current,.ql a{color:#1f4350}
 .ql-desc,.sub,.ql-fine,.offer-tag,.eyebrow{color:#8B6B57!important}
-.ql-aside{background:#FAF3EC!important;border-color:#C8A96A!important}
+.ql-aside{background:#f7f8f7!important;border-color:#C8A96A!important}

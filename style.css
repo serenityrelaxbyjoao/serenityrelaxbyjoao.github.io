@@ -7,9 +7,9 @@
 @font-face{font-family:"Jost";font-weight:500;src:url(fonts/jost-latin-500-normal.woff2) format("woff2");font-display:swap}
 
 :root{
-  --ink:#1c2621;--muted:#56625b;--green:#34503f;--deep:#26402f;--deepest:#18291f;
+  --ink:#1c2621;--muted:#56625b;--green:#34503f;--deep:#17323d;--deepest:#18291f;
   --gold:#b08d57;--gold-dark:#7a5c2c;--gold-light:#e0c48e;--cream:#f8f4ec;--paper:#fffdf8;
-  --sage:#e4ebe1;--line:#e3d8c4;--radius:22px;--shadow:0 18px 50px -24px rgba(24,41,31,.35);
+  --sage:#e4ebe1;--line:#dde3e3;--radius:22px;--shadow:0 18px 50px -24px rgba(24,41,31,.35);
   --serif:"Cormorant",Georgia,"Times New Roman",serif;--sans:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}

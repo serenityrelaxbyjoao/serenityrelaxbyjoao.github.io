@@ -1,12 +1,12 @@
 
 /* Page Avis : fond clair, cartes blanches (l'en-tête reste vert). */
 .site-content-page .avis{background:var(--cream,#f8f4ec);color:#1c2621}
-.site-content-page .avis h1,.site-content-page .avis h2{color:#26402f}
+.site-content-page .avis h1,.site-content-page .avis h2{color:#17323d}
 .site-content-page .avis .eyebrow{color:#7a5c2c}
 .site-content-page .avis .score b,.site-content-page .avis .score .stars{color:#7a5c2c}
 .site-content-page .avis .score small{color:#56625b}
 .site-content-page .avis .reviews{scrollbar-color:#c9bda6 transparent}
-.site-content-page .avis .review{background:#fff;border-color:#e3d8c4}
+.site-content-page .avis .review{background:#fff;border-color:#dde3e3}
 .site-content-page .avis .review .stars{color:#8a6a33}
 /* Page des avis : tous les textes en entier, sans défilement horizontal ni coupure. */
 .site-content-page .avis .reviews{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));overflow:visible}
@@ -18,8 +18,8 @@
 .hero-langs{grid-column:1;margin:16px 0 0;font-size:14.5px;color:rgba(255,255,255,.82)}
 /* Page contact */
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.contact-grid .info{background:#fff;border:1px solid #e3d8c4;border-radius:16px;padding:18px 20px}
-.contact-grid .info h3{margin:0 0 8px;font-size:16px;color:#26402f}
+.contact-grid .info{background:#fff;border:1px solid #dde3e3;border-radius:16px;padding:18px 20px}
+.contact-grid .info h3{margin:0 0 8px;font-size:16px;color:#17323d}
 .contact-grid .info p{margin:0 0 6px}
 /* Bloc Bons cadeaux de l'accueil */
 .gift-v2{grid-template-columns:1.1fr .9fr!important;align-items:center;gap:clamp(20px,4vw,48px)}
@@ -27,7 +27,7 @@
 .gift-v2 .gift-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .gift-v2 h2{margin:0}
 .gift-bf{display:inline-block;padding:7px 16px;border:1px solid #e4cba5;border-radius:999px;color:#e4cba5;text-decoration:none;font-size:15px}
-.gift-bf:hover{background:#e4cba5;color:#26402f}
+.gift-bf:hover{background:#e4cba5;color:#17323d}
 .gift-bf[hidden]{display:none}
 .gift-points{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:rgba(255,255,255,.9)}
 .gift-points li{padding-left:22px;position:relative}
