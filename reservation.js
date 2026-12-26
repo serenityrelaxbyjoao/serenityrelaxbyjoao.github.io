@@ -15,6 +15,11 @@
   var hold = { token: '', until: 0, time: '', timer: 0, seq: 0, off: false, note: null };
   // Page rechargée pendant les 5 minutes : le patient garde son propre créneau (jeton de cet onglet seulement, jamais envoyé ailleurs).
   try { var savedHold = JSON.parse(localStorage.getItem('sr-hold') || 'null'); if (savedHold && savedHold.u > Date.now() && /^[A-Za-z0-9_-]{22}$/.test(savedHold.t)) hold.token = savedHold.t; else localStorage.removeItem('sr-hold'); } catch (e) {}
+  // Jeton de retenue partagé entre séparateurs : relu à chaque envoi (un autre séparateur ouvert avant la sélection peut l'avoir obtenu depuis).
+  function currentHoldToken(){
+    try { var s = JSON.parse(localStorage.getItem('sr-hold') || 'null'); if (s && s.u > Date.now() && /^[A-Za-z0-9_-]{22}$/.test(s.t)) hold.token = s.t; } catch (e) {}
+    return hold.token;
+  }
   // Dernier jour de l'offre Novembre Bleu : à partir du lendemain, elle n'est plus proposée.
   var OFFER_LAST_DAY = '2026-11-24';
   document.documentElement.lang = lang;
@@ -323,7 +328,7 @@
     uiChanged();
   }
 
-  function quoteInput(){ return Object.assign(firebaseTransport && state.voucher ? {giftVoucherNumber:state.voucher.number} : {}, {serviceId:state.service?state.service.id:'',minutes:state.minutes,code:$('code').value.trim(),date:$('date').value,lang:lang,origin:(function(){try{return sessionStorage.getItem('sr-origin')||'';}catch(e){return '';}})()}, state.share ? {shareToken:shareToken} : {}, hold.token ? {holdToken:hold.token} : {}); }
+  function quoteInput(){ return Object.assign(firebaseTransport && state.voucher ? {giftVoucherNumber:state.voucher.number} : {}, {serviceId:state.service?state.service.id:'',minutes:state.minutes,code:$('code').value.trim(),date:$('date').value,lang:lang,origin:(function(){try{return sessionStorage.getItem('sr-origin')||'';}catch(e){return '';}})()}, state.share ? {shareToken:shareToken} : {}, currentHoldToken() ? {holdToken:hold.token} : {}); }
 
   // Message affiché quand l'horaire choisi n'est plus proposé (délai minimum, réservation par quelqu'un d'autre…).
   var slotGoneMsg = lang === 'en'
