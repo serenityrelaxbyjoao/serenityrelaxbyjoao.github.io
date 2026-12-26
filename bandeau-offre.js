@@ -3,6 +3,12 @@
    - [data-offer-id="…"] : visible seulement tant que cette offre est en cours. */
 (function () {
   'use strict';
+  // Provenance Google (gclid, utm_source=google, ?code=GOOGLE30 ou page de référence Google) : mémorisée pour la session, envoyée à la réservation (le serveur réserve GOOGLE30 à ces visiteurs).
+  try {
+    var qs = new URLSearchParams(location.search);
+    var refHost = ((document.referrer || '').split('/')[2] || '');
+    if (/(^|\.)google\./i.test(refHost) || qs.has('gclid') || /^google/i.test(qs.get('utm_source') || '') || /^google30$/i.test(qs.get('code') || '')) sessionStorage.setItem('sr-origin', 'google');
+  } catch (e) {}
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function current() {
     var d = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' });
@@ -12,6 +18,7 @@
     var s = el('section', 'promo-banner promo-' + o.id);
     s.setAttribute('aria-label', o.titre);
     var f = el('div', 'pb-frame');
+    var lg = el('img', 'pb-logo'); lg.src = '/bons-cadeaux/artwork/serenity-logo-gold.png'; lg.alt = 'Serenity & Relax by João'; lg.width = 960; lg.height = 720; lg.decoding = 'async'; f.appendChild(lg);
     f.appendChild(el('p', 'pb-kicker', o.kicker));
     var t = el('div', 'pb-title', o.ban); t.setAttribute('role', 'heading'); t.setAttribute('aria-level', '2'); f.appendChild(t);
     f.appendChild(el('p', 'pb-sub', o.sous));
