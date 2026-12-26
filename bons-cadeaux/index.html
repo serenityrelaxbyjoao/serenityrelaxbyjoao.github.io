@@ -221,8 +221,8 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
 <p class="note" data-christmas-gift hidden>Offre de fin d’année : +30 minutes offertes sur les bons de 60 minutes ou plus, pour tous les modèles, achetés jusqu’au 31 décembre 2026 inclus (heure de Genève).</p>
 <div class="options model-grid" id="modelGrid">
 <label data-promo="novembre-bleu" hidden><input type="radio" name="offer" value="novembre-bleu"> Novembre Bleu · 90 min · 110 CHF</label>
-<label class="model-tile" data-model="toute-occasion"><input type="radio" name="offer" value="toute-occasion"><img src="/bons-cadeaux/fonds/vignettes/toute-occasion.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Toute occasion</span></label>
-<label class="model-tile" data-model="anniversaire"><input type="radio" name="offer" value="anniversaire" checked><img src="/bons-cadeaux/fonds/vignettes/anniversaire.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Anniversaire</span></label>
+<label class="model-tile" data-model="toute-occasion"><input type="radio" name="offer" value="toute-occasion" checked><img src="/bons-cadeaux/fonds/vignettes/toute-occasion.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Toute occasion</span></label>
+<label class="model-tile" data-model="anniversaire"><input type="radio" name="offer" value="anniversaire"><img src="/bons-cadeaux/fonds/vignettes/anniversaire.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Anniversaire</span></label>
 <label class="model-tile" data-model="noel-or"><input type="radio" name="offer" value="noel-or"><img src="/bons-cadeaux/fonds/vignettes/noel-or.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Noël or</span></label>
 <label class="model-tile" data-model="noel-bleu"><input type="radio" name="offer" value="noel-bleu"><img src="/bons-cadeaux/fonds/vignettes/noel-bleu.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Noël bleu</span></label>
 <label class="model-tile" data-model="fete-peres"><input type="radio" name="offer" value="fete-peres"><img src="/bons-cadeaux/fonds/vignettes/fete-des-peres.webp?v=7" alt="" loading="lazy" width="300" height="200"><span>Fête des Pères</span></label>
@@ -257,7 +257,7 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
 <div class="field"><label for="recipientMode">Pour qui est ce bon ?</label><select id="recipientMode"><option value="self">Pour moi</option><option value="gift">À offrir à quelqu’un</option></select></div>
 <div class="field" id="recipientField" hidden><label for="recipient">Pour : nom du destinataire *</label><input id="recipient" maxlength="100" autocomplete="off"></div>
 <div class="field" id="senderField" hidden><label for="senderName">De la part de : votre nom</label><input id="senderName" maxlength="80" autocomplete="off"></div>
-<div class="field"><label for="dedicationMode">Dédicace</label><select id="dedicationMode"><option value="custom">Écrire mon propre message</option><option value="default">Utiliser le message proposé</option></select></div>
+<div class="field"><label for="dedicationMode">Dédicace</label><select id="dedicationMode"><option value="custom">Écrire mon propre message</option><option value="default" selected>Utiliser le message proposé</option></select></div>
 <div class="field" id="dedicationField" hidden><label for="dedication">Votre message</label><textarea id="dedication" rows="3" maxlength="300" placeholder="Votre petit mot..."></textarea></div>
 </section>
 <section class="panel">
@@ -299,8 +299,8 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
 <aside class="summary panel" aria-live="polite">
 <h2>Votre bon cadeau</h2>
 <div class="gift-preview-frame">
-  <article class="gift-certificate gift-design-anniversaire" id="giftCertificate" aria-label="Aperçu du bon cadeau">
-    <img class="gift-artwork" id="certificateArtwork" src="artwork/anniversaire.webp" alt="">
+  <article class="gift-certificate gift-design-toute-occasion gift-new" id="giftCertificate" aria-label="Aperçu du bon cadeau">
+    <img class="gift-artwork" id="certificateArtwork" src="/bons-cadeaux/fonds/toute-occasion.webp?v=7" alt="">
     <img class="gift-brand" src="artwork/serenity-logo-gold.png" width="960" height="720" loading="lazy" decoding="async" alt="Serenity &amp; Relax by João">
     <div class="gift-small-title" id="certificateTitle">BON CADEAU · MASSAGE &amp; BIEN-ÊTRE</div>
     <div class="gift-noel-title" id="certificateNoelTitle" aria-label="Bon cadeau de Noël" hidden>
@@ -362,7 +362,7 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
 </div></footer><!-- /commun:pied -->
 <script src="../vendor/libphonenumber-js.min.js?v=1.12.0" defer></script>
 <script src="./test-config.js?v=2026-12-20" defer></script>
-<script src="./bons-cadeaux.js?v=form57" defer></script>
+<script src="./bons-cadeaux.js?v=form58" defer></script>
 <script src="../consent.js?v=3" defer></script>
 <script src="./meta-pixel.js?v=5" defer></script>
 <script>
