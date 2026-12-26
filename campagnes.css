@@ -1,0 +1,42 @@
+/* Campagnes approuvées 26.12 — graphisme indépendant du thème global. */
+.promo-banner.pb-creative{padding:clamp(12px,2vw,32px) 0;container-type:inline-size}
+.promo-banner.pb-creative .pb-frame{position:relative;isolation:isolate;overflow:hidden;max-width:1600px;min-height:clamp(345px,40cqw,640px);margin:0 auto;padding:clamp(22px,4.4cqw,70px);text-align:left;color:#fffaf1;background:#10283d;border:1px solid #b88a3e;border-radius:4px;box-shadow:none;display:flex;align-items:center}
+.promo-banner.pb-creative .pb-frame::before{content:none}
+.pb-creative .pb-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:-2}
+.pb-creative .pb-frame::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07172bec 0%,#07172bd9 25%,#07172b99 39%,transparent 61%);pointer-events:none}
+.promo-welcome-2027.pb-creative .pb-frame{background:#1b302a}
+.promo-welcome-2027.pb-creative .pb-frame::after{background:linear-gradient(90deg,#182a25f5 0%,#182a25de 27%,#182a2575 45%,transparent 67%)}
+.pb-creative .pb-copy{position:relative;width:57%;max-width:735px;z-index:1}
+.pb-creative .pb-kicker{margin:0 0 .85em;font:500 clamp(.72rem,1.35cqw,1.35rem)/1.2 Jost,Arial,sans-serif;letter-spacing:.13em;color:#f8da98}
+.promo-banner.pb-creative .pb-title{margin:0 0 .32em;font:400 clamp(2.6rem,5.9cqw,6.4rem)/.88 "Cormorant Garamond",Georgia,serif;color:#fffaf1;letter-spacing:-.025em}
+.pb-creative .pb-em{display:block;color:#f8d39a;font-size:.88em;font-style:italic;margin-top:.08em}
+.promo-welcome-2027.pb-creative .pb-title{font-size:clamp(2.3rem,4.9cqw,5.1rem)}
+.pb-creative .pb-benefit{font:700 clamp(1.85rem,4.1cqw,4.6rem)/1.05 "Cormorant Garamond",Georgia,serif;color:#f8d39a;margin:.46em 0 .15em}
+.pb-creative .pb-sub{font:400 clamp(.93rem,1.65cqw,1.8rem)/1.32 Jost,Arial,sans-serif;color:#fffdf6;max-width:26em;margin:0}
+.pb-creative .pb-code{display:inline-block;margin:.8em 0 0;padding:.5em .7em;border:1px solid #efd19b;border-radius:3px;background:#13251fe8;color:#fff7e5;letter-spacing:0;font:400 clamp(.9rem,1.5cqw,1.5rem)/1.3 Jost,Arial,sans-serif}
+.pb-creative .pb-code strong{display:inline-block;letter-spacing:.045em;margin-left:.25em}
+.promo-banner.pb-creative a.pb-btn,.promo-banner.pb-creative a.pb-btn:visited{display:table;width:auto;max-width:100%;margin:.9em 0 .5em;padding:.65em 1.05em;color:#172c38!important;background:#f7dfae;border:1px solid #f7dfae;border-radius:3px;font:600 clamp(.95rem,1.5cqw,1.5rem)/1.15 Jost,Arial,sans-serif;text-decoration:none!important}
+.promo-banner.pb-creative a.pb-btn:hover{background:#fff1d2}
+.promo-banner.pb-creative a.pb-btn:focus-visible{outline:3px solid white;outline-offset:4px}
+.pb-creative .pb-fine{margin:.5em 0 0;color:#fff9ea;font:400 clamp(.78rem,1.25cqw,1.25rem)/1.4 Jost,Arial,sans-serif;max-width:40em}
+.pb-creative .pb-conditions{color:#fff9ea;font:400 clamp(.75rem,1cqw,1rem)/1.4 Jost,Arial,sans-serif;margin-top:.45em}
+.pb-creative .pb-conditions summary{cursor:pointer;text-decoration:underline;text-underline-offset:.15em}
+.pb-creative .pb-conditions p{margin:.45em 0 0}
+.pb-creative .pb-brand{position:absolute;right:3%;bottom:4%;width:12%;padding:.4%;background:#14251ee6;border:1px solid #d7b77470;border-radius:4px;z-index:1}
+.pb-creative .pb-brand .pb-logo{width:100%;height:auto;margin:0;mix-blend-mode:normal;display:block}
+@container (max-width:720px){
+  .promo-banner.pb-creative .pb-frame{display:block;padding:0;min-height:0}
+  .pb-creative .pb-photo{position:relative;display:block;width:100%;height:auto;aspect-ratio:2.5;object-fit:cover;z-index:0}
+  .promo-welcome-2027.pb-creative .pb-photo{aspect-ratio:16/9;object-position:right center}
+  .pb-creative .pb-frame::after{display:none}
+  .pb-creative .pb-copy{width:auto;max-width:none;padding:clamp(18px,5cqw,40px)}
+  .promo-banner.pb-creative .pb-title{font-size:clamp(2.8rem,10cqw,5rem)}
+  .promo-welcome-2027.pb-creative .pb-title{font-size:clamp(2.5rem,8.3cqw,4.4rem)}
+  .pb-creative .pb-benefit{font-size:clamp(1.9rem,7cqw,3.6rem)}
+  .pb-creative .pb-kicker{font-size:clamp(.7rem,3.1cqw,1.1rem)}
+  .pb-creative .pb-sub{font-size:clamp(.95rem,3.9cqw,1.45rem)}
+  .pb-creative .pb-code{display:block;font-size:clamp(.85rem,3.5cqw,1.25rem)}
+  .promo-banner.pb-creative a.pb-btn,.promo-banner.pb-creative a.pb-btn:visited{display:block;width:100%;text-align:center;min-height:44px;padding:.8em .55em;font-size:clamp(.95rem,3.9cqw,1.4rem)}
+  .pb-creative .pb-fine{font-size:clamp(.79rem,3cqw,1.1rem)}
+  .pb-creative .pb-brand{top:auto;bottom:auto;right:3%;top:calc(56.25cqw - 16.5cqw);width:21%;max-width:140px}
+}
