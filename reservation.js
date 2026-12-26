@@ -12,14 +12,33 @@
   if (saved && saved.q && !preselect && !params.get('bon') && !location.hash) { params = new URLSearchParams(saved.q); preselect = params.get('service') || ''; }
   // Créneau retenu 5 minutes pendant la saisie (fonction holdBookingSlot). Tant que le serveur répond « hold-off » ou n'existe pas,
   // rien n'est affiché et la réservation fonctionne comme avant. Le jeton (aléatoire, sans donnée personnelle) reste en mémoire.
-  var hold = { token: '', until: 0, time: '', timer: 0, seq: 0, off: false, note: null };
-  // Page rechargée pendant les 5 minutes : le patient garde son propre créneau (jeton de cet onglet seulement, jamais envoyé ailleurs).
-  try { var savedHold = JSON.parse(localStorage.getItem('sr-hold') || 'null'); if (savedHold && savedHold.u > Date.now() && /^[A-Za-z0-9_-]{22}$/.test(savedHold.t)) hold.token = savedHold.t; else localStorage.removeItem('sr-hold'); } catch (e) {}
-  // Jeton de retenue partagé entre séparateurs : relu à chaque envoi (un autre séparateur ouvert avant la sélection peut l'avoir obtenu depuis).
+  var hold = { token: '', tokenUntil: 0, localOnly: false, until: 0, time: '', timer: 0, seq: 0, off: false, note: null };
+  // Relire la retenue partagée à chaque requête ; seul le jeton et son expiration sont partagés.
+  function validSharedHold(s){ return !!(s && s.u > Date.now() && /^[A-Za-z0-9_-]{22}$/.test(s.t)); }
   function currentHoldToken(){
-    try { var s = JSON.parse(localStorage.getItem('sr-hold') || 'null'); if (s && s.u > Date.now() && /^[A-Za-z0-9_-]{22}$/.test(s.t)) hold.token = s.t; } catch (e) {}
+    try {
+      var s = JSON.parse(localStorage.getItem('sr-hold') || 'null');
+      if(validSharedHold(s)){ hold.token=s.t; hold.tokenUntil=s.u; hold.localOnly=false; return hold.token; }
+      if(!hold.localOnly){ hold.token=''; hold.tokenUntil=0; }
+    }catch(e){ /* stockage bloqué : rester en mémoire */ }
+    if(hold.tokenUntil<=Date.now()){ hold.token=''; hold.tokenUntil=0; }
     return hold.token;
   }
+  function rememberHold(token, until){
+    hold.token=token; hold.tokenUntil=until;
+    try{ localStorage.setItem('sr-hold', JSON.stringify({t:token,u:until})); hold.localOnly=false; }
+    catch(e){ hold.localOnly=true; }
+  }
+  // Capturer la version utilisée : une confirmation tardive ne doit pas effacer une retenue plus récente.
+  function sharedHoldSnapshot(token){
+    if(!token) return null;
+    try{ var raw=localStorage.getItem('sr-hold'), s=JSON.parse(raw||'null'); return validSharedHold(s)&&s.t===token?raw:null; }catch(e){ return null; }
+  }
+  function clearSharedHoldSnapshot(raw){
+    if(raw===null) return;
+    try{ if(localStorage.getItem('sr-hold')===raw) localStorage.removeItem('sr-hold'); }catch(e){}
+  }
+  currentHoldToken();
   // Dernier jour de l'offre Novembre Bleu : à partir du lendemain, elle n'est plus proposée.
   var OFFER_LAST_DAY = '2026-11-24';
   document.documentElement.lang = lang;
@@ -413,8 +432,7 @@
       var r=await callApi('hold', input, 8000);
       if(seq!==hold.seq || state.time!==time) return;
       if(r && r.ok && /^[A-Za-z0-9_-]{22}$/.test(r.holdToken||'') && Date.parse(r.expiresAt)>Date.now()){
-        hold.token=r.holdToken; hold.until=Date.parse(r.expiresAt); hold.time=time; tickHold(); hold.timer=setInterval(tickHold,1000);
-        try{ localStorage.setItem('sr-hold', JSON.stringify({t:hold.token,u:hold.until})); }catch(e){}
+        hold.until=Date.parse(r.expiresAt); rememberHold(r.holdToken,hold.until); hold.time=time; tickHold(); hold.timer=setInterval(tickHold,1000);
         return;
       }
       if(r && r.code==='slot-unavailable'){ loadSlots({preserveTime:true}); return; }
@@ -592,6 +610,7 @@
     }
     // Durée affichée : le serveur refuse (« offer-changed ») plutôt que de raccourcir la séance si l'historique du patient la modifie.
     if(!state.voucher && state.quote && Number.isFinite(Number(state.quote.totalMinutes))) data.expectedMinutes = Number(state.quote.totalMinutes);
+    var submittedHold=sharedHoldSnapshot(data.holdToken);
     var btn=$('submit'); btn.disabled=true; btn.textContent=t.booking;
     try{
       var res=await callApi('book',data,20000);
@@ -620,7 +639,7 @@
       var amount=r.price == null ? submittedQuote.price : r.price;
       $('doneBox').innerHTML='<strong>'+esc(nameFor(r.serviceId||submittedQuote.serviceId, r.service||submittedQuote.service))+'</strong><br>'+esc(r.totalMinutes||submittedQuote.totalMinutes)+' min · '+(giftLabel?esc(giftLabel):esc(amount)+' CHF')+'<br>'+esc(fmtDate(r.date||data.date))+' · '+esc(r.time||data.time)+'<br>'+esc(r.location||'Cointrin, Genève')+(giftLabel?'':promoNoticeHtml(r.promoNotice));
       if(!firebaseTransport && r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(!firebaseTransport && state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
-      booked=true; hideHold(); hold.token=''; try{ localStorage.removeItem('sr-hold'); sessionStorage.removeItem(SAVE_KEY); }catch(e){}
+      booked=true; hideHold(); hold.token=''; hold.tokenUntil=0; hold.localOnly=false; clearSharedHoldSnapshot(submittedHold); try{ sessionStorage.removeItem(SAVE_KEY); }catch(e){}
       $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0); if(UI) UI.done();
       try{
         // Une demande encore à confirmer par le cabinet n’est pas une réservation confirmée : pas de conversion.
