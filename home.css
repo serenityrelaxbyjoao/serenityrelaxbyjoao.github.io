@@ -3,7 +3,7 @@
 @font-face{font-family:"Cormorant";font-style:italic;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Jost";font-weight:400;src:url(fonts/jost-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Jost";font-weight:500;src:url(fonts/jost-latin-500-normal.woff2) format("woff2");font-display:swap}
-:root{--ivory:#faf5ec;--paper:#fffdf7;--sand:#e9ddca;--sage:#7d947d;--sage-dark:#4e6452;--sage-light:#dfe6d8;--blue:#34586b;--deep:#2c4859;--taupe:#6f5942;--ink:#38302a;--muted:#5c5148;--gold:#7a5c24;--line:rgba(138,116,96,.34);--serif:"Cormorant",Georgia,"Times New Roman",serif;--sans:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+:root{--ivory:#f7f8f7;--paper:#ffffff;--sand:#e6ecec;--sage:#7d947d;--sage-dark:#2c4859;--sage-light:#e1ebec;--blue:#34586b;--deep:#2c4859;--taupe:#6f5942;--ink:#38302a;--muted:#5c5148;--gold:#7a5c24;--line:rgba(138,116,96,.34);--serif:"Cormorant",Georgia,"Times New Roman",serif;--sans:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
 body{margin:0;overflow-x:clip;font:400 17px/1.65 var(--sans);color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased}
@@ -34,7 +34,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 .gold:hover{background:#dcbf85}
 .line,.ghost{border-color:var(--taupe);color:var(--deep);background:rgba(255,253,247,.6)}
 .line:hover,.ghost:hover{background:var(--paper);border-color:var(--gold)}
-.blue{background:var(--blue);color:#fffdf7}
+.blue{background:var(--blue);color:#ffffff}
 .blue:hover{background:var(--deep)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.8rem}
 .more-link{color:var(--blue);font-weight:500;display:inline-block;padding:8px 0}
@@ -66,11 +66,11 @@ section{padding:clamp(64px,9vw,120px) 0}
 .noel-text{max-width:520px}
 .noel p{margin:0 0 1.4rem}
 .noel .noel-eyebrow{margin:0;font-size:.8rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#ecd39d}
-.noel .noel-title{color:#fffdf7;font-size:clamp(2.2rem,4.2vw,3.2rem);margin:.5rem 0 1rem}
+.noel .noel-title{color:#ffffff;font-size:clamp(2.2rem,4.2vw,3.2rem);margin:.5rem 0 1rem}
 .noel .noel-title em{display:block;color:#ecd39d}
 .noel .noel-note{font-size:.95rem;margin:1rem 0 0}
 .noel .ctas{margin-top:0}
-.noel-line{border-color:rgba(236,211,157,.7);color:#fffdf7}
+.noel-line{border-color:rgba(236,211,157,.7);color:#ffffff}
 .noel-line:hover{background:rgba(236,211,157,.16)}
 @media(max-width:760px){.noel-photo{position:relative;inset:auto;height:230px}.noel-photo::after{background:linear-gradient(0deg,#26392f 0,rgba(38,57,47,0) 55%)}.noel-in{padding:8px 0 44px}.noel .btn{width:100%}}
 
@@ -109,7 +109,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 /* Guide */
 .needs{display:flex;flex-wrap:wrap;gap:10px}
 .need{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:10px 20px;border-radius:99px;border:1px solid var(--taupe);background:var(--paper);color:var(--deep);font:500 1rem/1.2 var(--sans);cursor:pointer}
-.need[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fffdf7}
+.need[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#ffffff}
 .result{margin-top:24px}
 .result .hint{color:var(--muted)}
 .picks{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
@@ -118,7 +118,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 .pick h3{font-size:1.8rem;margin:.3rem 0 .5rem}
 .pick .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .pick .prices span{display:block}
-.pick .btn{background:var(--blue);color:#fffdf7}
+.pick .btn{background:var(--blue);color:#ffffff}
 
 /* Étapes */
 .steps-sec{background:var(--sage-light)}
@@ -232,7 +232,7 @@ h2{font-size:clamp(27px,calc(22px + 1.3vw),40px);margin:.3rem 0 .8rem}
 .noel-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:14px 0}
 .noel-in p{margin:0;max-width:62rem;font-size:.97rem;line-height:1.5}
 .noel-in b{color:#ecd39d;font-weight:500;margin-right:6px}
-.noel-link{color:#fffdf7;font-weight:500;white-space:nowrap}
+.noel-link{color:#ffffff;font-weight:500;white-space:nowrap}
 .frame img{height:min(56vh,440px)}
 .frame::after{display:none}
 .signature{background:linear-gradient(180deg,var(--ivory),#e8ede2 55%,var(--ivory))}

@@ -1,5 +1,5 @@
 /* Couleurs de l'accueil « Quiet Luxury » pour les pages intérieures françaises. Couleurs seulement : ni texte, ni mise en page. */
-:root{--ink:#38302a;--muted:#5c5148;--green:#34586b;--deep:#2c4859;--deepest:#2c4859;--gold:#9b7a3e;--gold-dark:#765621;--gold-light:#dcbf85;--cream:#faf5ec;--paper:#fffdf7;--sage:#dfe6d8;--line:#ded3c2}
+:root{--ink:#38302a;--muted:#5c5148;--green:#34586b;--deep:#2c4859;--deepest:#2c4859;--gold:#9b7a3e;--gold-dark:#765621;--gold-light:#dcbf85;--cream:#f7f8f7;--paper:#ffffff;--sage:#e1ebec;--line:#d9dfdf}
 body{color:var(--ink)}
 .btn.gold{background:linear-gradient(160deg,#dcbf85,#c19b54);color:#241a06}
 .site-content-page .avis h1,.site-content-page .avis h2,.contact-grid .info h3{color:#2c4859}
@@ -11,7 +11,7 @@ body{color:var(--ink)}
 .soins .card{padding:24px 22px 20px}
 .soins .card h3{font-size:26px;line-height:1.12;text-wrap:balance}
 .soins .card p{margin:0;font-size:16px;line-height:1.5}
-.soins .card .card-prices{margin:0;padding-top:12px;border-top:1px solid #ded3c2;font-size:17px;font-weight:500;color:#2c4859}
+.soins .card .card-prices{margin:0;padding-top:12px;border-top:1px solid #d9dfdf;font-size:17px;font-weight:500;color:#2c4859}
 .soins .card.featured .card-prices{border-color:rgba(255,255,255,.25);color:#f1dfbf}
 .soins .card .book{margin-top:auto;padding:11px 0 0;min-height:44px;font-size:17px}
 .soins .card.featured>.badge{position:absolute;top:0;right:20px;transform:translateY(-50%);margin:0}
