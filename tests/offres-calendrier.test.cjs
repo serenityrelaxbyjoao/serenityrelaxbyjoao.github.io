@@ -54,3 +54,21 @@ test('Signature : 60/90/120, libellés et description de João, sans mots interd
     assert.ok(h.includes(t), t);
   for (const f of ['signature.html', 'massages.html', 'bons-cadeaux/index.html', 'index.html']) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, f), 'utf8'), /lomi|hawa[iï]en|cinq continents|5 continents/i, f);
 });
+
+test('barre fixe : même offre que la bannière, y compris changement de date sans recharger', () => {
+  let date = '2026-12-31', tick;
+  const nodes = Object.fromEntries(['offerBar','offerTitle','offerText','offerShort','offerLink'].map(id => [id, {}]));
+  const document = { referrer: '', getElementById: id => nodes[id] || null, querySelectorAll: () => [], dispatchEvent: () => {} };
+  class Clock { toLocaleDateString(locale, options) { assert.equal(options.timeZone, 'Europe/Zurich'); return date; } }
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'bandeau-offre.js'), 'utf8'), {
+    document, window: { SR_OFFERS: OFFRES }, Date: Clock, Event: class {}, setInterval: fn => { tick = fn; },
+  });
+  assert.equal(nodes.offerBar.hidden, false);
+  assert.equal(nodes.offerLink.href, '/bons-cadeaux/#acheter');
+  date = '2027-01-01'; tick();
+  assert.equal(nodes.offerTitle.textContent, 'WELCOME 2027');
+  assert.match(nodes.offerText.textContent, /Code promo : WELCOME2027/);
+  assert.equal(nodes.offerLink.href, OFFRES[1].href);
+  date = '2027-03-02'; tick();
+  assert.equal(nodes.offerBar.hidden, true);
+});
