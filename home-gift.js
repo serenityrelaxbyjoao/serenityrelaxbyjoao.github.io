@@ -22,7 +22,7 @@
     { id: 'relaxant', name: 'Massage relaxant', prices: { 60: 110, 90: 150 } }, { id: 'thai', name: 'Massage thaï aux huiles', prices: { 60: 110, 90: 150 } },
     { id: 'myofascial', name: 'Libération myofasciale', prices: { 60: 110, 90: 150 } }, { id: 'deep-tissue', name: 'Deep Tissue', prices: { 60: 120, 90: 170 } },
     { id: 'deep-relax', name: 'Deep Relax', prices: { 60: 120, 90: 170 } }, { id: 'drainage', name: 'Drainage lymphatique manuel', prices: { 60: 110 } },
-    { id: 'signature', name: 'Serenity Signature', prices: { 90: 170, 120: 220 } }, { id: 'pierres-chaudes', name: 'Massage aux pierres chaudes', prices: { 60: 110, 90: 150 } }
+    { id: 'signature', name: 'Serenity Signature', prices: { 60: 120, 90: 170, 120: 220 } }, { id: 'pierres-chaudes', name: 'Massage aux pierres chaudes', prices: { 60: 110, 90: 150 } }
   ];
   var christmas = null, minutes = 60, chosen = false, shown = false;
   var certificate = $('giftCertificate'), frame = certificate.parentElement;

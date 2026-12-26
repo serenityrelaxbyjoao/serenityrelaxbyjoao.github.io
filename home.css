@@ -85,7 +85,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 .signature{background:radial-gradient(80% 60% at 90% 0,rgba(125,148,125,.28),transparent 58%),linear-gradient(180deg,var(--ivory),#e3e9dc 60%,var(--ivory))}
 .signature ul{list-style:none;padding:0;margin:1.4rem 0}
 .signature li{padding:9px 0;border-bottom:1px solid var(--line)}
-.sig-prices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sig-prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .sig-prices p{margin:0;background:var(--paper);border:1px solid var(--line);padding:16px 18px}
 .sig-prices span{display:block}
 .sig-prices b{font:500 2rem/1.1 var(--serif);color:var(--deep);white-space:nowrap}

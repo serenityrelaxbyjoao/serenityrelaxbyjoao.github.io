@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=11"><script src="/site-menu.js?v=4" defer></script><!-- /commun:tete -->
+<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=12"><script src="/offres.js?v=1"></script><script src="/site-menu.js?v=4" defer></script><script src="/bandeau-offre.js?v=1" defer></script><!-- /commun:tete -->
 <link rel="stylesheet" href="/nouveau.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Serenity & Relax by João","url":"https://serenityrelaxbyjoao.ch/","telephone":"+41783336823","email":"contact@serenityrelaxbyjoao.ch","image":"https://serenityrelaxbyjoao.ch/images/partage.jpg","priceRange":"CHF 110–220","address":{"@type":"PostalAddress","streetAddress":"Chemin de Joinville 26, Alpha Business Center, 4e étage","postalCode":"1216","addressLocality":"Cointrin","addressRegion":"GE","addressCountry":"CH"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:30","closes":"22:30"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"17"},"sameAs":["https://www.instagram.com/serenity.relax.by.joao/","https://www.facebook.com/serenityrelaxbyjoao"]}</script>
 <script src="/consent.js?v=3" defer></script>
@@ -26,8 +26,8 @@
   <a class="sh-brand" href="/" aria-label="Serenity &amp; Relax by João, accueil"><b>Serenity &amp; Relax</b><small>by João</small></a>
 </div>
   <nav class="sh-menu" id="shMenu" aria-label="Menu principal"><a href="/">Accueil</a><details class="sh-sub"><summary>Massages</summary><a href="/massages.html">Massages &amp; tarifs</a><a href="/quel-massage.html">Quel massage choisir ?</a></details><a href="/signature.html">La Signature</a><a href="/bons-cadeaux/">Bons cadeaux</a><details class="sh-sub"><summary>Le cabinet</summary><a href="/qui-suis-je.html">Qui est João ?</a><a href="/notre-espace.html">Notre espace</a><a href="/premiere-visite.html">Votre première visite</a><a href="/avis.html">Avis patients</a><a href="/infos-pratiques.html">Infos pratiques &amp; accès</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a></details></nav>
-<aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
-<script>(function(){var O=[{"du":"2026-12-07","au":"2026-12-31","titre":"Offre de décembre","court":"Jusqu’au 31 décembre : +30 min dès 60 min, sans code.","texte":"Réservez 60 minutes, profitez de 90 : les 30 minutes s’ajoutent seules, sans code, jusqu’au 31 décembre. Non cumulable."},{"du":"2027-01-01","au":"2099-12-31","titre":"","court":"Votre première séance : 30 minutes offertes.","texte":"Dès 60 minutes réservées, 30 minutes vous sont offertes, sans code. Pour les nouveaux patients, non cumulable."}],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;document.getElementById('offerBar').hidden=false})();</script></header><!-- /commun:en-tete -->
+<aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a id="offerLink" href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
+<script>document.addEventListener('DOMContentLoaded',function(){var O=window.SR_OFFERS||[],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;var l=document.getElementById('offerLink');l.textContent=o.cta;l.href=o.href;document.getElementById('offerBar').hidden=false});</script></header><!-- /commun:en-tete -->
 <main id="top">
 <section class="home"><div class="wrap">
  <div><h1>Un moment pour vous, <em>quand vous voulez.</em></h1>
@@ -35,6 +35,7 @@
  <div class="proof"><a href="/avis.html"><b>5,0</b> · 17 avis Google</a><span>7 jours sur 7, 9h30–22h30</span><span>À deux pas de l’aéroport</span></div></div>
  <div class="photo"><img src="/images/accueil/cabinet-matin-1086.webp" srcset="/images/accueil/cabinet-matin-750.webp 750w, /images/accueil/cabinet-matin-1086.webp 1086w" sizes="(max-width:860px) 92vw, 440px" width="1086" height="780" fetchpriority="high" alt="Le studio de Cointrin, la table de massage près de la fenêtre"></div>
 </div></section>
+<div data-promo-banner hidden></div>
 <section class="hb" id="reserver"><div class="wrap">
   <h2>Réservez votre <em>séance</em></h2>
   <div class="hb-grid">

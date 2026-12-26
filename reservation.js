@@ -440,7 +440,7 @@
   function codeFeedback(){
     var out=$('codeMsg'); if(!out) return;
     var q=state.quote, typed=$('code').value.trim(), text='';
-    // Offre appliquée par le serveur sans le code saisi (NOEL30 automatique, 18.12.2026).
+    // Offre appliquée par le serveur sans le code saisi (offre automatique éventuelle).
     var autoOffer=!!(q && !state.voucher && q.extraMinutes && q.promo && q.promo!==typed.toUpperCase());
     if(autoOffer && !typed) text=autoOfferText(q);
     else if(typed && q && !state.voucher){
@@ -455,13 +455,13 @@
     out.textContent=text;
   }
   function autoOfferText(q){
-    // Jamais de code affiché : l'offre est automatique. BIENVENUE30 = première séance ; sinon offre de Noël.
-    if(q.promo==='BIENVENUE30') return lang==='en'
+    // WELCOME2027 (1.1 → 1.3.2027) = première séance ; autre offre : message neutre (l'offre de Noël est arrêtée).
+    if(q.promo==='WELCOME2027' || q.promo==='BIENVENUE30') return lang==='en'
       ? 'Your first session: '+q.extraMinutes+' minutes free.'
       : 'Votre première séance : '+q.extraMinutes+' minutes offertes.';
     return lang==='en'
-      ? 'Christmas offer applied automatically: '+q.extraMinutes+' extra minutes, same price.'
-      : 'Offre de Noël appliquée automatiquement : '+q.extraMinutes+' minutes offertes, même prix.';
+      ? 'Offer applied automatically: '+q.extraMinutes+' extra minutes, same price.'
+      : 'Offre appliquée automatiquement : '+q.extraMinutes+' minutes offertes, même prix.';
   }
   // Texte saisi qui n'est ni une offre ni un numéro de bon cadeau : gardé comme recommandation, tarif habituel.
   function unknownCode(q,typed){ return !!(typed && q && !state.voucher && !(q.promoNotice&&q.promoNotice.code) && typeof q.promo==='string' && !q.promo && !/^\d{8}$/.test(typed.replace(/\s+/g,''))); }

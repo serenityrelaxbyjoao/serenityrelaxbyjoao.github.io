@@ -12,7 +12,7 @@
     { id: 'deep-tissue', name: 'Deep Tissue', prices: { 60: 120, 90: 170 } },
     { id: 'deep-relax', name: 'Deep Relax', prices: { 60: 120, 90: 170 } },
     { id: 'drainage', name: 'Drainage lymphatique manuel', prices: { 60: 110 } },
-    { id: 'signature', name: 'Serenity Signature', prices: { 90: 170, 120: 220 } },
+    { id: 'signature', name: 'Serenity Signature', prices: { 60: 120, 90: 170, 120: 220 } },
     { id: 'pierres-chaudes', name: 'Massage aux pierres chaudes', prices: { 60: 110, 90: 150 } },
   ];
   const STANDARD_LABELS = {
@@ -102,7 +102,7 @@
     $('summaryService').textContent = 'Massage au choix';
     $('summaryDuration').textContent = q.bonus ? q.duration + ' min + ' + q.bonus + ' min offertes · ' + (q.duration + q.bonus) + ' minutes au total' : q.duration + ' min';
     $('summaryOffer').textContent = isPromo(q.offer) ? PROMOS[q.offer].label
-      : q.bonus ? 'Offre de décembre : +30 minutes' : 'Tarif habituel';
+      : q.bonus ? 'Offre de fin d’année : +30 minutes' : 'Tarif habituel';
     $('summaryTotal').textContent = q.amount + '.–';
     renderCertificate({ ...q });
   }
