@@ -15,17 +15,31 @@
     return (window.SR_OFFERS || []).filter(function (x) { return d >= x.du && d <= x.au; })[0] || null;
   }
   function banner(o) {
-    var s = el('section', 'promo-banner promo-' + o.id);
+    var welcome = o.id === 'welcome-2027';
+    var s = el('section', 'promo-banner promo-' + o.id + ' pb-creative');
     s.setAttribute('aria-label', o.titre);
     var f = el('div', 'pb-frame');
-    var lg = el('img', 'pb-logo'); lg.src = '/bons-cadeaux/artwork/serenity-logo-gold.png'; lg.alt = 'Serenity & Relax by João'; lg.width = 960; lg.height = 720; lg.decoding = 'async'; f.appendChild(lg);
-    f.appendChild(el('p', 'pb-kicker', o.kicker));
-    var t = el('div', 'pb-title', o.ban); t.setAttribute('role', 'heading'); t.setAttribute('aria-level', '2'); f.appendChild(t);
-    f.appendChild(el('p', 'pb-sub', o.sous));
-    if (o.code) f.appendChild(el('p', 'pb-code', 'Code promo : ' + o.code));
-    var a = el('a', 'pb-btn', o.cta); a.href = o.href; f.appendChild(a);
-    f.appendChild(el('p', 'pb-fine', o.fine));
-    s.appendChild(f);
+    var photo = el('img', 'pb-photo');
+    photo.src = '/assets/campagnes/' + (welcome ? 'welcome-2027' : 'fin-annee-2026') + '.webp';
+    photo.alt = ''; photo.width = 1600; photo.height = 640; photo.decoding = 'async';
+    f.appendChild(photo);
+    if (welcome) {
+      var brand = el('div', 'pb-brand');
+      var lg = el('img', 'pb-logo'); lg.src = '/bons-cadeaux/artwork/serenity-logo-gold.png'; lg.alt = 'Serenity & Relax by João'; lg.width = 960; lg.height = 720; lg.decoding = 'async'; brand.appendChild(lg); f.appendChild(brand);
+    }
+    var copy = el('div', 'pb-copy');
+    copy.appendChild(el('p', 'pb-kicker', welcome ? 'WELCOME 2027 · PREMIÈRE SÉANCE' : 'OFFRE DE FIN D’ANNÉE · GENÈVE'));
+    var t = el('div', 'pb-title', welcome ? 'Cette année,' : '30 minutes'); t.setAttribute('role', 'heading'); t.setAttribute('aria-level', '2');
+    t.appendChild(el('em', 'pb-em', welcome ? 'pensez à vous.' : 'offertes.')); copy.appendChild(t);
+    if (welcome) copy.appendChild(el('p', 'pb-benefit', '30 minutes offertes'));
+    copy.appendChild(el('p', 'pb-sub', welcome ? 'Pour votre première séance de 60 min ou plus.' : 'Offrez un vrai moment de détente. Pour tout bon cadeau standard de 60 minutes ou plus.'));
+    if (o.code) {
+      var code = el('p', 'pb-code', 'Code promo à saisir : '); code.appendChild(el('strong', '', o.code)); copy.appendChild(code);
+    }
+    var a = el('a', 'pb-btn', welcome ? 'Réserver mon massage' : o.cta); a.href = o.href; copy.appendChild(a);
+    copy.appendChild(el('p', 'pb-fine', welcome ? 'Du 1er janvier au 1er mars 2027 inclus · Offre non cumulable' : 'Jusqu’au 31 décembre 2026 inclus · Offre non cumulable'));
+    var details = el('details', 'pb-conditions'); details.appendChild(el('summary', '', 'Conditions de l’offre')); details.appendChild(el('p', '', o.fine)); copy.appendChild(details);
+    f.appendChild(copy); s.appendChild(f);
     return s;
   }
   var shown = null;
@@ -56,5 +70,11 @@
     document.dispatchEvent(new Event('promo-banner-change'));
   }
   run();
-  setInterval(run, 60000);
+  // Synchronisation à la minute civile (dont minuit à Genève) et au retour sur l’onglet.
+  if (typeof setTimeout === 'function') {
+    function tick() { run(); setTimeout(tick, 60000 - Date.now() % 60000 + 20); }
+    setTimeout(tick, 60000 - Date.now() % 60000 + 20);
+  } else { setInterval(run, 60000); }
+  if (document.addEventListener) document.addEventListener('visibilitychange', run);
+  if (window.addEventListener) window.addEventListener('focus', run);
 })();
