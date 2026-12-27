@@ -117,10 +117,10 @@ body .gift-lead h1 em{color:#2c4859}
 
 /* Navigation visible sur ordinateur (≥1024 px) ; le bouton Menu reste sur tablette et téléphone. */
 .sh-nav{display:none}
-@media(min-width:1024px){
+@media(min-width:900px){
 .sh-in{grid-template-columns:auto 1fr auto;gap:24px}
 .sh .sh-brand{grid-column:1;grid-row:1;justify-self:start}
-.sh-nav{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;gap:4px 28px}
+.sh-nav{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:flex-start;gap:4px 26px;margin-left:12px}
 header.sh .sh-book{grid-column:3;grid-row:1;justify-self:end}
 .sh-burger,.sh-menu{display:none!important}
 .sh-nav>a,.sh-more>summary{font:500 15px/1 "Jost",sans-serif;color:#2B1F1C;padding:8px 2px;border-bottom:2px solid transparent;cursor:pointer;list-style:none}
