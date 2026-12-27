@@ -49,5 +49,5 @@ test('campagnes : passage à minuit Genève, liens, code manuel, aucune annonce 
 });
 test('assets et liens de campagne présents',()=>{
   for(const f of ['assets/campagnes/fin-annee-2026.webp','assets/campagnes/welcome-2027.webp'])assert.ok(fs.statSync(path.join(root,f)).size>1000);
-  for(const f of ['index.html','bons-cadeaux/index.html'])assert.match(read(f),/campagnes\.css\?v=1.*bandeau-offre\.js\?v=4/);
+  for(const f of ['index.html','bons-cadeaux/index.html'])assert.match(read(f),/campagnes\.css\?v=2.*bandeau-offre\.js\?v=5/);
 });

@@ -45,7 +45,9 @@
   var shown = null;
   function run() {
     var o = current(), id = o ? o.id : '';
-    if (id === shown) return;
+    // Déjà à jour et aucune nouvelle zone apparue pendant la lecture de la page : rien à faire.
+    var hosts = Array.prototype.filter.call(document.querySelectorAll('[data-promo-banner]'), function (h) { return h.srPromo !== id; });
+    if (id === shown && !hosts.length) return;
     shown = id;
     // Synchroniser aussi la barre du haut lorsqu'une page reste ouverte au changement d'offre.
     var bar = document.getElementById('offerBar');
@@ -60,8 +62,8 @@
         if (link) { link.textContent = o.cta; link.href = o.href; }
       }
     }
-    Array.prototype.forEach.call(document.querySelectorAll('[data-promo-banner]'), function (h) {
-      h.textContent = '';
+    hosts.forEach(function (h) {
+      h.srPromo = id; h.textContent = '';
       if (o) { h.appendChild(banner(o)); h.hidden = false; } else { h.hidden = true; }
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-offer-id]'), function (e) {
@@ -69,7 +71,10 @@
     });
     document.dispatchEvent(new Event('promo-banner-change'));
   }
+  // Appelé dans la page juste après chaque zone de bannière, pour l'afficher sans décaler le contenu.
+  window.srPromo = run;
   run();
+  if (document.addEventListener) document.addEventListener('DOMContentLoaded', function () { shown = null; run(); });
   // Synchronisation à la minute civile (dont minuit à Genève) et au retour sur l’onglet.
   if (typeof setTimeout === 'function') {
     function tick() { run(); setTimeout(tick, 60000 - Date.now() % 60000 + 20); }

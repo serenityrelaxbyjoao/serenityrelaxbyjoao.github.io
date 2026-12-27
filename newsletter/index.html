@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f7f8f7">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/site-typo.css?v=1">
+<link rel="stylesheet" href="/site-typo.css?v=2">
 <style>
 :root{--ink:#38302a;--blue:#34586b;--deep:#2c4859;--taupe:#6f5942;--line:rgba(138,116,96,.36);--muted:#5f544a}
 *{box-sizing:border-box}body{margin:0;background:#f7f8f7;color:var(--ink);font:400 17px/1.65 Jost,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -28,7 +28,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offs
 .news-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 8px}.news-actions button{min-height:52px;padding:12px 26px;border-radius:999px;font:500 1rem Jost,system-ui,sans-serif;cursor:pointer;border:1px solid #6f5942;background:#ffffff;color:#2c4859}.news-actions #newsConfirm{border-color:#c19b54;background:linear-gradient(160deg,#dcbf85,#c19b54);color:#241a06}.news-actions [hidden]{display:none}h1:focus{outline:0}
 .card.cg,body>main{min-height:0}body>.wrap{min-height:60vh}</style>
 <script src="/newsletter.js?v=2" defer></script>
-<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=20"><script src="/offres.js?v=1"></script><script src="/site-menu.js?v=5" defer></script><link rel="stylesheet" href="/campagnes.css?v=1"><script src="/bandeau-offre.js?v=4" defer></script><!-- /commun:tete -->
+<!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=21"><script src="/offres.js?v=1"></script><script src="/site-menu.js?v=5" defer></script><link rel="stylesheet" href="/campagnes.css?v=2"><script src="/bandeau-offre.js?v=5"></script><!-- /commun:tete -->
 <link rel="stylesheet" href="/serenity-2027.css?v=12">
 </head>
 <body>
@@ -39,7 +39,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offs
 </div>
   <nav class="sh-menu" id="shMenu" aria-label="Menu principal"><a href="/">Accueil</a><details class="sh-sub"><summary>Massages</summary><a href="/massages.html">Massages &amp; tarifs</a><a href="/quel-massage.html">Quel massage choisir ?</a></details><a href="/signature.html">La Signature</a><a href="/bons-cadeaux/">Bons cadeaux</a><details class="sh-sub"><summary>Le cabinet</summary><a href="/qui-suis-je.html">Qui est João ?</a><a href="/notre-espace.html">Notre espace</a><a href="/premiere-visite.html">Votre première visite</a><a href="/avis.html">Avis patients</a><a href="/infos-pratiques.html">Infos pratiques &amp; accès</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a></details></nav>
 <aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a id="offerLink" href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
-<script>document.addEventListener('DOMContentLoaded',function(){var O=window.SR_OFFERS||[],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;var l=document.getElementById('offerLink');l.textContent=o.cta;l.href=o.href;document.getElementById('offerBar').hidden=false});</script></header><!-- /commun:en-tete -->
+<script>(function(){var O=window.SR_OFFERS||[],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;var l=document.getElementById('offerLink');l.textContent=o.cta;l.href=o.href;document.getElementById('offerBar').hidden=false})();</script></header><!-- /commun:en-tete -->
 <div class="wrap">
 <main class="card cg">
 <h1 id="newsTitle" tabindex="-1">Newsletter</h1>
@@ -49,7 +49,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offs
 </main>
 </div>
 <!-- commun:pied --><footer class="sf"><div class="sf-in sf-info">
-  <p><b>Serenity &amp; Relax by João</b><br>Alpha Business Center, chemin de Joinville 26<br>1216 Cointrin, Genève</p>
+  <p><b>Serenity &amp; Relax by João</b><br>Alpha Business Center, chemin de Joinville&nbsp;26<br>1216 Cointrin, Genève</p>
   <p><b>Horaires</b><br>Tous les jours, 9h30–22h30<br>Sur rendez-vous</p>
   <p><b>Contact</b><br><a href="mailto:contact@serenityrelaxbyjoao.ch">contact@serenityrelaxbyjoao.ch</a><br><a href="tel:+41783336823">+41 78 333 68 23</a></p>
   <p><b>Liens utiles</b><br><a href="/infos-pratiques.html">Infos pratiques</a> · <a href="/faq.html">Questions fréquentes</a> · <a href="/avis.html">Avis</a></p>
