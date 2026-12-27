@@ -7,16 +7,16 @@ const V = 21;
 
 const MENU = [
   ['/', 'Accueil'],
-  { t: 'Massages', sub: [['/massages.html', 'Massages &amp; tarifs'], ['/quel-massage.html', 'Quel massage choisir ?']] },
+  { t: 'Massages', sub: [['/massages.html', 'Massages &amp; tarifs'], ['/quel-massage.html', 'Quel massage choisir ?'], ['/massage-a-domicile.html', 'À domicile']] },
   ['/signature.html', 'La Signature'],
   ['/bons-cadeaux/', 'Bons cadeaux'],
-  { t: 'Le cabinet', sub: [['/qui-suis-je.html', 'Qui est João ?'], ['/notre-espace.html', 'Notre espace'], ['/premiere-visite.html', 'Votre première visite'], ['/avis.html', 'Avis patients'], ['/infos-pratiques.html', 'Infos pratiques &amp; accès'], ['/faq.html', 'FAQ'], ['/contact.html', 'Contact']] },
+  { t: 'Le cabinet', sub: [['/qui-suis-je.html', 'Qui est João ?'], ['/notre-espace.html', 'Notre espace'], ['/premiere-visite.html', 'Votre première visite'], ['/avis.html', 'Avis patients'], ['/infos-pratiques.html', 'Infos pratiques &amp; accès'], ['/massage-aeroport-geneve.html', 'Près de l’aéroport'], ['/faq.html', 'FAQ'], ['/contact.html', 'Contact']] },
 ];
 const menuHtml = p => MENU.map(m => Array.isArray(m)
   ? `<a href="${m[0]}"${cur(p, m[0])}>${m[1]}</a>`
   : `<details class="sh-sub"${m.sub.some(([h]) => cur(p, h)) ? ' open' : ''}><summary>${m.t}</summary>${m.sub.map(([h, t]) => `<a href="${h}"${cur(p, h)}>${t}</a>`).join('')}</details>`).join('');
-const NAV = [['/', 'Accueil'], { t: 'Massages', sub: [['/massages.html', 'Massages &amp; tarifs'], ['/massages.html#filters', 'Quel massage choisir ?']] }, ['/signature.html', 'Signature'], ['/bons-cadeaux/', 'Bons cadeaux'],
-  { t: 'Le cabinet', sub: [['/qui-suis-je.html', 'Qui est João ?'], ['/notre-espace.html', 'Notre espace'], ['/premiere-visite.html', 'Votre première visite'], ['/avis.html', 'Avis patients'], ['/infos-pratiques.html', 'Infos pratiques &amp; accès'], ['/faq.html', 'FAQ'], ['/contact.html', 'Contact']] }];
+const NAV = [['/', 'Accueil'], { t: 'Massages', sub: [['/massages.html', 'Massages &amp; tarifs'], ['/massages.html#filters', 'Quel massage choisir ?'], ['/massage-a-domicile.html', 'À domicile']] }, ['/signature.html', 'Signature'], ['/bons-cadeaux/', 'Bons cadeaux'],
+  { t: 'Le cabinet', sub: [['/qui-suis-je.html', 'Qui est João ?'], ['/notre-espace.html', 'Notre espace'], ['/premiere-visite.html', 'Votre première visite'], ['/avis.html', 'Avis patients'], ['/infos-pratiques.html', 'Infos pratiques &amp; accès'], ['/massage-aeroport-geneve.html', 'Près de l’aéroport'], ['/faq.html', 'FAQ'], ['/contact.html', 'Contact']] }];
 const navHtml = p => NAV.map(m => Array.isArray(m)
   ? `<a href="${m[0]}"${cur(p, m[0])}>${m[1]}</a>`
   : `<details class="sh-more"><summary>${m.t}</summary><div class="sh-drop">${m.sub.map(([h, t]) => `<a href="${h}"${cur(p, h)}>${t}</a>`).join('')}</div></details>`).join('');
@@ -26,6 +26,7 @@ const PAGES = {
   'massages.html': { here: '/massages.html', track: true },
   'qui-suis-je.html': { here: '/qui-suis-je.html', track: true }, 'contact.html': { here: '/contact.html', track: true }, 'infos-pratiques.html': { here: '/infos-pratiques.html', track: true },
   'avis.html': { here: '/avis.html', track: true }, 'signature.html': { here: '/signature.html', track: true }, 'premiere-visite.html': { here: '/premiere-visite.html', track: true }, 'notre-espace.html': { here: '/notre-espace.html', track: true }, 'faq.html': { here: '/faq.html', track: true },
+  'massage-a-domicile.html': { here: '/massage-a-domicile.html', track: true }, 'massage-aeroport-geneve.html': { here: '/massage-aeroport-geneve.html', track: true },
   'conditions.html': { here: '/conditions.html' }, 'mentions-legales.html': { here: '/mentions-legales.html' }, 'confidentialite.html': { here: '/confidentialite.html' }, 'conditions-bons-cadeaux.html': { here: '/conditions-bons-cadeaux.html' },
   'bons-cadeaux/index.html': { here: '/bons-cadeaux/' }, 'bons-cadeaux/confirmation/index.html': {},
   'reservation/index.html': { here: '/reservation/', bar: true }, 'reservation-v2/index.html': { here: '/reservation/', bar: true },
