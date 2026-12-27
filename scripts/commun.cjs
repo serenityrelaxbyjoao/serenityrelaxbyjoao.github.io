@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
-const V = 20;
+const V = 21;
 
 const MENU = [
   ['/', 'Accueil'],
@@ -32,7 +32,7 @@ const PAGES = {
   'newsletter/index.html': {}, '404.html': {},
 };
 const cur = (p, href) => p.here === href ? ' aria-current="page"' : '';
-const HEAD = `<link rel="stylesheet" href="/commun.css?v=${V}"><script src="/offres.js?v=1"></script><script src="/site-menu.js?v=5" defer></script><link rel="stylesheet" href="/campagnes.css?v=1"><script src="/bandeau-offre.js?v=4" defer></script>`;
+const HEAD = `<link rel="stylesheet" href="/commun.css?v=${V}"><script src="/offres.js?v=1"></script><script src="/site-menu.js?v=5" defer></script><link rel="stylesheet" href="/campagnes.css?v=2"><script src="/bandeau-offre.js?v=5"></script>`;
 /* BARRE D'OFFRE FIXE : modifier les textes et les dates ICI, puis lancer node scripts/commun.cjs */
 /* Calendrier des offres (heure de Genève, changement automatique à minuit) :
    26.12.2026 → 31.12.2026 : OFFRE DE FIN D’ANNÉE (bons cadeaux seulement) ; 01.01.2027 → 01.03.2027 : WELCOME 2027 ;
@@ -53,7 +53,7 @@ const OFFRES = [
     fine: 'Nouveaux clients, première séance de 60 minutes ou plus, du 1er janvier au 1er mars 2027 inclus. Non cumulable avec une autre offre, un bon cadeau ou un forfait.' },
 ];
 const offre = () => `<aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a id="offerLink" href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
-<script>document.addEventListener('DOMContentLoaded',function(){var O=window.SR_OFFERS||[],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;var l=document.getElementById('offerLink');l.textContent=o.cta;l.href=o.href;document.getElementById('offerBar').hidden=false});</script>`;
+<script>(function(){var O=window.SR_OFFERS||[],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;var l=document.getElementById('offerLink');l.textContent=o.cta;l.href=o.href;document.getElementById('offerBar').hidden=false})();</script>`;
 const header = p => `<header class="sh"><div class="sh-in">
   <div class="sh-left"><button class="sh-burger" type="button" aria-label="Menu" aria-controls="shMenu" aria-expanded="false"><i></i><span>Menu</span></button><a class="sh-book" href="/reservation/?lang=fr"${p.track ? ' data-book=""' : ''}${cur(p, '/reservation/')}>Réserver</a></div>
   <a class="sh-brand" href="/" aria-label="Serenity &amp; Relax by João, accueil"><b>Serenity &amp; Relax</b><small>by João</small></a>
@@ -70,7 +70,7 @@ const ICO = {
   fb: '<svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.4H7.8V13h2.7v8z"/></svg>',
 };
 const footer = p => `<footer class="sf${p.bar ? ' sf-bar' : ''}"><div class="sf-in sf-info">
-  <p><b>Serenity &amp; Relax by João</b><br>Alpha Business Center, chemin de Joinville 26<br>1216 Cointrin, Genève</p>
+  <p><b>Serenity &amp; Relax by João</b><br>Alpha Business Center, chemin de Joinville&nbsp;26<br>1216 Cointrin, Genève</p>
   <p><b>Horaires</b><br>Tous les jours, 9h30–22h30<br>Sur rendez-vous</p>
   <p><b>Contact</b><br><a href="mailto:contact@serenityrelaxbyjoao.ch">contact@serenityrelaxbyjoao.ch</a><br><a href="tel:+41783336823">+41 78 333 68 23</a></p>
   <p><b>Liens utiles</b><br><a href="/infos-pratiques.html"${cur(p, '/infos-pratiques.html')}>Infos pratiques</a> · <a href="/faq.html">Questions fréquentes</a> · <a href="/avis.html">Avis</a></p>

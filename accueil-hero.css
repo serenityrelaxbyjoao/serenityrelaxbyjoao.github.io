@@ -3,7 +3,7 @@
 .hero-photo .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:-2}
 .hero-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(35,22,16,.84) 0%,rgba(35,22,16,.62) 46%,rgba(35,22,16,.2) 100%)}
 .home.hero-photo .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;min-height:min(580px,calc(100vh - 130px));padding-block:44px}
-.hero-photo .eyebrow{margin:0 0 14px;font:500 12.5px/1.2 "Jost",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E9C98A}
+.hero-photo .eyebrow{margin:0 0 14px;font:500 12.5px/1.2 "Jost","Jost F",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E9C98A}
 .hero-photo h1{font-size:clamp(2.5rem,4.8vw,4.2rem);line-height:1.04;color:#fff;margin:0 0 16px;max-width:12em}
 .hero-photo h1 em{display:block;color:#F0C79A}
 .hero-photo .lead{color:#F6EDE2;font-size:18px;max-width:34em;margin:0}
@@ -28,7 +28,7 @@
 .joao-home{padding:44px 0}
 .joao-home .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:48px;align-items:center}
 .joao-home img{width:100%;height:auto;max-width:340px;max-height:440px;aspect-ratio:4/5;object-fit:cover;border-radius:18px;justify-self:center}
-.joao-home .eyebrow{color:#A9532F;font:500 12.5px/1.2 "Jost",sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+.joao-home .eyebrow{color:#A9532F;font:500 12.5px/1.2 "Jost","Jost F",sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
 .joao-home h2{font-size:clamp(2rem,3.6vw,3rem);margin:0 0 12px}
 .joao-home p{max-width:40em}
 .joao-home .btn{margin-top:10px}
@@ -43,9 +43,9 @@
 /* Massages : familles en tiroirs, cartes en colonnes, durées cliquables vers la réservation */
 .fam{border:1px solid var(--line);border-radius:16px;background:#fff;margin:0 0 14px;overflow:hidden}
 .fam[hidden]{display:none}
-.fam>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:14px;padding:16px 22px;font:500 26px/1.2 "Cormorant",Georgia,serif;color:#1F4350}
+.fam>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:14px;padding:16px 22px;font:500 26px/1.2 "Cormorant","Cormorant F",Georgia,serif;color:#1F4350}
 .fam>summary::-webkit-details-marker{display:none}
-.fam>summary small{font:400 14px/1.3 "Jost",sans-serif;color:var(--muted)}
+.fam>summary small{font:400 14px/1.3 "Jost","Jost F",sans-serif;color:var(--muted)}
 .fam>summary::after{content:"▾";margin-left:auto;font-size:16px;color:#A9532F;transition:transform .2s}
 .fam:not([open])>summary::after{transform:rotate(-90deg)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 18px 18px}
@@ -77,7 +77,7 @@
 .hero-promo .pb-creative .pb-btn{padding:10px 14px;font-size:14px}
 .rv-car{position:relative;max-width:720px;margin:0 auto;text-align:center;min-height:132px}
 .rv-car figure{margin:0;display:none}.rv-car figure.on,.rv-car:not(.js) figure:first-child{display:block;animation:rvin .5s}
-.rv-car p{margin:6px 0 8px;font:italic 500 20px/1.4 "Cormorant",Georgia,serif}
+.rv-car p{margin:6px 0 8px;font:italic 500 20px/1.4 "Cormorant","Cormorant F",Georgia,serif}
 .rv-car cite{font-size:13px;color:var(--muted);font-style:normal}
 .rv-dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
 .rv-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #1F4350;background:transparent;cursor:pointer}
@@ -113,7 +113,7 @@ section h2{font-weight:500}
 .contact-form h2{margin:0 0 14px}
 #cform{display:grid;gap:12px}
 #cform label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
-#cform input:not([type=checkbox]),#cform textarea{padding:11px 13px;border:1px solid #E3D3B0;border-radius:10px;background:#fff;font:400 16px/1.4 "Jost",sans-serif;color:var(--ink)}
+#cform input:not([type=checkbox]),#cform textarea{padding:11px 13px;border:1px solid #E3D3B0;border-radius:10px;background:#fff;font:400 16px/1.4 "Jost","Jost F",sans-serif;color:var(--ink)}
 #cform input:focus,#cform textarea:focus{outline:2px solid #1F4350;outline-offset:1px}
 .cf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:600px){.cf-row{grid-template-columns:1fr}}
@@ -123,7 +123,7 @@ section h2{font-weight:500}
 #cform .btn{justify-self:start}
 .cf-status{margin:0;font-size:14px}.cf-status.ok{color:#1F4350}.cf-status.err{color:#A9532F}
 /* Page bons cadeaux : titres en Cormorant, panneaux plus aérés */
-body:has(.gift-lead) h1,body:has(.gift-lead) h2,body:has(.gift-lead) .buy-title{font-family:"Cormorant",Georgia,serif!important;font-weight:500}
+body:has(.gift-lead) h1,body:has(.gift-lead) h2,body:has(.gift-lead) .buy-title{font-family:"Cormorant","Cormorant F",Georgia,serif!important;font-weight:500}
 body:has(.gift-lead) h1 em,body:has(.gift-lead) h2 em{font-style:italic;color:#A9532F}
 body:has(.gift-lead) .panel{border-color:#E3D3B0;padding:28px;border-radius:18px}
 body:has(.gift-lead) #giftForm>.panel>h2,body:has(.gift-lead) .summary>h2{font-size:30px;color:#1F4350}
@@ -134,10 +134,10 @@ body:has(.gift-lead) .offer-strip>h2{letter-spacing:.2em}
 .etapes h2{margin:0 0 22px}
 .steps4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:st;position:relative}
 .steps4 li{counter-increment:st;position:relative;background:#fff;border:1px solid #E3D3B0;border-radius:16px;padding:58px 18px 20px}
-.steps4 li::before{content:counter(st);position:absolute;top:16px;left:18px;width:30px;height:30px;border-radius:50%;background:#1F4350;color:#fff;display:grid;place-items:center;font:500 15px/1 "Jost",sans-serif}
+.steps4 li::before{content:counter(st);position:absolute;top:16px;left:18px;width:30px;height:30px;border-radius:50%;background:#1F4350;color:#fff;display:grid;place-items:center;font:500 15px/1 "Jost","Jost F",sans-serif}
 .steps4 li::after{content:"";position:absolute;top:31px;left:56px;right:-16px;height:1px;background:#E3D3B0}
 .steps4 li:last-child::after{display:none}
-.steps4 b{display:block;font:500 22px/1.2 "Cormorant",Georgia,serif;color:#1F4350;margin-bottom:6px}
+.steps4 b{display:block;font:500 22px/1.2 "Cormorant","Cormorant F",Georgia,serif;color:#1F4350;margin-bottom:6px}
 .steps4 span{display:block;font-size:14.5px;color:var(--muted)}
 .domicile{padding:10px 0 46px}
 .domicile .wrap{display:grid;grid-template-columns:1fr auto;gap:8px 28px;align-items:center;background:#F1E8D8;border-radius:18px;padding:24px 28px}
@@ -155,3 +155,32 @@ body:has(.gift-lead) .offer-strip>h2{letter-spacing:.2em}
 .sig-chips .chip{min-width:0;align-items:flex-start}
 .sig-chips .chip small{white-space:normal}
 @media(max-width:600px){.sig-chips{grid-template-columns:1fr}}
+
+/* Entrée 2027 : la pièce se voit, le texte respire, les photos suivent la colonne du titre */
+.home.hero-photo .hero-bg{object-position:center 52%}
+.hb{padding-top:52px}.hb h2,.avis-home .head h2{font-size:clamp(30px,3.4vw,40px)}
+.avis-home{padding:48px 0 52px}
+.joao-home{padding-block:72px}.next.choix{padding-block:64px}
+.joao-home .wrap{grid-template-columns:minmax(0,420px) 1fr;gap:72px}
+.joao-home img{max-width:none;max-height:none;justify-self:start}
+@media(min-width:1001px){
+ .home.hero-photo .wrap{min-height:clamp(540px,calc(100svh - 88px),720px);padding-block:56px}
+ .hero-photo::before{background:linear-gradient(90deg,rgba(30,18,12,.8) 0%,rgba(30,18,12,.6) 40%,rgba(30,18,12,.3) 62%,rgba(30,18,12,0) 84%)}
+ .home.hero-photo .wrap{grid-template-columns:minmax(0,1fr) 340px}
+ .hero-photo h1{font-size:clamp(3.1rem,5vw,4.6rem);line-height:1.04;margin-bottom:22px;max-width:none}
+ .hero-promo{align-self:end}
+}
+@media(max-width:1000px){.joao-home .wrap{grid-template-columns:minmax(0,300px) 1fr;gap:36px}.hero-photo::before{background:linear-gradient(90deg,rgba(30,18,12,.78),rgba(30,18,12,.6) 60%,rgba(30,18,12,.4))}.home.hero-photo .wrap{padding-block:52px 44px}}
+@media(max-width:700px){
+ .hero-photo::before{background:linear-gradient(180deg,rgba(30,18,12,.66),rgba(30,18,12,.5) 55%,rgba(30,18,12,.62))}
+ .home.hero-photo .wrap{padding-block:40px 30px}.hero-photo h1{font-size:2.6rem}
+ .hb{padding-top:36px}.joao-home{padding-block:48px}
+ .joao-home .wrap{grid-template-columns:1fr;gap:26px}.joao-home img{aspect-ratio:1;object-position:center 22%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .home.hero-photo .hero-bg{animation:hero-pose 7s cubic-bezier(.16,.7,.3,1) both}
+ .hero-photo h1 em,.hero-photo .hero-cta,.hero-photo .proof{animation:hero-leve .8s cubic-bezier(.2,.7,.2,1) both}
+ .hero-photo h1 em{animation-delay:.12s}.hero-photo .hero-cta{animation-delay:.24s}.hero-photo .proof{animation-delay:.36s}
+}
+@keyframes hero-pose{from{transform:scale(1.07)}to{transform:none}}
+@keyframes hero-leve{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}

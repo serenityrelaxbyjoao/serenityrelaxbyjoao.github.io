@@ -146,7 +146,7 @@ body #cookieBar a{color:var(--clay)}
 body #cookieBar input{accent-color:var(--clay)}
 
 /* ===== Révision 21.12 : police élégante, pages compactes, sans doublons ===== */
-:root{--serif:"Cormorant",Georgia,serif;--sans:"Jost",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--display:"Cormorant",Georgia,serif}
+:root{--serif:"Cormorant","Cormorant F",Georgia,serif;--sans:"Jost","Jost F",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--display:"Cormorant","Cormorant F",Georgia,serif}
 body{font:400 15.5px/1.6 var(--sans)}
 button,input,select,textarea{font-family:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:0;line-height:1.1}
