@@ -25,9 +25,10 @@ test('accueil : citations et auteurs repris à l’identique de la page Avis', (
   const home = read('index.html');
   const avis = read('avis.html');
   const figures = [...home.matchAll(/<figure class="q">[\s\S]*?<p>(.*?)<\/p><cite>(.*?)<\/cite><\/figure>/g)];
-  assert.equal(figures.length, 3);
-  for (const [, quote, author] of figures) {
-    assert.notEqual(author, 'Avis Google');
+  assert.equal(figures.length, 6);
+  for (const [, quote, cite] of figures) {
+    const author = cite.replace(/<[^>]+>/g, '');
+    assert.doesNotMatch(author, /^Avis Google/);
     assert.ok(avis.includes(quote + '</p><cite>' + author + '</cite>'), author);
   }
 });
