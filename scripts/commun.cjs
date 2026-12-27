@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
-const V = 17;
+const V = 18;
 
 const MENU = [
   ['/', 'Accueil'],
@@ -65,6 +65,8 @@ const LEGAL = [['/conditions.html', 'Conditions générales'], ['/conditions-bon
 const ICO = {
   tel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.6 4-2 1.3a11 11 0 0 0 5.6 5.6l1.3-2 4 1.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
   ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>',
+  gg: '<svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12.2c0-.6-.1-1.2-.2-1.7H12v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.6-3.9 2.6-6.5z"/><path d="M12 21c2.4 0 4.5-.8 5.9-2.2L15 16.6c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H4v2.3A9 9 0 0 0 12 21z"/><path d="M7 13.8a5.400 5.400 0 0 1 0-3.600V7.900H4a9 9 0 0 0 0 8.200z"/><path d="M12 6.500c1.300 0 2.500.5 3.400 1.300l2.500-2.500A9 9 0 0 0 4 7.900l3 2.300c.7-2.100 2.700-3.700 5-3.700z"/></svg>',
+  map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-5.800-6.500-11a6.500 6.500 0 0 1 13 0c0 5.200-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg>',
   fb: '<svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.4H7.8V13h2.7v8z"/></svg>',
 };
 const footer = p => `<footer class="sf${p.bar ? ' sf-bar' : ''}"><div class="sf-in sf-info">
@@ -74,7 +76,7 @@ const footer = p => `<footer class="sf${p.bar ? ' sf-bar' : ''}"><div class="sf-
   <p><b>Liens utiles</b><br><a href="/infos-pratiques.html"${cur(p, '/infos-pratiques.html')}>Infos pratiques</a> · <a href="/faq.html">Questions fréquentes</a> · <a href="/avis.html">Avis</a></p>
 </div><div class="sf-in sf-line">
   <div class="sf-legal"><span>© 2026 Serenity &amp; Relax by João</span>${LEGAL.map(([h, t]) => `<a href="${h}"${cur(p, h)}>${t}</a>`).join('')}<a href="#" data-cookies>Gérer les cookies</a></div>
-  <p class="sf-icons"><a href="tel:+41783336823" aria-label="Téléphone +41 78 333 68 23">${ICO.tel}</a><a href="https://www.instagram.com/serenity.relax.by.joao/" aria-label="Instagram">${ICO.ig}</a><a href="https://www.facebook.com/serenityrelaxbyjoao" aria-label="Facebook">${ICO.fb}</a></p>
+  <p class="sf-icons"><a href="tel:+41783336823" aria-label="Téléphone +41 78 333 68 23">${ICO.tel}</a><a href="https://www.instagram.com/serenity.relax.by.joao/" aria-label="Instagram">${ICO.ig}</a><a href="https://www.facebook.com/serenityrelaxbyjoao" aria-label="Facebook">${ICO.fb}</a><a href="https://search.google.com/local/reviews?placeid=ChIJlWuC86F7jEcRk5HXPHpgX24" aria-label="Avis Google" target="_blank" rel="noopener">${ICO.gg}</a><a href="https://maps.google.com/maps?cid=7953181545082622355" aria-label="Google Maps" target="_blank" rel="noopener">${ICO.map}</a></p>
 </div></footer>`;
 const BLOCKS = { tete: () => HEAD, 'en-tete': header, pied: footer };
 const mark = k => [`<!-- commun:${k} -->`, `<!-- /commun:${k} -->`];
