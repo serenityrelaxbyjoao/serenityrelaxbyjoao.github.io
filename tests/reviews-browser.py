@@ -48,4 +48,33 @@ with sync_playwright() as pw:
         assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),'débordement horizontal'
         print('fr',width,'OK')
         p.close()
+    # Avec clé (réponse fictive, aucun appel réel) : avis de Google affichés ; quota atteint : avis de la page conservés.
+    import json
+    html=(root/'index.html').read_text(encoding='utf-8').replace('data-cle=""','data-cle="TEST"')
+    def rev(n,**k):
+        t=dict(text='Texte fictif <b>x</b> '+'mot '*n,languageCode='fr')
+        return dict(rating=5,text=t,originalText=dict(t,languageCode=k.get('lang','fr')),relativePublishTimeDescription='il y a 2 mois',
+            googleMapsUri='https://maps.google.com/r',authorAttribution=dict(displayName='Test '+str(n),uri='https://maps.google.com/a',photoUri=''))
+    data=dict(rating=4.9,userRatingCount=23,reviews=[rev(3),rev(200),rev(10,lang='pt'),rev(20),rev(5)])
+    for width,status in ((1440,200),(390,200),(390,429)):
+        hits=[]
+        p=browser.new_page(viewport=dict(width=width,height=900)); p.set_default_timeout(3000)
+        p.on('pageerror',lambda e:errors.append(str(e)))
+        p.route('**/*',serve)
+        p.route('http://localhost/',lambda r:r.fulfill(body=html,content_type='text/html; charset=utf-8'))
+        def google(r):
+            if r.request.method!='OPTIONS': hits.append(1)
+            r.fulfill(status=status,body=json.dumps(data),content_type='application/json',headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
+        p.route('https://places.googleapis.com/**',google)
+        p.goto('http://localhost/'); p.locator('.avis-home').scroll_into_view_if_needed(); p.wait_for_timeout(900)
+        ok=status==200
+        assert len(hits)==1,hits
+        assert p.locator('#rvCar figure.q').count()==(5 if ok else 6)
+        assert ('4,9 · 23 avis' if ok else '5,0 · 17 avis') in p.locator('#rvTotal').text_content()
+        assert p.locator('#rvNote').is_visible()==ok
+        assert p.locator('#rvCar p b').count()==0
+        if ok: assert ', traduit' in p.locator('#rvCar cite').nth(2).text_content()
+        assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+        if os.getenv('SHOT') and ok: p.locator('.avis-home').screenshot(path=os.environ['SHOT']+f'/google_{width}.png')
+        print('google',width,status,'OK'); p.close()
     assert not errors,errors
