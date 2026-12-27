@@ -230,3 +230,16 @@ section{padding:clamp(20px,3vw,34px) 0}
 .qgrid{gap:12px}.q{padding:18px}.q p{font-family:var(--serif);font-size:21px!important;line-height:1.35}
 @media(max-width:860px){.home .wrap,.hb-grid,.avis-home .three{grid-template-columns:1fr}.photo{max-height:240px;aspect-ratio:16/10}.home .wrap{gap:18px}}
 .prices b,.sig-prices b,.hb-day b{font-variant-numeric:lining-nums}
+/* Pages À domicile, Aéroport et galerie */
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.suite{margin-top:22px}
+.acts .btn:not(.btn-line){background:#1f4350;color:#fff}.acts .btn:not(.btn-line):hover{background:#16323c}
+.pg2 h2{margin-bottom:16px}.pg2 section+section{padding-top:clamp(18px,3vw,30px)}
+.info-grid.deux{grid-template-columns:repeat(2,1fr)}
+.duo{display:grid;grid-template-columns:1fr minmax(0,500px);gap:48px;align-items:center}
+.duo img{display:block;width:100%;height:auto;border-radius:18px}
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.galerie img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;border-radius:18px}
+.galerie .g1{grid-column:1/-1;aspect-ratio:16/9}
+@media(max-width:900px){.duo{grid-template-columns:1fr;gap:26px}}
+@media(max-width:700px){.galerie{grid-template-columns:1fr}.galerie .g1{aspect-ratio:4/3}.info-grid.deux{grid-template-columns:1fr}}
