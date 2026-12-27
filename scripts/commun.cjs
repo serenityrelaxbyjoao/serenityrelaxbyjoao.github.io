@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
-const V = 16;
+const V = 17;
 
 const MENU = [
   ['/', 'Accueil'],
@@ -15,7 +15,7 @@ const MENU = [
 const menuHtml = p => MENU.map(m => Array.isArray(m)
   ? `<a href="${m[0]}"${cur(p, m[0])}>${m[1]}</a>`
   : `<details class="sh-sub"${m.sub.some(([h]) => cur(p, h)) ? ' open' : ''}><summary>${m.t}</summary>${m.sub.map(([h, t]) => `<a href="${h}"${cur(p, h)}>${t}</a>`).join('')}</details>`).join('');
-const NAV = [['/', 'Accueil'], ['/massages.html', 'Massages'], ['/signature.html', 'Signature'], ['/bons-cadeaux/', 'Bons cadeaux'],
+const NAV = [['/', 'Accueil'], { t: 'Massages', sub: [['/massages.html', 'Massages &amp; tarifs'], ['/massages.html#filters', 'Quel massage choisir ?']] }, ['/signature.html', 'Signature'], ['/bons-cadeaux/', 'Bons cadeaux'],
   { t: 'Le cabinet', sub: [['/qui-suis-je.html', 'Qui est João ?'], ['/notre-espace.html', 'Notre espace'], ['/premiere-visite.html', 'Votre première visite'], ['/avis.html', 'Avis patients'], ['/infos-pratiques.html', 'Infos pratiques &amp; accès'], ['/faq.html', 'FAQ'], ['/contact.html', 'Contact']] }];
 const navHtml = p => NAV.map(m => Array.isArray(m)
   ? `<a href="${m[0]}"${cur(p, m[0])}>${m[1]}</a>`

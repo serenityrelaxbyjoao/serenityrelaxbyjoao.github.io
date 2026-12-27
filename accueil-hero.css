@@ -60,3 +60,43 @@
 @media(max-width:600px){.grid{grid-template-columns:1fr}.fam>summary{font-size:23px;flex-wrap:wrap;gap:4px 12px}}
 
 .grid .dish{text-align:left}.grid .dish h3{text-align:left}.chips{justify-content:flex-start}
+
+/* Ajustements v3 : puces bleues (blanches au survol), photo réduite, bannière compacte, avis en carrousel */
+.chip{background:#1F4350;color:#fff;border-color:#1F4350}.chip small{color:#E9C98A}
+.chip:hover,.chip:focus-visible{background:#fff;color:#1F4350;border-color:#A9532F}.chip:hover small,.chip:focus-visible small{color:#A9532F}
+.sig-chips{margin-top:14px}.sig-chips .chip{align-items:flex-start;padding:10px 16px}
+.mass-photo{margin:0 auto 22px;width:min(100%,640px)}
+.mass-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 70%;border-radius:16px}
+.home.hero-photo .wrap{min-height:min(440px,calc(100vh - 130px));padding-block:30px}
+.hero-photo::before{background:linear-gradient(90deg,rgba(35,22,16,.78) 0%,rgba(35,22,16,.5) 50%,rgba(35,22,16,.12) 100%)}
+.hero-promo{max-width:340px}
+.hero-promo .pb-creative .pb-photo{aspect-ratio:5.2}
+.hero-promo .promo-banner.pb-creative .pb-title,.hero-promo .promo-welcome-2027.pb-creative .pb-title{font-size:clamp(1.7rem,6cqw,2.2rem)}
+.hero-promo .pb-creative .pb-copy{padding:12px 16px 14px}
+.hero-promo .pb-creative .pb-sub,.hero-promo .pb-creative .pb-benefit{font-size:14px}
+.hero-promo .pb-creative .pb-btn{padding:10px 14px;font-size:14px}
+.rv-car{position:relative;max-width:720px;margin:0 auto;text-align:center;min-height:132px}
+.rv-car figure{margin:0;display:none}.rv-car figure.on,.rv-car:not(.js) figure:first-child{display:block;animation:rvin .5s}
+.rv-car p{margin:6px 0 8px;font:italic 500 20px/1.4 "Cormorant",Georgia,serif}
+.rv-car cite{font-size:13px;color:var(--muted);font-style:normal}
+.rv-dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.rv-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #1F4350;background:transparent;cursor:pointer}
+.rv-dots button[aria-current="true"]{background:#A9532F;border-color:#A9532F}
+@keyframes rvin{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.rv-car figure.on{animation:none}}
+.avis-home{padding:24px 0}
+/* Page bons cadeaux : bannière d'abord, texte compact */
+.gift-lead{padding:18px 0 10px!important}
+.gift-lead h1{font-size:clamp(30px,4vw,44px)!important}
+.gift-lead .intro{margin:10px auto 14px!important}
+.fam .grid+*{margin:0}
+.mass-extra{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+@media(max-width:700px){.mass-extra{grid-template-columns:1fr}}
+/* Menu : alignement homogène (aussi sur la page bons cadeaux) */
+@media(min-width:900px){.sh-nav>a,.sh-more>summary{display:inline-flex;align-items:center;height:36px;line-height:1;margin:0;padding:0 2px;box-sizing:border-box}}
+.buy-title{font-size:clamp(24px,3vw,32px)!important;margin:18px 0 12px!important}
+body:has(.gift-lead){background:#FAF6EF}
+.chips a.chip{background:#1F4350;color:#fff;border:1px solid #1F4350;font-size:inherit}
+.chips a.chip small{color:#E9C98A}
+.chips a.chip:hover,.chips a.chip:focus-visible{background:#fff;color:#1F4350;border-color:#A9532F}
+.chips a.chip:hover small,.chips a.chip:focus-visible small{color:#A9532F}
