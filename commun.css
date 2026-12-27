@@ -5,7 +5,7 @@
 @font-face{font-family:"Jost";font-weight:400;src:url(/fonts/jost-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Jost";font-weight:500;src:url(/fonts/jost-latin-500-normal.woff2) format("woff2");font-display:swap}
 header.sh{position:sticky;top:0;z-index:60;background:rgba(255,252,247,.97);color:#2B1F1C;border-bottom:1px solid #E8DECF;font:400 15px/1.4 "Jost",system-ui,sans-serif;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.sh-in,.sf-in{width:min(1240px,100% - 40px);margin-inline:auto}
+.sh-in,.sf-in{width:min(1080px,100% - 40px);margin-inline:auto}
 .sh-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;min-height:56px}
 .sh a{color:inherit;text-decoration:none}
 .sh-left{display:flex;align-items:center;gap:10px}
@@ -120,7 +120,7 @@ body .gift-lead h1 em{color:#2c4859}
 @media(min-width:900px){
 .sh-in{grid-template-columns:auto 1fr auto;gap:24px}
 .sh .sh-brand{grid-column:1;grid-row:1;justify-self:start}
-.sh-nav{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:flex-start;gap:4px 26px;margin-left:12px}
+.sh-nav{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:flex-end;gap:4px 28px;margin-left:0}
 header.sh .sh-book{grid-column:3;grid-row:1;justify-self:end}
 .sh-burger,.sh-menu{display:none!important}
 .sh-nav>a,.sh-more>summary{font:500 15px/1 "Jost",sans-serif;color:#2B1F1C;padding:8px 2px;border-bottom:2px solid transparent;cursor:pointer;list-style:none}
