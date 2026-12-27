@@ -1,4 +1,7 @@
-// Accueil : avis Google en cartes, défilement automatique. Aucun appel externe : textes déjà dans la page.
+// Accueil : avis Google en cartes, défilement automatique.
+// Sans clé (data-cle vide sur #rvCar), en cas d'erreur ou de quota atteint : les avis déjà dans la page restent.
+// Avec clé : un seul appel à Google par visite de la section, rien n'est conservé (règle Google).
+// Quota à garder dans Google Cloud : 32 GetPlaceRequest par jour, sinon le service devient payant.
 (function () {
   var car = document.getElementById('rvCar'), nav = document.getElementById('rvNav');
   if (!car || !nav || car.children.length < 2) return;
@@ -38,4 +41,52 @@
   document.addEventListener('visibilitychange', play);
   if ('IntersectionObserver' in window) new IntersectionObserver(function (x) { seen = x[x.length - 1].isIntersecting; play(); }, { threshold: 0.3 }).observe(car);
   else { seen = true; play(); }
+
+  var key = car.getAttribute('data-cle');
+  if (!key || !('IntersectionObserver' in window)) return;
+  function el(tag, text, cls) {
+    var n = document.createElement(tag);
+    if (text) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  }
+  function link(text, url) {
+    var a = el('a', text);
+    if (/^https:\/\//.test(url || '')) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
+  function card(r) {
+    var who = r.authorAttribution || {}, body = r.text || r.originalText || {}, n = r.rating;
+    if (!body.text || !who.displayName || !(n >= 1 && n <= 5)) return null;
+    var f = el('figure', '', 'q'), s = el('span', '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(n), 'stars'), c = el('cite');
+    s.setAttribute('role', 'img'); s.setAttribute('aria-label', n + ' étoiles sur 5');
+    if (/^https:\/\//.test(who.photoUri || '')) {
+      var i = el('img'); i.alt = ''; i.width = i.height = 28; i.referrerPolicy = 'no-referrer'; i.src = who.photoUri; c.append(i);
+    }
+    var from = r.originalText && r.originalText.languageCode, done = from && body.languageCode && from.slice(0, 2) !== body.languageCode.slice(0, 2);
+    c.append(link(who.displayName, who.uri), ' · ', link('Avis Google', r.googleMapsUri), (done ? ', traduit' : '') + (r.relativePublishTimeDescription ? ' · ' + r.relativePublishTimeDescription : ''));
+    f.append(s, el('p', '« ' + body.text.trim() + ' »'), c);
+    return f;
+  }
+  function live() {
+    // Réponse trop lente : on garde les avis de la page, pour ne pas changer les cartes pendant la lecture.
+    var stop = new AbortController(), limit = setTimeout(function () { stop.abort(); }, 5000);
+    fetch('https://places.googleapis.com/v1/places/ChIJlWuC86F7jEcRk5HXPHpgX24?languageCode=fr', {
+      signal: stop.signal, credentials: 'omit', referrerPolicy: 'origin', cache: 'no-store',
+      headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'rating,userRatingCount,reviews' }
+    }).then(function (x) { if (!x.ok) throw new Error(x.status); return x.json(); }).then(function (d) {
+      clearTimeout(limit);
+      var cards = (d.reviews || []).map(card).filter(Boolean);
+      if (cards.length < 3 || !(d.rating >= 1 && d.rating <= 5) || !(d.userRatingCount > 0)) return;
+      car.replaceChildren.apply(car, cards); car.scrollLeft = 0;
+      var note = d.rating.toFixed(1).replace('.', ',');
+      document.getElementById('rvTotal').textContent = note + ' · ' + d.userRatingCount + ' avis, lire sur Google →';
+      document.getElementById('rvNote').hidden = false;
+      play();
+    }).catch(function () {});
+  }
+  var near = new IntersectionObserver(function (x) {
+    if (x.some(function (i) { return i.isIntersecting; })) { near.disconnect(); live(); }
+  }, { rootMargin: '200px 0px' });
+  near.observe(car);
 }());
