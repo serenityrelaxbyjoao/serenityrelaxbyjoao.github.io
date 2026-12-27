@@ -99,3 +99,9 @@
  .serenity-editorial .sig-prices>div{min-width:80px}
  .serenity-booking #bookingCard h1{font-size:29px}
 }
+
+/* Keep the purchase heading below the sticky header and strengthen contrast. */
+.serenity-gift #acheter{scroll-margin-top:150px;font-family:"Cormorant",Georgia,serif;font-weight:500;font-size:clamp(30px,3vw,38px)}
+.serenity-gift .gift-lead h1{font-family:"Cormorant",Georgia,serif;font-weight:500}
+.serenity-gift .gift-lead .intro,.serenity-gift .gift-overview .note{color:#43545a}
+@media(max-width:480px){.serenity-gift #acheter{scroll-margin-top:175px}}
