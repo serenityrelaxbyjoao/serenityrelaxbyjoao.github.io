@@ -1,0 +1,36 @@
+/* Accueil : photo réelle du cabinet en fond, bannière d'offre à la place de l'ancienne photo latérale. */
+.hero-photo{position:relative;isolation:isolate;color:#fff;background:#2a1a12;overflow:hidden}
+.hero-photo .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:-2}
+.hero-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(35,22,16,.84) 0%,rgba(35,22,16,.62) 46%,rgba(35,22,16,.2) 100%)}
+.home.hero-photo .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;min-height:min(580px,calc(100vh - 130px));padding-block:44px}
+.hero-photo .eyebrow{margin:0 0 14px;font:500 12.5px/1.2 "Jost",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E9C98A}
+.hero-photo h1{font-size:clamp(2.5rem,4.8vw,4.2rem);line-height:1.04;color:#fff;margin:0 0 16px;max-width:12em}
+.hero-photo h1 em{display:block;color:#F0C79A}
+.hero-photo .lead{color:#F6EDE2;font-size:18px;max-width:34em;margin:0}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-photo .btn-gold{background:#A9532F;color:#fff;border-color:#A9532F}.hero-photo .btn-gold:hover{background:#8f4426}
+.hero-photo .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}.hero-photo .btn-ghost:hover{background:#fff;color:#2B1F1C}
+.hero-photo .proof{margin-top:22px;font-size:14px;color:#EADBC8}.hero-photo .proof a{color:#EADBC8}.hero-photo .proof b{color:#fff}
+.hero-promo{justify-self:end;width:100%;max-width:440px}
+.hero-promo .promo-banner.pb-creative{padding:0}
+.hero-promo .promo-banner.pb-creative .pb-frame{border-radius:16px;box-shadow:0 24px 50px -24px rgba(0,0,0,.6)}
+.hero-promo .promo-banner.pb-creative .pb-title{font-size:clamp(2.4rem,9cqw,3.6rem)}
+.hero-promo .promo-welcome-2027.pb-creative .pb-title{font-size:clamp(2.1rem,8cqw,3.1rem)}
+.hero-promo .pb-creative .pb-photo{aspect-ratio:3.1}
+.hero-promo .pb-creative .pb-copy{padding:18px 20px 20px}
+.choix .lead{margin-bottom:22px}
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cards4 a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.cards4 a:hover{border-color:#A9532F;transform:translateY(-2px)}
+.cards4 h3{margin:0 0 6px;font-size:25px}.cards4 p{margin:0;color:var(--muted);font-size:14.5px}
+.cards4 span{display:inline-block;margin-top:10px;color:#A9532F;font-size:13px;letter-spacing:.07em;text-transform:uppercase;font-weight:500}
+.gift-line{margin:18px 0 0;text-align:center}.gift-line a{color:#A9532F;font-weight:500;letter-spacing:.04em}
+.joao-home{padding:44px 0}
+.joao-home .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:48px;align-items:center}
+.joao-home img{width:100%;height:auto;max-width:340px;max-height:440px;aspect-ratio:4/5;object-fit:cover;border-radius:18px;justify-self:center}
+.joao-home .eyebrow{color:#A9532F;font:500 12.5px/1.2 "Jost",sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+.joao-home h2{font-size:clamp(2rem,3.6vw,3rem);margin:0 0 12px}
+.joao-home p{max-width:40em}
+.joao-home .btn{margin-top:10px}
+@media(max-width:1000px){.cards4{grid-template-columns:1fr 1fr}.home.hero-photo .wrap{grid-template-columns:1fr;gap:26px;min-height:0;padding-block:34px}.hero-promo{justify-self:start;max-width:560px}.hero-photo::before{background:linear-gradient(180deg,rgba(35,22,16,.78),rgba(35,22,16,.62))}}
+@media(max-width:700px){.cards4{grid-template-columns:1fr}.joao-home .wrap{grid-template-columns:1fr;gap:20px}.hero-photo h1{font-size:2.3rem}.hero-photo .lead{font-size:16.5px}.hero-promo .pb-creative .pb-photo{display:none}.hero-photo .btn{width:100%}}

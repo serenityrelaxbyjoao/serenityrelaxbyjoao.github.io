@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
-const V = 14;
+const V = 15;
 
 const MENU = [
   ['/', 'Accueil'],
@@ -15,6 +15,12 @@ const MENU = [
 const menuHtml = p => MENU.map(m => Array.isArray(m)
   ? `<a href="${m[0]}"${cur(p, m[0])}>${m[1]}</a>`
   : `<details class="sh-sub"${m.sub.some(([h]) => cur(p, h)) ? ' open' : ''}><summary>${m.t}</summary>${m.sub.map(([h, t]) => `<a href="${h}"${cur(p, h)}>${t}</a>`).join('')}</details>`).join('');
+const NAV = [['/massages.html', 'Massages'], ['/signature.html', 'Signature'], ['/qui-suis-je.html', 'João'], ['/bons-cadeaux/', 'Bons cadeaux'],
+  { t: 'Le cabinet', sub: [['/notre-espace.html', 'Notre espace'], ['/premiere-visite.html', 'Votre première visite'], ['/avis.html', 'Avis patients'], ['/infos-pratiques.html', 'Infos pratiques &amp; accès'], ['/faq.html', 'FAQ']] },
+  ['/contact.html', 'Contact']];
+const navHtml = p => NAV.map(m => Array.isArray(m)
+  ? `<a href="${m[0]}"${cur(p, m[0])}>${m[1]}</a>`
+  : `<details class="sh-more"><summary>${m.t}</summary><div class="sh-drop">${m.sub.map(([h, t]) => `<a href="${h}"${cur(p, h)}>${t}</a>`).join('')}</div></details>`).join('');
 /* home : en-tête posé sur la photo. bar : barre fixe en bas sur téléphone. track : app.js suit le clic « Réserver ». */
 const PAGES = {
   'index.html': { bar: true, track: true },
@@ -27,7 +33,7 @@ const PAGES = {
   'newsletter/index.html': {}, '404.html': {},
 };
 const cur = (p, href) => p.here === href ? ' aria-current="page"' : '';
-const HEAD = `<link rel="stylesheet" href="/commun.css?v=${V}"><script src="/offres.js?v=1"></script><script src="/site-menu.js?v=4" defer></script><link rel="stylesheet" href="/campagnes.css?v=1"><script src="/bandeau-offre.js?v=4" defer></script>`;
+const HEAD = `<link rel="stylesheet" href="/commun.css?v=${V}"><script src="/offres.js?v=1"></script><script src="/site-menu.js?v=5" defer></script><link rel="stylesheet" href="/campagnes.css?v=1"><script src="/bandeau-offre.js?v=4" defer></script>`;
 /* BARRE D'OFFRE FIXE : modifier les textes et les dates ICI, puis lancer node scripts/commun.cjs */
 /* Calendrier des offres (heure de Genève, changement automatique à minuit) :
    26.12.2026 → 31.12.2026 : OFFRE DE FIN D’ANNÉE (bons cadeaux seulement) ; 01.01.2027 → 01.03.2027 : WELCOME 2027 ;
@@ -52,6 +58,7 @@ const offre = () => `<aside class="sh-offer" id="offerBar" hidden><b id="offerTi
 const header = p => `<header class="sh"><div class="sh-in">
   <div class="sh-left"><button class="sh-burger" type="button" aria-label="Menu" aria-controls="shMenu" aria-expanded="false"><i></i><span>Menu</span></button><a class="sh-book" href="/reservation/?lang=fr"${p.track ? ' data-book=""' : ''}${cur(p, '/reservation/')}>Réserver</a></div>
   <a class="sh-brand" href="/" aria-label="Serenity &amp; Relax by João, accueil"><b>Serenity &amp; Relax</b><small>by João</small></a>
+  <nav class="sh-nav" aria-label="Navigation principale">${navHtml(p)}</nav>
 </div>
   <nav class="sh-menu" id="shMenu" aria-label="Menu principal">${menuHtml(p)}</nav>
 ${offre()}</header>`;

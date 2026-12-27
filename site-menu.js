@@ -7,4 +7,6 @@
   document.addEventListener('click', function (e) { if (header.classList.contains('open') && !header.contains(e.target)) set(false); });
   header.querySelectorAll('.sh-menu a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('open')) { set(false); btn.focus(); } });
+  document.addEventListener('click', function (e) { header.querySelectorAll('.sh-more[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') header.querySelectorAll('.sh-more[open]').forEach(function (d) { d.removeAttribute('open'); }); });
 })();
