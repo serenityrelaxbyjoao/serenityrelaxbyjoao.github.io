@@ -10,6 +10,7 @@ BASE = "http://localhost/"
 orders = []
 errors = []
 receipt = {}  # rempli : la réservation simulée réussit
+replayed = False
 
 
 def scroll_terms_to_end(page):
@@ -50,7 +51,7 @@ def serve(route):
     if path.endswith("createBookingV2"):
         orders.append(route.request.post_data_json)
         if receipt:
-            return route.fulfill(json=dict(ok=True, receipt=receipt))
+            return route.fulfill(json=dict(ok=True, receipt=receipt, repeated=replayed))
         if orders[-1]["code"] == "GOOGLE30":
             return route.fulfill(json=dict(ok=False, code="offer-changed"))
         return route.fulfill(json=dict(ok=False, code="slot-unavailable"))
@@ -169,10 +170,13 @@ def recover(page, lang):
     assert orders[-1]["expectedMinutes"] == 60 and not orders[-1]["code"]
 
 
-def confirmed(page, review):
+def confirmed(page, review, url=None, repeated=False):
     """Réservation simulée réussie : agenda si l'horaire est acquis, jamais de bouton de fiche sans adresse."""
+    global replayed
+    replayed = repeated
     receipt.update(serviceId="therapeutique", service="Test", totalMinutes=60, price=110,
                    date="2026-12-18", time="17:00", location="Cointrin, Genève", review=review)
+    if url: receipt["anamnesisUrl"] = url
     page.goto("about:blank")
     page.goto(BASE + "reservation/?lang=fr&service=therapeutique")
     here(page, "#durations button"); page.locator("#durations button").first.click()
@@ -188,7 +192,9 @@ def confirmed(page, review):
     page.check("#healthOk"); page.check("input[name=newsletterChoice][value=no]")
     page.click("#submit")
     page.locator("#doneCard").wait_for()
-    assert page.locator("#anamRow").is_hidden()
+    visible = bool(url and url.startswith("https://serenityrelaxbyjoao.ch/fiche/#") and not review and not repeated)
+    assert page.locator("#anamRow").is_visible() is visible
+    if visible: assert page.get_attribute("#anamLink", "href") == url
     assert page.locator("#doneAgenda").is_visible() is (not review)
     if not review:
         assert "dates=20261218T170000/20261218T180000" in page.get_attribute("[data-agenda=google]", "href")
@@ -197,6 +203,7 @@ def confirmed(page, review):
     if os.getenv("CAPTURE"):
         page.screenshot(path=os.path.join(os.environ["CAPTURE"], "done_%s_%d.png" % (review, page.viewport_size["width"])))
     receipt.clear()
+    replayed = False
 
 
 def mobile(page):
@@ -240,6 +247,11 @@ with sync_playwright() as pw:
     recover(tab, "en")
     confirmed(tab, False)
     confirmed(tab, True)
+    token_url = "https://serenityrelaxbyjoao.ch/fiche/#" + "A"*43
+    confirmed(tab, False, token_url)
+    confirmed(tab, True, token_url)
+    confirmed(tab, False, token_url, repeated=True)
+    confirmed(tab, False, "https://evil.invalid/fiche/#" + "A"*43)
     mobile(tab)
     browser.close()
     assert not errors, errors
