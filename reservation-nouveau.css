@@ -55,7 +55,7 @@ body #cookieBar button.ck-more{border:0;background:none;color:#1f4350}
 
 /* Ordinateur : chaque étape tient sur un écran, sans défilement ; le résumé reste fixe à côté */
 @media(min-width:1000px){
- .ql.wrap,.wrap.ql{width:min(1180px,100% - 48px);padding-top:10px;padding-bottom:0}
+ .ql.wrap,.wrap.ql{width:min(1080px,100% - 40px);padding-top:10px;padding-bottom:0}
  .ql .card{padding:12px 22px 12px}
  .ql-head{margin:0}
  .ql-head .sub{display:none}
