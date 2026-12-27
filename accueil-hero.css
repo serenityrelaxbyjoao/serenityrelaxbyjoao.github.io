@@ -39,3 +39,64 @@
 .joao-home img{max-width:300px;max-height:380px}
 @media(max-width:1000px){.joao-home .wrap{grid-template-columns:.6fr 1.4fr;gap:28px}.joao-home img{max-width:240px;max-height:300px}.hero-promo{max-width:520px}.hero-promo .pb-creative .pb-photo{aspect-ratio:3.6}}
 @media(max-width:700px){.joao-home .wrap{grid-template-columns:1fr}.joao-home img{max-width:220px;max-height:275px;justify-self:start}.hero-promo{max-width:none}}
+
+/* Massages : familles en tiroirs, cartes en colonnes, durées cliquables vers la réservation */
+.fam{border:1px solid var(--line);border-radius:16px;background:#fff;margin:0 0 14px;overflow:hidden}
+.fam[hidden]{display:none}
+.fam>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:14px;padding:16px 22px;font:500 26px/1.2 "Cormorant",Georgia,serif;color:#1F4350}
+.fam>summary::-webkit-details-marker{display:none}
+.fam>summary small{font:400 14px/1.3 "Jost",sans-serif;color:var(--muted)}
+.fam>summary::after{content:"▾";margin-left:auto;font-size:16px;color:#A9532F;transition:transform .2s}
+.fam:not([open])>summary::after{transform:rotate(-90deg)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 18px 18px}
+.grid .dish{display:flex;flex-direction:column;padding:18px;border:1px solid var(--line);border-radius:14px;background:#FAF6EF}
+.grid .dish h3{margin:0 0 6px;font-size:22px}
+.grid .dish p{flex:1;margin:0 0 14px;font-size:14.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:flex;flex-direction:column;align-items:center;min-width:84px;padding:8px 14px;border:1px solid #1F4350;border-radius:12px;background:#fff;color:#1F4350;text-decoration:none;line-height:1.2}
+.chip small{font-size:12px;color:var(--muted)}.chip b{font-size:18px;font-weight:500}
+.chip:hover,.chip:focus-visible{background:#1F4350;color:#fff}.chip:hover small,.chip:focus-visible small{color:#e3c88f}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.fam>summary{font-size:23px;flex-wrap:wrap;gap:4px 12px}}
+
+.grid .dish{text-align:left}.grid .dish h3{text-align:left}.chips{justify-content:flex-start}
+
+/* Ajustements v3 : puces bleues (blanches au survol), photo réduite, bannière compacte, avis en carrousel */
+.chip{background:#1F4350;color:#fff;border-color:#1F4350}.chip small{color:#E9C98A}
+.chip:hover,.chip:focus-visible{background:#fff;color:#1F4350;border-color:#A9532F}.chip:hover small,.chip:focus-visible small{color:#A9532F}
+.sig-chips{margin-top:14px}.sig-chips .chip{align-items:flex-start;padding:10px 16px}
+.mass-photo{margin:0 auto 22px;width:min(100%,640px)}
+.mass-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 70%;border-radius:16px}
+.home.hero-photo .wrap{min-height:min(440px,calc(100vh - 130px));padding-block:30px}
+.hero-photo::before{background:linear-gradient(90deg,rgba(35,22,16,.78) 0%,rgba(35,22,16,.5) 50%,rgba(35,22,16,.12) 100%)}
+.hero-promo{max-width:340px}
+.hero-promo .pb-creative .pb-photo{aspect-ratio:5.2}
+.hero-promo .promo-banner.pb-creative .pb-title,.hero-promo .promo-welcome-2027.pb-creative .pb-title{font-size:clamp(1.7rem,6cqw,2.2rem)}
+.hero-promo .pb-creative .pb-copy{padding:12px 16px 14px}
+.hero-promo .pb-creative .pb-sub,.hero-promo .pb-creative .pb-benefit{font-size:14px}
+.hero-promo .pb-creative .pb-btn{padding:10px 14px;font-size:14px}
+.rv-car{position:relative;max-width:720px;margin:0 auto;text-align:center;min-height:132px}
+.rv-car figure{margin:0;display:none}.rv-car figure.on,.rv-car:not(.js) figure:first-child{display:block;animation:rvin .5s}
+.rv-car p{margin:6px 0 8px;font:italic 500 20px/1.4 "Cormorant",Georgia,serif}
+.rv-car cite{font-size:13px;color:var(--muted);font-style:normal}
+.rv-dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.rv-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #1F4350;background:transparent;cursor:pointer}
+.rv-dots button[aria-current="true"]{background:#A9532F;border-color:#A9532F}
+@keyframes rvin{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.rv-car figure.on{animation:none}}
+.avis-home{padding:24px 0}
+/* Page bons cadeaux : bannière d'abord, texte compact */
+.gift-lead{padding:18px 0 10px!important}
+.gift-lead h1{font-size:clamp(30px,4vw,44px)!important}
+.gift-lead .intro{margin:10px auto 14px!important}
+.fam .grid+*{margin:0}
+.mass-extra{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+@media(max-width:700px){.mass-extra{grid-template-columns:1fr}}
+/* Menu : alignement homogène (aussi sur la page bons cadeaux) */
+@media(min-width:900px){.sh-nav>a,.sh-more>summary{display:inline-flex;align-items:center;height:36px;line-height:1;margin:0;padding:0 2px;box-sizing:border-box}}
+.buy-title{font-size:clamp(24px,3vw,32px)!important;margin:18px 0 12px!important}
+body:has(.gift-lead){background:#FAF6EF}
+.chips a.chip{background:#1F4350;color:#fff;border:1px solid #1F4350;font-size:inherit}
+.chips a.chip small{color:#E9C98A}
+.chips a.chip:hover,.chips a.chip:focus-visible{background:#fff;color:#1F4350;border-color:#A9532F}
+.chips a.chip:hover small,.chips a.chip:focus-visible small{color:#A9532F}
