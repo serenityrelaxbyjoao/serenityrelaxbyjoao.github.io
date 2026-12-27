@@ -16,8 +16,9 @@
 <!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=14"><script src="/offres.js?v=1"></script><script src="/site-menu.js?v=4" defer></script><link rel="stylesheet" href="/campagnes.css?v=2"><script src="/bandeau-offre.js?v=4" defer></script><!-- /commun:tete -->
 <link rel="stylesheet" href="/nouveau.css?v=2">
 <script src="/consent.js?v=3" defer></script>
+<link rel="stylesheet" href="/pages-visuelles.css?v=1">
 </head>
-<body>
+<body class="serenity-editorial page-signature">
 <a class="skip" href="#top">Aller au contenu</a>
 <!-- commun:en-tete --><header class="sh"><div class="sh-in">
   <div class="sh-left"><button class="sh-burger" type="button" aria-label="Menu" aria-controls="shMenu" aria-expanded="false"><i></i><span>Menu</span></button><a class="sh-book" href="/reservation/?lang=fr" data-book="">Réserver</a></div>
@@ -27,23 +28,23 @@
 <aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a id="offerLink" href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
 <script>document.addEventListener('DOMContentLoaded',function(){var O=window.SR_OFFERS||[],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;var l=document.getElementById('offerLink');l.textContent=o.cta;l.href=o.href;document.getElementById('offerBar').hidden=false});</script></header><!-- /commun:en-tete -->
 <main id="top">
-<section class="page-hero"><div class="wrap"><p class="eyebrow">Le choix de João</p><h1>Serenity <em>Signature.</em></h1><p class="lead">Un massage entièrement sur mesure, composé pour vous. Rien n’est précipité.</p></div></section>
-<section><div class="wrap" style="max-width:860px">
+<section class="page-hero editorial-split signature-hero"><div class="wrap"><div class="editorial-copy"><p class="eyebrow">Le choix de João</p><h1>Serenity <em>Signature.</em></h1><p class="lead">Un massage entièrement sur mesure, composé pour vous. Rien n’est précipité.</p><p style="margin-top:22px"><a class="sig-book" href="/reservation/?lang=fr&service=signature">Réserver Serenity Signature</a></p></div><figure class="sig-photo editorial-photo signature-photo"><img src="/images/accueil/pierres-chaudes-900.webp" srcset="/images/accueil/pierres-chaudes-560.webp 560w, /images/accueil/pierres-chaudes-900.webp 900w" sizes="(max-width:760px) 92vw, 430px" width="900" height="1350" alt="Massage aux pierres chaudes au cabinet de Cointrin" loading="eager" decoding="async"></figure></div></section>
+<section class="signature-content"><div class="wrap">
 <style>.sig-photo{margin:0 0 26px}.sig-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 56%;border-radius:18px}@media(max-width:600px){.sig-photo img{aspect-ratio:4/5}}.sig-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:700px){.sig-tiers{grid-template-columns:1fr}}.sig-book{display:inline-block;padding:13px 28px;background:#1F4350;color:#fff;border:1px solid #b88a3e;border-radius:2px;font:500 15px/1 "Jost",sans-serif;text-decoration:none}.sig-book:hover{background:#17323d}.sig-tiers .info h3{margin-bottom:2px}.sig-tiers .sig-min{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#765621;margin:0}</style>
-<figure class="sig-photo"><img src="/images/accueil/pierres-chaudes-900.webp" srcset="/images/accueil/pierres-chaudes-560.webp 560w, /images/accueil/pierres-chaudes-900.webp 900w" sizes="(max-width:900px) 92vw, 860px" width="900" height="1350" alt="Massage aux pierres chaudes au cabinet de Cointrin" loading="eager" decoding="async"></figure>
-<p>Le Serenity Signature est une expérience de massage entièrement sur mesure, qui associe différentes techniques selon vos besoins, vos envies et la durée choisie. Des mouvements fluides et enveloppants, des techniques de relaxation profonde, de libération myofasciale et de drainage, associés à la chaleur des huiles et des pierres chaudes. Ensemble, nous personnalisons votre séance en choisissant les techniques, les zones à privilégier, l’intensité de la pression et le rythme du massage. Chaque séance est unique, pensée pour vous offrir un véritable moment de détente et de lâcher-prise.</p>
-<div class="info-grid sig-tiers" style="margin-top:26px">
+
+
+<div class="info-grid sig-tiers">
 <div class="info"><p class="sig-min">60 minutes</p><h3>Séance découverte</h3><p style="font-size:30px;margin:6px 0">120.–</p><p>Une première expérience Signature, pour faire connaissance.</p></div>
 <div class="info"><p class="sig-min">90 minutes</p><h3>Expérience approfondie</h3><p style="font-size:30px;margin:6px 0">170.–</p><p>Le temps de composer une séance plus complète.</p></div>
 <div class="info"><p class="sig-min">120 minutes</p><h3>Expérience Signature intégrale</h3><p style="font-size:30px;margin:6px 0">220.–</p><p>L’expérience la plus complète, sans regarder l’heure.</p></div>
 </div>
-<h2 style="margin-top:36px">Comment se déroule la séance</h2>
+<div class="signature-details"><p>Le Serenity Signature est une expérience de massage entièrement sur mesure, qui associe différentes techniques selon vos besoins, vos envies et la durée choisie. Des mouvements fluides et enveloppants, des techniques de relaxation profonde, de libération myofasciale et de drainage, associés à la chaleur des huiles et des pierres chaudes. Ensemble, nous personnalisons votre séance en choisissant les techniques, les zones à privilégier, l’intensité de la pression et le rythme du massage. Chaque séance est unique, pensée pour vous offrir un véritable moment de détente et de lâcher-prise.</p><h2 style="margin-top:28px">Comment se déroule la séance</h2>
 <p>Nous commençons par un temps d’écoute : vos tensions, ce qui vous fatigue, ce dont vous avez besoin aujourd’hui. Je compose ensuite la séance avec vous, et j’adapte la pression et le rythme tout au long du massage.</p>
 <p>Il n’y a pas de protocole fixe : deux séances Signature ne se ressemblent jamais.</p>
 <h2 style="margin-top:28px">Pour qui</h2>
 <p>Pour celles et ceux qui veulent prendre vraiment le temps, pour une occasion à marquer, ou pour un cadeau. La Signature existe aussi en <a href="/bons-cadeaux/">bon cadeau</a>.</p>
-<p style="margin-top:22px"><a class="sig-book" href="/reservation/?lang=fr&service=signature">Réserver Serenity Signature</a></p>
-</div></section>
+
+</div></div></section>
 </main>
 <!-- commun:pied --><footer class="sf"><div class="sf-in sf-info">
   <p><b>Serenity &amp; Relax by João</b><br>Alpha Business Center, chemin de Joinville 26<br>1216 Cointrin, Genève</p>

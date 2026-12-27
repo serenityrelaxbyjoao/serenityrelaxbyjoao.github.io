@@ -1,0 +1,30 @@
+name: Serenity visual review (local only)
+on:
+  pull_request:
+    branches: [main]
+    paths: ['pages-visuelles.css','scripts/test-site-visual.mjs','.github/workflows/site-visual-review.yml']
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [accueil, commercial, cabinet, contact, documents]
+    name: visual-${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8090 --bind 127.0.0.1 >/tmp/site-visual.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8090/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/test-site-visual.mjs ${{ matrix.group }}

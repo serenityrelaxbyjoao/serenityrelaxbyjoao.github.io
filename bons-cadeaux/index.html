@@ -185,8 +185,10 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
 .offer-text .offer-btn{padding:8px 16px!important;font-size:14px!important;align-self:flex-start}
 .offer-strip>h2{margin-bottom:8px!important}
 </style>
+<link rel="stylesheet" href="/accueil-campagne.css?v=1">
+<link rel="stylesheet" href="/pages-visuelles.css?v=1">
 </head>
-<body>
+<body class="serenity-gift">
 <!-- commun:en-tete --><header class="sh"><div class="sh-in">
   <div class="sh-left"><button class="sh-burger" type="button" aria-label="Menu" aria-controls="shMenu" aria-expanded="false"><i></i><span>Menu</span></button><a class="sh-book" href="/reservation/?lang=fr">Réserver</a></div>
   <a class="sh-brand" href="/" aria-label="Serenity &amp; Relax by João, accueil"><b>Serenity &amp; Relax</b><small>by João</small></a>
@@ -195,7 +197,7 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
 <aside class="sh-offer" id="offerBar" hidden><b id="offerTitle"></b><span class="of-long" id="offerText"></span><span class="of-short" id="offerShort"></span><a id="offerLink" href="/reservation/?lang=fr">Choisir mon horaire</a></aside>
 <script>document.addEventListener('DOMContentLoaded',function(){var O=window.SR_OFFERS||[],d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'}),o=O.filter(function(x){return d>=x.du&&d<=x.au})[0];if(!o)return;document.getElementById('offerTitle').textContent=o.titre;document.getElementById('offerText').textContent=o.texte;document.getElementById('offerShort').textContent=o.court;var l=document.getElementById('offerLink');l.textContent=o.cta;l.href=o.href;document.getElementById('offerBar').hidden=false});</script></header><!-- /commun:en-tete -->
 <main>
-<div class="gift-lead">
+<div class="gift-overview"><div class="gift-lead">
 <p class="gift-kicker">Bons cadeaux &nbsp; · &nbsp; Cointrin, Genève</p>
 <h1>Offrez du temps <em>à ceux que vous aimez.</em></h1>
 <p class="intro">Choisissez le massage, ajoutez un mot et recevez votre bon par e-mail après le paiement. <span id="previewTerms"></span></p>
@@ -204,7 +206,7 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
 <!--strip-->
 <section class="offer-strip" id="offres" aria-label="Offres du moment" hidden>
 <h2>Offres du moment</h2>
-<div data-promo-banner hidden></div>
+<div class="compact-campaign" data-promo-banner hidden></div>
 <div class="offer-cards">
 <article class="offer-card" id="offerGoogle30" hidden>
 <div class="offer-text"><span class="offer-tag">Nouveaux patients</span><h3>GOOGLE30 – 30 minutes offertes</h3><p>30 minutes offertes pour votre première séance de 60 minutes ou plus. Offre réservée aux nouveaux patients, non cumulable avec d’autres offres, bons cadeaux ou forfaits.</p><p data-offer-end></p><a class="offer-btn" href="/reservation/?lang=fr&amp;code=GOOGLE30">Réserver avec GOOGLE30</a></div>
@@ -213,6 +215,7 @@ if(!CSS.supports('field-sizing','content')){document.addEventListener('input',fu
 <p class="note" data-offer-id="fin-annee" hidden>Pendant les fêtes de fin d’année, les séances sont proposées sur rendez-vous, selon les disponibilités indiquées dans le calendrier.</p>
 </section>
 <!--/strip-->
+</div>
 <h2 class="buy-title" id="acheter">Acheter un bon cadeau</h2>
 <div class="layout">
 <form id="giftForm" novalidate>
