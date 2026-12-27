@@ -149,3 +149,9 @@ body:has(.gift-lead) .offer-strip>h2{letter-spacing:.2em}
 /* Contact : le formulaire s'aligne sur le bord gauche des cartes d'adresse et de contact */
 .contact-form .wrap{max-width:none}
 .contact-form form,.contact-form h2,.contact-form .eyebrow{max-width:760px}
+
+/* Signature : trois durées toujours sur une ligne */
+.sig-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px}
+.sig-chips .chip{min-width:0;align-items:flex-start}
+.sig-chips .chip small{white-space:normal}
+@media(max-width:600px){.sig-chips{grid-template-columns:1fr}}

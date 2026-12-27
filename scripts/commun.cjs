@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
-const V = 18;
+const V = 19;
 
 const MENU = [
   ['/', 'Accueil'],

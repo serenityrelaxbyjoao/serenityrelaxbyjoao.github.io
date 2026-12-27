@@ -130,3 +130,10 @@ header.sh .sh-book{grid-column:3;grid-row:1;justify-self:end}
 .sh-drop a{padding:10px 14px;font:500 15px/1.2 "Jost",sans-serif;border-radius:8px;color:#2B1F1C}
 .sh-drop a:hover,.sh-drop a[aria-current]{background:#F1E8D8;color:#A9532F}
 }
+
+/* Alignement du menu sur toutes les pages (même sans accueil-hero.css) */
+@media(min-width:900px){
+.sh-nav>a,.sh-more>summary{display:inline-flex;align-items:center;height:36px;line-height:1;margin:0;padding:0 2px;box-sizing:border-box;vertical-align:middle}
+.sh-more{display:inline-flex;align-items:center;height:36px}
+header.sh .sh-more>summary{height:36px!important;min-height:0!important;padding:0 2px!important;margin:0!important;display:inline-flex!important;align-items:center!important;line-height:1!important;font:500 15px/1 "Jost",sans-serif!important;border-bottom:2px solid transparent}
+}
