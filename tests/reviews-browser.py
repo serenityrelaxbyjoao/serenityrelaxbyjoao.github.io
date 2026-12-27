@@ -22,7 +22,7 @@ def serve(route):
     return route.fulfill(path=f)
 
 with sync_playwright() as pw:
-    # Accueil 2027 : section statique « Avis Google » (3 citations, lien vers /avis.html), sans carrousel ni API Google.
+    # Accueil 2027 : 6 avis Google en cartes, défilement automatique, liens vers Google, sans API payante.
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
     for width in (1440, 390):
         calls.clear()
@@ -34,8 +34,15 @@ with sync_playwright() as pw:
         p.locator('.avis-home').scroll_into_view_if_needed()
         p.wait_for_timeout(450)
         assert not calls,calls
-        assert p.locator('.avis-home figure.q').count()==3
-        assert p.locator('.avis-home a[href="/avis.html"]').count()==1
+        assert p.locator('.avis-home figure.q').count()==6
+        assert p.locator('.avis-home a[href*="search.google.com/local/reviews"]').count()==7
+        x=lambda: p.evaluate('document.getElementById("rvCar").scrollLeft')
+        p.mouse.move(0,0)
+        before=x(); p.wait_for_timeout(5600)
+        assert x()>before,'le carrousel ne défile pas seul'
+        p.get_by_role('button',name='Arrêter le défilement').click()
+        before=x(); p.wait_for_timeout(5600)
+        assert x()==before,'la pause ne fonctionne pas'
         for t in p.locator('.avis-home figure.q p').all_inner_texts():
             assert len(t.strip())>20,t
         assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),'débordement horizontal'
