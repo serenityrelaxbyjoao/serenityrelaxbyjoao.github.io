@@ -29,7 +29,9 @@ button:disabled{background:#a4aaa5;cursor:not-allowed}
 .msg{padding:14px;border-radius:10px;background:#f6ead6}.ok{background:#e4f1e7}
 textarea{resize:none;overflow:hidden;min-height:48px}.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.zones input{width:auto}.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:560px){.row{grid-template-columns:1fr}}
+summary{cursor:pointer;font-weight:700;color:#1f4350}.panel[open] summary{margin-bottom:12px}.err:empty{display:none}
 </style>
+
 <link rel="stylesheet" href="/serenity-2027.css?v=12">
 </head>
 <body>
@@ -41,7 +43,7 @@ textarea{resize:none;overflow:hidden;min-height:48px}.zones{display:grid;grid-te
     <p id="intro" class="hint"></p>
     <div class="trap" aria-hidden="true"><label>Website <input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-    <section class="panel"><h2 data-t="s_contact"></h2>
+    <details class="panel" id="contactPanel"><summary data-t="s_contact"></summary>
       <div class="field"><label for="phone" data-t="phone"></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><p class="hint" data-t="phone_hint"></p><p class="err" data-err="phone"></p></div>
       <div class="field"><label for="email" data-t="email"></label><input id="email" name="email" type="email" autocomplete="email"><p class="err" data-err="email"></p></div>
       <div class="row">
@@ -49,16 +51,16 @@ textarea{resize:none;overflow:hidden;min-height:48px}.zones{display:grid;grid-te
         <div class="field"><label for="gender" data-t="gender"></label><select id="gender" name="gender"><option value="" data-t="choose"></option><option value="femme" data-t="g_f"></option><option value="homme" data-t="g_m"></option><option value="autre" data-t="g_o"></option></select></div>
       </div>
       <div class="field"><label for="profession" data-t="profession"></label><input id="profession" name="profession" autocomplete="organization-title"></div>
-    </section>
+    </details>
 
-    <section class="panel"><h2 data-t="s_address"></h2>
+    <details class="panel" id="addressPanel"><summary data-t="s_address"></summary>
       <div class="field"><label for="address" data-t="address"></label><input id="address" name="address" autocomplete="street-address" required><p class="err" data-err="address"></p></div>
       <div class="row">
         <div class="field"><label for="postalCode" data-t="postal"></label><input id="postalCode" name="postalCode" autocomplete="postal-code" required><p class="err" data-err="postalCode"></p></div>
         <div class="field"><label for="city" data-t="city"></label><input id="city" name="city" autocomplete="address-level2" required><p class="err" data-err="city"></p></div>
       </div>
       <div class="field"><label for="country" data-t="country"></label><input id="country" name="country" autocomplete="country-name" value="Suisse" required><p class="err" data-err="country"></p></div>
-    </section>
+    </details>
 
     <section class="panel"><h2 data-t="s_emergency"></h2>
       <div class="field"><label for="emergencyContactName" data-t="e_name"></label><input id="emergencyContactName" name="emergencyContactName"></div>
@@ -69,27 +71,27 @@ textarea{resize:none;overflow:hidden;min-height:48px}.zones{display:grid;grid-te
     </section>
 
     <section class="panel"><h2 data-t="s_session"></h2>
-      <div class="field"><label for="sessionReason" data-t="reason"></label><textarea id="sessionReason" rows="1"></textarea></div>
+      <div class="field"><label for="sessionReason" data-t="reason"></label><textarea id="sessionReason" rows="1"></textarea><p class="err" data-err="sessionReason"></p></div>
       <div class="field"><label for="symptomDuration" data-t="duration"></label><select id="symptomDuration"><option value="" data-t="choose"></option><option value="none" data-t="d_none"></option><option value="lt1w" data-t="d_lt1w"></option><option value="1to4w" data-t="d_1to4w"></option><option value="1to3m" data-t="d_1to3m"></option><option value="3to12m" data-t="d_3to12m"></option><option value="gt1y" data-t="d_gt1y"></option></select><p class="err" data-err="symptomDuration"></p></div>
       <div id="changesBlock">
         <div class="field"><label class="check"><input type="checkbox" id="noHealthChange"><span data-t="no_change"></span></label></div>
-        <div class="field" id="healthChangesField"><label for="healthChanges" data-t="changes"></label><textarea id="healthChanges" rows="1"></textarea></div>
+        <div class="field" id="healthChangesField"><label for="healthChanges" data-t="changes"></label><textarea id="healthChanges" rows="1"></textarea><p class="err" data-err="healthChanges"></p></div>
       </div>
     </section>
 
     <section class="panel"><h2 data-t="s_health"></h2>
       <p class="hint" data-t="health_hint"></p>
-      <div class="field"><label for="medicalHistory" data-t="history"></label><textarea id="medicalHistory" rows="1"></textarea><p class="hint" data-t="lines_hint"></p></div>
-      <div class="field"><label for="currentTreatments" data-t="treatments"></label><textarea id="currentTreatments" rows="1"></textarea></div>
-      <div class="field"><label for="allergies" data-t="allergies"></label><textarea id="allergies" rows="1"></textarea></div>
-      <div class="field"><label for="contraindications" data-t="contra"></label><textarea id="contraindications" rows="1"></textarea></div>
+      <div class="field"><label for="medicalHistory" data-t="history"></label><textarea id="medicalHistory" rows="1"></textarea><p class="err" data-err="medicalHistory"></p><p class="hint" data-t="lines_hint"></p></div>
+      <div class="field"><label for="currentTreatments" data-t="treatments"></label><textarea id="currentTreatments" rows="1"></textarea><p class="err" data-err="currentTreatments"></p></div>
+      <div class="field"><label for="allergies" data-t="allergies"></label><textarea id="allergies" rows="1"></textarea><p class="err" data-err="allergies"></p></div>
+      <div class="field"><label for="contraindications" data-t="contra"></label><textarea id="contraindications" rows="1"></textarea><p class="err" data-err="contraindications"></p></div>
       <div class="row">
-        <div class="field"><label for="workPosture" data-t="posture"></label><input id="workPosture"></div>
-        <div class="field"><label for="physicalActivity" data-t="activity"></label><input id="physicalActivity"></div>
+        <div class="field"><label for="workPosture" data-t="posture"></label><input id="workPosture"><p class="err" data-err="workPosture"></p></div>
+        <div class="field"><label for="physicalActivity" data-t="activity"></label><input id="physicalActivity"><p class="err" data-err="physicalActivity"></p></div>
       </div>
-      <div class="field"><label for="sleepQuality" data-t="sleep"></label><input id="sleepQuality"></div>
-      <div class="field"><label for="therapeuticGoals" data-t="goals"></label><textarea id="therapeuticGoals" rows="1"></textarea></div>
-      <fieldset><legend data-t="painZones"></legend><div class="zones"><label class="check"><input type="checkbox" name="painZone" value="Cervicales"><span data-t="zone0"></span></label><label class="check"><input type="checkbox" name="painZone" value="Trapèzes"><span data-t="zone1"></span></label><label class="check"><input type="checkbox" name="painZone" value="Épaules"><span data-t="zone2"></span></label><label class="check"><input type="checkbox" name="painZone" value="Haut du dos (Dorsales)"><span data-t="zone3"></span></label><label class="check"><input type="checkbox" name="painZone" value="Bas du dos (Lombaires L4-L5/L5-S1)"><span data-t="zone4"></span></label><label class="check"><input type="checkbox" name="painZone" value="Hanches / Glutéaux / Piriforme"><span data-t="zone5"></span></label><label class="check"><input type="checkbox" name="painZone" value="Ischio-jambiers"><span data-t="zone6"></span></label><label class="check"><input type="checkbox" name="painZone" value="Mollets / Tendon d'Achille"><span data-t="zone7"></span></label><label class="check"><input type="checkbox" name="painZone" value="Bras / Avant-bras"><span data-t="zone8"></span></label><label class="check"><input type="checkbox" name="painZone" value="Autre zone"><span data-t="zone9"></span></label></div><p class="err" data-err="painZones"></p></fieldset><div class="row"><div class="field"><label for="painLevel" data-t="painLevel"></label><input type="number" min="0" max="10" step="1" id="painLevel"><p class="err" data-err="painLevel"></p></div><div class="field"><label for="stressLevel" data-t="stressLevel"></label><input type="number" min="0" max="10" step="1" id="stressLevel"><p class="err" data-err="stressLevel"></p></div></div><div class="row"><div class="field"><label for="tobaccoConsumption" data-t="tobaccoConsumption"></label><select id="tobaccoConsumption"><option value="" data-t="choose"></option><option value="never" data-t="never"></option><option value="occasional" data-t="occasional"></option><option value="regular" data-t="regular"></option><option value="former" data-t="former"></option><option value="undisclosed" data-t="undisclosed"></option></select></div><div class="field"><label for="alcoholConsumption" data-t="alcoholConsumption"></label><select id="alcoholConsumption"><option value="" data-t="choose"></option><option value="never" data-t="never"></option><option value="occasional" data-t="occasional"></option><option value="regular" data-t="regular"></option><option value="daily" data-t="daily"></option><option value="undisclosed" data-t="undisclosed"></option></select></div></div><div class="field"><label for="notes" data-t="notes"></label><textarea id="notes" rows="1"></textarea></div>
+      <div class="field"><label for="sleepQuality" data-t="sleep"></label><input id="sleepQuality"><p class="err" data-err="sleepQuality"></p></div>
+      <div class="field"><label for="therapeuticGoals" data-t="goals"></label><textarea id="therapeuticGoals" rows="1"></textarea><p class="err" data-err="therapeuticGoals"></p></div>
+      <fieldset><legend data-t="painZones"></legend><div class="zones"><label class="check"><input type="checkbox" id="noPain"><span data-t="noPain"></span></label><label class="check"><input type="checkbox" name="painZone" value="Cervicales"><span data-t="zone0"></span></label><label class="check"><input type="checkbox" name="painZone" value="Trapèzes"><span data-t="zone1"></span></label><label class="check"><input type="checkbox" name="painZone" value="Épaules"><span data-t="zone2"></span></label><label class="check"><input type="checkbox" name="painZone" value="Haut du dos (Dorsales)"><span data-t="zone3"></span></label><label class="check"><input type="checkbox" name="painZone" value="Bas du dos (Lombaires L4-L5/L5-S1)"><span data-t="zone4"></span></label><label class="check"><input type="checkbox" name="painZone" value="Hanches / Glutéaux / Piriforme"><span data-t="zone5"></span></label><label class="check"><input type="checkbox" name="painZone" value="Ischio-jambiers"><span data-t="zone6"></span></label><label class="check"><input type="checkbox" name="painZone" value="Mollets / Tendon d'Achille"><span data-t="zone7"></span></label><label class="check"><input type="checkbox" name="painZone" value="Bras / Avant-bras"><span data-t="zone8"></span></label><label class="check"><input type="checkbox" name="painZone" value="Autre zone"><span data-t="zone9"></span></label></div><p class="err" data-err="painZones"></p></fieldset><div class="row"><div class="field"><label for="painLevel" data-t="painLevel"></label><input type="number" min="0" max="10" step="1" id="painLevel"><p class="err" data-err="painLevel"></p></div><div class="field"><label for="stressLevel" data-t="stressLevel"></label><input type="number" min="0" max="10" step="1" id="stressLevel"><p class="err" data-err="stressLevel"></p></div></div><div class="row"><div class="field"><label for="tobaccoConsumption" data-t="tobaccoConsumption"></label><select id="tobaccoConsumption"><option value="" data-t="choose"></option><option value="never" data-t="never"></option><option value="occasional" data-t="occasional"></option><option value="regular" data-t="regular"></option><option value="former" data-t="former"></option><option value="undisclosed" data-t="undisclosed"></option></select></div><div class="field"><label for="alcoholConsumption" data-t="alcoholConsumption"></label><select id="alcoholConsumption"><option value="" data-t="choose"></option><option value="never" data-t="never"></option><option value="occasional" data-t="occasional"></option><option value="regular" data-t="regular"></option><option value="daily" data-t="daily"></option><option value="undisclosed" data-t="undisclosed"></option></select></div></div><div class="field"><label for="notes" data-t="notes"></label><textarea id="notes" rows="1"></textarea></div>
       <div class="field" hidden><label for="preferredLanguage" data-t="language"></label><select id="preferredLanguage"><option value="" data-t="choose"></option><option>Français</option><option>English</option></select></div>
     </section>
 
@@ -103,6 +105,6 @@ textarea{resize:none;overflow:hidden;min-height:48px}.zones{display:grid;grid-te
     <button type="submit" id="send"></button>
   </form>
 </main>
-<script src="fiche.js?v=6"></script>
+<script src="fiche.js?v=7"></script>
 </body>
 </html>
