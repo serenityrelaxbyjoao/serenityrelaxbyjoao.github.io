@@ -100,3 +100,31 @@ body:has(.gift-lead){background:#FAF6EF}
 .chips a.chip small{color:#E9C98A}
 .chips a.chip:hover,.chips a.chip:focus-visible{background:#fff;color:#1F4350;border-color:#A9532F}
 .chips a.chip:hover small,.chips a.chip:focus-visible small{color:#A9532F}
+
+/* Harmonie avec le bon cadeau : respiration, filets dorés fins, titres Cormorant, un point focal par bloc (sans changer les couleurs) */
+.eyebrow{letter-spacing:.2em}
+section h2{font-weight:500}
+.next.choix,.avis-home,.joao-home{border-top:1px solid #E3D3B0}
+.next.choix,.joao-home{padding-block:52px}
+.cards4 a,.grid .dish,.fam{border-color:#E3D3B0}
+.hb,.hb-sum{border-color:#E3D3B0}
+.contact-form{padding:30px 0}
+.contact-form .wrap{max-width:760px}
+.contact-form h2{margin:0 0 14px}
+#cform{display:grid;gap:12px}
+#cform label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+#cform input:not([type=checkbox]),#cform textarea{padding:11px 13px;border:1px solid #E3D3B0;border-radius:10px;background:#fff;font:400 16px/1.4 "Jost",sans-serif;color:var(--ink)}
+#cform input:focus,#cform textarea:focus{outline:2px solid #1F4350;outline-offset:1px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.cf-row{grid-template-columns:1fr}}
+.cf-trap{position:absolute!important;left:-9999px;height:0;width:0;opacity:0}
+.cf-check{display:flex!important;grid-template-columns:none;gap:10px;align-items:flex-start;font-size:13.5px!important}
+.cf-note{margin:0;font-size:13.5px;color:var(--muted)}
+#cform .btn{justify-self:start}
+.cf-status{margin:0;font-size:14px}.cf-status.ok{color:#1F4350}.cf-status.err{color:#A9532F}
+/* Page bons cadeaux : titres en Cormorant, panneaux plus aérés */
+body:has(.gift-lead) h1,body:has(.gift-lead) h2,body:has(.gift-lead) .buy-title{font-family:"Cormorant",Georgia,serif!important;font-weight:500}
+body:has(.gift-lead) h1 em,body:has(.gift-lead) h2 em{font-style:italic;color:#A9532F}
+body:has(.gift-lead) .panel{border-color:#E3D3B0;padding:28px;border-radius:18px}
+body:has(.gift-lead) #giftForm>.panel>h2,body:has(.gift-lead) .summary>h2{font-size:30px;color:#1F4350}
+body:has(.gift-lead) .offer-strip>h2{letter-spacing:.2em}
