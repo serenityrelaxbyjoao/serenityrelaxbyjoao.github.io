@@ -146,3 +146,6 @@ body:has(.gift-lead) .offer-strip>h2{letter-spacing:.2em}
 .domicile .btn{grid-column:2;grid-row:2/5;align-self:center}
 @media(max-width:900px){.steps4{grid-template-columns:1fr 1fr}.steps4 li::after{display:none}}
 @media(max-width:600px){.steps4{grid-template-columns:1fr}.domicile .wrap{grid-template-columns:1fr}.domicile .btn{grid-column:1;grid-row:auto;justify-self:start}}
+/* Contact : le formulaire s'aligne sur le bord gauche des cartes d'adresse et de contact */
+.contact-form .wrap{max-width:none}
+.contact-form form,.contact-form h2,.contact-form .eyebrow{max-width:760px}
