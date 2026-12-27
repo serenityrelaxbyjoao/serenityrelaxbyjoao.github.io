@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "http://localhost/"
 orders = []
 errors = []
+receipt = {}  # rempli : la réservation simulée réussit
 
 
 def scroll_terms_to_end(page):
@@ -48,6 +49,8 @@ def serve(route):
         return route.fulfill(json=dict(ok=True, slots=["11:00", "17:00"], quote=quote))
     if path.endswith("createBookingV2"):
         orders.append(route.request.post_data_json)
+        if receipt:
+            return route.fulfill(json=dict(ok=True, receipt=receipt))
         if orders[-1]["code"] == "GOOGLE30":
             return route.fulfill(json=dict(ok=False, code="offer-changed"))
         return route.fulfill(json=dict(ok=False, code="slot-unavailable"))
@@ -166,6 +169,36 @@ def recover(page, lang):
     assert orders[-1]["expectedMinutes"] == 60 and not orders[-1]["code"]
 
 
+def confirmed(page, review):
+    """Réservation simulée réussie : agenda si l'horaire est acquis, jamais de bouton de fiche sans adresse."""
+    receipt.update(serviceId="therapeutique", service="Test", totalMinutes=60, price=110,
+                   date="2026-12-18", time="17:00", location="Cointrin, Genève", review=review)
+    page.goto("about:blank")
+    page.goto(BASE + "reservation/?lang=fr&service=therapeutique")
+    here(page, "#durations button"); page.locator("#durations button").first.click()
+    here(page, "#date"); page.fill("#date", "2026-12-18")
+    here(page, "#slots button"); page.locator("#slots button").last.click()
+    for field, value in dict(firstName="Test", lastName="Fictif", street="Test", zip="1000", city="Test", country="Suisse",
+                             email="test@example.invalid", birthDate="1990-01-01", phoneNumber="791234567").items():
+        here(page, "#" + field); page.fill("#" + field, value)
+    here(page, "#accepted"); page.locator("#accepted").click()
+    page.locator(".cg-scroll:focus").wait_for()
+    scroll_terms_to_end(page)
+    page.locator(".cg-ok").click()
+    page.check("#healthOk"); page.check("input[name=newsletterChoice][value=no]")
+    page.click("#submit")
+    page.locator("#doneCard").wait_for()
+    assert page.locator("#anamRow").is_hidden()
+    assert page.locator("#doneAgenda").is_visible() is (not review)
+    if not review:
+        assert "dates=20261218T170000/20261218T180000" in page.get_attribute("[data-agenda=google]", "href")
+        ics = page.evaluate("fetch(document.querySelector('[data-agenda=ics]').href).then(r=>r.text())")
+        assert "DTSTART;TZID=Europe/Zurich:20261218T170000" in ics and "Fictif" not in ics
+    if os.getenv("CAPTURE"):
+        page.screenshot(path=os.path.join(os.environ["CAPTURE"], "done_%s_%d.png" % (review, page.viewport_size["width"])))
+    receipt.clear()
+
+
 def mobile(page):
     page.goto(BASE)
     for width in (320, 390, 667, 1280):
@@ -205,6 +238,8 @@ with sync_playwright() as pw:
     booking(tab)
     recover(tab, "fr")
     recover(tab, "en")
+    confirmed(tab, False)
+    confirmed(tab, True)
     mobile(tab)
     browser.close()
     assert not errors, errors

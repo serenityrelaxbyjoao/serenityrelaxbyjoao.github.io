@@ -107,6 +107,11 @@ body{background:linear-gradient(180deg,#e6ecec 0,var(--ivory) 520px) no-repeat v
 .ql .done:focus{outline:0}
 .ql .done-box{background:var(--sage)}
 .ql .done .back{color:var(--blue)}
+.ql .done-links{margin:18px 0}
+.ql .done-links p{margin:0 0 8px}
+.ql .done-links a{display:inline-flex;align-items:center;min-height:44px;margin:0 8px 8px 0;padding:8px 20px;border:1px solid #1f4350;border-radius:999px;color:#1f4350;text-decoration:none}
+.ql .done-links a:hover{background:#1f4350;color:#fff}
+.ql .done-links[hidden]{display:none}
 
 /* Résumé toujours visible : barre en bas (téléphone), colonne à droite (ordinateur) */
 .ql-aside{display:none}

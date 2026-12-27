@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../site-navigation.css?v=3">
 <link rel="stylesheet" href="../site-header.css?v=13">
 <link rel="stylesheet" href="../site-typo.css?v=1">
-<link rel="stylesheet" href="../reservation-ql.css?v=9">
+<link rel="stylesheet" href="../reservation-ql.css?v=10">
 <link rel="preload" href="../fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <!-- commun:tete --><link rel="stylesheet" href="/commun.css?v=20"><script src="/offres.js?v=1"></script><script src="/site-menu.js?v=5" defer></script><link rel="stylesheet" href="/campagnes.css?v=1"><script src="/bandeau-offre.js?v=4" defer></script><!-- /commun:tete -->
@@ -178,7 +178,13 @@
       <h2 data-i18n="doneTitle">Votre séance est réservée</h2>
       <div class="done-box" id="doneBox"></div>
       <p data-i18n="doneMail">La confirmation par e-mail peut prendre quelques minutes. Si elle n’arrive pas, vérifiez vos courriers indésirables ou contactez-moi sur WhatsApp.</p>
-      <p><a id="anamLink" class="back" href="#" target="_blank" rel="noopener" data-i18n="anam">Remplir la fiche d’anamnèse</a></p>
+      <div class="done-links" id="doneAgenda" hidden>
+        <p>Ajouter la séance à mon agenda</p>
+        <a data-agenda="google" href="#" target="_blank" rel="noopener">Google Agenda</a>
+        <a data-agenda="ics" href="#">Apple ou Outlook</a>
+      </div>
+      <p class="done-route"><a class="back" href="https://www.google.com/maps/dir/?api=1&amp;destination=Alpha+Business+Center%2C+Chemin+de+Joinville+26%2C+1216+Cointrin%2C+Gen%C3%A8ve" target="_blank" rel="noopener">Itinéraire jusqu’au cabinet</a></p>
+      <p id="anamRow" hidden><a id="anamLink" class="back" href="#" target="_blank" rel="noopener" data-i18n="anam">Remplir la fiche d’anamnèse</a></p>
     </main>
   </div>
 
@@ -201,7 +207,8 @@
   <script src="../reservation-v2/firebase-transport.js?v=3" defer></script>
   <script src="../reservation-phone.js?v=2" defer></script>
   <script src="../reservation-ui.js?v=8" defer onerror="document.documentElement.classList.add('ql-off')"></script>
-  <script src="../reservation.js?v=64" defer></script>
+  <script src="../reservation-agenda.js?v=1" defer></script>
+  <script src="../reservation.js?v=65" defer></script>
 <script>document.addEventListener("input",function(e){var t=e.target;if(t.tagName==="TEXTAREA"&&t.id!=="transportPayload"){t.style.height="auto";t.style.height=t.scrollHeight+"px";}});</script>
 </body>
 </html>

@@ -595,6 +595,12 @@
     return Object.assign(quoteInput(),{time:state.time,firstName:$('firstName').value.trim(),lastName:$('lastName').value.trim(),email:$('email').value.trim(),phoneDial:tel.dial,phoneNumber:tel.national,birthDate:$('birthDate').value,street:$('street').value.trim(),zip:$('zip').value.trim(),city:$('city').value.trim(),country:$('country').value.trim(),area:[['À travailler',$('areaWork').value],['À éviter',$('areaAvoid').value],['Autre',$('area').value],['Bon cadeau',!firebaseTransport&&$('giftVoucher')?$('giftVoucher').value.replace(/\s+/g,''):'']].map(function(x){return [x[0],x[1].trim()];}).filter(function(x){return x[1];}).map(function(x){return x[0]+' : '+x[1];}).join(' | '),website:$('website').value.trim(),accepted:true,birthdayOk:$('birthdayOk').checked,marketingOk:newsletterAnswer()==='yes',newsletterChoice:newsletterAnswer()||undefined,reviewOk:!!($('reviewOk') && $('reviewOk').checked),lang:lang,requestId:bookingRequestId});
   }
 
+  // Sans adresse configurée, le bouton de la fiche reste masqué : il n'ouvrirait rien.
+  function showAnamnesis(url){
+    if(!/^https:\/\//.test(url||'') || !$('anamLink')) return;
+    $('anamLink').href=url; if($('anamRow')) $('anamRow').hidden=false;
+  }
+
   $('submit').onclick=async function(){
     if($('submit').disabled) return;
     pressingSubmit=false;
@@ -635,10 +641,12 @@
         return;
       }
       var r=res.receipt||{};
-      if(r.review){ document.querySelector('#doneCard h1').textContent=t.doneReviewTitle; var mail=document.querySelector('#doneCard [data-i18n="doneMail"]'); if(mail) mail.textContent=t.doneReviewMail; }
+      if(r.review){ document.querySelector('#doneCard h1,#doneCard h2').textContent=t.doneReviewTitle; var mail=document.querySelector('#doneCard [data-i18n="doneMail"]'); if(mail) mail.textContent=t.doneReviewMail; }
       var amount=r.price == null ? submittedQuote.price : r.price;
       $('doneBox').innerHTML='<strong>'+esc(nameFor(r.serviceId||submittedQuote.serviceId, r.service||submittedQuote.service))+'</strong><br>'+esc(r.totalMinutes||submittedQuote.totalMinutes)+' min · '+(giftLabel?esc(giftLabel):esc(amount)+' CHF')+'<br>'+esc(fmtDate(r.date||data.date))+' · '+esc(r.time||data.time)+'<br>'+esc(r.location||'Cointrin, Genève')+(giftLabel?'':promoNoticeHtml(r.promoNotice));
-      if(!firebaseTransport && r.anamnesisUrl) $('anamLink').href=r.anamnesisUrl; else if(!firebaseTransport && state.cfg.anamnesisUrl) $('anamLink').href=state.cfg.anamnesisUrl;
+      if(!firebaseTransport && r.anamnesisUrl) showAnamnesis(r.anamnesisUrl);
+      // Demande encore à confirmer : pas d'agenda, l'horaire n'est pas acquis.
+      try{ if(!r.review && window.serenityAgenda) window.serenityAgenda.show($('doneAgenda'),{date:r.date||data.date,time:r.time||data.time,minutes:r.totalMinutes||submittedQuote.totalMinutes,service:nameFor(r.serviceId||submittedQuote.serviceId, r.service||submittedQuote.service),place:/^Cointrin/.test(r.location||'Cointrin')?'Alpha Business Center, chemin de Joinville 26, 1216 Cointrin':r.location}); }catch(agendaErr){}
       booked=true; hideHold(); hold.token=''; hold.tokenUntil=0; hold.localOnly=false; clearSharedHoldSnapshot(submittedHold); try{ sessionStorage.removeItem(SAVE_KEY); }catch(e){}
       $('bookingCard').hidden=true; $('doneCard').hidden=false; window.scrollTo(0,0); if(UI) UI.done();
       try{
@@ -697,7 +705,7 @@
       if(shareToken) await openShare();
       renderServices();
       $('date').min=todayZurich; $('date').max=cfg.lastDate||''; $('birthDate').max=todayZurich;
-      if(cfg.anamnesisUrl) $('anamLink').href=cfg.anamnesisUrl;
+      showAnamnesis(cfg.anamnesisUrl);
       if(firebaseTransport && !cfg.onlineBookingEnabled && !state.share) throw new Error('closed');
       $('submit').disabled=false;
       uiChanged();
