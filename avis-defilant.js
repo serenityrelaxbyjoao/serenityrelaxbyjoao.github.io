@@ -69,10 +69,13 @@
     return f;
   }
   function live() {
+    // Réponse trop lente : on garde les avis de la page, pour ne pas changer les cartes pendant la lecture.
+    var stop = new AbortController(), limit = setTimeout(function () { stop.abort(); }, 5000);
     fetch('https://places.googleapis.com/v1/places/ChIJlWuC86F7jEcRk5HXPHpgX24?languageCode=fr', {
-      credentials: 'omit', referrerPolicy: 'origin', cache: 'no-store',
+      signal: stop.signal, credentials: 'omit', referrerPolicy: 'origin', cache: 'no-store',
       headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'rating,userRatingCount,reviews' }
     }).then(function (x) { if (!x.ok) throw new Error(x.status); return x.json(); }).then(function (d) {
+      clearTimeout(limit);
       var cards = (d.reviews || []).map(card).filter(Boolean);
       if (cards.length < 3 || !(d.rating >= 1 && d.rating <= 5) || !(d.userRatingCount > 0)) return;
       car.replaceChildren.apply(car, cards); car.scrollLeft = 0;

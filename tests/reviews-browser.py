@@ -1,4 +1,4 @@
-"""Local only. Any request to Google Places fails the test (no paid API call)."""
+"""Local only. Google Places is blocked or faked here: no real (billable) call."""
 from pathlib import Path
 import os
 from urllib.parse import urlsplit
@@ -22,7 +22,7 @@ def serve(route):
     return route.fulfill(path=f)
 
 with sync_playwright() as pw:
-    # Accueil 2027 : 6 avis Google en cartes, défilement automatique, liens vers Google, sans API payante.
+    # Accueil 2027 : 6 avis Google en cartes, défilement automatique, liens vers Google, un appel Google par visite (quota 32 par jour).
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
     for width in (1440, 390):
         calls.clear()
@@ -33,7 +33,7 @@ with sync_playwright() as pw:
         p.goto('http://localhost/')
         p.locator('.avis-home').scroll_into_view_if_needed()
         p.wait_for_timeout(450)
-        assert not calls,calls
+        assert len(calls)==1,calls  # Google injoignable (bloqué ici) : les avis de la page restent
         assert p.locator('.avis-home figure.q').count()==6
         assert p.locator('.avis-home a[href*="search.google.com/local/reviews"]').count()==7
         x=lambda: p.evaluate('document.getElementById("rvCar").scrollLeft')
@@ -50,7 +50,7 @@ with sync_playwright() as pw:
         p.close()
     # Avec clé (réponse fictive, aucun appel réel) : avis de Google affichés ; quota atteint : avis de la page conservés.
     import json
-    html=(root/'index.html').read_text(encoding='utf-8').replace('data-cle=""','data-cle="TEST"')
+    html=(root/'index.html').read_text(encoding='utf-8');assert 'data-cle="AIza' in html
     def rev(n,**k):
         t=dict(text='Texte fictif <b>x</b> '+'mot '*n,languageCode='fr')
         return dict(rating=5,text=t,originalText=dict(t,languageCode=k.get('lang','fr')),relativePublishTimeDescription='il y a 2 mois',
