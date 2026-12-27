@@ -50,7 +50,7 @@ test('aucune page statique n’annonce WELCOME 2027 avant janvier', () => {
 
 test('Signature : 60/90/120, libellés et description de João, sans mots interdits', () => {
   const h = fs.readFileSync(path.join(ROOT, 'signature.html'), 'utf8');
-  for (const t of ['Séance découverte', 'Expérience approfondie', 'Expérience Signature intégrale', '120.–', '170.–', '220.–', 'Le Serenity Signature est une expérience de massage entièrement sur mesure, qui associe différentes techniques selon vos besoins, vos envies et la durée choisie.', 'Chaque séance est unique, pensée pour vous offrir un véritable moment de détente et de lâcher-prise.', 'pierres-chaudes-900.webp'])
+  for (const t of ['Séance découverte', 'Expérience approfondie', 'Expérience Signature intégrale', '120.–', '170.–', '220.–', 'Le Serenity Signature est une expérience de massage personnalisée, adaptée à vous, qui associe différentes techniques selon vos besoins, vos envies et la durée choisie.', 'Chaque séance est unique, pensée pour vous offrir un véritable moment de détente et de lâcher-prise.', 'pierres-chaudes-900.webp'])
     assert.ok(h.includes(t), t);
   for (const f of ['signature.html', 'massages.html', 'bons-cadeaux/index.html', 'index.html']) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, f), 'utf8'), /lomi|hawa[iï]en|cinq continents|5 continents/i, f);
 });
