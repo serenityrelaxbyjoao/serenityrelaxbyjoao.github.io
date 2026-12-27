@@ -34,3 +34,8 @@
 .joao-home .btn{margin-top:10px}
 @media(max-width:1000px){.cards4{grid-template-columns:1fr 1fr}.home.hero-photo .wrap{grid-template-columns:1fr;gap:26px;min-height:0;padding-block:34px}.hero-promo{justify-self:start;max-width:560px}.hero-photo::before{background:linear-gradient(180deg,rgba(35,22,16,.78),rgba(35,22,16,.62))}}
 @media(max-width:700px){.cards4{grid-template-columns:1fr}.joao-home .wrap{grid-template-columns:1fr;gap:20px}.hero-photo h1{font-size:2.3rem}.hero-photo .lead{font-size:16.5px}.hero-promo .pb-creative .pb-photo{display:none}.hero-photo .btn{width:100%}}
+
+/* Ajustements : photo de João plus compacte, bannière visible dès l'écran tablette */
+.joao-home img{max-width:300px;max-height:380px}
+@media(max-width:1000px){.joao-home .wrap{grid-template-columns:.6fr 1.4fr;gap:28px}.joao-home img{max-width:240px;max-height:300px}.hero-promo{max-width:520px}.hero-promo .pb-creative .pb-photo{aspect-ratio:3.6}}
+@media(max-width:700px){.joao-home .wrap{grid-template-columns:1fr}.joao-home img{max-width:220px;max-height:275px;justify-self:start}.hero-promo{max-width:none}}
